@@ -10,9 +10,9 @@ char input_data[5][21];
 int idx = 0;
 
 // 클릭 및 키보드 딜레이
-#define CLICK_HOLD_MS 25
-#define KEY_HOLD_MS   30
-#define KEY_GAP_MS    10
+#define CLICK_HOLD_MS random(90, 120)
+#define KEY_HOLD_MS   random(90, 120)
+#define KEY_GAP_MS    random(10,15)
 
 void setup() {
     Serial.begin(9600);
@@ -87,12 +87,12 @@ void sendAck() {
 }
 
 // -------------------- 키보드 문자열 입력 --------------------
-void typeString(const char* str) {
+void typeString(const char* str, unsigned long holdMs) {
     for (int i = 0; str[i] != '\0'; i++) {
         char c = str[i];
 
         Keyboard.press(c);
-        delay(KEY_HOLD_MS);
+        delay(holdMs);
 
         Keyboard.release(c);
         delay(KEY_GAP_MS);
@@ -109,10 +109,14 @@ void handleCommand() {
 
         MouseTo.setTarget(x, y, false);
         while (!MouseTo.move()) {}
-
+    
+        delay(100);  // 이동 완료 후 50ms 대기
         Mouse.press(MOUSE_LEFT);
         delay(CLICK_HOLD_MS);
         Mouse.release(MOUSE_LEFT);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 2: 마우스 드래그
@@ -133,11 +137,24 @@ void handleCommand() {
 
         delay(50);
         Mouse.release(MOUSE_LEFT);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
-    // 3: 키보드 문자열 입력 (최대 20글자)
+    // 3: 키보드 문자열 입력
     else if (strcmp(input_data[0], "3") == 0) {
-        typeString(input_data[1]);
+        unsigned long holdMs = KEY_HOLD_MS;
+    
+        if (idx >= 3) {
+            long requested = atol(input_data[2]);
+            if (requested > 0) {
+                holdMs = (unsigned long)requested;
+            }
+        }
+    
+        typeString(input_data[1], holdMs);
+        sendAck();
     }
 
     // 4: Win + 위쪽 방향키
@@ -147,6 +164,9 @@ void handleCommand() {
 
         delay(KEY_HOLD_MS);
         Keyboard.releaseAll();
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 5: 첫 마우스 클릭
@@ -160,6 +180,9 @@ void handleCommand() {
         Mouse.press(MOUSE_LEFT);
         delay(CLICK_HOLD_MS);
         Mouse.release(MOUSE_LEFT);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 6: Enter
@@ -167,6 +190,9 @@ void handleCommand() {
         Keyboard.press(KEY_RETURN);
         delay(KEY_HOLD_MS);
         Keyboard.release(KEY_RETURN);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 7: Win + B
@@ -176,6 +202,9 @@ void handleCommand() {
 
         delay(KEY_HOLD_MS);
         Keyboard.releaseAll();
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 8: Win + 왼쪽 방향키
@@ -185,6 +214,9 @@ void handleCommand() {
 
         delay(KEY_HOLD_MS);
         Keyboard.releaseAll();
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 9: ESC
@@ -192,6 +224,9 @@ void handleCommand() {
         Keyboard.press(KEY_ESC);
         delay(KEY_HOLD_MS);
         Keyboard.release(KEY_ESC);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 10: Win + 1
@@ -201,6 +236,9 @@ void handleCommand() {
 
         delay(KEY_HOLD_MS);
         Keyboard.releaseAll();
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 11: 마우스 우클릭
@@ -214,19 +252,21 @@ void handleCommand() {
         Mouse.press(MOUSE_RIGHT);
         delay(CLICK_HOLD_MS);
         Mouse.release(MOUSE_RIGHT);
+
+        // 명령 처리 완료
+        sendAck();
     }
 
     // 12: Spacebar
     else if (strcmp(input_data[0], "12") == 0) {
         Keyboard.press(' ');
-    
+
         delay(KEY_HOLD_MS);
         Keyboard.release(' ');
+
+        // 명령 처리 완료
+        sendAck();
     }
-
-    // 명령 처리 완료
-    sendAck();
-
     memset(input_data, 0, sizeof(input_data));
     idx = 0;
 }

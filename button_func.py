@@ -1,5 +1,6 @@
 import time
 import img_search_utils
+import serial_comm
 from serial_comm import *
 import re
 import check_hunting
@@ -7,26 +8,22 @@ from waking_from_sleep import *
 from go_to_sleep import *
 import win32gui
 import win32con
+from log_context import trace_step, log_event
 
 #data=[1142, 375, 10, 10, 0.0]=[x,y,xRange,yRange,delay]
+@trace_step
 def statusChk(sio, data, btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
- 
-  value=check_hunting.checkHunting() #value=성공 시=문자열, 실패 시=0
-  if value[0]==0: #0을 return (사냥을 하지 않고 있다는 뜻)
-    result=waking_from_sleep_and_deathChk(btn_name, sleep_time=2)
-    if result==1: #사망 체크를 수행 했는대 chk.png가 확인 안되서 실패
-      return 0, "페널티 체크 루틴 실패"
-    result=normalHunting(sio, data, btn_name, character_name, handle)
-    return result
-  elif value[0]==2: #capture_text_from_region 예외 발생
-    return 1, value[1]
-  else:  #성공
-    text=value[0]
-    return 2, text  #다른 일반 버튼 루틴과 다르게 처리하기 위해서statusChk완료를 2를 리턴함으로서 알림.
+  success, hunting_status = check_hunting.checkHunting()
 
+  if not success:
+    success, message = waking_from_sleep_and_deathChk(btn_name, sleep_time=2)
+    if not success:
+      return False, {"message": message}
+    return normalHunting(sio, data, btn_name, character_name, handle)
+
+  return True, {"action": "status", "message": hunting_status}
+
+@trace_step
 def normalHunting(sio, data,btn_name, character_name, handle):
   coord=data
   flag=data[4]
@@ -34,9 +31,9 @@ def normalHunting(sio, data,btn_name, character_name, handle):
 
   if flag==1:
     keyboard('7')
-    result=img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
-    if result==0:
-      return 0, "동상 클릭 실패"
+    success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
+    if not success:
+      return False, {"message": "동상 클릭 실패"}
     else:
       img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
       
@@ -45,47 +42,49 @@ def normalHunting(sio, data,btn_name, character_name, handle):
   img_search_utils.searchImg('stop_schedule.png',beforeDelay=0, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
   randClick(1075,820,10,10,1) #초기화 클릭
 
-  result_1=img_search_utils.searchImg('memory_place.png',beforeDelay=0, afterDelay=1, _region=(320,400,200,150)) #기억장소 메뉴 클릭
-  if(result_1==0):
-    return 0, "기억장소 메뉴 실패"
+  success_1, _ = img_search_utils.searchImg('memory_place.png',beforeDelay=0, afterDelay=1, _region=(320,400,200,150)) #기억장소 메뉴 클릭
+  if not success_1:
+    return False, {"message": "기억장소 메뉴 실패"}
 
   randClick(660,345,10,10,1)  #장소 클릭
 
-  result_coord=img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
+  success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
  
-  if result_coord != 0:
+  if success:
     for i in range(7):
-        randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
+      randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
   else:
-      return 0, "시간충전 좌표 못찾음"
+    return False, {"message": "시간충전 좌표 못찾음"}
 
-  result_2=img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
-  if result_2==1: #마을 체크
-    result_village=img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
-    if result_village!=0: #마을이면 5초 후 다음
+  success_2, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
+  if success_2: #마을 체크
+    village_found, _ = img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
+    if village_found: #마을이면 5초 후 다음
       pass
       # time.sleep(5)
   else:
-    return 0, "스케쥴 시작 실패"
+    return False, {"message": "스케쥴 시작 실패"}
     
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
   
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def postBox(sio, data,btn_name, character_name, handle):
   keyboard(',')
   
-  result=img_search_utils.searchImg('allAccept.png',beforeDelay=1, afterDelay=2)
-  if(result==0):  
-    return 0, "우편 모두받기 실패"
+  success, _ = img_search_utils.searchImg('allAccept.png',beforeDelay=1, afterDelay=2)
+  if not success:  
+    return False, {"message": "우편 모두받기 실패"}
 
   img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(920,580,300,200))
 
   escKey()  #우편 나가기
   
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 #---------던전---------#
+@trace_step
 def dungeon(sio, data, btn_name, character_name, handle):
   coord=data
   charging=data[4]
@@ -97,21 +96,21 @@ def dungeon(sio, data, btn_name, character_name, handle):
       time.sleep(2)
 
     keyboard("`") #던전
-    result=img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
+    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
 
-    result=img_search_utils.searchImg('dungeonG.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "격전의 섬 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeonG.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "격전의 섬 클릭 실패"}
 
-    result=img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
-    if(result==0):
-      return 0, "격섬 입장 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "격섬 입장 클릭 실패"}
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    result=img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
-    if(result==0):
-      return 0, f"{btn_name} 이동 실패"
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
 
     keyboard('6') #순간이동
 
@@ -121,22 +120,22 @@ def dungeon(sio, data, btn_name, character_name, handle):
       time.sleep(2)
 
     keyboard("`") #던전
-    result=img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
+    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
 
-    result=img_search_utils.searchImg('dungeonD.png',beforeDelay=0, afterDelay=1, chkCnt=10)
-    if(result==0):
+    success, _ = img_search_utils.searchImg('dungeonD.png',beforeDelay=0, afterDelay=1, chkCnt=10)
+    if not success:
       print("파괴된 성채 실패")
-      return 0, "파괴된성채 클릭 실패"
+      return False, {"message": "파괴된성채 클릭 실패"}
 
-    result=img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(1200, 750, 400, 150))  #입장하기 
-    if(result==0):
-      return 0, "파괴성 입장 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "파괴성 입장 클릭 실패"}
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    result=img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
-    if(result==0):
-      return 0, f"{btn_name} 이동 실패"
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
   
     keyboard('6') #순간이동
 
@@ -145,15 +144,15 @@ def dungeon(sio, data, btn_name, character_name, handle):
     #   keyboard("1")
     #   time.sleep(2)
     keyboard("`") #던전
-    result=img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
+    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
 
-    result=img_search_utils.searchImg('cruma.png',beforeDelay=0, afterDelay=1, chkCnt=10)
-    if(result==0):
-      return 0, "크루마탑 클릭 실패"
+    success, _ = img_search_utils.searchImg('cruma.png',beforeDelay=0, afterDelay=1, chkCnt=10)
+    if not success:
+      return False, {"message": "크루마탑 클릭 실패"}
 
-    result=img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
-    if(result==0):
-      return 0, "크루마 입장 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
+    if not success:
+      return False, {"message": "크루마 입장 클릭 실패"}
     randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭 
 
   elif btn_name=="안타라스":
@@ -184,18 +183,20 @@ def dungeon(sio, data, btn_name, character_name, handle):
     img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0.5, _region=(1260,790,300,100))
     randClick(1075,820,10,10,0.5) #초기화 클릭
 
-    result=img_search_utils.searchImg('sanga.png',beforeDelay=0.5, afterDelay=0.5, _region=(480, 455, 400, 300))
-    if(result==0):
-      return 0, "상아탑 클릭 실패"
+    success, _ = img_search_utils.searchImg('sanga.png',beforeDelay=0.5, afterDelay=0.5, _region=(480, 455, 400, 300))
+    if not success:
+      return False, {"message": "상아탑 클릭 실패"}
     
     randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭 (설정 해줘야함 json에서)
     
-    result_coord=img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
+    success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
+    if not success:
+      return False, {"message": "시간충전 좌표 못찾음"}
  
     for i in range(7):
       randClick(result_coord[0],result_coord[1],0,0,0.3) #시간 충전
       
-    result_3=img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
+    success_3, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
 
   if btn_name=="여명의사원":
     for i in range(charging):
@@ -208,19 +209,19 @@ def dungeon(sio, data, btn_name, character_name, handle):
     serial_comm.mouseDrag(dragValues)
     time.sleep(2)
     
-    result=img_search_utils.searchImg('yomyoung.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "여명의사원 클릭 실패"
+    success, _ = img_search_utils.searchImg('yomyoung.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "여명의사원 클릭 실패"}
 
-    result=img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
-    if(result==0):
-      return 0, "여명의사원 입장 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
+    if not success:
+      return False, {"message": "여명의사원 입장 클릭 실패"}
     randClick(coord[0],coord[1],coord[2],coord[3],3)  
 
     #이동 완료 체크
-    result=img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
-    if(result==0):
-      return 0, f"{btn_name} 이동 실패"
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
 
     keyboard('6') #순간이동
 
@@ -232,41 +233,42 @@ def dungeon(sio, data, btn_name, character_name, handle):
     keyboard("`") #던전
     # result=utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
 
-    result=img_search_utils.searchImg('undine.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "운디네사원 클릭 실패"
+    success, _ = img_search_utils.searchImg('undine.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "운디네사원 클릭 실패"}
 
-    result=img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
-    if(result==0):
-      return 0, "운디네사원 입장 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "운디네사원 입장 클릭 실패"}
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    result=img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
-    if(result==0):
-      return 0, f"{btn_name} 이동 실패"
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
   
     keyboard('6') #순간이동
 
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 #---------아이템 변경---------#
+@trace_step
 def switch_get_item(sio, data, btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
 
   keyboard("x") #환경설정
-  result=img_search_utils.searchImg('setting_get_btn.png', beforeDelay=1, afterDelay=1, _region=(355,370,200,200))
-  if(result==0):
-    return 0, "세팅 획득 버튼클릭 실패"
+  success, _ = img_search_utils.searchImg('setting_get_btn.png', beforeDelay=1, afterDelay=1, _region=(355,370,200,200))
+  if not success:
+    return False, {"message": "세팅 획득 버튼클릭 실패"}
   
   if btn_name=="모두":
-    result=img_search_utils.searchImg('allItem.png', beforeDelay=1, afterDelay=1, _region=(1210,360,200,150))
-    if(result==0):
-      return 0, "모두 클릭 실패"
+    success, _ = img_search_utils.searchImg('allItem.png', beforeDelay=1, afterDelay=1, _region=(1210,360,200,150))
+    if not success:
+      return False, {"message": "모두 클릭 실패"}
     
     img_search_utils.caputure_image(name, 1295, 400, sio) #name, x, y, sio
 
@@ -280,24 +282,25 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
 
     time.sleep(2)
 
-    result=img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1000,490,600,400))
-    if(result==0):
-      return 0, "고급 클릭 실패"
+    success, _ = img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1000,490,600,400))
+    if not success:
+      return False, {"message": "고급 클릭 실패"}
     
     
 
     img_search_utils.caputure_image(name, 1120, 450, sio) #name, x, y, sio
 
   elif btn_name=="희귀":
-    result=img_search_utils.searchImg('blueItem.png', beforeDelay=1, afterDelay=1, _region=(1190,400,200,150))
-    if(result==0):
-      return 0, "희귀 클릭 실패"
+    success, _ = img_search_utils.searchImg('blueItem.png', beforeDelay=1, afterDelay=1, _region=(1190,400,200,150))
+    if not success:
+      return False, {"message": "희귀 클릭 실패"}
     
     img_search_utils.caputure_image(name, 1280, 450, sio) #name, x, y, sio
 
   escKey()  #나가기
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def decomposeItem(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -314,8 +317,9 @@ def decomposeItem(sio, data,btn_name, character_name, handle):
   
   img_search_utils.caputure_image(name, 1280, 340, sio) #name, x, y, sio
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def decomposeBook(sio, data,btn_name, character_name,handle):
   coord=data
   delay=data[4]
@@ -332,8 +336,9 @@ def decomposeBook(sio, data,btn_name, character_name,handle):
   
   img_search_utils.caputure_image(name, 1280, 340, sio) #name, x, y, sio
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
   
+@trace_step
 def deathChk(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -342,37 +347,36 @@ def deathChk(sio, data,btn_name, character_name, handle):
 
   img_search_utils.caputure_image(name, 1145, 195, sio) #name, x, y, sio
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
-def showDiamond(sio, data,btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
-
+@trace_step
+def showDiamond(sio, data, btn_name, character_name, handle):
   keyboard('x')
-  # Box(left=880, top=196, width=25, height=27)
-  result_1=img_search_utils.searchImg('diamondChk_1.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(840,180,100,60), accuracy=0.7)
-  result_2=img_search_utils.searchImg('diamondChk_2.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(920,180,80,60), accuracy=0.7)
-  
-  if result_1!=0 and result_2!=0:
-    x=result_1.left+result_1.width
-    capture_width=result_2.left-x #끝나는 x좌표는 고정정
-    y, height = 190, 35 
-    config="--psm 7 -c tessedit_char_whitelist=0123456789,"
-    binary_val=150
+  success_1, result_1 = img_search_utils.searchImg('diamondChk_1.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(840,180,100,60), accuracy=0.7)
+  success_2, result_2 = img_search_utils.searchImg('diamondChk_2.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(920,180,80,60), accuracy=0.7)
 
-    text=img_search_utils.capture_text_from_region(x, y, capture_width, height, config,binary_val)
-    if text[0]==0:  #capture_text_from_region 예외 발생
-      return 1, text[1] 
-    numbers = ''.join(re.findall(r'\d+', re.sub(r"[.,]", "", text[0])))  #문자와 , . 제거 후 숫자만 남김
-    diamond=numbers
-  else:
-    return 0, "다이아 이미지서치 실패"
-  
-  escKey()  #나가기
+  if not (success_1 and success_2):
+    return False, {"message": "다이아 이미지서치 실패"}
 
-  return 3, diamond
+  x = result_1.left + result_1.width
+  capture_width = result_2.left - x
+  y, height = 190, 35
+  config = "--psm 7 -c tessedit_char_whitelist=0123456789,"
+  binary_val = 150
 
+  success, text = img_search_utils.capture_text_from_region(x, y, capture_width, height, config, binary_val)
+  if not success:
+    return False, {"message": text}
+
+  numbers = ''.join(re.findall(r'\d+', re.sub(r"[.,]", "", text)))
+  if not numbers:
+    return False, {"message": "다이아 숫자 추출 실패"}
+
+  escKey()
+  sio.emit("get_diamond", [numbers, character_name])
+  return True, {"action": "sleep", "message": "다이아 확인 완료"}
+
+@trace_step
 def useItem(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -388,19 +392,19 @@ def useItem(sio, data,btn_name, character_name, handle):
 
   randClick(1305,680,5,5,1) #모두 선택
   # result=img_search_utils.searchImg('gift_1.png', beforeDelay=0, afterDelay=1, _region=(1200,270,400,300))
-  match_result=img_search_utils.img_matchTemplate(match_list, x, y, width, height, confidence=0.8)
-  if match_result[0] == 0:
-    print("매칭 실패")
-  elif match_result[0] == 2:
-    print("템플릿 매칭오류")
+  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, confidence=0.8)
+  if not success:
+    log_event("useItem", "STATE", "NOT_FOUND", image="gift_1.png")
   else:
-    click_x = x + match_result[3][0]
-    click_y = y + match_result[3][1]
-    randClick(click_x,click_y,5,5,0.5) 
+    _, _, location = match_data
+    click_x = x + location[0]
+    click_y = y + location[1]
+    randClick(click_x, click_y, 5, 5, 0.5)
   randClick(1405,740,5,5,10) 
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def agasion(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -413,21 +417,22 @@ def agasion(sio, data,btn_name, character_name, handle):
   while True:
     randClick(1000,555,5,5,0.5) #첫 번째 카드 클릭
     randClick(1000,555,5,5,0)
-    result=img_search_utils.searchImg('agasionFirstChk.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(800,750,300,200))
-    if(result==0):
-      result=img_search_utils.searchImg('direct_result.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(800,750,300,200))
-      if(result==0):
+    success, _ = img_search_utils.searchImg('agasionFirstChk.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(800,750,300,200))
+    if not success:
+      success, _ = img_search_utils.searchImg('direct_result.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(800,750,300,200))
+      if not success:
         break
     for j in range(30):
       keyboard("y")
       time.sleep(1)
       keyboard("y")
-      result=img_search_utils.searchImg('agasionExit.png', beforeDelay=1, afterDelay=1, chkCnt=3,_region=(830,775,300,140))
-      if(result==1):
+      success, _ = img_search_utils.searchImg('agasionExit.png', beforeDelay=1, afterDelay=1, chkCnt=3,_region=(830,775,300,140))
+      if success:
         break
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def itemDelete(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -446,19 +451,20 @@ def itemDelete(sio, data,btn_name, character_name, handle):
   for i in range(8):
     randClick(x,y,5,5,0.5) #아이템클릭
     randClick(1305,740,5,5,0.5)
-    result=img_search_utils.searchImg('item_delete_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(875,585,400,200))
-    if(result==0):
+    success, _ = img_search_utils.searchImg('item_delete_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(875,585,400,200))
+    if not success:
       randClick(1055,655,5,5,0.5)
       # return 0, "아이템삭제 실패"
     randClick(1055,655,5,5,0.5)
     x+=75
 
-  result=img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
-  if(result==0):
-    return 0, "아이템 삭제 실패"
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  if not success:
+    return False, {"message": "아이템 삭제 실패"}
   
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def paper(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -469,24 +475,24 @@ def paper(sio, data,btn_name, character_name, handle):
   randClick(925,405,5,5,1) #왼쪽 메뉴 클릭
   randClick(1000,475,10,10,0.5)
   randClick(1373,737,5,5,0.5)
-  result=img_search_utils.searchImg('paper_make.png', beforeDelay=1, afterDelay=1, _region=(1255,488,200,100))
-  if(result==0):
-    return 0, "제작 클릭 실패"
+  success, _ = img_search_utils.searchImg('paper_make.png', beforeDelay=1, afterDelay=1, _region=(1255,488,200,100))
+  if not success:
+    return False, {"message": "제작 클릭 실패"}
 
-  result=img_search_utils.searchImg('sintak.png', beforeDelay=0, afterDelay=2, _region=(740,365,750,340))
-  if(result==0):
-    return 0, "신탁서 클릭 실패"
+  success, _ = img_search_utils.searchImg('sintak.png', beforeDelay=0, afterDelay=2, _region=(740,365,750,340))
+  if not success:
+    return False, {"message": "신탁서 클릭 실패"}
   
   for i in range(6):
-    result=img_search_utils.searchImg('sintak.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(400,275,250,160))
-    if(result==0):
-      return 0, "신탁서 체크 실패"
+    success, _ = img_search_utils.searchImg('sintak.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(400,275,250,160))
+    if not success:
+      return False, {"message": "신탁서 체크 실패"}
     randClick(630,345,10,10,0.5)
     randClick(1050,825,5,5,0.5) #max클릭
     randClick(1450,825,10,10,1) #제작클릭
 
-    result=img_search_utils.searchImg('createCancel.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(1340,765,300,200))
-    if(result==0):
+    success, _ = img_search_utils.searchImg('createCancel.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(1340,765,300,200))
+    if not success:
       break
     time.sleep(3)
     randClick(945,820,10,10,3)  #건너뛰기
@@ -494,8 +500,9 @@ def paper(sio, data,btn_name, character_name, handle):
 
   escKey()  #나가기
   
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def event_store(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -503,13 +510,13 @@ def event_store(sio, data,btn_name, character_name, handle):
 
   keyboard('7')
   
-  result=img_search_utils.searchImg('event_store1.png', beforeDelay=1, afterDelay=4, chkCnt=10)  
-  if(result==0):
-    return 0, "이벤트상점 클릭 실패"
+  success, _ = img_search_utils.searchImg('event_store1.png', beforeDelay=1, afterDelay=4, chkCnt=10)  
+  if not success:
+    return False, {"message": "이벤트상점 클릭 실패"}
     
-  result=img_search_utils.searchImg('auto_get.png', beforeDelay=1, afterDelay=1, chkCnt=30, _region=(1210,740,300,200))  
-  if(result==0):
-    return 0, "일일상품담기 실패"
+  success, _ = img_search_utils.searchImg('auto_get.png', beforeDelay=1, afterDelay=1, chkCnt=30, _region=(1210,740,300,200))  
+  if not success:
+    return False, {"message": "일일상품담기 실패"}
   
   
   # for i in range(2):
@@ -538,6 +545,7 @@ def event_store(sio, data,btn_name, character_name, handle):
   return result
 
 #거리 40M
+@trace_step
 def fourty(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -545,17 +553,18 @@ def fourty(sio, data,btn_name, character_name, handle):
 
   keyboard("x") #환경설정
 
-  result=img_search_utils.searchImg('fourty_meter.png', beforeDelay=1, afterDelay=1, _region=(1065,710,550,200)) 
-  if(result==0):
-    return 0, "40M 클릭 실패"
+  success, _ = img_search_utils.searchImg('fourty_meter.png', beforeDelay=1, afterDelay=1, _region=(1065,710,550,200)) 
+  if not success:
+    return False, {"message": "40M 클릭 실패"}
 
   img_search_utils.caputure_image(name, 1300, 720, sio) #name, x, y, sio
 
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 #거리 제한없음
+@trace_step
 def unlimit(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -564,17 +573,18 @@ def unlimit(sio, data,btn_name, character_name, handle):
   keyboard("x") #환경설정
   
 
-  result=img_search_utils.searchImg('unlimit_meter.png', beforeDelay=1, afterDelay=1, _region=(1065,710,550,200)) 
-  if(result==0):
-    return 0, "제한없음 클릭 실패"
+  success, _ = img_search_utils.searchImg('unlimit_meter.png', beforeDelay=1, afterDelay=1, _region=(1065,710,550,200)) 
+  if not success:
+    return False, {"message": "제한없음 클릭 실패"}
 
   img_search_utils.caputure_image(name, 1450,720, sio) #name, x, y, sio
 
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 #데일리 출석 루틴
+@trace_step
 def daily(sio, data,btn_name, character_name, handle):
   coord=data
   list_cnt=data[4]  #궁극적으로는 출석체크 목록갯수를 저절로 파악하게 만들어야된다.
@@ -592,43 +602,45 @@ def daily(sio, data,btn_name, character_name, handle):
   for i in range(list_cnt):
     region = (1530, y, 100, 70)
     
-    result=img_search_utils.searchImg('dailyRedDotChk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=2, _region=region) 
-    if result:
+    success, result = img_search_utils.searchImg('dailyRedDotChk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=2, _region=region) 
+    if success:
       randClick(result.left-100, result.top+30,10,10,1)
-      result=img_search_utils.searchImg('accept.png', beforeDelay=1, afterDelay=1, _region=(1105,420,400,200)) 
-      if(result==1):
-        result=img_search_utils.searchImg('confirm.png', beforeDelay=1, afterDelay=0, _region=(920,580,300,200)) 
+      success, _ = img_search_utils.searchImg('accept.png', beforeDelay=1, afterDelay=1, _region=(1105,420,400,200)) 
+      if success:
+        success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=1, afterDelay=0, _region=(920,580,300,200)) 
     y += 80 #y축 80씩 증가
  
   #데일리 나가기
   escKey()
 
-  return
+  return True, {"action": "sleep", "message": "출석 완료"}
 
 #혈맹 출석 루틴
+@trace_step
 def guild(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
   keyboard('.')
 
-  result=img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
-  if(result==0):
-    return 0, "혈맹 체크 실패"
+  success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
+  if not success:
+    return False, {"message": "혈맹 체크 실패"}
   
   randClick(915, 820, 20, 20, 0)  #기부
   
-  result=img_search_utils.searchImg('donation.png', beforeDelay=1, afterDelay=1,_region=(440,660,400,200)) 
-  if(result==0):
-    return 0, "일괄기부 실패"
+  success, _ = img_search_utils.searchImg('donation.png', beforeDelay=1, afterDelay=1,_region=(440,660,400,200)) 
+  if not success:
+    return False, {"message": "일괄기부 실패"}
   
   img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(920,580,300,200))
   
   escKey()  #기부 나가기
   escKey()  #혈맹 나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def store(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
@@ -636,14 +648,14 @@ def store(sio, data,btn_name, character_name, handle):
   #상점 클릭
   keyboard('u')
   
-  result=img_search_utils.searchImg('adChk.png', beforeDelay=5, afterDelay=1, _region=(235,665,350,235))  #광고 체크 
+  success, _ = img_search_utils.searchImg('adChk.png', beforeDelay=5, afterDelay=1, _region=(235,665,350,235))  #광고 체크 
   #광고 없으면 그냥 진행 (예외처리 필요 없음)
   
   #교환소 클릭
-  result=img_search_utils.searchImg('exchange.png', beforeDelay=0, afterDelay=1, _region=(340,210,1260,160))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('exchange.png', beforeDelay=0, afterDelay=1, _region=(340,210,1260,160))
+  if not success:
     escKey()
-    return 0, "교환소 클릭 실패"
+    return False, {"message": "교환소 클릭 실패"}
   
   # #품절 체크
   # result=img_search_utils.searchImg('soldoutChk.png', beforeDelay=0, afterDelay=0, chkCnt=3, _region=(600,660,750,200))
@@ -661,11 +673,11 @@ def store(sio, data,btn_name, character_name, handle):
 
   pic_lists=["pandora.png","leah_castle.png"]
   for pic in pic_lists:
-    result=img_search_utils.searchImg(pic, beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(1360,315,200,250)) 
+    success, _ = img_search_utils.searchImg(pic, beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(1360,315,200,250)) 
     #일괄 구매
-    result=img_search_utils.searchImg('allBuy.png', beforeDelay=0, afterDelay=1, _region=(1300,790,350,200))
-    if(result==0):
-      return 0, "일괄구매 실패"
+    success, _ = img_search_utils.searchImg('allBuy.png', beforeDelay=0, afterDelay=1, _region=(1300,790,350,200))
+    if not success:
+      return False, {"message": "일괄구매 실패"}
   
     randClick(1045,780,10,10,5) #구매 클릭  #여기 시간을 3초, 5초 이런식으로 조절하고 싶은대 루틴마다 다르게
 
@@ -673,29 +685,33 @@ def store(sio, data,btn_name, character_name, handle):
   #상점 나가기
   escKey()
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 #------------모닝 루틴------------#
+@trace_step
 def morning(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
 
   # 데일리 
-  daily(sio, data,btn_name, character_name, handle)
+  success, result = daily(sio, data, btn_name, character_name, handle)
+  if not success:
+    return False, result
   # 혈맹 
-  result_1=guild(sio, data,btn_name, character_name, handle)
-  if(result_1[0]==0):
-    return result_1[0], result_1[1]
+  success, result = guild(sio, data, btn_name, character_name, handle)
+  if not success:
+    return False, result
   #상점
-  result_2=store(sio, data,btn_name, character_name, handle)
-  if(result_2[0]==0):
-    return result_2[0], result_2[1]
+  success, result = store(sio, data, btn_name, character_name, handle)
+  if not success:
+    return False, result
 
   img_search_utils.caputure_image(name, 387,258, sio) #name, x, y, sio
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def seasonpass(sio, data,btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -707,10 +723,10 @@ def seasonpass(sio, data,btn_name, character_name, handle):
   x_coord=700
   for i in range(cnt):
     while(True):
-      result=img_search_utils.searchImg('getSeason.png', beforeDelay=0, afterDelay=1,_region=(1110,330,350,150))
-      if(result==0):
+      success, _ = img_search_utils.searchImg('getSeason.png', beforeDelay=0, afterDelay=1,_region=(1110,330,350,150))
+      if not success:
         randClick(1325,825,10,10,0)
-        result=img_search_utils.searchImg('confirm.png', beforeDelay=1, afterDelay=0, _region=(920,580,300,200))
+        success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=1, afterDelay=0, _region=(920,580,300,200))
         randClick(x_coord,280,30,10,1)
         break
     x_coord=x_coord+240
@@ -720,8 +736,9 @@ def seasonpass(sio, data,btn_name, character_name, handle):
   
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def make_item(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -730,41 +747,43 @@ def make_item(sio, data, btn_name, character_name, handle):
   keyboard("-") #제작
   time.sleep(2)
 
-  result=img_search_utils.searchImg('armor.png', beforeDelay=0, afterDelay=1,_region=(475,215,500,150))
-  if(result==0):
-    return 0, "방어구 클릭 실패"
+  success, _ = img_search_utils.searchImg('armor.png', beforeDelay=0, afterDelay=1,_region=(475,215,500,150))
+  if not success:
+    return False, {"message": "방어구 클릭 실패"}
   
-  result=img_search_utils.searchImg('half_plate.png', beforeDelay=0, afterDelay=1,_region=(480,270,400,300))
-  if(result==0):
-    return 0, "플레이트 클릭 실패"
+  success, _ = img_search_utils.searchImg('half_plate.png', beforeDelay=0, afterDelay=1,_region=(480,270,400,300))
+  if not success:
+    return False, {"message": "플레이트 클릭 실패"}
 
   for i in range(cnt):
     randClick(1260,825,5,5,0.5)
   
-  result=img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
-  if(result==0):
-    return 0, "제작 클릭 실패"
+  success, _ = img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
+  if not success:
+    return False, {"message": "제작 클릭 실패"}
   
-  result=img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
-  if(result==0):
-    return 0, "확인 클릭 실패"
+  success, _ = img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
+  if not success:
+    return False, {"message": "확인 클릭 실패"}
   
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def party_dun_entry(sio, data,btn_name, character_name, handle):
   coord=data
   cnt=data[4]
   name=character_name
 
   keyboard('t') #파티설정
-  result=img_search_utils.searchImg('party_dun_entry.png',beforeDelay=1, afterDelay=1, _region=(960, 755, 200, 100))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('party_dun_entry.png',beforeDelay=1, afterDelay=1, _region=(960, 755, 200, 100))
+  if not success:
     randClick(950,795,5,5,0.5)
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def unparty(sio, data,btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -773,16 +792,17 @@ def unparty(sio, data,btn_name, character_name, handle):
   randClick(865,480,30,30,0.5)  #전리품 확인 클릭
   randClick(568,345,3,3,1)  #미니맵으로 전환 클릭
 
-  result=img_search_utils.searchImg('unparty.png',beforeDelay=0.5, afterDelay=0.5, _region=(485, 365, 150, 150))
-  if(result==0):
-    return 0, "파티해제 실패"
-  result=img_search_utils.searchImg('confirm.png',beforeDelay=0.5, afterDelay=0.5, _region=(880, 570, 320, 200))
-  if(result==0):
-    return 0, "확인 실패"
+  success, _ = img_search_utils.searchImg('unparty.png',beforeDelay=0.5, afterDelay=0.5, _region=(485, 365, 150, 150))
+  if not success:
+    return False, {"message": "파티해제 실패"}
+  success, _ = img_search_utils.searchImg('confirm.png',beforeDelay=0.5, afterDelay=0.5, _region=(880, 570, 320, 200))
+  if not success:
+    return False, {"message": "확인 실패"}
 
   result=normalHunting(sio, data, btn_name, character_name, handle)
   return result
 
+@trace_step
 def party_dungeon(sio, data, btn_name, character_name, handle):
   coord=data
   charging=data[4]
@@ -790,36 +810,36 @@ def party_dungeon(sio, data, btn_name, character_name, handle):
 
   keyboard("`") #던전
   # result=utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-  result=img_search_utils.searchImg('party.png',beforeDelay=1, afterDelay=1, _region=(630, 230, 400, 100))
-  if(result==0):
-    return 0, "파티클릭 실패"
+  success, _ = img_search_utils.searchImg('party.png',beforeDelay=1, afterDelay=1, _region=(630, 230, 400, 100))
+  if not success:
+    return False, {"message": "파티클릭 실패"}
   
   if btn_name=="봉인사원":
     for i in range(charging):
       keyboard("2")
       time.sleep(2)
 
-    result=img_search_utils.searchImg('sealing_temple.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "봉인의 사원 클릭 실패"
+    success, _ = img_search_utils.searchImg('sealing_temple.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "봉인의 사원 클릭 실패"}
 
   elif btn_name=="카이트해적":
     for i in range(charging):
       keyboard("2")
       time.sleep(2)
 
-    result=img_search_utils.searchImg('kite_pirates.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "카이트해적 클릭 실패"
+    success, _ = img_search_utils.searchImg('kite_pirates.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "카이트해적 클릭 실패"}
     
   elif btn_name=="네뷸라이트":
     for i in range(charging):
       keyboard("2")
       time.sleep(2)
 
-    result=img_search_utils.searchImg('nebul.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "네뷸라이트 클릭 실패"
+    success, _ = img_search_utils.searchImg('nebul.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "네뷸라이트 클릭 실패"}
     
   elif btn_name=="회색제단":
     for i in range(charging):
@@ -830,18 +850,18 @@ def party_dungeon(sio, data, btn_name, character_name, handle):
     serial_comm.mouseDrag(dragValues)
     time.sleep(2)   
 
-    result=img_search_utils.searchImg('gray_ash.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "회색제단 클릭 실패"
+    success, _ = img_search_utils.searchImg('gray_ash.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "회색제단 클릭 실패"}
     
   elif btn_name=="최후정원":
     for i in range(charging):
       keyboard("2")
       time.sleep(2)
 
-    result=img_search_utils.searchImg('last_garden.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "최후정원 클릭 실패"
+    success, _ = img_search_utils.searchImg('last_garden.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "최후정원 클릭 실패"}
     
   elif btn_name=="케트라":
     for i in range(charging):
@@ -852,21 +872,22 @@ def party_dungeon(sio, data, btn_name, character_name, handle):
     serial_comm.mouseDrag(dragValues)
     time.sleep(2)
 
-    result=img_search_utils.searchImg('ketra.png',beforeDelay=1, afterDelay=1)
-    if(result==0):
-      return 0, "케트라 클릭 실패"
+    success, _ = img_search_utils.searchImg('ketra.png',beforeDelay=1, afterDelay=1)
+    if not success:
+      return False, {"message": "케트라 클릭 실패"}
 
-  result=img_search_utils.searchImg('request_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장신청
-  if(result==0):
-    return 0, f"{btn_name} 입장 클릭 실패"
+  success, _ = img_search_utils.searchImg('request_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장신청
+  if not success:
+    return False, {"message": f"{btn_name} 입장 클릭 실패"}
   
   randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭
-  result=img_search_utils.searchImg('confirm_enter.png', beforeDelay=0, afterDelay=1, _region=(880, 570, 320, 200))  #입장신청
-  if(result==0):
-    return 0, f"{btn_name} 입장신청 확인 실패"
+  success, _ = img_search_utils.searchImg('confirm_enter.png', beforeDelay=0, afterDelay=1, _region=(880, 570, 320, 200))  #입장신청
+  if not success:
+    return False, {"message": f"{btn_name} 입장신청 확인 실패"}
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def go_home(sio, data, btn_name, character_name, handle):
   coord=data
   charging=data[4]
@@ -875,16 +896,17 @@ def go_home(sio, data, btn_name, character_name, handle):
   img_search_utils.caputure_image(name, 355, 410, sio) #name, x, y, sio
 
   keyboard('7') #귀환
-  result=img_search_utils.searchImg('chk.png', beforeDelay=7, afterDelay=2, justChk=True, chkCnt=10,_region=(910,180,230,70))
-  if(result==0):
-    return 0, f"{btn_name} 이동 실패"
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=7, afterDelay=2, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  if not success:
+    return False, {"message": f"{btn_name} 이동 실패"}
   
   keyboard('f') #자동사냥
   time.sleep(0.5)
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 
+@trace_step
 def class_add(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -893,9 +915,9 @@ def class_add(sio, data, btn_name, character_name, handle):
   keyboard("l") #클래스 합성
   time.sleep(2)
 
-  result=img_search_utils.searchImg('class_add.png', beforeDelay=0, afterDelay=3,_region=(360,240,700,100))
-  if(result==0):
-    return 0, "합성 클릭 실패"
+  success, _ = img_search_utils.searchImg('class_add.png', beforeDelay=0, afterDelay=3,_region=(360,240,700,100))
+  if not success:
+    return False, {"message": "합성 클릭 실패"}
 
   for i in range(cnt):
     keyboard("y")
@@ -905,8 +927,9 @@ def class_add(sio, data, btn_name, character_name, handle):
   time.sleep(1)
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def aga_add(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -915,9 +938,9 @@ def aga_add(sio, data, btn_name, character_name, handle):
   keyboard("q") #아가시온 합성
   time.sleep(2)
 
-  result=img_search_utils.searchImg('class_add.png', beforeDelay=0, afterDelay=3,_region=(360,240,700,100))
-  if(result==0):
-    return 0, "합성 클릭 실패"
+  success, _ = img_search_utils.searchImg('class_add.png', beforeDelay=0, afterDelay=3,_region=(360,240,700,100))
+  if not success:
+    return False, {"message": "합성 클릭 실패"}
 
   for i in range(cnt):
     keyboard("y")
@@ -927,8 +950,9 @@ def aga_add(sio, data, btn_name, character_name, handle):
   time.sleep(1)
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def item_exchange(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -936,28 +960,29 @@ def item_exchange(sio, data, btn_name, character_name, handle):
 
   keyboard("n") #거래소
 
-  result=img_search_utils.searchImg('add_sell.png', beforeDelay=2, afterDelay=1,_region=(530,255,600,100))
-  if(result==0):
-    return 0, "판매등록 실패"
+  success, _ = img_search_utils.searchImg('add_sell.png', beforeDelay=2, afterDelay=1,_region=(530,255,600,100))
+  if not success:
+    return False, {"message": "판매등록 실패"}
 
   randClick(1363,338,10,10,1) #장비메뉴
 
   slot_x=1286
   for i in range(3):
     randClick(slot_x,408,10,10,0) #장비클릭
-    result_1=img_search_utils.searchImg('low_sell_text.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(965,460,300,100), accuracy=0.7)
+    success_1, _ = img_search_utils.searchImg('low_sell_text.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(965,460,300,100), accuracy=0.7)
 
-    if result_1!=0:
+    if success_1:
       x, capture_width=1234, 50
       y, height = 486, 35 
       config="--psm 7 -c tessedit_char_whitelist=0123456789,"
       binary_val=150
     
-      text=img_search_utils.capture_text_from_region(x, y, capture_width, height, config,binary_val)
-      
-      if text[0]==0:  #capture_text_from_region 예외 발생
-        return 1, text[1] 
-      numbers = ''.join(re.findall(r'\d+', re.sub(r"[.,]", "", text[0])))  #문자와 , . 제거 후 숫자만 남김
+      success, text = img_search_utils.capture_text_from_region(x, y, capture_width, height, config, binary_val)
+      if not success:
+        return False, {"message": text}
+      numbers = ''.join(re.findall(r'\d+', re.sub(r"[.,]", "", text)))
+      if not numbers:
+        return False, {"message": "판매가 숫자 추출 실패"}
       if numbers=="10":
         randClick(1052,815,10,10,1) #확인 클릭
         randClick(1040,690,10,10,1) #등록 클릭
@@ -968,8 +993,9 @@ def item_exchange(sio, data, btn_name, character_name, handle):
       break
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def re_exchange(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -977,20 +1003,21 @@ def re_exchange(sio, data, btn_name, character_name, handle):
 
   keyboard("n") #거래소
 
-  result=img_search_utils.searchImg('add_sell.png', beforeDelay=2, afterDelay=2,_region=(530,255,600,100))
-  if(result==0):
-    return 0, "판매등록 실패"
+  success, _ = img_search_utils.searchImg('add_sell.png', beforeDelay=2, afterDelay=2,_region=(530,255,600,100))
+  if not success:
+    return False, {"message": "판매등록 실패"}
 
   randClick(1125,833,10,10,0.5) #모두선택
   randClick(1447,833,10,10,0) #선택 재등록
-  result=img_search_utils.searchImg('confirm.png',beforeDelay=0, afterDelay=1, _region=(920,580,300,200))
-  if(result==1):
+  success, _ = img_search_utils.searchImg('confirm.png',beforeDelay=0, afterDelay=1, _region=(920,580,300,200))
+  if success:
     time.sleep(50)
     
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def get_exchange(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -1005,8 +1032,9 @@ def get_exchange(sio, data, btn_name, character_name, handle):
     
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def magic_ink(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -1015,29 +1043,30 @@ def magic_ink(sio, data, btn_name, character_name, handle):
   #상점 클릭
   keyboard('u')
   
-  result=img_search_utils.searchImg('adChk.png', beforeDelay=4, afterDelay=1, _region=(235,665,350,235))  #광고 체크 
+  success, _ = img_search_utils.searchImg('adChk.png', beforeDelay=4, afterDelay=1, _region=(235,665,350,235))  #광고 체크 
   #광고 없으면 그냥 진행 (예외처리 필요 없음)
 
   #교환소 클릭
-  result=img_search_utils.searchImg('exchange.png', beforeDelay=0, afterDelay=1, _region=(340,210,1260,160))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('exchange.png', beforeDelay=0, afterDelay=1, _region=(340,210,1260,160))
+  if not success:
     escKey()
-    return 0, "교환소 클릭 실패"
+    return False, {"message": "교환소 클릭 실패"}
   
   randClick(1405,545,10,10,0) #사제의뢰 클릭
 
-  result=img_search_utils.searchImg('ink.png', beforeDelay=0, afterDelay=1, _region=(355,655,1000,200))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('ink.png', beforeDelay=0, afterDelay=1, _region=(355,655,1000,200))
+  if not success:
     escKey()
-    return 0, "잉크 클릭 실패"
+    return False, {"message": "잉크 클릭 실패"}
 
   randClick(1045,705,10,10,0) #구매
     
   escKey()  #나가기
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 
+@trace_step
 def move_window(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -1050,110 +1079,135 @@ def move_window(sio, data, btn_name, character_name, handle):
     win32con.SWP_NOSIZE | win32con.SWP_NOZORDER
 )
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
 
+@trace_step
 def gameExe_adRemove(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
   name=character_name
-  result=img_search_utils.searchImg('adChk.png', beforeDelay=0.5, afterDelay=0.5, _region=(235,665,350,235))  #광고 체크 
+  success, _ = img_search_utils.searchImg('adChk.png', beforeDelay=0.5, afterDelay=0.5, _region=(235,665,350,235))  #광고 체크 
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
-def open_box(sio, data,btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
-
+@trace_step
+def open_box(sio, data, btn_name, character_name, handle):
   keyboard("i")
   time.sleep(1)
-  randClick(930,405,5,5,1)
+  randClick(930, 405, 5, 5, 1)
 
-  x, y=1290, 475 
+  x, y = 1290, 475
+
+  # 충전석 상자
   for i in range(2):
-    randClick(x,y,5,5,0.5) #충전석 상자
-    randClick(x,y,5,5,0.5) #더블클릭
-    box_x,box_y=img_search_utils.find_white_stone_center(780, 425, 400, 140)
-    if(box_x==0):
-      x+=75
+    randClick(x, y, 5, 5, 0.5)
+    randClick(x, y, 5, 5, 0.5)
+
+    success, center = img_search_utils.find_hsv_center(
+      780, 425, 400, 140,
+      lower=(0, 0, 200),
+      upper=(179, 30, 255),
+      min_area=300
+    )
+
+    if not success:
+      x += 75
       continue
-    randClick(box_x,box_y,10,10,0.5)  #충전석 클릭
-    result=img_search_utils.searchImg('max_click.png', beforeDelay=0, afterDelay=0.5, _region=(895,525,300,200))
-    # if(result==0):
-    #   return 0, "max클릭 실패"
-    result=img_search_utils.searchImg('box_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(910,645,320,200))
-    # if(result==0):
-    #   return 0, "보상확정 실패"
-    x+=75
-  
+
+    box_x, box_y = center
+    randClick(box_x, box_y, 10, 10, 0.5)
+
+    img_search_utils.searchImg(
+      'max_click.png', beforeDelay=0, afterDelay=0.5,
+      _region=(895, 525, 300, 200)
+    )
+
+    img_search_utils.searchImg(
+      'box_confirm.png', beforeDelay=0, afterDelay=0.5,
+      _region=(910, 645, 320, 200)
+    )
+
+    x += 75
+
+  # 희귀조각 상자
   for i in range(2):
-    randClick(x,y,5,5,0.5) #희귀조각 상자
-    randClick(x,y,5,5,0.5) #더블클릭
-    result=img_search_utils.searchImg('make_blue.png', beforeDelay=0, afterDelay=0.5, _region=(780,425, 400, 140))
-    if(result==0):
-      # if (i==1):
-      #   return 0, "보상확정 실패"
-      x+=75
+    randClick(x, y, 5, 5, 0.5)
+    randClick(x, y, 5, 5, 0.5)
+
+    success, _ = img_search_utils.searchImg(
+      'make_blue.png', beforeDelay=0, afterDelay=0.5,
+      _region=(780, 425, 400, 140)
+    )
+
+    if not success:
+      x += 75
       continue
-    result=img_search_utils.searchImg('max_click.png', beforeDelay=0, afterDelay=0.5, _region=(895,525,300,200))
-    # if(result==0):
-    #   return 0, "max클릭 실패"
-    result=img_search_utils.searchImg('box_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(910,645,320,200))
-    # if(result==0):
-    #   return 0, "보상확정 실패"
-    x+=75
 
-  return 1, "message:None"
+    img_search_utils.searchImg(
+      'max_click.png', beforeDelay=0, afterDelay=0.5,
+      _region=(895, 525, 300, 200)
+    )
 
+    img_search_utils.searchImg(
+      'box_confirm.png', beforeDelay=0, afterDelay=0.5,
+      _region=(910, 645, 320, 200)
+    )
+
+    x += 75
+
+  return True, {"action": "sleep", "message": "상자 열기 완료"}
+
+@trace_step
 def petGaho(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
   name=character_name
   
   keyboard('-')
-  result=img_search_utils.searchImg('gita.png', beforeDelay=0, afterDelay=1, _region=(480,230,1000,150))
-  if(result==0):
-    return 0, "기타 클릭 실패"
+  success, _ = img_search_utils.searchImg('gita.png', beforeDelay=0, afterDelay=1, _region=(480,230,1000,150))
+  if not success:
+    return False, {"message": "기타 클릭 실패"}
   
-  result=img_search_utils.searchImg('somopum.png', beforeDelay=0, afterDelay=1, _region=(320,267,150,600))
-  if(result==0):
-    return 0, "소모품 클릭 실패"
+  success, _ = img_search_utils.searchImg('somopum.png', beforeDelay=0, afterDelay=1, _region=(320,267,150,600))
+  if not success:
+    return False, {"message": "소모품 클릭 실패"}
   
-  result=img_search_utils.searchImg('pet.png', beforeDelay=0, afterDelay=1, _region=(440,290,150,600))
-  if(result==0):
-    return 0, " 펫 클릭 실패"
+  success, _ = img_search_utils.searchImg('pet.png', beforeDelay=0, afterDelay=1, _region=(440,290,150,600))
+  if not success:
+    return False, {"message": " 펫 클릭 실패"}
   
   randClick(615,425,10,10,0.5) #펫의 가호 기초단련
   for i in range(9):
     randClick(1260,825,5,5,0.5)
 
-  result=img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
-  if(result==0):
-    return 0, "제작 클릭 실패"
+  success, _ = img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
+  if not success:
+    return False, {"message": "제작 클릭 실패"}
   randClick(940,825,10,10,2)  #건너뛰기
 
-  result=img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
-  if(result==0):
-    return 0, "확인 클릭 실패"
+  success, _ = img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
+  if not success:
+    return False, {"message": "확인 클릭 실패"}
   
   randClick(615,505,10,10,0.5) #펫의 가호 공격
   for i in range(19):
     randClick(1260,825,5,5,0.5)
 
-  result=img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
-  if(result==0):
-    return 0, "제작 클릭 실패"
+  success, _ = img_search_utils.searchImg('make.png', beforeDelay=0, afterDelay=6,_region=(1315,745,250,200))
+  if not success:
+    return False, {"message": "제작 클릭 실패"}
   randClick(940,825,10,10,2)  #건너뛰기
   
-  result=img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
-  if(result==0):
-    return 0, "확인 클릭 실패"
+  success, _ = img_search_utils.searchImg('white_confirm.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(830,735,250,200))
+  if not success:
+    return False, {"message": "확인 클릭 실패"}
   
   escKey()
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def heal_off(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -1161,16 +1215,17 @@ def heal_off(sio, data, btn_name, character_name, handle):
   
   keyboard('k')
 
-  result=img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
+  if not success:
     escKey()
-    return 0, " 클릭 실패"
+    return False, {"message": " 클릭 실패"}
   randClick(1505,735,5,5,1) #타임
   randClick(1090,345,5,5,1) #off
   escKey()
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
 def heal_on(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
@@ -1178,12 +1233,12 @@ def heal_on(sio, data, btn_name, character_name, handle):
   
   keyboard('k')
 
-  result=img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
-  if(result==0):
+  success, _ = img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
+  if not success:
     escKey()
-    return 0, " 클릭 실패"
+    return False, {"message": " 클릭 실패"}
   randClick(1505,735,5,5,1) #타임
   randClick(960,345,5,5,1) #on
   escKey()
 
-  return 1, "message:None"
+  return True, {"action": "sleep", "message": "message:None"}

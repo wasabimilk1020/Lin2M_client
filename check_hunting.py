@@ -1,16 +1,24 @@
 import img_search_utils
 import time
-import re
+from log_context import trace_step, log_event
 
-x, y, width, height = 750,620, 450, 150 #매칭 위치
+x, y, width, height = 750, 620, 450, 150
+match_list = ["auto_hunting.png", "auto_organize.png", "auto_schedule.png"]
 
-match_list=["auto_hunting.png", "auto_organize.png", "auto_schedule.png"]
+@trace_step
 def checkHunting():
   for i in range(5):
-    match_result=img_search_utils.img_matchTemplate(match_list, x, y, width, height)
-    if match_result[0]==2:  #템플릿 매칭 예외 발생
-      return match_result[0], match_result[1]
-    elif match_result[0] in ["auto_hunting.png", "auto_organize.png", "auto_schedule.png"]: #매칭 성공
-      return match_result[0].replace(".png", ""), ""
-    time.sleep(0.3)
-  return 0, "사냥 멈춰있음" #실패를 나타냄
+    success, match_data = img_search_utils.img_matchTemplate(
+      match_list, x, y, width, height
+    )
+
+    if success:
+      title, _, _ = match_data
+      log_event("checkHunting", "STATE", "FOUND", image=title, checks=i + 1)
+      return True, title.replace(".png", "")
+
+    if i < 4:
+      time.sleep(0.3)
+
+  log_event("checkHunting", "STATE", "NOT_FOUND", checks=5)
+  return False, "사냥 멈춰있음"

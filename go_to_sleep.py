@@ -1,21 +1,32 @@
 import serial_comm
 import check_hunting
 import img_search_utils
+from log_context import trace_step, log_event
 
 ERR_MSG = 0
 STATUS_MSG = 1
 
+@trace_step
 def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
+  # 기존 절전 진입 시도와 sleepChk.png 클릭 방식 유지
   for i in range(3):
     serial_comm.keyboard('g')
-    result=img_search_utils.searchImg('sleepChk.png', beforeDelay=1, afterDelay=0,  chkCnt=2, _region=(850, 455, 200, 200))  
-    if result ==1:
+    sleep_found, _ = img_search_utils.searchImg(
+      'sleepChk.png', beforeDelay=1, afterDelay=0, chkCnt=2,
+      _region=(850, 455, 200, 200)
+    )
+    if sleep_found:
       break
-  
-  value=check_hunting.checkHunting()  #value=성공 시="자동 사냥 중" or "스케줄 자동 진행 중", 실패 시=0
-  if value[0]==0: #0을 return (사냥을 하지 않고 있다는 뜻)
-    sio.emit("logEvent",[f"{value[1]}", character_name, ERR_MSG])
-  elif value[0]==2: #capture_text_from_region 예외 발생
-    sio.emit("logEvent",[f"{value[1]}", character_name, STATUS_MSG])
-  else:
-    sio.emit("logEvent",[f"{btn_name}, {value[0]} 완료", character_name, STATUS_MSG])
+
+  log_event("sleep_verify", "END", "FOUND" if sleep_found else "NOT_FOUND", checks=i + 1)
+
+  # 기존 동작과 동일하게 sleepChk 미검출이어도 최종 사냥 상태 검사
+  success, hunting_status = check_hunting.checkHunting()
+  log_event("hunting_verify", "END", "FOUND" if success else "NOT_FOUND", status=hunting_status)
+  if not success:
+    sio.emit("logEvent", [hunting_status, character_name, ERR_MSG])
+    return False, hunting_status
+
+  message = f"{btn_name}, {hunting_status} 완료"
+  sio.emit("logEvent", [message, character_name, STATUS_MSG])
+  return True, message

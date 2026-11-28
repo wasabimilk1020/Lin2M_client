@@ -1,0 +1,95 @@
+2026-11-28 22:45:26,244 [INFO] event=CLIENT_START
+2026-11-28 22:45:35,970 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-28 22:45:35,971 [INFO] run=1 char=복잡한알리사 handle=198430 routine=스킬북분해 event=START
+2026-11-28 22:45:35,971 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=getWindow event=START result=- handle=198430
+2026-11-28 22:45:37,987 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=getWindow event=END result=SUCCESS handle=198430
+2026-11-28 22:45:37,987 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-28 22:45:37,987 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-28 22:45:39,155 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-28 22:45:39,155 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=death_check event=END result=NOT_FOUND image=deathChk.png
+2026-11-28 22:45:43,271 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-28 22:45:43,271 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=decomposeBook event=START result=- 
+2026-11-28 22:45:46,219 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=START result=- image=confirm.png max_checks=2 click=True
+2026-11-28 22:45:49,399 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=2
+2026-11-28 22:45:49,399 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=capture_image event=START result=- character=복잡한알리사 region=(1280, 340, 50, 30)
+2026-11-28 22:45:49,685 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=capture_image event=END result=SENT character=복잡한알리사
+2026-11-28 22:45:49,686 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=decomposeBook event=END result=SUCCESS action=sleep
+2026-11-28 22:45:49,686 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-28 22:45:49,728 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-28 22:45:50,991 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-28 22:45:50,991 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=sleep_verify event=END result=FOUND checks=1
+2026-11-28 22:45:50,991 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=checkHunting event=START result=- 
+2026-11-28 22:45:50,991 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-28 22:45:52,163 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.869 checks=3
+2026-11-28 22:45:52,163 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-28 22:45:52,164 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=checkHunting event=END result=SUCCESS 
+2026-11-28 22:45:52,164 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-28 22:45:52,164 [INFO] run=1 char=복잡한알리사 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-28 22:45:52,164 [INFO] run=1 event=END result=SUCCESS
+2026-11-28 22:45:52,164 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-28 22:48:31,308 [INFO] event=CLIENT_START
+2026-11-28 22:48:57,745 [INFO] event=CLIENT_START
+2026-11-28 22:49:09,466 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-28 22:49:09,466 [INFO] run=1 char=나랑드사이다 handle=394610 routine=스킬북분해 event=START
+2026-11-28 22:49:09,467 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=getWindow event=START result=- handle=394610
+2026-11-28 22:49:11,464 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=getWindow event=END result=SUCCESS handle=394610
+2026-11-28 22:49:11,464 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-28 22:49:11,464 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-28 22:49:12,708 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-28 22:49:12,708 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=death_check event=END result=NOT_FOUND image=deathChk.png
+2026-11-28 22:49:16,806 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-28 22:49:16,806 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=decomposeBook event=START result=- 
+2026-11-28 22:49:19,721 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=START result=- image=confirm.png max_checks=2 click=True
+2026-11-28 22:49:22,935 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=2
+2026-11-28 22:49:22,935 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=capture_image event=START result=- character=나랑드사이다 region=(1280, 340, 50, 30)
+2026-11-28 22:49:23,222 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=capture_image event=END result=SENT character=나랑드사이다
+2026-11-28 22:49:23,223 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=decomposeBook event=END result=SUCCESS action=sleep
+2026-11-28 22:49:23,223 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-28 22:49:23,263 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-28 22:49:24,537 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-28 22:49:24,537 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=sleep_verify event=END result=FOUND checks=1
+2026-11-28 22:49:24,537 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=checkHunting event=START result=- 
+2026-11-28 22:49:24,537 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-28 22:49:25,722 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.992 checks=3
+2026-11-28 22:49:25,723 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-28 22:49:25,723 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=checkHunting event=END result=SUCCESS 
+2026-11-28 22:49:25,723 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-28 22:49:25,723 [INFO] run=1 char=나랑드사이다 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-28 22:49:25,723 [INFO] run=1 event=END result=SUCCESS
+2026-11-28 22:49:25,723 [INFO] run=2 char=아몬드봉봉 handle=67236 routine=스킬북분해 event=START
+2026-11-28 22:49:25,724 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=getWindow event=START result=- handle=67236
+2026-11-28 22:49:27,739 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=getWindow event=END result=SUCCESS handle=67236
+2026-11-28 22:49:27,739 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-28 22:49:27,739 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-28 22:49:28,929 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-28 22:49:28,929 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=death_check event=END result=NOT_FOUND image=deathChk.png
+2026-11-28 22:49:33,040 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-28 22:49:33,040 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=decomposeBook event=START result=- 
+2026-11-28 22:49:35,964 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=START result=- image=confirm.png max_checks=2 click=True
+2026-11-28 22:49:39,162 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=2
+2026-11-28 22:49:39,162 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=capture_image event=START result=- character=아몬드봉봉 region=(1280, 340, 50, 30)
+2026-11-28 22:49:39,432 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=capture_image event=END result=SENT character=아몬드봉봉
+2026-11-28 22:49:39,433 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=decomposeBook event=END result=SUCCESS action=sleep
+2026-11-28 22:49:39,433 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-28 22:49:39,474 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-28 22:49:40,716 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-28 22:49:40,716 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=sleep_verify event=END result=FOUND checks=1
+2026-11-28 22:49:40,716 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=checkHunting event=START result=- 
+2026-11-28 22:49:40,717 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-28 22:49:42,456 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.991 checks=4
+2026-11-28 22:49:42,457 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-28 22:49:42,457 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=checkHunting event=END result=SUCCESS 
+2026-11-28 22:49:42,457 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-28 22:49:42,457 [INFO] run=2 char=아몬드봉봉 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-28 22:49:42,457 [INFO] run=2 event=END result=SUCCESS
+2026-11-28 22:49:42,457 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-28 22:49:50,521 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-28 22:49:50,521 [INFO] run=3 char=나랑드사이다 handle=394610 routine=스킬북분해 event=START
+2026-11-28 22:49:50,521 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=getWindow event=START result=- handle=394610
+2026-11-28 22:49:52,535 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=getWindow event=END result=SUCCESS handle=394610
+2026-11-28 22:49:52,535 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-28 22:49:52,535 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-28 22:49:53,720 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-28 22:49:53,720 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=death_check event=END result=NOT_FOUND image=deathChk.png
+2026-11-28 22:49:57,837 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-28 22:49:57,837 [INFO] run=3 char=나랑드사이다 routine=스킬북분해 step=decomposeBook event=START result=- 

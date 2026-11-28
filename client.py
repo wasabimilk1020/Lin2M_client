@@ -23,7 +23,16 @@ import utils
 import re
 import code_update
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s") # 로깅 설정
+# 로컬 상세 로그 파일 추가 (서버 알림과 별도)
+log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+os.makedirs(log_dir, exist_ok=True)
+file_handler = logging.FileHandler(os.path.join(log_dir, "client.log"), encoding="utf-8") #FileHandler가 로그를 파일에 저장함 "client.log"
+file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+logger.addHandler(file_handler)
+logging.info("event=CLIENT_START")
+
 last_pong_time = None # 마지막으로 pong을 받은 시간
 PONG_TIMEOUT = 20  # 초 (pong 응답 대기 시간)
 
@@ -43,10 +52,13 @@ def process_tasks():
       print("클라이언트 메인루프 시작")
       # 작업 실행
       func, args = task
+      logging.info("step=task_queue event=START func=%s pending=%s", func.__name__, task_queue.qsize())
       func(*args)
+      logging.info("step=task_queue event=END result=COMPLETED func=%s", func.__name__)
     except queue.Empty:
       continue  # 작업이 없으면 다시 대기
     except Exception as e:
+      logging.exception("step=task_queue event=ERROR")
       print(f"Error processing task: {e}")
     
 # 작업 처리 스레드 시작
@@ -60,12 +72,15 @@ sio = socketio.Client()
 def connect():
   global last_pong_time
   global character_list
-  print('connection established')   
-  # character_list=get_account.get_account_list(sio) #윈도우를 돌면서 어카운트 정보를 얻음
-  last_pong_time = time.time()  #서버가 다시 연결되었을 때 타이머 초기화 (이전 타이머 값이 남아있을 경우 방지)
+
+  print('connection established')
+  last_pong_time = time.time()
 
   if serial_comm.ser is None or not serial_comm.ser.is_open:
-    serial_comm.connect_serial()
+    try:
+      serial_comm.connect_serial()
+    except Exception as e:
+      logging.error(f"시리얼 연결 실패: {e}")
 
   sio.start_background_task(monitor_connection)
   sio.start_background_task(send_ping)
@@ -73,19 +88,39 @@ def connect():
 @sio.event
 def disconnect():
   global last_pong_time
-  print("disconncet 호출! 서버와 연결 끊김")
-  last_pong_time = None #퐁 타임 초기화
+
+  last_pong_time = None
+
   if serial_comm.ser is not None and serial_comm.ser.is_open:
-    # serial_comm.ser.flushInput()
-    # serial_comm.ser.flushOutput()
-    serial_comm.close_serial()
+    try:
+      serial_comm.close_serial()
+    except Exception as e:
+      logging.error(f"시리얼 연결 종료 실패: {e}")
 
 @sio.event
 def reqAccount(data):
   global character_list   
-  character_list=get_account.get_account_list(sio) #윈도우를 돌면서 어카운트 정보를 얻음
+  try:
+    account_result = get_account.get_account_list(sio)
+    # get_account.py는 수정 대상이 아니므로 기존 dict 반환도 지원
+    if isinstance(account_result, dict):
+      success, result = True, account_result
+    elif (isinstance(account_result, tuple) and len(account_result) == 2
+          and isinstance(account_result[0], bool)):
+      success, result = account_result
+    else:
+      raise TypeError("get_account_list 반환값 형식 오류")
+    if success and not isinstance(result, dict):
+      raise TypeError("캐릭터 목록은 dict여야 함")
+  except Exception:
+    logging.exception("step=reqAccount event=ERROR")
+    raise
 
-  sio.emit("revAccount", character_list)
+  if success:
+    character_list = result
+    sio.emit("revAccount", character_list)
+  else:
+    print(result)
 
 #이렇게 일일이 버튼을 맵핑시켜주는게 아니라 버튼 생성하면 저절로 처리되도록 만들고 싶은데...
 button_mapping={
@@ -146,23 +181,31 @@ button_mapping={
 }
 
 @sio.event
-def button_schedule(data):
-  global character_list
-#emit_data={"버튼이름":[데이터],"character_list":{"아이디1":핸들 값1,"아이디2":핸들 값2}}
-  for idx, (key, value) in enumerate(data.items()):
-    if idx==0:
-      button_name=key
-      func_data=value
-    elif idx==1:
-      if  value=={}:  #statusChk
-        id_handle=list(character_list.items())
-      else:
-        id_handle=list(value.items())
-  
-  # 버튼에 해당하는 함수 가져오기
-  print("버튼이름: ",button_name)
-  btn_func = button_mapping[button_name]
+def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{"아이디1":핸들 값1,"아이디2":핸들 값2}}
+  #global 변수 character_list
 
+  # character_list를 제외한 키가 버튼 이름
+  button_name = next((key for key in data if key != "character_list"), None)
+
+  if button_name is None:
+    print("버튼 이름 없음")
+    return
+  
+  func_data = data[button_name]
+  if len(func_data) != 5:
+    print("데이터 개수 오류")
+    return
+  
+  # 대상 캐릭터 목록
+  selected = data.get("character_list", {})
+  if selected == {}:
+    id_handle = list(character_list.items())
+  else:
+    id_handle = list(selected.items())
+
+  # 버튼에 해당하는 함수 가져오기
+  print("버튼이름:", button_name)
+  btn_func = button_mapping[button_name]
   # mainLoop 호출을 큐에 추가
   task_queue.put((mainLoop, (sio, btn_func, func_data, id_handle, button_name)))
 
@@ -241,6 +284,6 @@ sio.connect(f"{server_url}?computer_id={computer_id}")
 
 sio.wait()
 
-
 #아이템분해 루틴을 먼저 해줘야 스테이터스가 잘 돌아감
 #길드랑 상점 루틴
+9
