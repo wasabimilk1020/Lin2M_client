@@ -383,7 +383,7 @@ def useItem(sio, data,btn_name, character_name, handle):
   name=character_name
 
   x, y, width, height = 1270,330, 300, 300 #매칭 위치
-  match_list=["gift_1.png"]
+  match_list=["gift_1.png","gift_2.png"]
   
   keyboard('i') #인벤토리
   time.sleep(1)

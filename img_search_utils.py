@@ -198,7 +198,7 @@ def capture_text_from_region(x, y, width, height, _config, binary_val):
   log_event("capture_text_from_region", "END", "FOUND", length=len(text))
   return True, text
 
-def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리
+def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리 (옵션으로 전처리 어느 단계까지 할수 있는지도 정하게하자)
   log_event("preprocess_image", "START", image=temp_imgTitle)
   input_path=utils.file_path(f"{temp_imgTitle}","image_files")  #file, folder, sub_folder
   # 이미지 로드
@@ -206,21 +206,21 @@ def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리
   
   # 1. 그레이스케일
   gray = cv2.cvtColor(template_image, cv2.COLOR_BGR2GRAY)
-  # # 2. 대비 향상 (CLAHE)
-  # clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-  # contrast = clahe.apply(gray)
-  # # 3. 샤프닝
-  # kernel = np.array([[0, -1, 0],
-  #                    [-1, 5, -1],
-  #                    [0, -1, 0]])
-  # sharpened = cv2.filter2D(contrast, -1, kernel)
-  # # # 4. 이진화 (Otsu Threshold)
-  # # _, binary = cv2.threshold(
-  # #     sharpened, 0, 255,
-  # #     cv2.THRESH_BINARY + cv2.THRESH_OTSU
-  # # )
-  # # 저장
-  cv2.imwrite(output_path, gray)
+  # 2. 대비 향상 (CLAHE)
+  clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+  contrast = clahe.apply(gray)
+  # 3. 샤프닝
+  kernel = np.array([[0, -1, 0],
+                     [-1, 5, -1],
+                     [0, -1, 0]])
+  sharpened = cv2.filter2D(contrast, -1, kernel)
+  # # 4. 이진화 (Otsu Threshold)
+  # _, binary = cv2.threshold(
+  #     sharpened, 0, 255,
+  #     cv2.THRESH_BINARY + cv2.THRESH_OTSU
+  # )
+  # 저장
+  cv2.imwrite(output_path, sharpened)
   log_event("preprocess_image", "END", "COMPLETED", path=output_path)
 
 

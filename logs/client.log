@@ -4428,3 +4428,605 @@
 2026-11-29 10:12:38,872 [INFO] run=196 char=큰소리의끝 routine=아이템분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-11-29 10:12:38,872 [INFO] run=196 event=END result=SUCCESS
 2026-11-29 10:12:38,872 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-29 10:14:36,099 [INFO] event=CLIENT_START
+2026-11-29 10:17:03,848 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-29 10:17:03,848 [INFO] run=1 char=건전한직원 handle=263658 routine=우편 event=START
+2026-11-29 10:17:03,848 [INFO] run=1 char=건전한직원 routine=우편 step=getWindow event=START result=- handle=263658
+2026-11-29 10:17:05,925 [INFO] run=1 char=건전한직원 routine=우편 step=getWindow event=END result=SUCCESS handle=263658
+2026-11-29 10:17:05,925 [INFO] run=1 char=건전한직원 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:17:05,925 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:17:07,095 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:17:11,214 [INFO] run=1 char=건전한직원 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:17:11,214 [INFO] run=1 char=건전한직원 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:17:11,321 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:17:14,905 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:17:14,905 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:17:22,896 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:17:23,005 [INFO] run=1 char=건전한직원 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:17:23,005 [INFO] run=1 char=건전한직원 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:17:23,135 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:17:24,609 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:17:24,609 [INFO] run=1 char=건전한직원 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:17:24,609 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:17:24,609 [INFO] run=1 char=건전한직원 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:17:25,794 [INFO] run=1 char=건전한직원 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.992 checks=3
+2026-11-29 10:17:25,794 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:17:25,794 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:17:25,794 [INFO] run=1 char=건전한직원 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:17:25,794 [INFO] run=1 char=건전한직원 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:17:25,794 [INFO] run=1 event=END result=SUCCESS
+2026-11-29 10:17:25,794 [INFO] run=2 char=나랑드사이다 handle=524892 routine=우편 event=START
+2026-11-29 10:17:25,795 [INFO] run=2 char=나랑드사이다 routine=우편 step=getWindow event=START result=- handle=524892
+2026-11-29 10:17:27,883 [INFO] run=2 char=나랑드사이다 routine=우편 step=getWindow event=END result=SUCCESS handle=524892
+2026-11-29 10:17:27,883 [INFO] run=2 char=나랑드사이다 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:17:27,883 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:17:29,055 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:17:33,167 [INFO] run=2 char=나랑드사이다 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:17:33,167 [INFO] run=2 char=나랑드사이다 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:17:33,286 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:17:36,883 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:17:36,883 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:17:44,850 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:17:44,966 [INFO] run=2 char=나랑드사이다 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:17:44,966 [INFO] run=2 char=나랑드사이다 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:17:45,074 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:17:46,545 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:17:46,545 [INFO] run=2 char=나랑드사이다 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:17:46,545 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:17:46,545 [INFO] run=2 char=나랑드사이다 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:17:47,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.991 checks=3
+2026-11-29 10:17:47,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:17:47,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:17:47,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:17:47,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:17:47,728 [INFO] run=2 event=END result=SUCCESS
+2026-11-29 10:17:47,728 [INFO] run=3 char=매운어묵탕 handle=656450 routine=우편 event=START
+2026-11-29 10:17:47,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=getWindow event=START result=- handle=656450
+2026-11-29 10:17:49,813 [INFO] run=3 char=매운어묵탕 routine=우편 step=getWindow event=END result=SUCCESS handle=656450
+2026-11-29 10:17:49,813 [INFO] run=3 char=매운어묵탕 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:17:49,813 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:17:50,991 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:17:55,100 [INFO] run=3 char=매운어묵탕 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:17:55,100 [INFO] run=3 char=매운어묵탕 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:17:55,204 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:17:58,784 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:17:58,784 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:18:06,740 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:18:06,860 [INFO] run=3 char=매운어묵탕 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:18:06,860 [INFO] run=3 char=매운어묵탕 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:18:06,985 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:18:08,473 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:18:08,473 [INFO] run=3 char=매운어묵탕 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:18:08,473 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:18:08,473 [INFO] run=3 char=매운어묵탕 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:18:09,659 [INFO] run=3 char=매운어묵탕 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.991 checks=3
+2026-11-29 10:18:09,659 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:18:09,659 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:18:09,659 [INFO] run=3 char=매운어묵탕 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:18:09,659 [INFO] run=3 char=매운어묵탕 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:18:09,659 [INFO] run=3 event=END result=SUCCESS
+2026-11-29 10:18:09,659 [INFO] run=4 char=복잡한알리사 handle=133488 routine=우편 event=START
+2026-11-29 10:18:09,659 [INFO] run=4 char=복잡한알리사 routine=우편 step=getWindow event=START result=- handle=133488
+2026-11-29 10:18:11,750 [INFO] run=4 char=복잡한알리사 routine=우편 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-29 10:18:11,751 [INFO] run=4 char=복잡한알리사 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:18:11,751 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:18:12,923 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:18:17,091 [INFO] run=4 char=복잡한알리사 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:18:17,091 [INFO] run=4 char=복잡한알리사 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:18:17,215 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:18:20,839 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:18:20,839 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:18:28,786 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:18:28,884 [INFO] run=4 char=복잡한알리사 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:18:28,884 [INFO] run=4 char=복잡한알리사 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:18:29,002 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:18:30,506 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:18:30,506 [INFO] run=4 char=복잡한알리사 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:18:30,506 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:18:30,506 [INFO] run=4 char=복잡한알리사 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:18:31,693 [INFO] run=4 char=복잡한알리사 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.987 checks=3
+2026-11-29 10:18:31,693 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:18:31,693 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:18:31,693 [INFO] run=4 char=복잡한알리사 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:18:31,694 [INFO] run=4 char=복잡한알리사 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:18:31,694 [INFO] run=4 event=END result=SUCCESS
+2026-11-29 10:18:31,694 [INFO] run=5 char=쉬운가을 handle=199064 routine=우편 event=START
+2026-11-29 10:18:31,694 [INFO] run=5 char=쉬운가을 routine=우편 step=getWindow event=START result=- handle=199064
+2026-11-29 10:18:33,788 [INFO] run=5 char=쉬운가을 routine=우편 step=getWindow event=END result=SUCCESS handle=199064
+2026-11-29 10:18:33,788 [INFO] run=5 char=쉬운가을 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:18:33,788 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:18:34,925 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:18:39,092 [INFO] run=5 char=쉬운가을 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:18:39,092 [INFO] run=5 char=쉬운가을 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:18:39,220 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:18:42,832 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:18:42,832 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:18:50,751 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:18:50,864 [INFO] run=5 char=쉬운가을 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:18:50,864 [INFO] run=5 char=쉬운가을 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:18:50,984 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:18:52,442 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:18:52,442 [INFO] run=5 char=쉬운가을 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:18:52,442 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:18:52,443 [INFO] run=5 char=쉬운가을 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:18:53,622 [INFO] run=5 char=쉬운가을 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.98 checks=3
+2026-11-29 10:18:53,622 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:18:53,622 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:18:53,622 [INFO] run=5 char=쉬운가을 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:18:53,623 [INFO] run=5 char=쉬운가을 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:18:53,623 [INFO] run=5 event=END result=SUCCESS
+2026-11-29 10:18:53,623 [INFO] run=6 char=아몬드봉봉 handle=198668 routine=우편 event=START
+2026-11-29 10:18:53,623 [INFO] run=6 char=아몬드봉봉 routine=우편 step=getWindow event=START result=- handle=198668
+2026-11-29 10:18:55,733 [INFO] run=6 char=아몬드봉봉 routine=우편 step=getWindow event=END result=SUCCESS handle=198668
+2026-11-29 10:18:55,733 [INFO] run=6 char=아몬드봉봉 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:18:55,733 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:18:56,894 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:19:01,016 [INFO] run=6 char=아몬드봉봉 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:19:01,016 [INFO] run=6 char=아몬드봉봉 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:19:01,123 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:19:04,707 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:19:04,707 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:19:12,656 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:19:12,750 [INFO] run=6 char=아몬드봉봉 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:19:12,751 [INFO] run=6 char=아몬드봉봉 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:19:12,871 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:19:14,335 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:19:14,335 [INFO] run=6 char=아몬드봉봉 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:19:14,335 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:19:14,335 [INFO] run=6 char=아몬드봉봉 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:19:16,088 [INFO] run=6 char=아몬드봉봉 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.99 checks=4
+2026-11-29 10:19:16,089 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:19:16,089 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:19:16,089 [INFO] run=6 char=아몬드봉봉 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:19:16,089 [INFO] run=6 char=아몬드봉봉 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:19:16,089 [INFO] run=6 event=END result=SUCCESS
+2026-11-29 10:19:16,089 [INFO] run=7 char=큰소리의끝 handle=133192 routine=우편 event=START
+2026-11-29 10:19:16,089 [INFO] run=7 char=큰소리의끝 routine=우편 step=getWindow event=START result=- handle=133192
+2026-11-29 10:19:18,179 [INFO] run=7 char=큰소리의끝 routine=우편 step=getWindow event=END result=SUCCESS handle=133192
+2026-11-29 10:19:18,179 [INFO] run=7 char=큰소리의끝 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:19:18,180 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:19:19,328 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:19:23,466 [INFO] run=7 char=큰소리의끝 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:19:23,466 [INFO] run=7 char=큰소리의끝 routine=우편 step=postBox event=START result=- 
+2026-11-29 10:19:23,588 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-11-29 10:19:27,199 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-11-29 10:19:27,199 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:19:35,159 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:19:35,252 [INFO] run=7 char=큰소리의끝 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-11-29 10:19:35,252 [INFO] run=7 char=큰소리의끝 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:19:35,357 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:19:36,844 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:19:36,844 [INFO] run=7 char=큰소리의끝 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:19:36,845 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=START result=- 
+2026-11-29 10:19:36,845 [INFO] run=7 char=큰소리의끝 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:19:38,024 [INFO] run=7 char=큰소리의끝 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.993 checks=3
+2026-11-29 10:19:38,025 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:19:38,025 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:19:38,025 [INFO] run=7 char=큰소리의끝 routine=우편 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:19:38,025 [INFO] run=7 char=큰소리의끝 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:19:38,026 [INFO] run=7 event=END result=SUCCESS
+2026-11-29 10:19:38,026 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-29 10:21:48,150 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-29 10:21:48,150 [INFO] run=8 char=건전한직원 handle=263658 routine=모닝 event=START
+2026-11-29 10:21:48,150 [INFO] run=8 char=건전한직원 routine=모닝 step=getWindow event=START result=- handle=263658
+2026-11-29 10:21:50,233 [INFO] run=8 char=건전한직원 routine=모닝 step=getWindow event=END result=SUCCESS handle=263658
+2026-11-29 10:21:50,234 [INFO] run=8 char=건전한직원 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:21:50,234 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:21:51,469 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:21:55,569 [INFO] run=8 char=건전한직원 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:21:55,569 [INFO] run=8 char=건전한직원 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:21:55,569 [INFO] run=8 char=건전한직원 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:21:58,744 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:21:58,817 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:22:00,080 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:22:02,491 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:22:02,491 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:22:10,443 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:22:10,443 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:22:10,504 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:22:11,779 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:22:14,176 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:22:14,176 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:22:22,113 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:22:22,113 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:22:23,244 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:22:23,244 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:22:24,403 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:22:24,519 [INFO] run=8 char=건전한직원 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:22:24,519 [INFO] run=8 char=건전한직원 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:22:24,647 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:22:27,146 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:22:27,472 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:22:29,879 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:22:29,880 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:22:37,809 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:22:38,015 [INFO] run=8 char=건전한직원 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:22:38,015 [INFO] run=8 char=건전한직원 routine=모닝 step=store event=START result=- 
+2026-11-29 10:22:38,121 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:22:44,458 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:22:44,458 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:22:46,000 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:22:46,000 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:22:48,421 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:22:48,422 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:22:49,852 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:22:55,183 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:22:57,667 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:22:57,667 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:22:59,046 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:23:04,488 [INFO] run=8 char=건전한직원 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:23:04,488 [INFO] run=8 char=건전한직원 routine=모닝 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-11-29 10:23:04,771 [INFO] run=8 char=건전한직원 routine=모닝 step=capture_image event=END result=SENT character=건전한직원
+2026-11-29 10:23:04,771 [INFO] run=8 char=건전한직원 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:23:04,771 [INFO] run=8 char=건전한직원 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:23:04,879 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:23:06,240 [INFO] run=8 char=건전한직원 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:23:06,240 [INFO] run=8 char=건전한직원 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:23:06,240 [INFO] run=8 char=건전한직원 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:23:06,240 [INFO] run=8 char=건전한직원 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:23:07,411 [INFO] run=8 char=건전한직원 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.992 checks=3
+2026-11-29 10:23:07,411 [INFO] run=8 char=건전한직원 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:23:07,411 [INFO] run=8 char=건전한직원 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:23:07,411 [INFO] run=8 char=건전한직원 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:23:07,411 [INFO] run=8 char=건전한직원 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:23:07,411 [INFO] run=8 event=END result=SUCCESS
+2026-11-29 10:23:07,412 [INFO] run=9 char=나랑드사이다 handle=524892 routine=모닝 event=START
+2026-11-29 10:23:07,412 [INFO] run=9 char=나랑드사이다 routine=모닝 step=getWindow event=START result=- handle=524892
+2026-11-29 10:23:09,494 [INFO] run=9 char=나랑드사이다 routine=모닝 step=getWindow event=END result=SUCCESS handle=524892
+2026-11-29 10:23:09,494 [INFO] run=9 char=나랑드사이다 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:23:09,494 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:23:10,675 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:23:14,786 [INFO] run=9 char=나랑드사이다 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:23:14,786 [INFO] run=9 char=나랑드사이다 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:23:14,786 [INFO] run=9 char=나랑드사이다 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:23:17,955 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:23:18,030 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:23:19,323 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:23:21,704 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:23:21,704 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:23:29,581 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:23:29,581 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:23:29,667 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:23:30,975 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:23:33,356 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:23:33,356 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:23:34,720 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-11-29 10:23:34,720 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:23:35,878 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:23:35,878 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:23:37,035 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:23:37,132 [INFO] run=9 char=나랑드사이다 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:23:37,132 [INFO] run=9 char=나랑드사이다 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:23:37,247 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:23:39,671 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:23:39,981 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:23:42,378 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:23:42,378 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:23:50,335 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:23:50,551 [INFO] run=9 char=나랑드사이다 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:23:50,551 [INFO] run=9 char=나랑드사이다 routine=모닝 step=store event=START result=- 
+2026-11-29 10:23:50,680 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:23:57,031 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:23:57,031 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:23:58,581 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:23:58,581 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:24:01,014 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:24:01,014 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:24:02,453 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:24:07,787 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:24:10,278 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:24:10,278 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:24:11,708 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:24:17,155 [INFO] run=9 char=나랑드사이다 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:24:17,155 [INFO] run=9 char=나랑드사이다 routine=모닝 step=capture_image event=START result=- character=나랑드사이다 region=(387, 258, 50, 30)
+2026-11-29 10:24:17,420 [INFO] run=9 char=나랑드사이다 routine=모닝 step=capture_image event=END result=SENT character=나랑드사이다
+2026-11-29 10:24:17,421 [INFO] run=9 char=나랑드사이다 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:24:17,421 [INFO] run=9 char=나랑드사이다 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:24:17,542 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:24:18,918 [INFO] run=9 char=나랑드사이다 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:24:18,918 [INFO] run=9 char=나랑드사이다 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:24:18,918 [INFO] run=9 char=나랑드사이다 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:24:18,918 [INFO] run=9 char=나랑드사이다 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:24:20,112 [INFO] run=9 char=나랑드사이다 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.992 checks=3
+2026-11-29 10:24:20,112 [INFO] run=9 char=나랑드사이다 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:24:20,112 [INFO] run=9 char=나랑드사이다 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:24:20,112 [INFO] run=9 char=나랑드사이다 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:24:20,112 [INFO] run=9 char=나랑드사이다 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:24:20,113 [INFO] run=9 event=END result=SUCCESS
+2026-11-29 10:24:20,113 [INFO] run=10 char=매운어묵탕 handle=656450 routine=모닝 event=START
+2026-11-29 10:24:20,113 [INFO] run=10 char=매운어묵탕 routine=모닝 step=getWindow event=START result=- handle=656450
+2026-11-29 10:24:22,187 [INFO] run=10 char=매운어묵탕 routine=모닝 step=getWindow event=END result=SUCCESS handle=656450
+2026-11-29 10:24:22,187 [INFO] run=10 char=매운어묵탕 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:24:22,187 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:24:23,385 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:24:27,535 [INFO] run=10 char=매운어묵탕 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:24:27,535 [INFO] run=10 char=매운어묵탕 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:24:27,535 [INFO] run=10 char=매운어묵탕 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:24:30,715 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:24:30,796 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:24:32,088 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:24:34,476 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:24:34,476 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:24:42,451 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:24:42,451 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:24:42,535 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:24:43,828 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:24:46,187 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:24:46,187 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:24:54,170 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:24:54,170 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:24:55,335 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:24:55,335 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:24:56,502 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:24:56,608 [INFO] run=10 char=매운어묵탕 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:24:56,609 [INFO] run=10 char=매운어묵탕 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:24:56,732 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:24:59,182 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:24:59,455 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:25:01,856 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:25:01,856 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:25:09,813 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:25:10,008 [INFO] run=10 char=매운어묵탕 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:25:10,008 [INFO] run=10 char=매운어묵탕 routine=모닝 step=store event=START result=- 
+2026-11-29 10:25:10,134 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:25:16,473 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:25:16,473 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:25:18,010 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:25:18,010 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:25:20,442 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:25:20,442 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:25:21,823 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:25:27,155 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:25:29,619 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:25:29,619 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:25:31,026 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:25:36,475 [INFO] run=10 char=매운어묵탕 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:25:36,475 [INFO] run=10 char=매운어묵탕 routine=모닝 step=capture_image event=START result=- character=매운어묵탕 region=(387, 258, 50, 30)
+2026-11-29 10:25:36,747 [INFO] run=10 char=매운어묵탕 routine=모닝 step=capture_image event=END result=SENT character=매운어묵탕
+2026-11-29 10:25:36,747 [INFO] run=10 char=매운어묵탕 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:25:36,748 [INFO] run=10 char=매운어묵탕 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:25:36,859 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:25:38,232 [INFO] run=10 char=매운어묵탕 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:25:38,232 [INFO] run=10 char=매운어묵탕 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:25:38,232 [INFO] run=10 char=매운어묵탕 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:25:38,232 [INFO] run=10 char=매운어묵탕 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:25:39,406 [INFO] run=10 char=매운어묵탕 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.991 checks=3
+2026-11-29 10:25:39,407 [INFO] run=10 char=매운어묵탕 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:25:39,407 [INFO] run=10 char=매운어묵탕 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:25:39,407 [INFO] run=10 char=매운어묵탕 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:25:39,407 [INFO] run=10 char=매운어묵탕 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:25:39,407 [INFO] run=10 event=END result=SUCCESS
+2026-11-29 10:25:39,407 [INFO] run=11 char=복잡한알리사 handle=133488 routine=모닝 event=START
+2026-11-29 10:25:39,407 [INFO] run=11 char=복잡한알리사 routine=모닝 step=getWindow event=START result=- handle=133488
+2026-11-29 10:25:41,463 [INFO] run=11 char=복잡한알리사 routine=모닝 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-29 10:25:41,464 [INFO] run=11 char=복잡한알리사 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:25:41,464 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:25:42,607 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:25:46,727 [INFO] run=11 char=복잡한알리사 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:25:46,727 [INFO] run=11 char=복잡한알리사 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:25:46,727 [INFO] run=11 char=복잡한알리사 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:25:49,907 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:25:49,960 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:25:51,240 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:25:53,625 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:25:53,625 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:26:01,567 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:26:01,567 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:26:01,624 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:26:02,905 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:26:05,284 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:26:05,284 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:26:13,213 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:26:13,213 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:26:14,371 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:26:14,371 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:26:15,531 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:26:15,645 [INFO] run=11 char=복잡한알리사 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:26:15,646 [INFO] run=11 char=복잡한알리사 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:26:15,771 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:26:18,245 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:26:18,532 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:26:20,936 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:26:20,936 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:26:28,825 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:26:29,028 [INFO] run=11 char=복잡한알리사 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:26:29,028 [INFO] run=11 char=복잡한알리사 routine=모닝 step=store event=START result=- 
+2026-11-29 10:26:29,151 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:26:35,509 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:26:35,509 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:26:37,058 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:26:37,058 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:26:39,460 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:26:39,460 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:26:40,875 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:26:46,208 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:26:48,696 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:26:48,696 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:26:50,076 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:26:55,528 [INFO] run=11 char=복잡한알리사 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:26:55,528 [INFO] run=11 char=복잡한알리사 routine=모닝 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-11-29 10:26:55,811 [INFO] run=11 char=복잡한알리사 routine=모닝 step=capture_image event=END result=SENT character=복잡한알리사
+2026-11-29 10:26:55,811 [INFO] run=11 char=복잡한알리사 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:26:55,812 [INFO] run=11 char=복잡한알리사 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:26:55,937 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:26:57,314 [INFO] run=11 char=복잡한알리사 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:26:57,315 [INFO] run=11 char=복잡한알리사 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:26:57,315 [INFO] run=11 char=복잡한알리사 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:26:57,315 [INFO] run=11 char=복잡한알리사 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:26:58,505 [INFO] run=11 char=복잡한알리사 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.985 checks=3
+2026-11-29 10:26:58,505 [INFO] run=11 char=복잡한알리사 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:26:58,505 [INFO] run=11 char=복잡한알리사 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:26:58,506 [INFO] run=11 char=복잡한알리사 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:26:58,506 [INFO] run=11 char=복잡한알리사 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:26:58,506 [INFO] run=11 event=END result=SUCCESS
+2026-11-29 10:26:58,506 [INFO] run=12 char=쉬운가을 handle=199064 routine=모닝 event=START
+2026-11-29 10:26:58,506 [INFO] run=12 char=쉬운가을 routine=모닝 step=getWindow event=START result=- handle=199064
+2026-11-29 10:27:00,584 [INFO] run=12 char=쉬운가을 routine=모닝 step=getWindow event=END result=SUCCESS handle=199064
+2026-11-29 10:27:00,585 [INFO] run=12 char=쉬운가을 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:27:00,585 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:27:01,750 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:27:05,904 [INFO] run=12 char=쉬운가을 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:27:05,904 [INFO] run=12 char=쉬운가을 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:27:05,904 [INFO] run=12 char=쉬운가을 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:27:09,086 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:27:09,164 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:27:10,451 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:27:12,841 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:27:12,841 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:27:20,807 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:27:20,807 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:27:20,894 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:27:22,194 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:27:24,585 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:27:24,585 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:27:32,527 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:27:32,527 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:27:33,675 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:27:33,675 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:27:34,865 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:27:34,977 [INFO] run=12 char=쉬운가을 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:27:34,977 [INFO] run=12 char=쉬운가을 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:27:35,095 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:27:37,608 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:27:37,926 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:27:40,352 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:27:40,352 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:27:48,308 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:27:48,511 [INFO] run=12 char=쉬운가을 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:27:48,511 [INFO] run=12 char=쉬운가을 routine=모닝 step=store event=START result=- 
+2026-11-29 10:27:48,629 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:27:54,984 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:27:54,984 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:27:56,533 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:27:56,533 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:27:58,965 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:27:58,965 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:28:00,377 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:28:05,707 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:28:08,176 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:28:08,176 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:28:09,587 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:28:15,024 [INFO] run=12 char=쉬운가을 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:28:15,025 [INFO] run=12 char=쉬운가을 routine=모닝 step=capture_image event=START result=- character=쉬운가을 region=(387, 258, 50, 30)
+2026-11-29 10:28:15,274 [INFO] run=12 char=쉬운가을 routine=모닝 step=capture_image event=END result=SENT character=쉬운가을
+2026-11-29 10:28:15,274 [INFO] run=12 char=쉬운가을 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:28:15,274 [INFO] run=12 char=쉬운가을 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:28:15,386 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:28:16,738 [INFO] run=12 char=쉬운가을 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:28:16,739 [INFO] run=12 char=쉬운가을 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:28:16,739 [INFO] run=12 char=쉬운가을 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:28:16,739 [INFO] run=12 char=쉬운가을 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:28:17,936 [INFO] run=12 char=쉬운가을 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.987 checks=3
+2026-11-29 10:28:17,937 [INFO] run=12 char=쉬운가을 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:28:17,937 [INFO] run=12 char=쉬운가을 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:28:17,937 [INFO] run=12 char=쉬운가을 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:28:17,937 [INFO] run=12 char=쉬운가을 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:28:17,937 [INFO] run=12 event=END result=SUCCESS
+2026-11-29 10:28:17,937 [INFO] run=13 char=아몬드봉봉 handle=198668 routine=모닝 event=START
+2026-11-29 10:28:17,937 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=getWindow event=START result=- handle=198668
+2026-11-29 10:28:20,012 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=getWindow event=END result=SUCCESS handle=198668
+2026-11-29 10:28:20,012 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:28:20,012 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:28:21,194 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:28:25,297 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:28:25,297 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:28:25,297 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:28:28,486 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:28:28,555 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:28:29,837 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:28:32,250 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:28:32,250 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:28:40,237 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:28:40,237 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:28:40,321 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:28:41,604 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:28:44,006 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:28:44,006 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:28:51,964 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:28:51,964 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:28:53,128 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:28:53,128 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:28:54,276 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:28:54,380 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:28:54,380 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:28:54,505 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:28:57,001 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:28:57,279 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:28:59,701 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:28:59,701 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:29:07,696 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:29:07,895 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:29:07,895 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=store event=START result=- 
+2026-11-29 10:29:08,022 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:29:14,366 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:29:14,366 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:29:17,305 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=searchImg event=END result=NOT_FOUND image=exchange.png checks=5
+2026-11-29 10:29:17,419 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=store event=END result=FAILED reason='교환소 클릭 실패'
+2026-11-29 10:29:17,419 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=morning event=END result=FAILED reason='교환소 클릭 실패'
+2026-11-29 10:29:17,419 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=capture_failure event=START result=- 
+2026-11-29 10:29:17,822 [INFO] run=13 char=아몬드봉봉 routine=모닝 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261129_102917_419887_run13_아몬드봉봉.png
+2026-11-29 10:29:17,823 [INFO] run=13 event=END result=ROUTINE_FAILED
+2026-11-29 10:29:17,823 [INFO] run=14 char=큰소리의끝 handle=133192 routine=모닝 event=START
+2026-11-29 10:29:17,823 [INFO] run=14 char=큰소리의끝 routine=모닝 step=getWindow event=START result=- handle=133192
+2026-11-29 10:29:19,844 [INFO] run=14 char=큰소리의끝 routine=모닝 step=getWindow event=END result=SUCCESS handle=133192
+2026-11-29 10:29:19,844 [INFO] run=14 char=큰소리의끝 routine=모닝 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-29 10:29:19,844 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-29 10:29:21,029 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-29 10:29:25,136 [INFO] run=14 char=큰소리의끝 routine=모닝 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-29 10:29:25,136 [INFO] run=14 char=큰소리의끝 routine=모닝 step=morning event=START result=- 
+2026-11-29 10:29:25,136 [INFO] run=14 char=큰소리의끝 routine=모닝 step=daily event=START result=- 
+2026-11-29 10:29:28,307 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:29:28,391 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:29:29,657 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:29:32,040 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:29:32,040 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:29:39,987 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:29:39,987 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:29:40,053 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=dailyRedDotChk.png checks=1 click=False
+2026-11-29 10:29:41,344 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=accept.png max_checks=5 click=True
+2026-11-29 10:29:43,731 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=accept.png checks=1 click=True
+2026-11-29 10:29:43,731 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:29:51,735 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:29:51,735 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:29:52,895 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:29:52,895 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=dailyRedDotChk.png max_checks=2 click=False
+2026-11-29 10:29:54,028 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=dailyRedDotChk.png checks=2
+2026-11-29 10:29:54,137 [INFO] run=14 char=큰소리의끝 routine=모닝 step=daily event=END result=SUCCESS action=sleep
+2026-11-29 10:29:54,137 [INFO] run=14 char=큰소리의끝 routine=모닝 step=guild event=START result=- 
+2026-11-29 10:29:54,246 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=guildAttendance.png max_checks=5 click=True
+2026-11-29 10:29:56,708 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=guildAttendance.png checks=1 click=True
+2026-11-29 10:29:57,011 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=donation.png max_checks=5 click=True
+2026-11-29 10:29:59,420 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=donation.png checks=1 click=True
+2026-11-29 10:29:59,420 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-11-29 10:30:07,374 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-11-29 10:30:07,583 [INFO] run=14 char=큰소리의끝 routine=모닝 step=guild event=END result=SUCCESS action=sleep
+2026-11-29 10:30:07,584 [INFO] run=14 char=큰소리의끝 routine=모닝 step=store event=START result=- 
+2026-11-29 10:30:07,709 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-11-29 10:30:14,031 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=adChk.png checks=1 click=True
+2026-11-29 10:30:14,032 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-11-29 10:30:15,595 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-11-29 10:30:15,595 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=pandora.png max_checks=5 click=True
+2026-11-29 10:30:18,045 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=pandora.png checks=1 click=True
+2026-11-29 10:30:18,045 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:30:19,450 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:30:24,787 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=leah_castle.png max_checks=5 click=True
+2026-11-29 10:30:27,252 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=leah_castle.png checks=1 click=True
+2026-11-29 10:30:27,252 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=allBuy.png max_checks=5 click=True
+2026-11-29 10:30:28,662 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=allBuy.png checks=1 click=True
+2026-11-29 10:30:34,088 [INFO] run=14 char=큰소리의끝 routine=모닝 step=store event=END result=SUCCESS action=sleep
+2026-11-29 10:30:34,088 [INFO] run=14 char=큰소리의끝 routine=모닝 step=capture_image event=START result=- character=큰소리의끝 region=(387, 258, 50, 30)
+2026-11-29 10:30:34,338 [INFO] run=14 char=큰소리의끝 routine=모닝 step=capture_image event=END result=SENT character=큰소리의끝
+2026-11-29 10:30:34,339 [INFO] run=14 char=큰소리의끝 routine=모닝 step=morning event=END result=SUCCESS action=sleep
+2026-11-29 10:30:34,339 [INFO] run=14 char=큰소리의끝 routine=모닝 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-29 10:30:34,467 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-11-29 10:30:35,853 [INFO] run=14 char=큰소리의끝 routine=모닝 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-29 10:30:35,853 [INFO] run=14 char=큰소리의끝 routine=모닝 step=sleep_verify event=END result=FOUND checks=1
+2026-11-29 10:30:35,853 [INFO] run=14 char=큰소리의끝 routine=모닝 step=checkHunting event=START result=- 
+2026-11-29 10:30:35,853 [INFO] run=14 char=큰소리의끝 routine=모닝 step=img_matchTemplate event=START result=- templates=3 max_checks=5
+2026-11-29 10:30:37,032 [INFO] run=14 char=큰소리의끝 routine=모닝 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.99 checks=3
+2026-11-29 10:30:37,034 [INFO] run=14 char=큰소리의끝 routine=모닝 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-29 10:30:37,034 [INFO] run=14 char=큰소리의끝 routine=모닝 step=checkHunting event=END result=SUCCESS 
+2026-11-29 10:30:37,034 [INFO] run=14 char=큰소리의끝 routine=모닝 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-29 10:30:37,034 [INFO] run=14 char=큰소리의끝 routine=모닝 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-29 10:30:37,034 [INFO] run=14 event=END result=SUCCESS
+2026-11-29 10:30:37,035 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
