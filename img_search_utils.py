@@ -209,25 +209,25 @@ def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리 (옵션�
   # 2. 대비 향상 (CLAHE)
   clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
   contrast = clahe.apply(gray)
-  # 3. 샤프닝
-  kernel = np.array([[0, -1, 0],
-                     [-1, 5, -1],
-                     [0, -1, 0]])
-  sharpened = cv2.filter2D(contrast, -1, kernel)
+  # # 3. 샤프닝
+  # kernel = np.array([[0, -1, 0],
+  #                    [-1, 5, -1],
+  #                    [0, -1, 0]])
+  # sharpened = cv2.filter2D(contrast, -1, kernel)
   # # 4. 이진화 (Otsu Threshold)
   # _, binary = cv2.threshold(
   #     sharpened, 0, 255,
   #     cv2.THRESH_BINARY + cv2.THRESH_OTSU
   # )
   # 저장
-  cv2.imwrite(output_path, sharpened)
+  # cv2.imwrite(output_path, sharpened)
+  cv2.imwrite(output_path, contrast)
+
   log_event("preprocess_image", "END", "COMPLETED", path=output_path)
 
-
-
-def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_cnt=5, gray=False):
+def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_cnt=5, gray=False, find_all=False):
   level = logging.DEBUG if temp_img_list == ["hunting.png"] else logging.INFO
-  log_event("img_matchTemplate", "START", level=level, templates=len(temp_img_list), max_checks=chk_cnt)
+  log_event("img_matchTemplate", "START", level=level, templates=len(temp_img_list), max_checks=chk_cnt, find_all=find_all)
 
   bbox = (x, y, x + width, y + height)
 
@@ -244,10 +244,15 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
     else:
       clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
       contrast = clahe.apply(gray_img)
-      kernel = np.array([[0, -1, 0],
-                         [-1, 5, -1],
-                         [0, -1, 0]])
-      processed_img = cv2.filter2D(contrast, -1, kernel)
+      # kernel = np.array([[0, -1, 0],
+      #                    [-1, 5, -1],
+      #                    [0, -1, 0]])
+      # processed_img = cv2.filter2D(contrast, -1, kernel)
+      processed_img = contrast
+
+    # 현재 화면의 검출 결과
+    found = []
+    not_found = []
 
     # 템플릿 검색
     for title in temp_img_list:
@@ -271,20 +276,55 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
         raise RuntimeError(f"템플릿매칭 오류 발생: {e}") from e
 
       _, max_val, _, max_loc = cv2.minMaxLoc(result)
+      # 전체 화면 기준 좌상단 좌표
+      abs_loc = (x + max_loc[0], y + max_loc[1])
       print(f"image={title} check={cnt+1} max_val={max_val:.3f} confidence={confidence}")
 
       if max_val >= confidence:
         print("MATCH SUCCESS")
-        log_event(
-          "img_matchTemplate", "END", "FOUND",
-          level=level, image=title,
-          score=round(float(max_val), 3), checks=cnt + 1
-        )
-        return True, (title, max_val, max_loc)
+
+        if find_all:
+          found.append((title, max_val, abs_loc))
+        else:
+          log_event(
+            "img_matchTemplate", "END", "FOUND",
+            level=level, image=title,
+            score=round(float(max_val), 3), checks=cnt + 1
+          )
+          return True, (title, max_val, abs_loc)
+
+      elif find_all:
+        not_found.append(title)
+
+    # 전체 후보 이미지 검색 완료
+    if find_all and found:
+      log_event(
+        "img_matchTemplate", "END", "FOUND",
+        level=level, checks=cnt + 1,
+        found=found, not_found=not_found
+      )
+
+      return True, {
+        "found": found,
+        "not_found": not_found
+      }
 
     # 마지막 검사에서는 기다릴 필요 없음
     if cnt < chk_cnt - 1:
       time.sleep(0.5)
+
+  # 모든 검사에서 이미지 미검출
+  if find_all:
+    log_event(
+      "img_matchTemplate", "END", "NOT_FOUND",
+      level=level, checks=chk_cnt,
+      found=[], not_found=temp_img_list
+    )
+
+    return False, {
+      "found": [],
+      "not_found": list(temp_img_list)
+    }
 
   log_event("img_matchTemplate", "END", "NOT_FOUND", level=level, checks=chk_cnt)
   return False, None

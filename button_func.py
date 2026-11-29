@@ -382,7 +382,7 @@ def useItem(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
 
-  x, y, width, height = 1270,330, 300, 300 #매칭 위치
+  x, y, width, height = 1255,315, 310, 310 #매칭 위치
   match_list=["gift_1.png","gift_2.png"]
   
   keyboard('i') #인벤토리
@@ -390,16 +390,16 @@ def useItem(sio, data,btn_name, character_name, handle):
   randClick(1520,735,5,5,1) 
   randClick(1450,520,10,5,0.5)  #일괄사용 클릭
 
+  
+  coordinates=[]
+  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, confidence=0.5, find_all=True)
+  if success:
+    for img_data in match_data["found"]:
+      coordinates.append(img_data[2])
+  print("좌표:",coordinates)
   randClick(1305,680,5,5,1) #모두 선택
-  # result=img_search_utils.searchImg('gift_1.png', beforeDelay=0, afterDelay=1, _region=(1200,270,400,300))
-  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, confidence=0.8)
-  if not success:
-    log_event("useItem", "STATE", "NOT_FOUND", image="gift_1.png")
-  else:
-    _, _, location = match_data
-    click_x = x + location[0]
-    click_y = y + location[1]
-    randClick(click_x, click_y, 5, 5, 0.5)
+  for x, y in coordinates:
+    randClick(x, y, 5, 5, 1)
   randClick(1405,740,5,5,10) 
 
   return True, {"action": "sleep", "message": "message:None"}
