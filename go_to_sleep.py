@@ -8,17 +8,13 @@ STATUS_MSG = 1
 
 @trace_step
 def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
-  # 기존 절전 진입 시도와 sleepChk.png 클릭 방식 유지
-  for i in range(3):
-    serial_comm.keyboard('g')
-    sleep_found, _ = img_search_utils.searchImg(
-      'sleepChk.png', beforeDelay=1, afterDelay=0, chkCnt=2,
-      _region=(850, 455, 200, 200)
-    )
-    if sleep_found:
-      break
-
-  log_event("sleep_verify", "END", "FOUND" if sleep_found else "NOT_FOUND", checks=i + 1)
+  serial_comm.keyboard('g')
+  sleep_found, _ = img_search_utils.searchImg(
+    'sleepChk.png', beforeDelay=1, afterDelay=0,
+    _region=(850, 455, 200, 200)
+  )
+   
+  log_event("sleep_verify", "END", "FOUND" if sleep_found else "NOT_FOUND")
 
   # 기존 동작과 동일하게 sleepChk 미검출이어도 최종 사냥 상태 검사
   success, hunting_status = check_hunting.checkHunting()
