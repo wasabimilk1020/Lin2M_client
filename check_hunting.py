@@ -2,7 +2,7 @@ import img_search_utils
 import time
 from log_context import trace_step, log_event
 
-x, y, width, height = 750, 620, 450, 150
+x, y, width, height = 820, 620, 450, 150
 match_list = ["auto_hunting.png", "auto_organize.png", "auto_schedule.png"]
 
 @trace_step

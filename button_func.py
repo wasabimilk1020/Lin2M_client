@@ -392,7 +392,7 @@ def useItem(sio, data,btn_name, character_name, handle):
 
   
   coordinates=[]
-  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, confidence=0.5, find_all=True)
+  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, find_all=True)
   if success:
     for img_data in match_data["found"]:
       coordinates.append(img_data[2])

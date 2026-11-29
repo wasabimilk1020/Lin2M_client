@@ -7496,3 +7496,4 @@ TypeError: tuple indices must be integers or slices, not str
 2026-11-29 13:59:39,684 [INFO] run=8 char=큰소리의끝 routine=일괄사용 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-11-29 13:59:39,684 [INFO] run=8 event=END result=SUCCESS
 2026-11-29 13:59:39,684 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-29 14:17:28,399 [INFO] event=CLIENT_START
