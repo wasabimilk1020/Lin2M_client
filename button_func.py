@@ -16,7 +16,7 @@ def statusChk(sio, data, btn_name, character_name, handle):
   success, hunting_status = check_hunting.checkHunting()
 
   if not success:
-    success, message = waking_from_sleep_and_deathChk(btn_name, sleep_time=2)
+    success, message = waking_from_sleep_and_deathChk(2)
     if not success:
       return False, {"message": message}
     return normalHunting(sio, data, btn_name, character_name, handle)

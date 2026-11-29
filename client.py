@@ -33,9 +33,6 @@ logger.setLevel(logging.INFO)
 logger.addHandler(file_handler)
 logging.info("event=CLIENT_START")
 
-last_pong_time = None # 마지막으로 pong을 받은 시간
-PONG_TIMEOUT = 20  # 초 (pong 응답 대기 시간)
-
 character_list={}
   
 # 작업 큐 생성
@@ -81,9 +78,6 @@ def connect():
       serial_comm.connect_serial()
     except Exception as e:
       logging.error(f"시리얼 연결 실패: {e}")
-
-  sio.start_background_task(monitor_connection)
-  sio.start_background_task(send_ping)
 
 @sio.event
 def disconnect():
@@ -240,39 +234,6 @@ def game_start(data):
 @sio.event
 def update_code(data):
   code_update.run_git_update()
-
-@sio.event
-def pong(data):
-  global last_pong_time
-  # logging.info(f"Received pong from server: {data['time']}")
-  last_pong_time = time.time()  # pong 수신 시 갱신
-
-def monitor_connection():
-  global last_pong_time
-
-  while not sio.connected:  #첫 호출 시 연결상태 확인. 반드시 연결 후 아래 루프 시작하기 위해서
-    time.sleep(0.01)
-    continue
-
-  while True:
-    if last_pong_time and time.time() - last_pong_time > PONG_TIMEOUT:
-      logging.error("서버 응답 없음, 연결 종료.")
-      sio.disconnect()  # 명시적으로 연결 종료
-      break
-    time.sleep(1)  # 1초마다 상태 확인
-
-def send_ping():
-  while not sio.connected:  #첫 호출 시 연결상태 확인. 반드시 연결 후 아래 루프 시작하기 위해서
-    time.sleep(0.01)
-    continue
-  
-  while True:
-    if not sio.connected:
-      break
-
-    current_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    sio.emit("ping", {"time": current_time})
-    time.sleep(5)
 
 #client_config.json에서 클라이언트 설정
 cfg=utils.load_json("client_config.json","config_json")

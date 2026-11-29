@@ -44,8 +44,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
 
         # 절전 해제 및 사망 체크
         if btn_name not in ("status_check_button", "임시"):
-          sleep_time = 0 if btn_name == "파티초대" else 2
-          success, message = waking_from_sleep_and_deathChk(btn_name, sleep_time)
+          success, message = waking_from_sleep_and_deathChk(2)
           if not success:
             result = "WAKE_FAILED"
             sio.emit("logEvent", [message, character_name, ERR_MSG])
