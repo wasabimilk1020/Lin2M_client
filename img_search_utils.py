@@ -124,34 +124,59 @@ def capture_failure(name, run_id):
 #   except Exception as e:
 #     raise RuntimeError(f"윈도우 오류: {e}") from e
 
+import pywintypes
+
 def getWindow(handle):
   log_event("getWindow", "START", handle=handle)
+
   try:
     # 최소화된 창이면 복원
     if win32gui.IsIconic(handle):
       win32gui.ShowWindow(handle, win32con.SW_RESTORE)
+      time.sleep(0.3)
 
-    # 이미 활성화되어 있지 않을 때만 시도
-    if win32gui.GetForegroundWindow() != handle:
-      shell.SendKeys('%')
-      win32gui.SetForegroundWindow(handle)
+    # 최대 3회 활성화 시도
+    for attempt in range(3):
+      if win32gui.GetForegroundWindow() == handle:
+        break
 
-      # 최대 0.5초 동안 활성화 확인
+      try:
+        shell.SendKeys('%')
+        time.sleep(0.1)
+        win32gui.SetForegroundWindow(handle)
+
+      except pywintypes.error as e:
+        log_event(
+          "getWindow", "ACTIVATION_ATTEMPT", "FAILED",
+          level=logging.WARNING,
+          attempt=attempt + 1,
+          error=repr(e)
+        )
+
+      # 활성화 여부 확인
       for i in range(10):
         if win32gui.GetForegroundWindow() == handle:
           break
         time.sleep(0.05)
 
-      else:
-        log_event("getWindow", "END", "ACTIVATION_FAILED", handle=handle)
-        return False, "윈도우 활성화 실패"
+      if win32gui.GetForegroundWindow() == handle:
+        break
+
+      time.sleep(0.5)
+
+    if win32gui.GetForegroundWindow() != handle:
+      log_event(
+        "getWindow", "END", "ACTIVATION_FAILED",
+        handle=handle
+      )
+      return False, "윈도우 활성화 실패"
 
     startClick(850, 440, 100, 100, 0)
+
     log_event("getWindow", "END", "SUCCESS", handle=handle)
     return True, "성공"
 
   except Exception as e:
-    log_event("getWindow", "END", "ERROR", logging.ERROR, handle=handle, error=repr(e))
     raise RuntimeError(f"윈도우 오류: {e}") from e
     
 
