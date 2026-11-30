@@ -22455,3 +22455,609 @@ RuntimeError: 윈도우 오류: (0, 'SetForegroundWindow', 'No error message is 
 2026-11-30 12:56:40,179 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-11-30 12:56:40,179 [INFO] run=7 event=END result=SUCCESS
 2026-11-30 12:56:40,179 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-30 13:02:48,668 [INFO] event=CLIENT_START
+2026-11-30 13:46:16,817 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-30 13:46:16,817 [INFO] run=1 char=건전한직원 handle=263658 routine=상자열기 event=START
+2026-11-30 13:46:16,817 [INFO] run=1 char=건전한직원 routine=상자열기 step=getWindow event=START result=- handle=263658
+2026-11-30 13:46:18,910 [INFO] run=1 char=건전한직원 routine=상자열기 step=getWindow event=END result=SUCCESS handle=263658
+2026-11-30 13:46:18,911 [INFO] run=1 char=건전한직원 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:46:18,911 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:46:20,117 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:46:24,219 [INFO] run=1 char=건전한직원 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:46:24,219 [INFO] run=1 char=건전한직원 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:46:28,095 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:46:31,051 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:46:31,051 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:46:31,109 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:46:32,561 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:46:35,475 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:46:35,475 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:46:35,535 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:46:37,002 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:46:39,976 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:46:39,976 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:46:40,036 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:46:41,501 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:46:44,454 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:46:44,454 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:46:44,515 [INFO] run=1 char=건전한직원 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:46:44,515 [INFO] run=1 char=건전한직원 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:46:44,515 [INFO] run=1 char=건전한직원 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:46:44,634 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:46:46,093 [INFO] run=1 char=건전한직원 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:46:46,093 [INFO] run=1 char=건전한직원 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:46:46,094 [INFO] run=1 char=건전한직원 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:46:46,094 [INFO] run=1 char=건전한직원 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:46:47,277 [INFO] run=1 char=건전한직원 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.777 checks=3
+2026-11-30 13:46:47,277 [INFO] run=1 char=건전한직원 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:46:47,277 [INFO] run=1 char=건전한직원 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:46:47,277 [INFO] run=1 char=건전한직원 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:46:47,277 [INFO] run=1 char=건전한직원 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:46:47,278 [INFO] run=1 event=END result=SUCCESS
+2026-11-30 13:46:47,278 [INFO] run=2 char=나랑드사이다 handle=524892 routine=상자열기 event=START
+2026-11-30 13:46:47,278 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=getWindow event=START result=- handle=524892
+2026-11-30 13:46:49,362 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=getWindow event=END result=SUCCESS handle=524892
+2026-11-30 13:46:49,362 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:46:49,362 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:46:50,539 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:46:54,662 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:46:54,662 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:46:58,567 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:01,547 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:01,547 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:01,607 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:03,060 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:06,018 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:06,018 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:06,069 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:07,522 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:10,444 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:10,444 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:10,506 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:11,952 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:14,905 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:14,905 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:14,968 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:14,968 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:47:14,968 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:47:15,096 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:47:16,551 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:47:16,552 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:47:16,552 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:47:16,552 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:47:17,739 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.777 checks=3
+2026-11-30 13:47:17,739 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:47:17,739 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:47:17,739 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:47:17,740 [INFO] run=2 char=나랑드사이다 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:47:17,740 [INFO] run=2 event=END result=SUCCESS
+2026-11-30 13:47:17,740 [INFO] run=3 char=매운어묵탕 handle=656450 routine=상자열기 event=START
+2026-11-30 13:47:17,740 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=getWindow event=START result=- handle=656450
+2026-11-30 13:47:19,836 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=getWindow event=END result=SUCCESS handle=656450
+2026-11-30 13:47:19,836 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:47:19,836 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:47:20,966 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:47:25,088 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:47:25,088 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:47:28,960 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:31,867 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:31,867 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:31,908 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:33,343 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:36,310 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:36,310 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:36,368 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:37,816 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:40,768 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:40,768 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:40,803 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:47:42,227 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:47:45,147 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:47:45,147 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:47:45,202 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=find_hsv_center event=END result=FOUND x=1112 y=486
+2026-11-30 13:47:46,017 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=max_click.png max_checks=5 click=True
+2026-11-30 13:47:46,852 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=FOUND image=max_click.png checks=1 click=True
+2026-11-30 13:47:46,852 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=box_confirm.png max_checks=5 click=True
+2026-11-30 13:47:47,668 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=FOUND image=box_confirm.png checks=1 click=True
+2026-11-30 13:47:47,668 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:47:47,668 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:47:47,790 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:47:49,119 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:47:49,119 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:47:49,119 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:47:49,119 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:47:50,306 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.785 checks=3
+2026-11-30 13:47:50,306 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:47:50,306 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:47:50,307 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:47:50,307 [INFO] run=3 char=매운어묵탕 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:47:50,307 [INFO] run=3 event=END result=SUCCESS
+2026-11-30 13:47:50,307 [INFO] run=4 char=복잡한알리사 handle=133488 routine=상자열기 event=START
+2026-11-30 13:47:50,307 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=getWindow event=START result=- handle=133488
+2026-11-30 13:47:52,407 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-30 13:47:52,408 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:47:52,408 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:47:53,613 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:47:57,733 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:47:57,733 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:48:01,614 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:04,604 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:04,604 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:04,668 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:06,100 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:09,039 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:09,039 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:09,098 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:10,544 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:13,514 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:13,514 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:13,564 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:15,011 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:17,938 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:17,938 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:17,999 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:17,999 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:48:18,000 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:48:18,114 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:48:19,539 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:48:19,539 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:48:19,539 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:48:19,539 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:48:21,304 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.786 checks=4
+2026-11-30 13:48:21,305 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:48:21,305 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:48:21,305 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:48:21,305 [INFO] run=4 char=복잡한알리사 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:48:21,305 [INFO] run=4 event=END result=SUCCESS
+2026-11-30 13:48:21,305 [INFO] run=5 char=쉬운가을 handle=199064 routine=상자열기 event=START
+2026-11-30 13:48:21,305 [INFO] run=5 char=쉬운가을 routine=상자열기 step=getWindow event=START result=- handle=199064
+2026-11-30 13:48:23,417 [INFO] run=5 char=쉬운가을 routine=상자열기 step=getWindow event=END result=SUCCESS handle=199064
+2026-11-30 13:48:23,417 [INFO] run=5 char=쉬운가을 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:48:23,417 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:48:24,619 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:48:28,759 [INFO] run=5 char=쉬운가을 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:48:28,759 [INFO] run=5 char=쉬운가을 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:48:32,662 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:35,668 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:35,668 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:35,731 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:37,178 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:40,069 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:40,069 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:40,130 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:41,567 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:44,511 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:44,511 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:44,565 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:46,038 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:48:49,001 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:48:49,001 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:48:49,067 [INFO] run=5 char=쉬운가을 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:48:49,067 [INFO] run=5 char=쉬운가을 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:48:49,067 [INFO] run=5 char=쉬운가을 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:48:49,181 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:48:50,605 [INFO] run=5 char=쉬운가을 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:48:50,605 [INFO] run=5 char=쉬운가을 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:48:50,606 [INFO] run=5 char=쉬운가을 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:48:50,606 [INFO] run=5 char=쉬운가을 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:48:51,801 [INFO] run=5 char=쉬운가을 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.785 checks=3
+2026-11-30 13:48:51,801 [INFO] run=5 char=쉬운가을 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:48:51,801 [INFO] run=5 char=쉬운가을 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:48:51,801 [INFO] run=5 char=쉬운가을 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:48:51,801 [INFO] run=5 char=쉬운가을 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:48:51,801 [INFO] run=5 event=END result=SUCCESS
+2026-11-30 13:48:51,802 [INFO] run=6 char=아몬드봉봉 handle=198668 routine=상자열기 event=START
+2026-11-30 13:48:51,802 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=getWindow event=START result=- handle=198668
+2026-11-30 13:48:53,876 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=getWindow event=END result=SUCCESS handle=198668
+2026-11-30 13:48:53,876 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:48:53,876 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:48:55,031 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:48:59,170 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:48:59,170 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:49:03,033 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:05,999 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:05,999 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:06,030 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:07,494 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:10,498 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:10,498 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:10,531 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:11,961 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:14,910 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:14,910 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:14,965 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:16,416 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:19,417 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:19,417 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:19,469 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:19,469 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:49:19,470 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:49:19,587 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:49:21,029 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:49:21,029 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:49:21,029 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:49:21,029 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:49:22,199 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.779 checks=3
+2026-11-30 13:49:22,199 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:49:22,199 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:49:22,200 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:49:22,200 [INFO] run=6 char=아몬드봉봉 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:49:22,200 [INFO] run=6 event=END result=SUCCESS
+2026-11-30 13:49:22,200 [INFO] run=7 char=큰소리의끝 handle=133192 routine=상자열기 event=START
+2026-11-30 13:49:22,200 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=getWindow event=START result=- handle=133192
+2026-11-30 13:49:24,275 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=getWindow event=END result=SUCCESS handle=133192
+2026-11-30 13:49:24,275 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:49:24,275 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:49:25,469 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:49:29,580 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:49:29,580 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=open_box event=START result=- 
+2026-11-30 13:49:33,465 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:36,366 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:36,366 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:36,430 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:37,898 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:40,806 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:40,806 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:40,866 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:42,298 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:45,202 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:45,202 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:45,264 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:46,720 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=make_blue.png max_checks=5 click=True
+2026-11-30 13:49:49,679 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=NOT_FOUND image=make_blue.png checks=5
+2026-11-30 13:49:49,679 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=START result=- region=(780, 425, 400, 140) lower=(0, 0, 200) upper=(179, 30, 255)
+2026-11-30 13:49:49,733 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=find_hsv_center event=END result=NOT_FOUND 
+2026-11-30 13:49:49,733 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=open_box event=END result=SUCCESS action=sleep
+2026-11-30 13:49:49,734 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:49:49,844 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:49:51,279 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-11-30 13:49:51,279 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=sleep_verify event=END result=FOUND 
+2026-11-30 13:49:51,279 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=checkHunting event=START result=- 
+2026-11-30 13:49:51,279 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:49:53,037 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.784 checks=4
+2026-11-30 13:49:53,037 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-11-30 13:49:53,037 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=checkHunting event=END result=SUCCESS 
+2026-11-30 13:49:53,037 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-11-30 13:49:53,038 [INFO] run=7 char=큰소리의끝 routine=상자열기 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-11-30 13:49:53,038 [INFO] run=7 event=END result=SUCCESS
+2026-11-30 13:49:53,038 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-30 13:51:02,501 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-30 13:51:02,502 [INFO] run=8 char=건전한직원 handle=263658 routine=파괴된성채 event=START
+2026-11-30 13:51:02,502 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=getWindow event=START result=- handle=263658
+2026-11-30 13:51:04,597 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=263658
+2026-11-30 13:51:04,597 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:51:04,598 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:51:05,796 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:51:09,954 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:51:09,954 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:51:12,202 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:51:14,567 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:51:14,567 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:51:16,137 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:51:16,137 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:51:17,757 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:51:21,127 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:51:26,344 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:51:26,476 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-11-30 13:51:26,744 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=capture_image event=END result=SENT character=건전한직원
+2026-11-30 13:51:26,745 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:51:26,745 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:51:26,876 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:51:34,854 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:51:34,854 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:51:34,854 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:51:34,854 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:51:37,167 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:51:37,481 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:51:39,800 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:51:40,105 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:51:42,441 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:51:42,749 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:51:45,099 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:51:45,409 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:51:47,742 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:51:47,742 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:51:47,742 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:51:47,742 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:51:47,742 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:51:47,743 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:51:48,589 [INFO] run=8 char=건전한직원 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135147_743660_run8_건전한직원.png
+2026-11-30 13:51:48,589 [INFO] run=8 event=END result=SLEEP_FAILED
+2026-11-30 13:51:48,589 [INFO] run=9 char=나랑드사이다 handle=524892 routine=파괴된성채 event=START
+2026-11-30 13:51:48,589 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=getWindow event=START result=- handle=524892
+2026-11-30 13:51:50,726 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=524892
+2026-11-30 13:51:50,726 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:51:50,727 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:51:51,904 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:51:56,041 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:51:56,041 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:51:58,286 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:52:00,674 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:52:00,674 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:52:02,297 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:52:02,297 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:52:03,912 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:52:07,276 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:52:12,506 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:52:12,610 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=capture_image event=START result=- character=나랑드사이다 region=(387, 258, 50, 30)
+2026-11-30 13:52:12,870 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=capture_image event=END result=SENT character=나랑드사이다
+2026-11-30 13:52:12,871 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:52:12,871 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:52:12,996 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:52:21,087 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:52:21,088 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:52:21,088 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:52:21,088 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:52:23,506 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:52:23,822 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:52:26,202 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:52:26,514 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:52:28,877 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:52:29,191 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:52:31,504 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:52:31,806 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:52:34,137 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:52:34,138 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:52:34,138 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:52:34,138 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:52:34,139 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:52:34,139 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:52:35,081 [INFO] run=9 char=나랑드사이다 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135234_139533_run9_나랑드사이다.png
+2026-11-30 13:52:35,082 [INFO] run=9 event=END result=SLEEP_FAILED
+2026-11-30 13:52:35,082 [INFO] run=10 char=매운어묵탕 handle=656450 routine=파괴된성채 event=START
+2026-11-30 13:52:35,082 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=getWindow event=START result=- handle=656450
+2026-11-30 13:52:37,240 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=656450
+2026-11-30 13:52:37,240 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:52:37,240 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:52:38,439 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:52:42,593 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:52:42,593 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:52:44,842 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:52:47,218 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:52:47,218 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:52:48,790 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:52:48,790 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:52:50,359 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:52:53,705 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:52:57,308 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-11-30 13:52:57,416 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=capture_image event=START result=- character=매운어묵탕 region=(387, 258, 50, 30)
+2026-11-30 13:52:57,675 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=capture_image event=END result=SENT character=매운어묵탕
+2026-11-30 13:52:57,676 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:52:57,676 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:52:57,801 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:53:05,793 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:53:05,793 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:53:05,793 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:53:05,793 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:08,130 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:08,434 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:10,763 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:11,074 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:13,417 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:13,729 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:16,144 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:16,455 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:18,766 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:18,767 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:53:18,767 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:53:18,767 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:53:18,767 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:53:18,767 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:53:19,684 [INFO] run=10 char=매운어묵탕 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135318_767605_run10_매운어묵탕.png
+2026-11-30 13:53:19,684 [INFO] run=10 event=END result=SLEEP_FAILED
+2026-11-30 13:53:19,684 [INFO] run=11 char=복잡한알리사 handle=133488 routine=파괴된성채 event=START
+2026-11-30 13:53:19,685 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=getWindow event=START result=- handle=133488
+2026-11-30 13:53:21,815 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-30 13:53:21,815 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:53:21,815 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:53:23,016 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:53:27,118 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:53:27,118 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:53:29,344 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:53:31,721 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:53:31,721 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:53:33,308 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:53:33,308 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:53:34,884 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:53:38,255 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:53:43,447 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:53:43,570 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-11-30 13:53:43,845 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=capture_image event=END result=SENT character=복잡한알리사
+2026-11-30 13:53:43,845 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:53:43,845 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:53:43,978 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:53:52,066 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:53:52,066 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:53:52,067 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:53:52,067 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:54,403 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:54,716 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:57,036 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:57,351 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:53:59,671 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:53:59,973 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:02,303 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:02,615 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:04,932 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:04,933 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:54:04,933 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:54:04,933 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:54:04,933 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:54:04,934 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:54:05,932 [INFO] run=11 char=복잡한알리사 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135404_934616_run11_복잡한알리사.png
+2026-11-30 13:54:05,932 [INFO] run=11 event=END result=SLEEP_FAILED
+2026-11-30 13:54:05,932 [INFO] run=12 char=쉬운가을 handle=199064 routine=파괴된성채 event=START
+2026-11-30 13:54:05,933 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=getWindow event=START result=- handle=199064
+2026-11-30 13:54:08,067 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=199064
+2026-11-30 13:54:08,067 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:54:08,067 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:54:09,274 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:54:13,414 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:54:13,414 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:54:15,630 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:54:18,030 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:54:18,030 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:54:19,621 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:54:19,621 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:54:21,241 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:54:24,609 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:54:29,877 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:54:29,989 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=capture_image event=START result=- character=쉬운가을 region=(387, 258, 50, 30)
+2026-11-30 13:54:30,279 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=capture_image event=END result=SENT character=쉬운가을
+2026-11-30 13:54:30,279 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:54:30,279 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:54:30,413 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:54:38,502 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:54:38,502 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:54:38,502 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:54:38,502 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:40,877 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:41,189 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:43,574 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:43,888 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:46,241 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:46,560 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:48,973 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:49,284 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:54:51,610 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:54:52,671 [INFO] run=12 char=쉬운가을 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135451_611252_run12_쉬운가을.png
+2026-11-30 13:54:52,671 [INFO] run=12 event=END result=SLEEP_FAILED
+2026-11-30 13:54:52,671 [INFO] run=13 char=아몬드봉봉 handle=198668 routine=파괴된성채 event=START
+2026-11-30 13:54:52,672 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=getWindow event=START result=- handle=198668
+2026-11-30 13:54:54,804 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=198668
+2026-11-30 13:54:54,805 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:54:54,805 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:54:56,048 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:55:00,171 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:55:00,171 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:55:02,410 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:55:04,896 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:55:04,896 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:55:06,521 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:55:06,521 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:55:08,141 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:55:11,508 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:55:16,736 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:55:16,854 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=capture_image event=START result=- character=아몬드봉봉 region=(387, 258, 50, 30)
+2026-11-30 13:55:17,147 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=capture_image event=END result=SENT character=아몬드봉봉
+2026-11-30 13:55:17,147 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:55:17,147 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:55:17,250 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:55:25,486 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:55:25,488 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:55:25,489 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:55:25,489 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:55:27,939 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:55:28,254 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:55:30,742 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:55:31,055 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:55:33,487 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:55:33,808 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:55:36,323 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:55:36,637 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:55:39,148 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:55:39,149 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:55:39,149 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:55:39,149 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:55:39,149 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:55:39,150 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:55:40,314 [INFO] run=13 char=아몬드봉봉 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135539_150616_run13_아몬드봉봉.png
+2026-11-30 13:55:40,314 [INFO] run=13 event=END result=SLEEP_FAILED
+2026-11-30 13:55:40,315 [INFO] run=14 char=큰소리의끝 handle=133192 routine=파괴된성채 event=START
+2026-11-30 13:55:40,315 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=getWindow event=START result=- handle=133192
+2026-11-30 13:55:42,437 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=133192
+2026-11-30 13:55:42,437 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 13:55:42,437 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 13:55:43,679 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 13:55:47,787 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 13:55:47,787 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 13:55:50,029 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 13:55:52,470 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 13:55:52,470 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 13:55:54,182 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 13:55:54,182 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 13:55:55,801 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 13:55:59,144 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 13:56:04,432 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-11-30 13:56:04,558 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=capture_image event=START result=- character=큰소리의끝 region=(387, 258, 50, 30)
+2026-11-30 13:56:05,043 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=capture_image event=END result=SENT character=큰소리의끝
+2026-11-30 13:56:05,043 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 13:56:05,044 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 13:56:05,171 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 13:56:13,477 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 13:56:13,477 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 13:56:13,477 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 13:56:13,477 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:56:16,046 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:56:16,352 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:56:18,857 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:56:19,180 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:56:21,583 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:56:21,892 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:56:24,398 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:56:24,705 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 13:56:27,396 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 13:56:27,397 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 13:56:27,397 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:56:27,397 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 13:56:27,397 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 13:56:27,398 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 13:56:29,744 [INFO] run=14 char=큰소리의끝 routine=파괴된성채 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_135627_398752_run14_큰소리의끝.png
+2026-11-30 13:56:29,745 [INFO] run=14 event=END result=SLEEP_FAILED
+2026-11-30 13:56:29,745 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-11-30 14:01:24,937 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-30 14:01:24,937 [INFO] run=15 char=복잡한알리사 handle=133488 routine=격전의섬 event=START
+2026-11-30 14:01:24,937 [INFO] run=15 char=복잡한알리사 routine=격전의섬 step=getWindow event=START result=- handle=133488
+2026-11-30 14:01:27,013 [INFO] run=15 char=복잡한알리사 routine=격전의섬 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-30 14:01:27,013 [INFO] run=15 char=복잡한알리사 routine=격전의섬 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 14:01:27,014 [INFO] run=15 char=복잡한알리사 routine=격전의섬 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 14:01:28,232 [INFO] run=15 char=복잡한알리사 routine=격전의섬 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 14:01:36,905 [INFO] event=CLIENT_START
+2026-11-30 14:01:44,001 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-11-30 14:01:44,002 [INFO] run=1 char=복잡한알리사 handle=133488 routine=파괴된성채 event=START
+2026-11-30 14:01:44,002 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=getWindow event=START result=- handle=133488
+2026-11-30 14:01:46,030 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=133488
+2026-11-30 14:01:46,030 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-11-30 14:01:46,030 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-11-30 14:01:47,208 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-11-30 14:01:51,318 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-11-30 14:01:51,318 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=dungeon event=START result=- 
+2026-11-30 14:01:53,533 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-11-30 14:01:55,939 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-11-30 14:01:55,939 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-11-30 14:01:57,511 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-11-30 14:01:57,511 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-11-30 14:01:59,109 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-11-30 14:02:02,469 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-11-30 14:02:06,091 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-11-30 14:02:06,208 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-11-30 14:02:06,507 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=capture_image event=END result=SENT character=복잡한알리사
+2026-11-30 14:02:06,507 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-11-30 14:02:06,508 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-11-30 14:02:06,626 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-11-30 14:02:14,747 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-11-30 14:02:14,747 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=sleep_verify event=END result=NOT_FOUND 
+2026-11-30 14:02:14,747 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-11-30 14:02:14,747 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 14:02:17,098 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 14:02:17,402 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 14:02:19,853 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 14:02:20,156 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 14:02:22,483 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 14:02:22,797 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 14:02:25,111 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 14:02:25,414 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-11-30 14:02:27,744 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-11-30 14:02:27,744 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-11-30 14:02:27,745 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 14:02:27,745 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=hunting_verify event=END result=NOT_FOUND status='사냥 멈춰있음'
+2026-11-30 14:02:27,745 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=FAILED reason='사냥 멈춰있음'
+2026-11-30 14:02:27,745 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=capture_failure event=START result=- 
+2026-11-30 14:02:28,771 [INFO] run=1 char=복잡한알리사 routine=파괴된성채 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261130_140227_745649_run1_복잡한알리사.png
+2026-11-30 14:02:28,771 [INFO] run=1 event=END result=SLEEP_FAILED
+2026-11-30 14:02:28,771 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop

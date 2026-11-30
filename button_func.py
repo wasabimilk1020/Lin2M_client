@@ -249,6 +249,10 @@ def dungeon(sio, data, btn_name, character_name, handle):
   
     keyboard('6') #순간이동
 
+  #순간 이동 완료 체크
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  if not success:
+    return False, {"message": f"{btn_name} 순간이동 실패"}
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
 
   return True, {"action": "sleep", "message": "message:None"}
