@@ -1099,51 +1099,33 @@ def open_box(sio, data, btn_name, character_name, handle):
 
   x, y = 1290, 475
 
-  # 충전석 상자
-  for i in range(2):
+  for i in range(4):
     randClick(x, y, 5, 5, 0.5)
     randClick(x, y, 5, 5, 0.5)
 
-    success, center = img_search_utils.find_hsv_center(
-      780, 425, 400, 140,
-      lower=(0, 0, 200),
-      upper=(179, 30, 255),
-      min_area=300
-    )
-
-    if not success:
-      x += 75
-      continue
-
-    box_x, box_y = center
-    randClick(box_x, box_y, 10, 10, 0.5)
-
-    img_search_utils.searchImg(
-      'max_click.png', beforeDelay=0, afterDelay=0.5,
-      _region=(895, 525, 300, 200)
-    )
-
-    img_search_utils.searchImg(
-      'box_confirm.png', beforeDelay=0, afterDelay=0.5,
-      _region=(910, 645, 320, 200)
-    )
-
-    x += 75
-
-  # 희귀조각 상자
-  for i in range(2):
-    randClick(x, y, 5, 5, 0.5)
-    randClick(x, y, 5, 5, 0.5)
-
+    # 희귀 조각 상자 확인
     success, _ = img_search_utils.searchImg(
       'make_blue.png', beforeDelay=0, afterDelay=0.5,
       _region=(780, 425, 400, 140)
     )
 
+    # 희귀 조각 상자가 아니면 충전석 상자 확인
     if not success:
-      x += 75
-      continue
+      success, center = img_search_utils.find_hsv_center(
+        780, 425, 400, 140,
+        lower=(0, 0, 200),
+        upper=(179, 30, 255),
+        min_area=300
+      )
 
+      if not success:
+        x += 75
+        continue
+
+      box_x, box_y = center
+      randClick(box_x, box_y, 10, 10, 0.5)
+
+    # 두 종류의 상자 공통 처리
     img_search_utils.searchImg(
       'max_click.png', beforeDelay=0, afterDelay=0.5,
       _region=(895, 525, 300, 200)
