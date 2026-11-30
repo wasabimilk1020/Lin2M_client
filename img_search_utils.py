@@ -18,6 +18,7 @@ import numpy as np
 import logging
 from log_context import log_event
 from typing import Tuple, Optional
+import pywintypes
 
 
 # 이미지 서치
@@ -124,7 +125,6 @@ def capture_failure(name, run_id):
 #   except Exception as e:
 #     raise RuntimeError(f"윈도우 오류: {e}") from e
 
-import pywintypes
 
 def getWindow(handle):
   log_event("getWindow", "START", handle=handle)
