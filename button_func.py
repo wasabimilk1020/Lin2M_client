@@ -793,7 +793,10 @@ def unparty(sio, data,btn_name, character_name, handle):
   cnt=data[4]
   name=character_name
 
-  randClick(865,480,30,30,0.5)  #전리품 확인 클릭
+  success, _ = img_search_utils.searchImg('trophy.png',beforeDelay=0, afterDelay=0, _region=(733, 504, 251, 257))
+  if success:
+    randClick(865,480,30,30,0.5)  #전리품 확인 클릭
+    
   randClick(568,345,3,3,1)  #미니맵으로 전환 클릭
 
   success, _ = img_search_utils.searchImg('unparty.png',beforeDelay=0.5, afterDelay=0.5, _region=(485, 365, 150, 150))
