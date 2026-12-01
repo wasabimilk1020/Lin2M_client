@@ -13,6 +13,7 @@ int idx = 0;
 #define CLICK_HOLD_MS random(90, 120)
 #define KEY_HOLD_MS   random(90, 120)
 #define KEY_GAP_MS    random(10,15)
+#define WHEEL_GAP_MS  random(10,15)
 
 void setup() {
     Serial.begin(9600);
@@ -271,10 +272,13 @@ void handleCommand() {
     // 13: 휠 동작
     else if (strcmp(input_data[0], "13") == 0) {
         int wheel = atoi(input_data[1]);
+        int direction = (wheel > 0) ? 1 : -1;
 
-        Mouse.move(0, 0, wheel);
+        for (int i = 0; i < abs(wheel); i++) {
+            Mouse.move(0, 0, direction);
+            delay(WHEEL_GAP_MS);
+        }
 
-        // 명령 처리 완료
         sendAck();
     }
     // 14: 마우스 이동

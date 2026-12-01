@@ -44740,3 +44740,6 @@ RuntimeError: 윈도우 오류: (0, 'SetForegroundWindow', 'No error message is 
 2026-12-01 20:10:57,221 [INFO] run=35 char=큰소리의끝 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
 2026-12-01 20:10:57,221 [INFO] run=35 event=END result=SUCCESS
 2026-12-01 20:10:57,221 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-01 20:36:14,248 [INFO] event=CLIENT_START
+2026-12-01 20:36:14,482 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-01 20:36:14,991 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
