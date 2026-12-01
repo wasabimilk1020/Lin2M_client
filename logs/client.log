@@ -35404,3 +35404,4 @@ RuntimeError: 윈도우 오류: (0, 'SetForegroundWindow', 'No error message is 
 2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-01 09:36:41,156 [INFO] run=6 event=END result=SUCCESS
 2026-12-01 09:36:41,156 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-01 09:37:35,782 [INFO] event=CLIENT_START
