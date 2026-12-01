@@ -267,6 +267,27 @@ void handleCommand() {
         // 명령 처리 완료
         sendAck();
     }
+
+    // 13: 휠 동작
+    else if (strcmp(input_data[0], "13") == 0) {
+        int wheel = atoi(input_data[1]);
+
+        Mouse.move(0, 0, wheel);
+
+        // 명령 처리 완료
+        sendAck();
+    }
+    // 14: 마우스 이동
+    else if (strcmp(input_data[0], "14") == 0) {
+        int x = atoi(input_data[1]);
+        int y = atoi(input_data[2]);
+
+        MouseTo.setTarget(x, y, false);
+        while (!MouseTo.move()) {}
+
+        sendAck();
+    }
+
     memset(input_data, 0, sizeof(input_data));
     idx = 0;
 }

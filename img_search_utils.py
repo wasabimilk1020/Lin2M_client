@@ -354,7 +354,6 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
   log_event("img_matchTemplate", "END", "NOT_FOUND", level=level, checks=chk_cnt)
   return False, None
 
-
 def find_hsv_center(x, y, width, height, lower, upper, min_area=300):
     log_event("find_hsv_center", "START", region=(x, y, width, height), lower=lower, upper=upper)
 
