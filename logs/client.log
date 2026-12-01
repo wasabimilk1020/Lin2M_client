@@ -35118,3 +35118,289 @@ RuntimeError: 윈도우 오류: (0, 'SetForegroundWindow', 'No error message is 
 2026-12-01 09:30:17,269 [INFO] run=1 char=매운어묵탕 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-01 09:30:17,269 [INFO] run=1 event=END result=SUCCESS
 2026-12-01 09:30:17,269 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-01 09:31:26,246 [INFO] event=CLIENT_START
+2026-12-01 09:31:34,987 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-01 09:31:34,987 [INFO] run=1 char=건전한직원 handle=263658 routine=파티해제 event=START
+2026-12-01 09:31:34,987 [INFO] run=1 char=건전한직원 routine=파티해제 step=getWindow event=START result=- handle=263658
+2026-12-01 09:31:35,104 [WARNING] run=1 char=건전한직원 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=1 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:36,352 [WARNING] run=1 char=건전한직원 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=2 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:37,598 [WARNING] run=1 char=건전한직원 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=3 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:38,738 [INFO] run=1 char=건전한직원 routine=파티해제 step=getWindow event=END result=ACTIVATION_FAILED handle=263658
+2026-12-01 09:31:38,738 [INFO] run=1 char=건전한직원 routine=파티해제 step=capture_failure event=START result=- 
+2026-12-01 09:31:39,164 [INFO] run=1 char=건전한직원 routine=파티해제 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261201_093138_738192_run1_건전한직원.png
+2026-12-01 09:31:39,164 [INFO] run=1 event=END result=WINDOW_ACTIVATION_FAILED
+2026-12-01 09:31:39,164 [INFO] run=2 char=나랑드사이다 handle=524892 routine=파티해제 event=START
+2026-12-01 09:31:39,164 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=START result=- handle=524892
+2026-12-01 09:31:39,274 [WARNING] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=1 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:40,523 [WARNING] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=2 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:41,765 [WARNING] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=3 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:42,902 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=END result=ACTIVATION_FAILED handle=524892
+2026-12-01 09:31:42,902 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=capture_failure event=START result=- 
+2026-12-01 09:31:43,094 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261201_093142_902154_run2_나랑드사이다.png
+2026-12-01 09:31:43,095 [INFO] run=2 event=END result=WINDOW_ACTIVATION_FAILED
+2026-12-01 09:31:43,095 [INFO] run=3 char=복잡한알리사 handle=133488 routine=파티해제 event=START
+2026-12-01 09:31:43,095 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=START result=- handle=133488
+2026-12-01 09:31:43,200 [WARNING] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=1 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:44,452 [WARNING] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=2 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:45,696 [WARNING] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=3 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:46,834 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=END result=ACTIVATION_FAILED handle=133488
+2026-12-01 09:31:46,834 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=capture_failure event=START result=- 
+2026-12-01 09:31:47,241 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261201_093146_834206_run3_복잡한알리사.png
+2026-12-01 09:31:47,241 [INFO] run=3 event=END result=WINDOW_ACTIVATION_FAILED
+2026-12-01 09:31:47,241 [INFO] run=4 char=쉬운가을 handle=199064 routine=파티해제 event=START
+2026-12-01 09:31:47,242 [INFO] run=4 char=쉬운가을 routine=파티해제 step=getWindow event=START result=- handle=199064
+2026-12-01 09:31:47,347 [WARNING] run=4 char=쉬운가을 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=1 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:31:48,592 [WARNING] run=4 char=쉬운가을 routine=파티해제 step=getWindow event=ACTIVATION_ATTEMPT result=FAILED attempt=2 error="error(0, 'SetForegroundWindow', 'No error message is available')"
+2026-12-01 09:32:04,756 [INFO] event=CLIENT_START
+2026-12-01 09:32:08,452 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-01 09:32:08,452 [INFO] run=1 char=건전한직원 handle=263658 routine=파티해제 event=START
+2026-12-01 09:32:08,452 [INFO] run=1 char=건전한직원 routine=파티해제 step=getWindow event=START result=- handle=263658
+2026-12-01 09:32:10,661 [INFO] run=1 char=건전한직원 routine=파티해제 step=getWindow event=END result=SUCCESS handle=263658
+2026-12-01 09:32:10,661 [INFO] run=1 char=건전한직원 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:32:10,662 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:32:11,838 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:32:15,971 [INFO] run=1 char=건전한직원 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:32:15,971 [INFO] run=1 char=건전한직원 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:32:15,972 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:32:16,377 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=trophy.png checks=1 click=True
+2026-12-01 09:32:18,467 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:32:19,916 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:32:19,916 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:32:21,426 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:32:21,426 [INFO] run=1 char=건전한직원 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:32:21,540 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:32:22,831 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:32:24,090 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:32:25,643 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:32:26,956 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:32:27,063 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:32:30,894 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:32:31,340 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:32:31,341 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:32:50,394 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:32:50,394 [INFO] run=1 char=건전한직원 routine=파티해제 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-12-01 09:32:50,696 [INFO] run=1 char=건전한직원 routine=파티해제 step=capture_image event=END result=SENT character=건전한직원
+2026-12-01 09:32:50,696 [INFO] run=1 char=건전한직원 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:32:50,696 [INFO] run=1 char=건전한직원 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:32:50,697 [INFO] run=1 char=건전한직원 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:32:50,811 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:32:52,270 [INFO] run=1 char=건전한직원 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:32:52,270 [INFO] run=1 char=건전한직원 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:32:52,270 [INFO] run=1 char=건전한직원 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:32:52,270 [INFO] run=1 char=건전한직원 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:32:53,476 [INFO] run=1 char=건전한직원 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.781 checks=3
+2026-12-01 09:32:53,476 [INFO] run=1 char=건전한직원 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-01 09:32:53,476 [INFO] run=1 char=건전한직원 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:32:53,476 [INFO] run=1 char=건전한직원 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:32:53,476 [INFO] run=1 char=건전한직원 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:32:53,476 [INFO] run=1 event=END result=SUCCESS
+2026-12-01 09:32:53,477 [INFO] run=2 char=나랑드사이다 handle=524892 routine=파티해제 event=START
+2026-12-01 09:32:53,477 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=START result=- handle=524892
+2026-12-01 09:32:55,675 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=getWindow event=END result=SUCCESS handle=524892
+2026-12-01 09:32:55,676 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:32:55,676 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:32:56,874 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:33:01,012 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:33:01,012 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:33:01,012 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:33:01,394 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=trophy.png checks=1 click=True
+2026-12-01 09:33:03,441 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:33:04,783 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:33:04,783 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:33:06,261 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:33:06,261 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:33:06,388 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:33:07,577 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:33:08,840 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:33:10,396 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:33:11,703 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:33:11,798 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:33:15,617 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:33:16,039 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:33:16,040 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:33:33,932 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:33:33,932 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=capture_image event=START result=- character=나랑드사이다 region=(387, 258, 50, 30)
+2026-12-01 09:33:34,203 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=capture_image event=END result=SENT character=나랑드사이다
+2026-12-01 09:33:34,203 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:33:34,203 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:33:34,203 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:33:34,306 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:33:35,773 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:33:35,774 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:33:35,774 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:33:35,774 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:33:36,963 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.78 checks=3
+2026-12-01 09:33:36,964 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-01 09:33:36,964 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:33:36,964 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:33:36,964 [INFO] run=2 char=나랑드사이다 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:33:36,964 [INFO] run=2 event=END result=SUCCESS
+2026-12-01 09:33:36,964 [INFO] run=3 char=복잡한알리사 handle=133488 routine=파티해제 event=START
+2026-12-01 09:33:36,964 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=START result=- handle=133488
+2026-12-01 09:33:39,166 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=getWindow event=END result=SUCCESS handle=133488
+2026-12-01 09:33:39,166 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:33:39,166 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:33:40,360 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:33:44,522 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:33:44,522 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:33:44,522 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:33:47,495 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=trophy.png checks=5
+2026-12-01 09:33:48,780 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:33:50,107 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:33:50,107 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:33:51,595 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:33:51,595 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:33:51,705 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:33:52,891 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:33:54,137 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:33:55,713 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:33:57,044 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:33:57,128 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:34:00,967 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:34:01,390 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:34:01,390 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:34:19,303 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:34:19,303 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-12-01 09:34:19,573 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=capture_image event=END result=SENT character=복잡한알리사
+2026-12-01 09:34:19,573 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:34:19,573 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:34:19,573 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:34:19,704 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:34:21,181 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:34:21,181 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:34:21,181 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:34:21,181 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:34:22,360 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.775 checks=3
+2026-12-01 09:34:22,361 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-01 09:34:22,361 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:34:22,361 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:34:22,361 [INFO] run=3 char=복잡한알리사 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:34:22,361 [INFO] run=3 event=END result=SUCCESS
+2026-12-01 09:34:22,361 [INFO] run=4 char=쉬운가을 handle=199064 routine=파티해제 event=START
+2026-12-01 09:34:22,361 [INFO] run=4 char=쉬운가을 routine=파티해제 step=getWindow event=START result=- handle=199064
+2026-12-01 09:34:24,553 [INFO] run=4 char=쉬운가을 routine=파티해제 step=getWindow event=END result=SUCCESS handle=199064
+2026-12-01 09:34:24,553 [INFO] run=4 char=쉬운가을 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:34:24,553 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:34:25,722 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:34:29,813 [INFO] run=4 char=쉬운가을 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:34:29,813 [INFO] run=4 char=쉬운가을 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:34:29,813 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:34:30,178 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=trophy.png checks=1 click=True
+2026-12-01 09:34:32,254 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:34:33,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:34:33,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:34:35,110 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:34:35,110 [INFO] run=4 char=쉬운가을 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:34:35,238 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:34:36,436 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:34:37,694 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:34:39,253 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:34:40,560 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:34:40,672 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:34:44,479 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:34:44,900 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:34:44,900 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:35:02,762 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:35:02,762 [INFO] run=4 char=쉬운가을 routine=파티해제 step=capture_image event=START result=- character=쉬운가을 region=(387, 258, 50, 30)
+2026-12-01 09:35:03,030 [INFO] run=4 char=쉬운가을 routine=파티해제 step=capture_image event=END result=SENT character=쉬운가을
+2026-12-01 09:35:03,030 [INFO] run=4 char=쉬운가을 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:35:03,030 [INFO] run=4 char=쉬운가을 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:35:03,031 [INFO] run=4 char=쉬운가을 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:35:03,156 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:35:04,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:35:04,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:35:04,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:35:04,628 [INFO] run=4 char=쉬운가을 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:35:05,826 [INFO] run=4 char=쉬운가을 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.776 checks=3
+2026-12-01 09:35:05,826 [INFO] run=4 char=쉬운가을 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-01 09:35:05,826 [INFO] run=4 char=쉬운가을 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:35:05,826 [INFO] run=4 char=쉬운가을 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:35:05,826 [INFO] run=4 char=쉬운가을 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:35:05,826 [INFO] run=4 event=END result=SUCCESS
+2026-12-01 09:35:05,826 [INFO] run=5 char=아몬드봉봉 handle=198668 routine=파티해제 event=START
+2026-12-01 09:35:05,827 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=getWindow event=START result=- handle=198668
+2026-12-01 09:35:08,036 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=getWindow event=END result=SUCCESS handle=198668
+2026-12-01 09:35:08,036 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:35:08,037 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:35:09,188 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:35:13,303 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:35:13,303 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:35:13,303 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:35:16,294 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=trophy.png checks=5
+2026-12-01 09:35:17,610 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:35:18,974 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:35:18,974 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:35:20,423 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:35:20,423 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:35:20,527 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:35:21,730 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:35:22,974 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:35:24,522 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:35:25,826 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:35:25,925 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:35:29,737 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:35:30,175 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:35:30,175 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:35:48,083 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:35:48,083 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=capture_image event=START result=- character=아몬드봉봉 region=(387, 258, 50, 30)
+2026-12-01 09:35:48,331 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=capture_image event=END result=SENT character=아몬드봉봉
+2026-12-01 09:35:48,332 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:35:48,332 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:35:48,332 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:35:48,460 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:35:49,941 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:35:49,941 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:35:49,941 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:35:49,941 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:35:51,129 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.781 checks=3
+2026-12-01 09:35:51,129 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-01 09:35:51,130 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:35:51,130 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:35:51,130 [INFO] run=5 char=아몬드봉봉 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:35:51,130 [INFO] run=5 event=END result=SUCCESS
+2026-12-01 09:35:51,130 [INFO] run=6 char=큰소리의끝 handle=133192 routine=파티해제 event=START
+2026-12-01 09:35:51,130 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=getWindow event=START result=- handle=133192
+2026-12-01 09:35:53,355 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=getWindow event=END result=SUCCESS handle=133192
+2026-12-01 09:35:53,355 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-01 09:35:53,355 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-01 09:35:54,564 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-01 09:35:58,729 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-01 09:35:58,729 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=unparty event=START result=- 
+2026-12-01 09:35:58,729 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=trophy.png max_checks=5 click=True
+2026-12-01 09:35:59,117 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=trophy.png checks=1 click=True
+2026-12-01 09:36:01,185 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=unparty.png max_checks=5 click=True
+2026-12-01 09:36:02,539 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=unparty.png checks=1 click=True
+2026-12-01 09:36:02,539 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-01 09:36:04,034 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-01 09:36:04,034 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=normalHunting event=START result=- 
+2026-12-01 09:36:04,167 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-01 09:36:05,358 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-01 09:36:06,616 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-01 09:36:08,160 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-01 09:36:09,476 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-01 09:36:09,549 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-01 09:36:13,363 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-01 09:36:13,796 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-01 09:36:13,796 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=portion.png max_checks=30 click=False
+2026-12-01 09:36:31,698 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=NOT_FOUND image=portion.png checks=30
+2026-12-01 09:36:31,698 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=capture_image event=START result=- character=큰소리의끝 region=(387, 258, 50, 30)
+2026-12-01 09:36:31,966 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=capture_image event=END result=SENT character=큰소리의끝
+2026-12-01 09:36:31,966 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=normalHunting event=END result=SUCCESS action=sleep
+2026-12-01 09:36:31,966 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=unparty event=END result=SUCCESS action=sleep
+2026-12-01 09:36:31,966 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-01 09:36:32,093 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-01 09:36:33,567 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-01 09:36:33,567 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-01 09:36:33,567 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=checkHunting event=START result=- 
+2026-12-01 09:36:33,567 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:36:35,895 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-01 09:36:36,212 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:36:38,532 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-01 09:36:38,836 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.78 checks=5
+2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=3
+2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=checkHunting event=END result=SUCCESS 
+2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-01 09:36:41,156 [INFO] run=6 char=큰소리의끝 routine=파티해제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-01 09:36:41,156 [INFO] run=6 event=END result=SUCCESS
+2026-12-01 09:36:41,156 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
