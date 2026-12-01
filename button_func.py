@@ -31,11 +31,16 @@ def normalHunting(sio, data,btn_name, character_name, handle):
 
   if flag==1:
     keyboard('7')
-    success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
-    if not success:
-      return False, {"message": "동상 클릭 실패"}
-    else:
-      img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
+    for i in range(2):
+      success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
+      if not success:
+        if i==1:
+          return False, {"message": "동상 클릭 실패"}
+        randMove(415,370,50,100,1)
+        amount=random_position(8,15)
+        mouseWheel(amount)
+      else:
+        img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
       
   keyboard('v')
 
