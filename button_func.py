@@ -425,6 +425,7 @@ def useItem(sio, data,btn_name, character_name, handle):
 
   # 기존에 검출된 이미지만 다시 검사
   if matched_images:
+    time.sleep(3)
     success, match_data = img_search_utils.img_matchTemplate(
       matched_images, x, y, width, height, find_all=True
     )
