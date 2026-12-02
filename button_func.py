@@ -743,14 +743,14 @@ def morning(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
 
-  # 데일리 
-  success, result = daily(sio, data, btn_name, character_name, handle)
-  if not success:
-    return False, result
-  # 혈맹 
-  success, result = guild(sio, data, btn_name, character_name, handle)
-  if not success:
-    return False, result
+  # # 데일리 
+  # success, result = daily(sio, data, btn_name, character_name, handle)
+  # if not success:
+  #   return False, result
+  # # 혈맹 
+  # success, result = guild(sio, data, btn_name, character_name, handle)
+  # if not success:
+  #   return False, result
   #상점
   success, result = store(sio, data, btn_name, character_name, handle)
   if not success:
