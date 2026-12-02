@@ -17,4 +17,7 @@ import serial_comm
 # result=img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, justChk=True, _region=(920,580,300,200))
 # print(result)
 
-img_search_utils.preprocess_image("temp.png", "auto_organize.png", )
+# img_search_utils.preprocess_image("temp.png", "auto_organize.png", )
+
+time.sleep(2)
+serial_comm.startClick(909,520,0,0,0)

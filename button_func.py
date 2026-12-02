@@ -391,25 +391,48 @@ def useItem(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
 
-  x, y, width, height = 1255,315, 310, 310 #매칭 위치
+  x, y, width, height = 1255,315, 310, 330 #매칭 위치
   match_list=["gift_1.png","gift_2.png"]
   
   keyboard('i') #인벤토리
   time.sleep(1)
   randClick(1520,735,5,5,1) 
-  randClick(1450,520,10,5,0.5)  #일괄사용 클릭
+  randClick(1450,520,10,5,1)  #일괄사용 클릭
 
   
-  coordinates=[]
-  success, match_data = img_search_utils.img_matchTemplate(match_list, x, y, width, height, find_all=True)
+  coordinates = []
+  matched_images = []
+
+  success, match_data = img_search_utils.img_matchTemplate(
+    match_list, x, y, width, height, find_all=True
+  )
+
   if success:
     for img_data in match_data["found"]:
+      matched_images.append(img_data[0])
       coordinates.append(img_data[2])
-  print("좌표:",coordinates)
-  randClick(1305,680,5,5,1) #모두 선택
-  for x, y in coordinates:
-    randClick(x, y, 5, 5, 1)
-  randClick(1405,740,5,5,10) 
+
+  success, _ = img_search_utils.searchImg(
+    'select_all.png', beforeDelay=0, afterDelay=1,
+    _region=(1188, 574, 267, 222)
+  )
+
+  if not success:
+    return False, {"message": "모두 선택 실패"}
+
+  for item_x, item_y in coordinates:
+    randClick(item_x, item_y, 5, 5, 1)
+
+  # 기존에 검출된 이미지만 다시 검사
+  if matched_images:
+    success, match_data = img_search_utils.img_matchTemplate(
+      matched_images, x, y, width, height, find_all=True
+    )
+
+    if not success or match_data["not_found"]:
+      return False, {"message": "아이템 선택 해제 확인 실패"}
+
+  randClick(1405, 740, 5, 5, 10)  # 일괄 사용
 
   return True, {"action": "sleep", "message": "message:None"}
 
