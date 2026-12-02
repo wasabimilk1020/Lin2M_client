@@ -657,13 +657,29 @@ def store(sio, data,btn_name, character_name, handle):
   #상점 클릭
   keyboard('u')
   
-  success, _ = img_search_utils.searchImg('adChk.png', beforeDelay=5, afterDelay=1, _region=(235,665,350,235))  #광고 체크 
-  #광고 없으면 그냥 진행 (예외처리 필요 없음)
-  
-  #교환소 클릭
-  success, _ = img_search_utils.searchImg('exchange.png', beforeDelay=0, afterDelay=1, _region=(340,210,1260,160))
+  # 광고 확인 및 제거
+  ad_success, _ = img_search_utils.searchImg(
+    'adChk.png', beforeDelay=5, afterDelay=1,
+    _region=(234, 677, 312, 224)
+  )
+
+  # 교환소 확인 및 클릭
+  success, _ = img_search_utils.searchImg(
+    'exchange.png', beforeDelay=0, afterDelay=1,
+    _region=(340, 210, 1260, 160)
+  )
+
+  # 두 이미지 모두 미검출 시 광고 제거 재시도
+  if not ad_success and not success:
+    log_event("store", "AD_FALLBACK", "CLICK_REQUESTED")
+    randClick(360, 780, 50, 15, 1)  #광고 클릭
+
+    success, _ = img_search_utils.searchImg(
+      'exchange.png', beforeDelay=0, afterDelay=1,
+      _region=(340, 210, 1260, 160)
+    )
+
   if not success:
-    escKey()
     return False, {"message": "교환소 클릭 실패"}
   
   # #품절 체크

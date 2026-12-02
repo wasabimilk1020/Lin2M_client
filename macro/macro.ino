@@ -13,7 +13,7 @@ int idx = 0;
 #define CLICK_HOLD_MS random(90, 120)
 #define KEY_HOLD_MS   random(90, 120)
 #define KEY_GAP_MS    random(10,15)
-#define WHEEL_GAP_MS  random(10,15)
+#define WHEEL_GAP_MS  random(40,60)
 
 void setup() {
     Serial.begin(9600);
