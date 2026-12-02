@@ -22,7 +22,7 @@ import pywintypes
 
 
 # 이미지 서치
-def searchImg(imgTitle, beforeDelay, afterDelay, justChk=False, coord=[], chkCnt=5, _region=(300, 125, 1370, 790), accuracy=0.85):
+def searchImg(imgTitle, beforeDelay, afterDelay, justChk=False, coord=[], chkCnt=5, _region=(300, 125, 1370, 790), accuracy=0.75):
   full_path = utils.file_path(f"{imgTitle}", "image_files")
   chkInterval = 0.5
   loopCnt = 0

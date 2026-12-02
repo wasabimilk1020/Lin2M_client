@@ -82,7 +82,7 @@ def postBox(sio, data,btn_name, character_name, handle):
   if not success:  
     return False, {"message": "우편 모두받기 실패"}
 
-  img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(920,580,300,200))
+  img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, _region=(920,580,300,200))
 
   escKey()  #우편 나가기
   
@@ -666,7 +666,7 @@ def guild(sio, data,btn_name, character_name, handle):
   if not success:
     return False, {"message": "일괄기부 실패"}
   
-  img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, accuracy=0.9, _region=(920,580,300,200))
+  img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, _region=(920,580,300,200))
   
   escKey()  #기부 나가기
   escKey()  #혈맹 나가기
