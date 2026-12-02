@@ -472,28 +472,33 @@ def itemDelete(sio, data,btn_name, character_name, handle):
   name=character_name
 
   keyboard('v')
-  img_search_utils.searchImg('stop_schedule.png',beforeDelay=1, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
+  img_search_utils.searchImg('stop_schedule.png',beforeDelay=2, afterDelay=1, chkCnt=2, _region=(1329, 724, 236, 222))
   
   escKey()  #나가기
+  time.sleep(1)
 
   keyboard("i")
-  time.sleep(1)
-  randClick(930,405,5,5,1)
-
+  
+  success, _ = img_search_utils.searchImg('weapon_menu.png', beforeDelay=1, afterDelay=1, _region=(818, 295, 231, 232))
+  if not success:
+    return False, {"message": "장비 메뉴 실패"}
+  
   x,y=1000, 400 #초기 x,y좌표
   for i in range(8):
     randClick(x,y,5,5,0.5) #아이템클릭
-    randClick(1305,740,5,5,0.5)
+    randClick(1305,740,5,5,0.5) #아이템 삭제 아이콘
     success, _ = img_search_utils.searchImg('item_delete_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(875,585,400,200))
     if not success:
-      randClick(1055,655,5,5,0.5)
-      # return 0, "아이템삭제 실패"
-    randClick(1055,655,5,5,0.5)
+      return False, {"message": "아이템 삭제1 실패"}
+      
+    success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=0.5, _region=(941, 546, 250, 231))
+    if not success:
+      return False, {"message": "아이템 삭제2 실패"}
     x+=75
 
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
-  if not success:
-    return False, {"message": "아이템 삭제 실패"}
+  # success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  # if not success:
+  #   return False, {"message": "아이템 삭제 실패"}
   
   return True, {"action": "sleep", "message": "message:None"}
 
