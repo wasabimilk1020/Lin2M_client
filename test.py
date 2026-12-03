@@ -19,5 +19,8 @@ import serial_comm
 
 # img_search_utils.preprocess_image("template_20261203_092141.png", "auto_hunting.png", )
 
-result=img_search_utils.find_hsv_center(724, 663, 29, 36, lower=(100, 138, 0), upper=(120, 224, 50), min_area=300)
-print(result)
+# result=img_search_utils.find_hsv_center(724, 663, 29, 36, lower=(100, 138, 0), upper=(120, 224, 50), min_area=300)
+# print(result)
+
+success, data = img_search_utils.searchImg('green_item_on.png', beforeDelay=1, afterDelay=1,justChk=True, _region=(1200,590,100,65))
+print(success, data)

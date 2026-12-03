@@ -273,7 +273,29 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg('setting_get_btn.png', beforeDelay=1, afterDelay=1, _region=(355,370,200,200))
   if not success:
     return False, {"message": "세팅 획득 버튼클릭 실패"}
-  
+
+  dragValues={'fromStartX':900, 'toStartX':1015,'fromStartY':590,'toStartY':620,'fromEndX':860, 'toEndX':1000,'fromEndY':325,'toEndY':345}
+  serial_comm.mouseDrag(dragValues)
+
+  # 드래그가 제대로 되었는지 확인
+  for i in range(2):
+    success, _ = img_search_utils.searchImg(
+      'auto_decompose_pos.png',
+      beforeDelay=2,
+      afterDelay=0,
+      _region=(575, 595, 130, 70)
+    )
+
+    if success:
+      break
+
+    if i == 1:
+      return False, {"message": "드래그 실패"}
+
+    # 실패 시 휠 재시도
+    amount = random_position(40, 60)
+    mouseWheel(amount)
+
   if btn_name=="모두":
     success, _ = img_search_utils.searchImg('allItem.png', beforeDelay=1, afterDelay=1, _region=(1210,360,200,150))
     if not success:
@@ -282,21 +304,13 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     img_search_utils.caputure_image(name, 1295, 400, sio) #name, x, y, sio
 
   elif btn_name=="고급":
-    time.sleep(3)
-
-    randClick(440,425,10,10,1)
-
-    dragValues={'fromStartX':900, 'toStartX':1015,'fromStartY':590,'toStartY':620,'fromEndX':860, 'toEndX':1000,'fromEndY':325,'toEndY':345}
-    serial_comm.mouseDrag(dragValues)
-
-    time.sleep(2)
+    # success, _ = img_search_utils.searchImg('green_item_on.png', beforeDelay=1, afterDelay=1, _region=(1200,590,100,65))
+    # success, _ = img_search_utils.searchImg('green_item_off.png', beforeDelay=1, afterDelay=1, _region=(1200,590,100,65))
 
     success, _ = img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1200,520,180,300))
     if not success:
       return False, {"message": "고급 클릭 실패"}
     
-    
-
     img_search_utils.caputure_image(name, 1120, 450, sio) #name, x, y, sio
 
   elif btn_name=="희귀":
@@ -1248,37 +1262,47 @@ def petGaho(sio, data, btn_name, character_name, handle):
   return True, {"action": "sleep", "message": "message:None"}
 
 @trace_step
-def heal_off(sio, data, btn_name, character_name, handle):
+def heal(sio, data, btn_name, character_name, handle):
   coord=data
   cnt=data[4]
   name=character_name
   
-  keyboard('k')
+  if btn_name == "힐ON":
+    x = 960
+  elif btn_name == "힐OFF":
+    x = 1090
+  else:
+    return False, {"message": "잘못된 힐 명령"}
 
-  success, _ = img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
+  keyboard('k') #스킬 창
+  success, _ = img_search_utils.searchImg(
+        'confirm_skill.png', beforeDelay=1, afterDelay=0, justChk=True,
+        _region=(1171, 171, 235, 225)
+      )
   if not success:
-    escKey()
-    return False, {"message": " 클릭 실패"}
-  randClick(1505,735,5,5,1) #타임
-  randClick(1090,345,5,5,1) #off
-  escKey()
+    #실패로 처리 할지 다시 'k'를 누르게 할지 생각해보자. 일단 실패로.
+    return False, {"message": "스킬 창 실패"}
 
-  return True, {"action": "sleep", "message": "message:None"}
+  for i in range(2):
+    success, _ = img_search_utils.searchImg(
+      'heal.png', beforeDelay=1, afterDelay=1, chkCnt=2,
+      _region=(1239, 548, 236, 238)
+    )
 
-@trace_step
-def heal_on(sio, data, btn_name, character_name, handle):
-  coord=data
-  cnt=data[4]
-  name=character_name
-  
-  keyboard('k')
+    if success:
+      break
 
-  success, _ = img_search_utils.searchImg('heal.png', beforeDelay=1, afterDelay=1, _region=(1270,290,300,500))
-  if not success:
-    escKey()
-    return False, {"message": " 클릭 실패"}
-  randClick(1505,735,5,5,1) #타임
-  randClick(960,345,5,5,1) #on
+    if i ==1:
+      escKey()
+      return False, {"message": "힐 실패"}
+
+    #실패 시 휠 조작
+    randMove(1420,500,50,50,0)
+    amount=random_position(100,120)
+    mouseWheel(amount)
+
+  randClick(1505,735,5,5,1)
+  randClick(x,345,5,5,1)
   escKey()
 
   return True, {"action": "sleep", "message": "message:None"}

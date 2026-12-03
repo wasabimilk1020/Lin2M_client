@@ -167,8 +167,8 @@ button_mapping={
   "창정렬":button_func.move_window,
   "실행광고":button_func.gameExe_adRemove,
   "상자열기":button_func.open_box,
-  "힐OFF":button_func.heal_off,
-  "힐ON":button_func.heal_on,
+  "힐OFF":button_func.heal,
+  "힐ON":button_func.heal,
   "펫가호":button_func.petGaho,
 
  
