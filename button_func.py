@@ -291,7 +291,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
 
     time.sleep(2)
 
-    success, _ = img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1000,490,600,400))
+    success, _ = img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1200,490,600,400))
     if not success:
       return False, {"message": "고급 클릭 실패"}
     

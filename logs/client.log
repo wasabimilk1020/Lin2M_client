@@ -97812,3 +97812,6 @@ RuntimeError: 윈도우 오류: (0, 'SetForegroundWindow', 'No error message is 
 2026-12-03 10:21:08,770 [INFO] run=14 char=큰소리의끝 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-03 10:21:08,770 [INFO] run=14 event=END result=SUCCESS
 2026-12-03 10:21:08,770 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-03 10:24:12,043 [INFO] event=CLIENT_START
+2026-12-03 10:24:12,213 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-03 10:24:12,721 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
