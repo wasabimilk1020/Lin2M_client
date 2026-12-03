@@ -294,7 +294,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
 
     # 실패 시 휠 재시도
     amount = random_position(40, 60)
-    mouseWheel(amount)
+    mouseWheel(-amount)
 
   if btn_name in ("일반분해ON", "일반분해OFF"):
     if btn_name == "일반분해ON":
