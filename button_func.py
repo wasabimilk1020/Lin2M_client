@@ -282,7 +282,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     success, _ = img_search_utils.searchImg(
       'auto_decompose_pos.png',
       beforeDelay=2,
-      afterDelay=0,
+      afterDelay=1,
       _region=(575, 595, 130, 70)
     )
 
@@ -296,22 +296,51 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     amount = random_position(40, 60)
     mouseWheel(amount)
 
-  if btn_name=="모두":
-    success, _ = img_search_utils.searchImg('allItem.png', beforeDelay=1, afterDelay=1, _region=(1210,360,200,150))
-    if not success:
-      return False, {"message": "모두 클릭 실패"}
-    
-    img_search_utils.caputure_image(name, 1295, 400, sio) #name, x, y, sio
+  if btn_name in ("일반분해ON", "일반분해OFF"):
+    if btn_name == "일반분해ON":
+      click_img = 'green_item_off.png'
+      target_img = 'green_item_on.png'
+    else: #일반분해OFF
+      click_img = 'green_item_on.png'
+      target_img = 'green_item_off.png'
 
-  elif btn_name=="고급":
-    # success, _ = img_search_utils.searchImg('green_item_on.png', beforeDelay=1, afterDelay=1, _region=(1200,590,100,65))
-    # success, _ = img_search_utils.searchImg('green_item_off.png', beforeDelay=1, afterDelay=1, _region=(1200,590,100,65))
+    # 반대 상태인 경우 클릭
+    img_search_utils.searchImg(
+      click_img, beforeDelay=0.5, afterDelay=0,
+      _region=(1025,590,100,65)
+    )
 
-    success, _ = img_search_utils.searchImg('greenItem.png', beforeDelay=1, afterDelay=1, _region=(1200,520,180,300))
+    # 최종 상태 확인
+    success, _ = img_search_utils.searchImg(
+      target_img, beforeDelay=1, afterDelay=0,
+      justChk=True, _region=(1025,590,100,65)
+    )
+
     if not success:
-      return False, {"message": "고급 클릭 실패"}
-    
-    img_search_utils.caputure_image(name, 1120, 450, sio) #name, x, y, sio
+      return False, {"message": f"{btn_name} 실패"}
+
+  elif btn_name in ("고급분해ON", "고급분해OFF"):
+    if btn_name == "고급분해ON":
+      click_img = 'green_item_off.png'
+      target_img = 'green_item_on.png'
+    else: #고급분해OFF
+      click_img = 'green_item_on.png'
+      target_img = 'green_item_off.png'
+
+    # 반대 상태인 경우 클릭
+    img_search_utils.searchImg(
+      click_img, beforeDelay=0.5, afterDelay=0,
+      _region=(1200,590,100,65)
+    )
+
+    # 최종 상태 확인
+    success, _ = img_search_utils.searchImg(
+      target_img, beforeDelay=1, afterDelay=0,
+      justChk=True, _region=(1200,590,100,65)
+    )
+
+    if not success:
+      return False, {"message": f"{btn_name} 실패"}
 
   elif btn_name=="희귀":
     success, _ = img_search_utils.searchImg('blueItem.png', beforeDelay=1, afterDelay=1, _region=(1190,400,200,150))
@@ -321,6 +350,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     img_search_utils.caputure_image(name, 1280, 450, sio) #name, x, y, sio
 
   escKey()  #나가기
+  time.sleep(1)
   return True, {"action": "sleep", "message": "message:None"}
 
 @trace_step

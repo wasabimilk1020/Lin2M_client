@@ -54,7 +54,7 @@ def close_serial():
 
 # 명령 전송 및 ACK 대기
 # 정상: (True, 메시지) / 예외: 상위 함수로 전달
-def send_and_wait(cmd, timeout=3.0):
+def send_and_wait(cmd, timeout):
   global ser
 
   log_event("serial.send_and_wait", "START", cmd=cmd, timeout=timeout)
