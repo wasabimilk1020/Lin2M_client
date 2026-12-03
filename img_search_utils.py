@@ -141,6 +141,7 @@ def getWindow(handle):
         break
 
       try:
+        time.sleep(0.1)
         shell.SendKeys('%')
         time.sleep(0.1)
         win32gui.SetForegroundWindow(handle)
