@@ -37,7 +37,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
         if i==1:
           return False, {"message": "동상 클릭 실패"}
         randMove(415,370,50,100,1)
-        amount=random_position(8,15)
+        amount=random_position(8,7)
         mouseWheel(amount)
       else:
         img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
@@ -293,7 +293,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
       return False, {"message": "드래그 실패"}
 
     # 실패 시 휠 재시도
-    amount = random_position(40, 60)
+    amount = random_position(40, 20)
     mouseWheel(-amount)
 
   if btn_name in ("일반분해ON", "일반분해OFF"):
@@ -1313,7 +1313,7 @@ def heal(sio, data, btn_name, character_name, handle):
     #실패로 처리 할지 다시 'k'를 누르게 할지 생각해보자. 일단 실패로.
     return False, {"message": "스킬 창 실패"}
 
-  for i in range(2):
+  for i in range(3):
     success, _ = img_search_utils.searchImg(
       'heal.png', beforeDelay=1, afterDelay=1, chkCnt=2,
       _region=(1239, 548, 236, 238)
@@ -1322,17 +1322,27 @@ def heal(sio, data, btn_name, character_name, handle):
     if success:
       break
 
-    if i ==1:
+    if i ==1: #드래그 실패 시 휠 시도
+      randMove(1420,500,50,50,0)
+      amount=random_position(8,2)
+      
+      for _ in range(3):
+        mouseWheel(amount)
+        time.sleep(0.4)
+      continue
+    if i ==2:
       escKey()
       return False, {"message": "힐 실패"}
 
-    #실패 시 휠 조작
-    randMove(1420,500,50,50,0)
-    amount=random_position(100,120)
-    mouseWheel(amount)
+    #실패 시 드래그 및 휠 조작
+    dragValues={'fromStartX':1400, 'toStartX':1500,'fromStartY':360,'toStartY':400,'fromEndX':1400, 'toEndX':1500,'fromEndY':900,'toEndY':950}
+    serial_comm.mouseDrag(dragValues)
+    time.sleep(2)
+    
 
   randClick(1505,735,5,5,1)
   randClick(x,345,5,5,1)
   escKey()
+  time.sleep(1)
 
   return True, {"action": "sleep", "message": "message:None"}

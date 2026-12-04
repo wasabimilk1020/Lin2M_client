@@ -22,5 +22,17 @@ import serial_comm
 # result=img_search_utils.find_hsv_center(724, 663, 29, 36, lower=(100, 138, 0), upper=(120, 224, 50), min_area=300)
 # print(result)
 
-success, data = img_search_utils.searchImg('green_item_on.png', beforeDelay=1, afterDelay=1,justChk=True, _region=(1200,590,100,65))
-print(success, data)
+# success, data = img_search_utils.searchImg('green_item_on.png', beforeDelay=1, afterDelay=1,justChk=True, _region=(1200,590,100,65))
+# print(success, data)
+
+# time.sleep(2)
+# #총 13번이면 맨 아래에서 맨 위
+# for i in range(2):
+#     mouseWheel(10)
+#     time.sleep(0.4)
+
+#실패 시 드래그 및 휠 조작
+time.sleep(1)
+dragValues={'fromStartX':1400, 'toStartX':1500,'fromStartY':360,'toStartY':400,'fromEndX':1400, 'toEndX':1500,'fromEndY':900,'toEndY':950}
+serial_comm.mouseDrag(dragValues)
+time.sleep(2)

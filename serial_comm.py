@@ -209,7 +209,7 @@ def mouseWheel(amount, delay=0):
     raise ValueError("amount는 -127~127 범위여야 함")
 
   val = f'13!{amount}'
-  return execute_command(val, delay, timeout=7)
+  return execute_command(val, delay, timeout=5)
 
 # 랜덤 마우스 이동 (명령 14)
 def randMove(xVal, yVal, xRange, yRange, delay=0):
