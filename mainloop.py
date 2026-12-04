@@ -25,10 +25,12 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
       )
 
       result = "UNKNOWN"
+      history_message = ""
 
       try:
         if not win32gui.IsWindow(handle):
           result = "INVALID_WINDOW"
+          history_message = "윈도우 없음"
           print("핸들 없음", handle)
           sio.emit("logEvent", ["윈도우 없음", character_name, ERR_MSG])
           continue
@@ -39,6 +41,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         success, message = img_search_utils.getWindow(handle)
         if not success:
           result = "WINDOW_ACTIVATION_FAILED"
+          history_message = str(message)
           sio.emit("logEvent", [message, character_name, ERR_MSG])
           continue
 
@@ -47,12 +50,14 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           success, message = waking_from_sleep_and_deathChk(2)
           if not success:
             result = "WAKE_FAILED"
+            history_message = str(message)
             sio.emit("logEvent", [message, character_name, ERR_MSG])
             continue
 
         # 버튼 루틴 실행
         if len(func_data) != 5:
           result = "INVALID_DATA"
+          history_message = "데이터 인덱스 에러"
           sio.emit("logEvent", ["데이터 인덱스 에러", character_name, ERR_MSG])
           continue
 
@@ -64,6 +69,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         # 루틴 실패
         if not success:
           result = "ROUTINE_FAILED"
+          history_message = str(data["message"])
           sio.emit("logEvent", [data["message"], character_name, ERR_MSG])
           continue
 
@@ -72,23 +78,27 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         message = data["message"]
 
         if action == "sleep":
-          sleep_success, _ = go_to_sleep_and_huntingChk(
+          sleep_success, sleep_message = go_to_sleep_and_huntingChk(
             btn_name, character_name, sio
           )
           result = "SUCCESS" if sleep_success else "SLEEP_FAILED"
+          history_message = str(sleep_message)
 
         elif action == "status":
           sio.emit("logEvent", [f"{message} 완료", character_name, STATUS_MSG])
           result = "SUCCESS"
+          history_message = str(message)
 
         elif action == "skip":
           result = "SKIPPED"
+          history_message = str(message)
 
         else:
           raise ValueError(f"알 수 없는 루틴 처리 방식: {action}")
 
       except Exception as e:
         result = "EXCEPTION"
+        history_message = str(e)
         logging.exception(
           "run=%s char=%s routine=%s event=ERROR",
           run_id, character_name, btn_name
@@ -97,6 +107,17 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         continue
 
       finally:
+        if btn_name != "status_check_button":
+          try:
+            sio.emit("execution_result", {
+              "button_name": btn_name,
+              "character_name": str(character_name),
+              "result": result,
+              "message": history_message
+            })
+          except Exception:
+            logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
+
         # 실패 또는 예외 발생 시 화면 캡처
         if result in (
           "WINDOW_ACTIVATION_FAILED",
