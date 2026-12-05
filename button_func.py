@@ -536,6 +536,7 @@ def itemDelete(sio, data,btn_name, character_name, handle):
       success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=0.5, _region=(941, 546, 250, 231))
       if not success:
         return False, {"message": "아이템 삭제1 실패"}
+      x+=75
       continue
       
     success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=0.5, _region=(941, 546, 250, 231))

@@ -178634,3 +178634,9 @@ ValueError: amount는 -127~127 범위여야 함
 2026-12-05 14:02:20,681 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
 2026-12-05 14:02:20,803 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
 2026-12-05 14:02:20,803 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 14:11:06,636 [INFO] event=CLIENT_START
+2026-12-05 14:11:06,898 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-05 14:11:07,401 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-05 14:13:11,762 [INFO] event=CLIENT_START
+2026-12-05 14:13:11,964 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-05 14:13:12,536 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
