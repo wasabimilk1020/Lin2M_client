@@ -533,7 +533,9 @@ def itemDelete(sio, data,btn_name, character_name, handle):
     randClick(1305,740,5,5,0.5) #아이템 삭제 아이콘
     success, _ = img_search_utils.searchImg('item_delete_confirm.png', beforeDelay=0, afterDelay=0.5, _region=(875,585,400,200))
     if not success:
-      return False, {"message": "아이템 삭제1 실패"}
+      success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=0.5, _region=(941, 546, 250, 231))
+      if not success:
+        return False, {"message": "아이템 삭제1 실패"}
       
     success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=0.5, _region=(941, 546, 250, 231))
     if not success:
