@@ -293,6 +293,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
       return False, {"message": "드래그 실패"}
 
     # 실패 시 휠 재시도
+    randMove(870,545,50,50,0)
     amount = random_position(40, 20)
     mouseWheel(-amount)
 
