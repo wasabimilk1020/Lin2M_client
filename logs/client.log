@@ -177417,3 +177417,1220 @@ ValueError: amount는 -127~127 범위여야 함
 2026-12-05 13:48:26,017 [INFO] run=315 char=큰소리의끝 routine=사냥 step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_134825_581386_run315_큰소리의끝.png
 2026-12-05 13:48:26,018 [INFO] run=315 event=END result=ROUTINE_FAILED
 2026-12-05 13:48:26,018 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-05 13:50:47,017 [INFO] event=CLIENT_START
+2026-12-05 13:50:47,176 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-05 13:50:47,686 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-05 13:54:36,430 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-05 13:54:36,430 [INFO] run=1 char=건전한직원 handle=132558 routine=아이템삭제 event=START
+2026-12-05 13:54:36,430 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=getWindow event=START result=- handle=132558
+2026-12-05 13:54:37,043 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!890!489 timeout=3.0
+2026-12-05 13:54:37,043 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!890!489
+2026-12-05 13:54:38,922 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1891
+2026-12-05 13:54:38,922 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=132558
+2026-12-05 13:54:38,922 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:54:38,922 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:54:40,115 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:54:40,115 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!929!593!967!325 timeout=3.0
+2026-12-05 13:54:40,115 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!929!593!967!325
+2026-12-05 13:54:42,215 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2094
+2026-12-05 13:54:44,231 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:54:44,231 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:54:44,231 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:54:44,231 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:54:44,342 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-05 13:54:44,342 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:54:49,537 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 13:54:49,537 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:54:49,538 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:54:49,649 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-05 13:54:50,658 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:54:50,658 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:54:50,784 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:54:50,784 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:54:58,837 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=weapon_menu.png checks=5
+2026-12-05 13:54:58,837 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=itemDelete event=END result=FAILED reason='장비 메뉴 실패'
+2026-12-05 13:54:58,837 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=capture_failure event=START result=- 
+2026-12-05 13:54:59,479 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_135458_837475_run1_건전한직원.png
+2026-12-05 13:54:59,479 [INFO] run=1 event=END result=ROUTINE_FAILED
+2026-12-05 13:54:59,479 [INFO] run=2 char=나랑드사이다 handle=198112 routine=아이템삭제 event=START
+2026-12-05 13:54:59,479 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=getWindow event=START result=- handle=198112
+2026-12-05 13:55:00,083 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!940!447 timeout=3.0
+2026-12-05 13:55:00,083 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!940!447
+2026-12-05 13:55:02,055 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1969
+2026-12-05 13:55:02,055 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=198112
+2026-12-05 13:55:02,055 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:55:02,056 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:55:03,235 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:55:03,235 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!931!609!995!327 timeout=3.0
+2026-12-05 13:55:03,235 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!931!609!995!327
+2026-12-05 13:55:05,352 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2110
+2026-12-05 13:55:07,361 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:55:07,361 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:55:07,361 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:55:07,361 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:55:07,468 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-05 13:55:07,468 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:55:09,568 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1461!842 timeout=3.0
+2026-12-05 13:55:09,568 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1461!842
+2026-12-05 13:55:10,022 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=453
+2026-12-05 13:55:11,035 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-05 13:55:11,035 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:55:11,036 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:55:11,130 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=94
+2026-12-05 13:55:12,142 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:55:12,142 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:55:12,268 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:55:12,268 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:55:13,382 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!927!419 timeout=3.0
+2026-12-05 13:55:13,382 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!927!419
+2026-12-05 13:55:13,806 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=422
+2026-12-05 13:55:14,820 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:55:14,820 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1005!405 timeout=3.0
+2026-12-05 13:55:14,821 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1005!405
+2026-12-05 13:55:15,048 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:55:15,048 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:15,564 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:15,564 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!745 timeout=3.0
+2026-12-05 13:55:15,564 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!745
+2026-12-05 13:55:15,937 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=375
+2026-12-05 13:55:15,937 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:16,439 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:16,439 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:16,532 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!709 timeout=3.0
+2026-12-05 13:55:16,533 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!709
+2026-12-05 13:55:16,813 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:55:17,319 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:17,319 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:17,404 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1040!659 timeout=3.0
+2026-12-05 13:55:17,404 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1040!659
+2026-12-05 13:55:17,631 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:55:18,145 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:18,146 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1079!400 timeout=3.0
+2026-12-05 13:55:18,146 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1079!400
+2026-12-05 13:55:18,415 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:55:18,415 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:18,922 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:18,922 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!744 timeout=3.0
+2026-12-05 13:55:18,922 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!744
+2026-12-05 13:55:19,278 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=343
+2026-12-05 13:55:19,278 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:19,792 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:19,792 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:19,913 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1052!724 timeout=3.0
+2026-12-05 13:55:19,913 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1052!724
+2026-12-05 13:55:20,176 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:55:20,682 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:20,682 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:20,779 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1088!648 timeout=3.0
+2026-12-05 13:55:20,779 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1088!648
+2026-12-05 13:55:21,002 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:55:21,507 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:21,507 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1150!404 timeout=3.0
+2026-12-05 13:55:21,507 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1150!404
+2026-12-05 13:55:21,782 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:55:21,782 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:22,297 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:22,297 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!742 timeout=3.0
+2026-12-05 13:55:22,297 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!742
+2026-12-05 13:55:22,619 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:55:22,619 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:23,122 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:23,122 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:23,201 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1056!700 timeout=3.0
+2026-12-05 13:55:23,201 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1056!700
+2026-12-05 13:55:23,476 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:55:23,978 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:23,978 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:24,062 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!662 timeout=3.0
+2026-12-05 13:55:24,062 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!662
+2026-12-05 13:55:24,275 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-05 13:55:24,789 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:24,790 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1230!404 timeout=3.0
+2026-12-05 13:55:24,790 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1230!404
+2026-12-05 13:55:25,111 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:55:25,111 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:25,617 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:25,618 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!745 timeout=3.0
+2026-12-05 13:55:25,618 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!745
+2026-12-05 13:55:25,927 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 13:55:25,927 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:26,441 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:26,441 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:26,529 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1043!726 timeout=3.0
+2026-12-05 13:55:26,530 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1043!726
+2026-12-05 13:55:26,803 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:55:27,311 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:27,311 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:27,414 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1041!663 timeout=3.0
+2026-12-05 13:55:27,414 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1041!663
+2026-12-05 13:55:27,646 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:55:28,158 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:28,158 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1302!405 timeout=3.0
+2026-12-05 13:55:28,158 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1302!405
+2026-12-05 13:55:28,477 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 13:55:28,478 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:28,980 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:28,980 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!744 timeout=3.0
+2026-12-05 13:55:28,980 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!744
+2026-12-05 13:55:29,260 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:55:29,260 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:29,775 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:29,775 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:29,878 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1031!720 timeout=3.0
+2026-12-05 13:55:29,878 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1031!720
+2026-12-05 13:55:30,152 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:55:30,662 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:30,662 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:30,758 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1052!673 timeout=3.0
+2026-12-05 13:55:30,759 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1052!673
+2026-12-05 13:55:30,981 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:55:31,486 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:31,486 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1376!401 timeout=3.0
+2026-12-05 13:55:31,486 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1376!401
+2026-12-05 13:55:31,835 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:55:31,835 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:32,338 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:32,338 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!741 timeout=3.0
+2026-12-05 13:55:32,338 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!741
+2026-12-05 13:55:32,650 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:55:32,651 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:33,162 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:33,162 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:33,258 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1061!716 timeout=3.0
+2026-12-05 13:55:33,259 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1061!716
+2026-12-05 13:55:33,518 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:55:34,034 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:34,034 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:34,139 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1087!656 timeout=3.0
+2026-12-05 13:55:34,139 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1087!656
+2026-12-05 13:55:34,367 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:55:34,877 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:34,877 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1453!404 timeout=3.0
+2026-12-05 13:55:34,877 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1453!404
+2026-12-05 13:55:35,245 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=359
+2026-12-05 13:55:35,245 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:35,758 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:35,758 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!742 timeout=3.0
+2026-12-05 13:55:35,758 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!742
+2026-12-05 13:55:36,084 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:55:36,084 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:36,587 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:36,588 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:36,671 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1064!723 timeout=3.0
+2026-12-05 13:55:36,672 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1064!723
+2026-12-05 13:55:36,944 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:55:37,456 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:37,456 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:37,521 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1100!646 timeout=3.0
+2026-12-05 13:55:37,522 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1100!646
+2026-12-05 13:55:37,758 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:55:38,262 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:38,262 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1530!405 timeout=3.0
+2026-12-05 13:55:38,262 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1530!405
+2026-12-05 13:55:38,630 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=360
+2026-12-05 13:55:38,631 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:39,137 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:39,137 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!745 timeout=3.0
+2026-12-05 13:55:39,137 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!745
+2026-12-05 13:55:39,481 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=359
+2026-12-05 13:55:39,481 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:55:39,992 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:55:39,993 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:55:40,104 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1045!711 timeout=3.0
+2026-12-05 13:55:40,104 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1045!711
+2026-12-05 13:55:40,379 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:55:40,880 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:55:40,880 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:55:40,965 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!645 timeout=3.0
+2026-12-05 13:55:40,965 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!645
+2026-12-05 13:55:41,184 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:55:41,692 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:55:41,692 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=itemDelete event=END result=SUCCESS action=sleep
+2026-12-05 13:55:41,692 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-05 13:55:41,694 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-05 13:55:41,694 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-05 13:55:41,799 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-05 13:55:41,799 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-05 13:55:42,893 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!966!535 timeout=3.0
+2026-12-05 13:55:42,895 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!966!535
+2026-12-05 13:55:43,133 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:55:43,133 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-05 13:55:43,133 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-05 13:55:43,133 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=checkHunting event=START result=- 
+2026-12-05 13:55:43,133 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-05 13:55:44,326 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.982 checks=3
+2026-12-05 13:55:44,326 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-05 13:55:44,326 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=checkHunting event=END result=SUCCESS 
+2026-12-05 13:55:44,326 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-05 13:55:44,327 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-05 13:55:44,327 [INFO] run=2 event=END result=SUCCESS
+2026-12-05 13:55:44,327 [INFO] run=3 char=매운어묵탕 handle=67292 routine=아이템삭제 event=START
+2026-12-05 13:55:44,327 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=getWindow event=START result=- handle=67292
+2026-12-05 13:55:44,926 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!890!458 timeout=3.0
+2026-12-05 13:55:44,926 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!890!458
+2026-12-05 13:55:46,936 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2015
+2026-12-05 13:55:46,936 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=67292
+2026-12-05 13:55:46,936 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:55:46,936 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:55:48,111 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:55:48,111 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!932!620!883!342 timeout=3.0
+2026-12-05 13:55:48,111 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!932!620!883!342
+2026-12-05 13:55:50,217 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2110
+2026-12-05 13:55:52,222 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:55:52,222 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:55:52,222 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:55:52,222 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:55:52,338 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-05 13:55:52,338 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:55:57,580 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 13:55:57,580 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:55:57,580 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:55:57,691 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-05 13:55:58,694 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:55:58,694 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:55:58,802 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-05 13:55:58,802 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:55:59,884 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!926!421 timeout=3.0
+2026-12-05 13:55:59,884 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!926!421
+2026-12-05 13:56:00,119 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:56:01,129 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:56:01,129 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1003!405 timeout=3.0
+2026-12-05 13:56:01,129 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1003!405
+2026-12-05 13:56:01,359 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:56:01,359 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:01,872 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:01,872 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!740 timeout=3.0
+2026-12-05 13:56:01,872 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!740
+2026-12-05 13:56:02,220 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:56:02,220 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:02,722 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:02,722 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:02,783 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1031!701 timeout=3.0
+2026-12-05 13:56:02,784 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1031!701
+2026-12-05 13:56:03,076 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:03,577 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:03,577 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:03,652 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1047!665 timeout=3.0
+2026-12-05 13:56:03,652 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1047!665
+2026-12-05 13:56:03,876 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:56:04,387 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:04,387 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1078!405 timeout=3.0
+2026-12-05 13:56:04,387 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1078!405
+2026-12-05 13:56:04,665 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:04,665 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:05,172 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:05,172 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!744 timeout=3.0
+2026-12-05 13:56:05,172 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!744
+2026-12-05 13:56:05,513 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=343
+2026-12-05 13:56:05,513 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:06,022 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:06,022 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:06,082 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1042!700 timeout=3.0
+2026-12-05 13:56:06,083 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1042!700
+2026-12-05 13:56:06,351 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:56:06,855 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:06,855 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:06,920 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1069!670 timeout=3.0
+2026-12-05 13:56:06,921 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1069!670
+2026-12-05 13:56:07,129 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-05 13:56:07,633 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:07,633 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1151!401 timeout=3.0
+2026-12-05 13:56:07,633 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1151!401
+2026-12-05 13:56:07,932 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:07,932 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:08,443 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:08,443 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!745 timeout=3.0
+2026-12-05 13:56:08,443 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!745
+2026-12-05 13:56:08,777 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:56:08,777 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:09,279 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:09,279 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:09,349 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!710 timeout=3.0
+2026-12-05 13:56:09,349 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!710
+2026-12-05 13:56:09,630 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:10,134 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:10,134 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:10,216 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1047!670 timeout=3.0
+2026-12-05 13:56:10,216 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1047!670
+2026-12-05 13:56:10,427 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-05 13:56:10,938 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:10,938 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1225!403 timeout=3.0
+2026-12-05 13:56:10,938 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1225!403
+2026-12-05 13:56:11,242 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:11,242 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:11,747 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:11,747 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!742 timeout=3.0
+2026-12-05 13:56:11,748 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!742
+2026-12-05 13:56:12,056 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:12,056 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:12,570 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:12,570 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:12,646 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1065!713 timeout=3.0
+2026-12-05 13:56:12,646 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1065!713
+2026-12-05 13:56:12,924 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:56:13,428 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:13,428 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:13,520 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!659 timeout=3.0
+2026-12-05 13:56:13,521 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!659
+2026-12-05 13:56:13,749 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:56:14,263 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:14,263 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1302!400 timeout=3.0
+2026-12-05 13:56:14,263 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1302!400
+2026-12-05 13:56:14,596 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=329
+2026-12-05 13:56:14,596 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:15,110 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:15,110 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!745 timeout=3.0
+2026-12-05 13:56:15,110 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!745
+2026-12-05 13:56:15,407 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:15,409 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:15,919 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:15,919 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:15,989 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1043!710 timeout=3.0
+2026-12-05 13:56:15,990 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1043!710
+2026-12-05 13:56:16,263 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:16,774 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:16,774 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:16,852 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1075!673 timeout=3.0
+2026-12-05 13:56:16,853 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1075!673
+2026-12-05 13:56:17,072 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=218
+2026-12-05 13:56:17,583 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:17,583 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1380!404 timeout=3.0
+2026-12-05 13:56:17,583 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1380!404
+2026-12-05 13:56:17,933 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:56:17,933 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:18,435 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:18,435 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!742 timeout=3.0
+2026-12-05 13:56:18,435 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!742
+2026-12-05 13:56:18,730 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:56:18,731 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:19,244 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:19,244 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:19,319 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1069!726 timeout=3.0
+2026-12-05 13:56:19,319 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1069!726
+2026-12-05 13:56:19,572 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=250
+2026-12-05 13:56:20,081 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:20,081 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:20,153 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1099!670 timeout=3.0
+2026-12-05 13:56:20,154 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1099!670
+2026-12-05 13:56:20,390 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:56:20,893 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:20,893 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1451!405 timeout=3.0
+2026-12-05 13:56:20,893 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1451!405
+2026-12-05 13:56:21,245 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:56:21,245 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:21,761 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:21,761 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!741 timeout=3.0
+2026-12-05 13:56:21,761 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!741
+2026-12-05 13:56:22,081 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:56:22,081 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:22,596 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:22,596 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:25,562 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=item_delete_confirm.png checks=5
+2026-12-05 13:56:25,562 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:25,651 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1069!656 timeout=3.0
+2026-12-05 13:56:25,651 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1069!656
+2026-12-05 13:56:25,925 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:56:26,434 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:26,434 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:29,431 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-12-05 13:56:29,431 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=itemDelete event=END result=FAILED reason='아이템 삭제2 실패'
+2026-12-05 13:56:29,431 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=capture_failure event=START result=- 
+2026-12-05 13:56:29,874 [INFO] run=3 char=매운어묵탕 routine=아이템삭제 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_135629_431290_run3_매운어묵탕.png
+2026-12-05 13:56:29,874 [INFO] run=3 event=END result=ROUTINE_FAILED
+2026-12-05 13:56:29,874 [INFO] run=4 char=복잡한알리사 handle=197202 routine=아이템삭제 event=START
+2026-12-05 13:56:29,874 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=getWindow event=START result=- handle=197202
+2026-12-05 13:56:30,486 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!940!534 timeout=3.0
+2026-12-05 13:56:30,486 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!940!534
+2026-12-05 13:56:32,586 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2094
+2026-12-05 13:56:32,586 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=197202
+2026-12-05 13:56:32,586 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:56:32,586 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:56:33,765 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:56:33,765 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!907!607!951!331 timeout=3.0
+2026-12-05 13:56:33,765 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!907!607!951!331
+2026-12-05 13:56:35,890 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2125
+2026-12-05 13:56:37,905 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:56:37,905 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:56:37,905 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:56:37,906 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:56:38,011 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=94
+2026-12-05 13:56:38,011 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:56:40,093 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1448!826 timeout=3.0
+2026-12-05 13:56:40,093 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1448!826
+2026-12-05 13:56:40,551 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=453
+2026-12-05 13:56:41,559 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-05 13:56:41,559 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:56:41,559 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:56:41,674 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:56:42,684 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:56:42,684 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:56:42,789 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-05 13:56:42,790 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:56:43,892 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!926!420 timeout=3.0
+2026-12-05 13:56:43,893 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!926!420
+2026-12-05 13:56:44,317 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=422
+2026-12-05 13:56:45,323 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:56:45,323 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1003!404 timeout=3.0
+2026-12-05 13:56:45,323 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1003!404
+2026-12-05 13:56:45,559 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=250
+2026-12-05 13:56:45,559 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:46,065 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:46,066 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!741 timeout=3.0
+2026-12-05 13:56:46,067 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!741
+2026-12-05 13:56:46,413 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:56:46,413 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:46,920 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:46,920 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:46,990 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1034!721 timeout=3.0
+2026-12-05 13:56:46,991 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1034!721
+2026-12-05 13:56:47,263 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:47,768 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:47,768 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:47,850 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1038!647 timeout=3.0
+2026-12-05 13:56:47,850 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1038!647
+2026-12-05 13:56:48,080 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:56:48,590 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:48,590 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1076!401 timeout=3.0
+2026-12-05 13:56:48,590 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1076!401
+2026-12-05 13:56:48,869 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:48,869 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:49,378 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:49,378 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1308!743 timeout=3.0
+2026-12-05 13:56:49,378 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1308!743
+2026-12-05 13:56:49,728 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:56:49,729 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:50,244 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:50,244 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:50,336 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1051!714 timeout=3.0
+2026-12-05 13:56:50,337 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1051!714
+2026-12-05 13:56:50,614 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:51,118 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:51,118 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:51,192 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1086!664 timeout=3.0
+2026-12-05 13:56:51,193 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1086!664
+2026-12-05 13:56:51,420 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:56:51,925 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:51,925 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1155!405 timeout=3.0
+2026-12-05 13:56:51,925 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1155!405
+2026-12-05 13:56:52,206 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:52,206 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:52,712 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:52,712 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!745 timeout=3.0
+2026-12-05 13:56:52,712 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!745
+2026-12-05 13:56:53,022 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:56:53,022 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:53,525 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:53,525 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:53,637 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1026!716 timeout=3.0
+2026-12-05 13:56:53,637 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1026!716
+2026-12-05 13:56:53,908 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:56:54,411 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:54,411 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:54,487 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!669 timeout=3.0
+2026-12-05 13:56:54,487 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!669
+2026-12-05 13:56:54,720 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:56:55,234 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:55,234 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1225!401 timeout=3.0
+2026-12-05 13:56:55,234 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1225!401
+2026-12-05 13:56:55,541 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:55,541 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:56,056 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:56,056 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!742 timeout=3.0
+2026-12-05 13:56:56,056 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!742
+2026-12-05 13:56:56,354 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:56:56,356 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:56,867 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:56,867 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:56:56,957 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1058!724 timeout=3.0
+2026-12-05 13:56:56,957 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1058!724
+2026-12-05 13:56:57,221 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:56:57,732 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:56:57,732 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:56:57,820 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1068!673 timeout=3.0
+2026-12-05 13:56:57,820 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1068!673
+2026-12-05 13:56:58,042 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:56:58,558 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:56:58,558 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1304!403 timeout=3.0
+2026-12-05 13:56:58,558 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1304!403
+2026-12-05 13:56:58,891 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=343
+2026-12-05 13:56:58,891 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:56:59,392 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:56:59,392 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!744 timeout=3.0
+2026-12-05 13:56:59,392 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!744
+2026-12-05 13:56:59,667 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:56:59,667 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:00,169 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:00,169 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:00,297 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!711 timeout=3.0
+2026-12-05 13:57:00,297 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!711
+2026-12-05 13:57:00,573 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:57:01,086 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:01,086 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:01,212 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1056!673 timeout=3.0
+2026-12-05 13:57:01,212 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1056!673
+2026-12-05 13:57:01,419 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:57:01,928 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:01,928 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1379!405 timeout=3.0
+2026-12-05 13:57:01,928 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1379!405
+2026-12-05 13:57:02,281 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=359
+2026-12-05 13:57:02,281 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:02,784 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:02,784 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!740 timeout=3.0
+2026-12-05 13:57:02,784 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!740
+2026-12-05 13:57:03,077 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:57:03,077 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:03,588 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:03,588 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:03,688 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1055!718 timeout=3.0
+2026-12-05 13:57:03,689 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1055!718
+2026-12-05 13:57:03,960 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:57:04,461 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:04,461 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:04,560 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1059!659 timeout=3.0
+2026-12-05 13:57:04,560 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1059!659
+2026-12-05 13:57:04,783 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:57:05,297 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:05,297 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1452!400 timeout=3.0
+2026-12-05 13:57:05,297 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1452!400
+2026-12-05 13:57:05,666 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=359
+2026-12-05 13:57:05,666 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:06,182 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:06,183 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!744 timeout=3.0
+2026-12-05 13:57:06,183 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!744
+2026-12-05 13:57:06,504 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:57:06,504 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:07,008 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:07,008 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:07,132 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1032!710 timeout=3.0
+2026-12-05 13:57:07,132 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1032!710
+2026-12-05 13:57:07,401 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:57:07,912 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:07,912 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:07,995 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1085!673 timeout=3.0
+2026-12-05 13:57:07,995 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1085!673
+2026-12-05 13:57:08,230 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:57:08,735 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:08,735 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1525!403 timeout=3.0
+2026-12-05 13:57:08,735 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1525!403
+2026-12-05 13:57:09,114 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=375
+2026-12-05 13:57:09,114 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:09,618 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:09,618 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1308!741 timeout=3.0
+2026-12-05 13:57:09,618 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1308!741
+2026-12-05 13:57:09,950 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:57:09,950 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:10,453 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:10,453 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:10,523 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!716 timeout=3.0
+2026-12-05 13:57:10,523 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!716
+2026-12-05 13:57:10,798 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:57:11,314 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:11,314 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:11,394 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1043!670 timeout=3.0
+2026-12-05 13:57:11,395 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1043!670
+2026-12-05 13:57:11,604 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=204
+2026-12-05 13:57:12,105 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:12,105 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=itemDelete event=END result=SUCCESS action=sleep
+2026-12-05 13:57:12,105 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-05 13:57:12,105 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-05 13:57:12,105 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-05 13:57:12,233 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=140
+2026-12-05 13:57:12,233 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-05 13:57:13,321 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!946!558 timeout=3.0
+2026-12-05 13:57:13,322 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!946!558
+2026-12-05 13:57:13,575 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:57:13,575 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-05 13:57:13,575 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=sleep_verify event=END result=FOUND checks=1
+2026-12-05 13:57:13,575 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=checkHunting event=START result=- 
+2026-12-05 13:57:13,575 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-05 13:57:14,764 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.984 checks=3
+2026-12-05 13:57:14,764 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-05 13:57:14,764 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=checkHunting event=END result=SUCCESS 
+2026-12-05 13:57:14,765 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-05 13:57:14,765 [INFO] run=4 char=복잡한알리사 routine=아이템삭제 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-05 13:57:14,765 [INFO] run=4 event=END result=SUCCESS
+2026-12-05 13:57:14,765 [INFO] run=5 char=쉬운가을 handle=67554 routine=아이템삭제 event=START
+2026-12-05 13:57:14,765 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=getWindow event=START result=- handle=67554
+2026-12-05 13:57:15,374 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!864!445 timeout=3.0
+2026-12-05 13:57:15,374 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!864!445
+2026-12-05 13:57:17,373 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2000
+2026-12-05 13:57:17,373 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=67554
+2026-12-05 13:57:17,373 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:57:17,373 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:57:18,556 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:57:18,556 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!999!594!915!325 timeout=3.0
+2026-12-05 13:57:18,556 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!999!594!915!325
+2026-12-05 13:57:20,668 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2109
+2026-12-05 13:57:22,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:57:22,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:57:22,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:57:22,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:57:22,795 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:57:22,795 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:57:27,994 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 13:57:27,994 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:57:27,994 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:57:28,111 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:57:29,122 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:57:29,122 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:57:29,248 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:57:29,248 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:57:30,377 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!946!394 timeout=3.0
+2026-12-05 13:57:30,377 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!946!394
+2026-12-05 13:57:30,607 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:57:31,610 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:57:31,610 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1002!404 timeout=3.0
+2026-12-05 13:57:31,610 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1002!404
+2026-12-05 13:57:31,834 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:57:31,834 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:32,341 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:32,341 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!744 timeout=3.0
+2026-12-05 13:57:32,341 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!744
+2026-12-05 13:57:32,712 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=359
+2026-12-05 13:57:32,712 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:33,228 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:33,228 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:33,320 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1051!710 timeout=3.0
+2026-12-05 13:57:33,321 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1051!710
+2026-12-05 13:57:33,597 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:57:34,098 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:34,098 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:34,182 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1092!647 timeout=3.0
+2026-12-05 13:57:34,183 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1092!647
+2026-12-05 13:57:34,402 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=218
+2026-12-05 13:57:34,908 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:34,908 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1080!405 timeout=3.0
+2026-12-05 13:57:34,908 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1080!405
+2026-12-05 13:57:35,168 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=250
+2026-12-05 13:57:35,168 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:35,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:35,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!740 timeout=3.0
+2026-12-05 13:57:35,670 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!740
+2026-12-05 13:57:35,997 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:57:35,997 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:36,510 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:36,510 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:36,585 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1037!715 timeout=3.0
+2026-12-05 13:57:36,585 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1037!715
+2026-12-05 13:57:36,853 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:57:37,362 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:37,362 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:37,453 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1047!652 timeout=3.0
+2026-12-05 13:57:37,453 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1047!652
+2026-12-05 13:57:37,672 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:57:38,187 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:38,187 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1151!405 timeout=3.0
+2026-12-05 13:57:38,187 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1151!405
+2026-12-05 13:57:38,477 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 13:57:38,478 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:38,982 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:38,983 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!740 timeout=3.0
+2026-12-05 13:57:38,983 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!740
+2026-12-05 13:57:39,317 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:57:39,317 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:39,822 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:39,822 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:39,921 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1045!711 timeout=3.0
+2026-12-05 13:57:39,922 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1045!711
+2026-12-05 13:57:40,210 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:57:40,713 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:40,713 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:40,780 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!655 timeout=3.0
+2026-12-05 13:57:40,780 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!655
+2026-12-05 13:57:41,010 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:57:41,517 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:41,517 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1227!403 timeout=3.0
+2026-12-05 13:57:41,517 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1227!403
+2026-12-05 13:57:41,836 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 13:57:41,836 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:42,343 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:42,343 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!740 timeout=3.0
+2026-12-05 13:57:42,344 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!740
+2026-12-05 13:57:42,653 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=296
+2026-12-05 13:57:42,653 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:43,162 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:43,162 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:43,253 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1024!711 timeout=3.0
+2026-12-05 13:57:43,253 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1024!711
+2026-12-05 13:57:43,527 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:57:44,031 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:44,031 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:44,117 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1088!669 timeout=3.0
+2026-12-05 13:57:44,117 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1088!669
+2026-12-05 13:57:44,343 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:57:44,851 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:44,851 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!402 timeout=3.0
+2026-12-05 13:57:44,851 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!402
+2026-12-05 13:57:45,166 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:57:45,166 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:45,674 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:45,674 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!742 timeout=3.0
+2026-12-05 13:57:45,674 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!742
+2026-12-05 13:57:45,961 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:57:45,962 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:46,463 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:46,463 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:46,553 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1035!716 timeout=3.0
+2026-12-05 13:57:46,553 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1035!716
+2026-12-05 13:57:46,821 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:57:47,328 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:47,328 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:47,423 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1099!656 timeout=3.0
+2026-12-05 13:57:47,423 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1099!656
+2026-12-05 13:57:47,668 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:57:48,181 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:48,181 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1380!401 timeout=3.0
+2026-12-05 13:57:48,181 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1380!401
+2026-12-05 13:57:48,524 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=343
+2026-12-05 13:57:48,524 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:49,039 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:49,039 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!740 timeout=3.0
+2026-12-05 13:57:49,039 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!740
+2026-12-05 13:57:49,330 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:57:49,330 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:49,845 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:49,845 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:49,916 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1041!718 timeout=3.0
+2026-12-05 13:57:49,917 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1041!718
+2026-12-05 13:57:50,201 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:57:50,714 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:57:50,714 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:50,784 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1063!657 timeout=3.0
+2026-12-05 13:57:50,785 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1063!657
+2026-12-05 13:57:51,017 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:57:51,519 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:51,519 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1453!403 timeout=3.0
+2026-12-05 13:57:51,519 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1453!403
+2026-12-05 13:57:51,866 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:57:51,866 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:52,368 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:52,368 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!744 timeout=3.0
+2026-12-05 13:57:52,368 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!744
+2026-12-05 13:57:52,692 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:57:52,692 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:57:53,201 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:57:53,201 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:57:56,161 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=item_delete_confirm.png checks=5
+2026-12-05 13:57:56,161 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:56,250 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1070!663 timeout=3.0
+2026-12-05 13:57:56,251 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1070!663
+2026-12-05 13:57:56,528 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:57:57,039 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:57:57,039 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:57:59,995 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-12-05 13:57:59,996 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=itemDelete event=END result=FAILED reason='아이템 삭제2 실패'
+2026-12-05 13:57:59,996 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=capture_failure event=START result=- 
+2026-12-05 13:58:00,533 [INFO] run=5 char=쉬운가을 routine=아이템삭제 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_135759_996048_run5_쉬운가을.png
+2026-12-05 13:58:00,533 [INFO] run=5 event=END result=ROUTINE_FAILED
+2026-12-05 13:58:00,533 [INFO] run=6 char=아몬드봉봉 handle=263758 routine=아이템삭제 event=START
+2026-12-05 13:58:00,533 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=getWindow event=START result=- handle=263758
+2026-12-05 13:58:01,128 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!937!474 timeout=3.0
+2026-12-05 13:58:01,129 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!937!474
+2026-12-05 13:58:03,226 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2094
+2026-12-05 13:58:03,226 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=263758
+2026-12-05 13:58:03,226 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:58:03,227 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:58:04,419 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:58:04,420 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!997!611!888!343 timeout=3.0
+2026-12-05 13:58:04,420 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!997!611!888!343
+2026-12-05 13:58:06,566 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2140
+2026-12-05 13:58:08,569 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:58:08,569 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:58:08,569 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:58:08,569 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:58:08,700 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=141
+2026-12-05 13:58:08,700 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:58:13,893 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 13:58:13,893 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:58:13,893 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:58:13,985 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=94
+2026-12-05 13:58:14,997 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:58:14,997 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:58:15,129 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:58:15,129 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:58:16,220 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!936!423 timeout=3.0
+2026-12-05 13:58:16,220 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!936!423
+2026-12-05 13:58:16,450 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:58:17,460 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:58:17,460 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1003!402 timeout=3.0
+2026-12-05 13:58:17,461 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1003!402
+2026-12-05 13:58:17,681 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:58:17,681 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:18,194 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:18,194 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1308!742 timeout=3.0
+2026-12-05 13:58:18,194 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1308!742
+2026-12-05 13:58:18,567 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=375
+2026-12-05 13:58:18,567 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:19,079 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:19,079 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:19,160 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1037!725 timeout=3.0
+2026-12-05 13:58:19,161 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1037!725
+2026-12-05 13:58:19,427 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:58:19,936 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:19,936 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:20,021 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1082!656 timeout=3.0
+2026-12-05 13:58:20,021 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1082!656
+2026-12-05 13:58:20,248 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 13:58:20,759 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:20,759 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1078!403 timeout=3.0
+2026-12-05 13:58:20,759 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1078!403
+2026-12-05 13:58:21,031 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:58:21,032 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:21,536 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:21,536 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!740 timeout=3.0
+2026-12-05 13:58:21,536 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!740
+2026-12-05 13:58:21,877 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:58:21,877 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:22,380 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:22,380 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:22,455 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1065!708 timeout=3.0
+2026-12-05 13:58:22,456 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1065!708
+2026-12-05 13:58:22,731 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 13:58:23,247 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:23,247 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:23,328 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!654 timeout=3.0
+2026-12-05 13:58:23,328 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!654
+2026-12-05 13:58:23,548 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:58:24,052 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:24,052 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1150!403 timeout=3.0
+2026-12-05 13:58:24,052 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1150!403
+2026-12-05 13:58:24,347 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:58:24,347 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:24,858 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:24,858 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!743 timeout=3.0
+2026-12-05 13:58:24,859 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!743
+2026-12-05 13:58:25,172 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 13:58:25,172 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:25,679 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:25,679 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:25,757 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!720 timeout=3.0
+2026-12-05 13:58:25,758 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!720
+2026-12-05 13:58:26,021 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:58:26,532 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:26,532 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:26,624 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1052!662 timeout=3.0
+2026-12-05 13:58:26,624 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1052!662
+2026-12-05 13:58:26,828 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-05 13:58:27,334 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:27,334 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1230!401 timeout=3.0
+2026-12-05 13:58:27,334 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1230!401
+2026-12-05 13:58:27,641 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:58:27,643 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:28,155 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:28,155 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!743 timeout=3.0
+2026-12-05 13:58:28,155 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!743
+2026-12-05 13:58:28,460 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:58:28,460 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:28,973 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:28,973 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:29,056 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1037!713 timeout=3.0
+2026-12-05 13:58:29,056 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1037!713
+2026-12-05 13:58:29,347 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:58:29,849 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:29,849 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:29,933 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1076!653 timeout=3.0
+2026-12-05 13:58:29,933 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1076!653
+2026-12-05 13:58:30,158 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:58:30,671 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:30,671 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1300!404 timeout=3.0
+2026-12-05 13:58:30,671 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1300!404
+2026-12-05 13:58:31,003 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 13:58:31,003 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:31,510 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:31,510 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!745 timeout=3.0
+2026-12-05 13:58:31,511 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!745
+2026-12-05 13:58:31,801 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 13:58:31,801 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:32,315 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:32,315 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:32,386 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1060!702 timeout=3.0
+2026-12-05 13:58:32,387 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1060!702
+2026-12-05 13:58:32,664 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:58:33,175 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:33,175 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:33,266 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1046!656 timeout=3.0
+2026-12-05 13:58:33,266 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1046!656
+2026-12-05 13:58:33,474 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=204
+2026-12-05 13:58:33,982 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:33,982 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1379!402 timeout=3.0
+2026-12-05 13:58:33,982 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1379!402
+2026-12-05 13:58:34,336 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:58:34,336 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:34,850 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:34,850 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1307!745 timeout=3.0
+2026-12-05 13:58:34,851 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1307!745
+2026-12-05 13:58:35,160 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 13:58:35,160 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:35,662 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:35,662 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:35,755 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1069!717 timeout=3.0
+2026-12-05 13:58:35,757 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1069!717
+2026-12-05 13:58:36,021 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-05 13:58:36,535 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 13:58:36,535 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:36,630 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1056!674 timeout=3.0
+2026-12-05 13:58:36,630 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1056!674
+2026-12-05 13:58:36,857 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 13:58:37,360 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:37,360 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1453!404 timeout=3.0
+2026-12-05 13:58:37,360 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1453!404
+2026-12-05 13:58:37,732 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=375
+2026-12-05 13:58:37,732 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:38,241 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:38,241 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!741 timeout=3.0
+2026-12-05 13:58:38,241 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!741
+2026-12-05 13:58:38,555 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 13:58:38,555 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:58:39,058 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:58:39,058 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:58:42,067 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=item_delete_confirm.png checks=5
+2026-12-05 13:58:42,069 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:42,159 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1043!668 timeout=3.0
+2026-12-05 13:58:42,161 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1043!668
+2026-12-05 13:58:42,444 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 13:58:42,948 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 13:58:42,948 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 13:58:45,924 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-12-05 13:58:45,924 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=itemDelete event=END result=FAILED reason='아이템 삭제2 실패'
+2026-12-05 13:58:45,924 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=capture_failure event=START result=- 
+2026-12-05 13:58:46,425 [INFO] run=6 char=아몬드봉봉 routine=아이템삭제 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_135845_925631_run6_아몬드봉봉.png
+2026-12-05 13:58:46,425 [INFO] run=6 event=END result=ROUTINE_FAILED
+2026-12-05 13:58:46,425 [INFO] run=7 char=큰소리의끝 handle=67416 routine=아이템삭제 event=START
+2026-12-05 13:58:46,425 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=getWindow event=START result=- handle=67416
+2026-12-05 13:58:47,026 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!901!505 timeout=3.0
+2026-12-05 13:58:47,026 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!901!505
+2026-12-05 13:58:49,114 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2094
+2026-12-05 13:58:49,114 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=67416
+2026-12-05 13:58:49,114 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 13:58:49,115 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 13:58:50,306 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 13:58:50,306 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!977!604!867!342 timeout=3.0
+2026-12-05 13:58:50,307 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!977!604!867!342
+2026-12-05 13:58:52,442 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2140
+2026-12-05 13:58:54,449 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 13:58:54,449 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 13:58:54,449 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 13:58:54,449 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 13:58:54,565 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:58:54,565 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 13:58:59,794 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 13:58:59,795 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 13:58:59,795 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 13:58:59,891 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=93
+2026-12-05 13:59:00,896 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 13:59:00,897 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 13:59:01,024 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 13:59:01,024 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 13:59:02,134 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!943!413 timeout=3.0
+2026-12-05 13:59:02,134 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!943!413
+2026-12-05 13:59:02,376 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=250
+2026-12-05 13:59:03,389 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 13:59:03,389 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1005!405 timeout=3.0
+2026-12-05 13:59:03,389 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1005!405
+2026-12-05 13:59:03,616 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 13:59:03,616 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:59:04,127 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:59:04,128 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!740 timeout=3.0
+2026-12-05 13:59:04,128 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!740
+2026-12-05 13:59:04,476 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 13:59:04,476 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 13:59:04,991 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 13:59:04,991 [INFO] run=7 char=큰소리의끝 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 13:59:14,561 [INFO] event=CLIENT_START
+2026-12-05 13:59:14,778 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-05 13:59:15,298 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-05 14:01:25,091 [INFO] event=CLIENT_START
+2026-12-05 14:01:25,253 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-05 14:01:25,759 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-05 14:01:26,770 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-05 14:01:26,770 [INFO] run=1 char=건전한직원 handle=132558 routine=아이템삭제 event=START
+2026-12-05 14:01:26,771 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=getWindow event=START result=- handle=132558
+2026-12-05 14:01:27,374 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!939!456 timeout=3.0
+2026-12-05 14:01:27,374 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!939!456
+2026-12-05 14:01:29,529 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2156
+2026-12-05 14:01:29,529 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=132558
+2026-12-05 14:01:29,529 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 14:01:29,529 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 14:01:30,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 14:01:30,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!1004!596!970!336 timeout=3.0
+2026-12-05 14:01:30,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!1004!596!970!336
+2026-12-05 14:01:32,838 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2109
+2026-12-05 14:01:34,851 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 14:01:34,851 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 14:01:34,851 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 14:01:34,851 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 14:01:34,980 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 14:01:34,980 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-05 14:01:40,177 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-05 14:01:40,177 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-05 14:01:40,177 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-05 14:01:40,277 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=93
+2026-12-05 14:01:41,281 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!i timeout=3.0
+2026-12-05 14:01:41,281 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!i
+2026-12-05 14:01:41,389 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-05 14:01:41,389 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=weapon_menu.png max_checks=5 click=True
+2026-12-05 14:01:42,478 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!939!410 timeout=3.0
+2026-12-05 14:01:42,479 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!939!410
+2026-12-05 14:01:42,710 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-05 14:01:43,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=weapon_menu.png checks=1 click=True
+2026-12-05 14:01:43,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1001!405 timeout=3.0
+2026-12-05 14:01:43,719 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1001!405
+2026-12-05 14:01:43,943 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=218
+2026-12-05 14:01:43,943 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:44,449 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:44,449 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!744 timeout=3.0
+2026-12-05 14:01:44,449 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!744
+2026-12-05 14:01:44,802 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=360
+2026-12-05 14:01:44,802 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:45,314 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:45,314 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:01:45,415 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1045!726 timeout=3.0
+2026-12-05 14:01:45,417 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1045!726
+2026-12-05 14:01:45,694 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 14:01:46,201 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:01:46,201 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:01:46,274 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1053!667 timeout=3.0
+2026-12-05 14:01:46,274 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1053!667
+2026-12-05 14:01:46,492 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-05 14:01:46,994 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:01:46,994 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1080!404 timeout=3.0
+2026-12-05 14:01:46,994 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1080!404
+2026-12-05 14:01:47,283 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 14:01:47,283 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:47,795 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:47,795 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!741 timeout=3.0
+2026-12-05 14:01:47,795 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!741
+2026-12-05 14:01:48,136 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 14:01:48,136 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:48,651 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:48,651 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:01:48,741 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1035!715 timeout=3.0
+2026-12-05 14:01:48,741 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1035!715
+2026-12-05 14:01:49,007 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 14:01:49,510 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:01:49,510 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:01:49,572 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1049!654 timeout=3.0
+2026-12-05 14:01:49,572 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1049!654
+2026-12-05 14:01:49,808 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 14:01:50,316 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:01:50,316 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1153!401 timeout=3.0
+2026-12-05 14:01:50,316 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1153!401
+2026-12-05 14:01:50,613 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 14:01:50,613 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:51,126 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:51,126 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1308!745 timeout=3.0
+2026-12-05 14:01:51,126 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1308!745
+2026-12-05 14:01:51,439 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 14:01:51,439 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:51,946 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:51,946 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:01:52,044 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1053!719 timeout=3.0
+2026-12-05 14:01:52,044 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1053!719
+2026-12-05 14:01:52,307 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=250
+2026-12-05 14:01:52,816 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:01:52,816 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:01:52,907 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1075!668 timeout=3.0
+2026-12-05 14:01:52,907 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1075!668
+2026-12-05 14:01:53,121 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-05 14:01:53,622 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:01:53,622 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1226!401 timeout=3.0
+2026-12-05 14:01:53,622 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1226!401
+2026-12-05 14:01:53,943 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 14:01:53,943 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:54,445 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:54,445 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1306!742 timeout=3.0
+2026-12-05 14:01:54,445 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1306!742
+2026-12-05 14:01:54,746 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=297
+2026-12-05 14:01:54,746 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:55,249 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:55,249 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:01:55,346 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1039!711 timeout=3.0
+2026-12-05 14:01:55,347 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1039!711
+2026-12-05 14:01:55,636 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 14:01:56,146 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:01:56,146 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:01:56,243 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1081!661 timeout=3.0
+2026-12-05 14:01:56,243 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1081!661
+2026-12-05 14:01:56,482 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 14:01:56,989 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:01:56,989 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1302!402 timeout=3.0
+2026-12-05 14:01:56,989 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1302!402
+2026-12-05 14:01:57,321 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 14:01:57,321 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:57,825 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:57,825 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1309!745 timeout=3.0
+2026-12-05 14:01:57,825 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1309!745
+2026-12-05 14:01:58,125 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=313
+2026-12-05 14:01:58,125 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:01:58,630 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:01:58,630 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:01:58,734 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1031!724 timeout=3.0
+2026-12-05 14:01:58,734 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1031!724
+2026-12-05 14:01:59,015 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=281
+2026-12-05 14:01:59,523 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:01:59,523 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:01:59,607 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1086!655 timeout=3.0
+2026-12-05 14:01:59,607 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1086!655
+2026-12-05 14:01:59,855 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=235
+2026-12-05 14:02:00,361 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:02:00,361 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1379!401 timeout=3.0
+2026-12-05 14:02:00,361 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1379!401
+2026-12-05 14:02:00,706 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 14:02:00,706 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:02:01,213 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:02:01,213 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1310!743 timeout=3.0
+2026-12-05 14:02:01,213 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1310!743
+2026-12-05 14:02:01,527 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=312
+2026-12-05 14:02:01,527 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:02:02,035 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:02:02,035 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:02:02,117 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1057!725 timeout=3.0
+2026-12-05 14:02:02,117 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1057!725
+2026-12-05 14:02:02,377 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-05 14:02:02,886 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=item_delete_confirm.png checks=1 click=True
+2026-12-05 14:02:02,886 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:02:02,972 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1097!660 timeout=3.0
+2026-12-05 14:02:02,972 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1097!660
+2026-12-05 14:02:03,200 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=218
+2026-12-05 14:02:03,707 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:02:03,707 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1455!403 timeout=3.0
+2026-12-05 14:02:03,707 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1455!403
+2026-12-05 14:02:04,047 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=344
+2026-12-05 14:02:04,047 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:02:04,562 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:02:04,562 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1305!742 timeout=3.0
+2026-12-05 14:02:04,562 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1305!742
+2026-12-05 14:02:04,892 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=328
+2026-12-05 14:02:04,892 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-05 14:02:05,402 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-05 14:02:05,402 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=item_delete_confirm.png max_checks=5 click=True
+2026-12-05 14:02:08,345 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=item_delete_confirm.png checks=5
+2026-12-05 14:02:08,345 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:02:08,439 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=1!1074!665 timeout=3.0
+2026-12-05 14:02:08,440 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=1!1074!665
+2026-12-05 14:02:08,717 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=282
+2026-12-05 14:02:09,229 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-05 14:02:09,229 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-05 14:02:12,184 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-12-05 14:02:12,184 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=itemDelete event=END result=FAILED reason='아이템 삭제2 실패'
+2026-12-05 14:02:12,184 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=capture_failure event=START result=- 
+2026-12-05 14:02:12,647 [INFO] run=1 char=건전한직원 routine=아이템삭제 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261205_140212_184848_run1_건전한직원.png
+2026-12-05 14:02:12,647 [INFO] run=1 event=END result=ROUTINE_FAILED
+2026-12-05 14:02:12,648 [INFO] run=2 char=나랑드사이다 handle=198112 routine=아이템삭제 event=START
+2026-12-05 14:02:12,648 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=getWindow event=START result=- handle=198112
+2026-12-05 14:02:13,263 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=5!946!513 timeout=3.0
+2026-12-05 14:02:13,263 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=5!946!513
+2026-12-05 14:02:15,364 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2094
+2026-12-05 14:02:15,364 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=getWindow event=END result=SUCCESS handle=198112
+2026-12-05 14:02:15,364 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-05 14:02:15,364 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-05 14:02:16,550 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-05 14:02:16,550 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=2!924!612!945!332 timeout=3.0
+2026-12-05 14:02:16,550 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=2!924!612!945!332
+2026-12-05 14:02:18,671 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=2125
+2026-12-05 14:02:20,680 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-05 14:02:20,680 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=itemDelete event=START result=- 
+2026-12-05 14:02:20,680 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-05 14:02:20,681 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-05 14:02:20,803 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-05 14:02:20,803 [INFO] run=2 char=나랑드사이다 routine=아이템삭제 step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
