@@ -738,7 +738,7 @@ def store(sio, data,btn_name, character_name, handle):
   # 광고 확인 및 제거
   ad_success, _ = img_search_utils.searchImg(
     'adChk.png', beforeDelay=5, afterDelay=1,
-    _region=(234, 677, 312, 224)
+    _region=(243, 679, 293, 221)
   )
 
   # 교환소 확인 및 클릭
