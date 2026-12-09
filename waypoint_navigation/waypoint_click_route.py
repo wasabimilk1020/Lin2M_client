@@ -1,0 +1,715 @@
+# -*- coding: utf-8 -*-
+"""Recorded waypoint routes from R01, with SIFT click alignment at junctions."""
+import argparse
+import json
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pyautogui
+
+from . import c01_route as recorder
+from . import junction_visual as floor
+from . import junction_arrival as junction
+from . import waypoint_navigation as nav
+from .settings import GAME_REGION
+from .debug_overlay import Overlay
+
+from serial_comm import (
+  keyboard,
+  keyboard_combo,
+  send_and_wait,
+  close_serial,
+  startClick,
+  mouseWheel,
+  randMove
+)
+
+BASE = Path(__file__).resolve().parent
+REF_DIR = BASE / 'route_floor_refs'
+if not (REF_DIR / 'far16.png').exists():
+  REF_DIR = BASE / 'r01_floor_refs'
+CALIBRATION = BASE / 'r01_floor_position.json'
+ROUTE_DIR = BASE / 'recordings'
+PLAYER_FOOT = (640, 415)
+FORWARD_AXIS = (.46, -1.)
+RIGHT_AXIS = (1., .48)
+TOLERANCE = .15
+MAX_VISUAL_MOVES = 12
+MAX_MAP_MOVES = 8
+MAX_SECONDS = 120
+CLICK_WAIT_SECONDS = 3.0
+MAX_MAP_STEP_MS = 500
+MAP_RETRY_WAIT_SECONDS = 2.0
+MAX_VISUAL_STEP_MS = 300
+MAX_AT_TARGET_SCANS = 3
+J01_FALLBACK_Y_MAX = 576
+CANDIDATE_DIR = BASE / 'route_floor_refs'
+MIN_INLIERS = 12
+FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
+DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}
+R06_TOLERANCE = .08
+R06_MIN_INLIERS = 25
+# Approved screenshot (1282x729), normalized to the detector's 1280x720.
+CLICK_AREA = np.array([
+  (440,86),(855,86),(855,94),(1180,94),(1180,245),(880,245),
+  (880,333),(906,333),(906,423),(975,423),(975,549),
+  (1106,549),(1106,423),(1250,423),(1250,595),(245,595),
+  (245,605),(85,605),(85,225),(242,225),(242,170),(440,170)
+], dtype=np.float64)
+CLICK_AREA = np.rint(CLICK_AREA * (1280/1282,720/729)).astype(np.int32)
+
+
+def click_allowed(center):
+  x,y = map(float,center)
+  return bool(np.isfinite((x,y)).all() and cv2.pointPolygonTest(CLICK_AREA,(x,y),False)>0)
+
+
+def click_area_box():
+  return {'polygon':CLICK_AREA.tolist(),'color':'#50e58a'}
+# The reference frames, marker centers and ellipses are in 1280x720 coordinates.
+REFERENCES = (('far16', (240, 282), (230, 310), (220, 115), -13),
+              ('near17', (337, 497), (337, 510), (195, 127), -14),
+              ('new12', (166, 380), (164, 386), (116, 68), -13),
+              ('right40', (965, 550), (965, 550), (270, 174), -5))
+
+
+def scene_mask():
+  mask = np.full((720, 1280), 255, np.uint8)
+  for x1,y1,x2,y2 in ((0,0,1280,105),(0,105,235,212),(0,605,1280,720),
+                      (0,212,75,605),(1005,125,1280,265),
+                      (125,440,270,590)):
+    mask[y1:y2,x1:x2] = 0
+  for x,y,r in ((948,293,31),(1014,293,31),(1081,293,31),(1147,293,31),
+                (1207,293,31),(949,369,34),(1040,369,34),(1130,369,34),
+                (1219,369,34),(1040,473,56)):
+    cv2.circle(mask,(x,y),r,0,-1)
+  mask[265:325,1237:1280] = 0
+  return mask
+
+
+class Detector:
+  def __init__(self, references=REFERENCES, ref_dir=REF_DIR):
+    if hasattr(cv2, 'SIFT_create'):
+      self.sift = cv2.SIFT_create(nfeatures=0, contrastThreshold=.012)
+    else:
+      self.sift = cv2.xfeatures2d.SIFT_create(nfeatures=0, contrastThreshold=.012)
+    self.mask = scene_mask()
+    self.matcher = cv2.BFMatcher(cv2.NORM_L2)
+    self.refs = []
+    for name, center, ellipse_center, axes, angle in references:
+      image = cv2.imread(str(ref_dir / (name+'.png')), cv2.IMREAD_GRAYSCALE)
+      mask = cv2.imread(str(ref_dir / (name+'_mask.png')), cv2.IMREAD_GRAYSCALE)
+      if image is None or mask is None or image.shape != (720,1280) or mask.shape != image.shape:
+        raise ValueError('참조 파일 오류: '+name)
+      kp, desc = self.sift.detectAndCompute(image, mask)
+      if desc is None or len(kp) < MIN_INLIERS:
+        raise ValueError('참조 특징점 부족: '+name)
+      theta = np.linspace(0,2*np.pi,36,endpoint=False)
+      a = np.deg2rad(angle)
+      rot = np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+      ring = np.column_stack((axes[0]*np.cos(theta), axes[1]*np.sin(theta))).dot(rot.T)+ellipse_center
+      self.refs.append((name, center, np.float32(ring), np.float32([k.pt for k in kp]), desc))
+
+  def detect(self, frame):
+    kp, desc = self.sift.detectAndCompute(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY),self.mask)
+    if desc is None or len(kp)<2:
+      return None
+    results = []
+    for name, center, ring, pts, ref_desc in self.refs:
+      unique = {}
+      for pair in self.matcher.knnMatch(ref_desc,desc,k=2):
+        if len(pair)!=2:
+          continue
+        m,n = pair
+        if m.distance < .78*n.distance:
+          old = unique.get(m.trainIdx)
+          if old is None or m.distance < old.distance:
+            unique[m.trainIdx]=m
+      matches = list(unique.values())
+      if len(matches)<MIN_INLIERS:
+        continue
+      src = pts[[m.queryIdx for m in matches]]
+      dst = np.float32([kp[m.trainIdx].pt for m in matches])
+      mat, inliers = cv2.estimateAffine2D(src,dst,method=cv2.RANSAC,ransacReprojThreshold=3.5,maxIters=2500)
+      if mat is None or inliers is None:
+        continue
+      keep = inliers.ravel().astype(bool)
+      count = int(keep.sum())
+      ratio = count/len(matches)
+      if count<MIN_INLIERS or ratio<.35 or np.any(np.ptp(src[keep],axis=0)<(65,35)):
+        continue
+      sv = np.linalg.svd(mat[:,:2],compute_uv=False)
+      if np.linalg.det(mat[:,:2])<=0 or sv.min()<.30 or sv.max()>2.5 or sv.max()/sv.min()>2.0:
+        continue
+      c = cv2.transform(np.float32([[center]]),mat)[0,0]
+      r = cv2.transform(np.float32([ring]),mat)[0]
+      width,height = np.ptp(r,axis=0)
+      if not (100<=width<=950 and 45<=height<=600 and 0<=c[0]<=1279 and 0<=c[1]<=719):
+        continue
+      axes = np.column_stack((np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS),np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
+      lateral,forward = np.linalg.solve(axes,c-PLAYER_FOOT)/width
+      lo = np.maximum(0,np.floor(r.min(axis=0))).astype(int)
+      hi = np.minimum((1279,719),np.ceil(r.max(axis=0))).astype(int)
+      if np.any(hi<=lo):
+        continue
+      results.append({'ref':name,'center':c.tolist(),'width':float(width),'counts':count,'ratio':float(ratio),
+                      'lateral':float(lateral),'forward':float(forward),'points':dst[keep],
+                      'boxes':[{'rect':[int(lo[0]),int(lo[1]),int(hi[0]),int(hi[1])],
+                                'label':'FLOOR | {} pts'.format(count),'color':'#60cfff'}]})
+    if not results:
+      return None
+    best = max(results,key=lambda r:r['counts'])
+    # References that predict incompatible centers are not safe movement targets.
+    if any(np.linalg.norm(np.array(r['center'])-best['center'])>max(30,best['width']*.20) for r in results):
+      return None
+    return best
+
+
+def command(result):
+  lateral,forward = result['lateral'],result['forward']
+  tolerance = result.get('tolerance',TOLERANCE)
+  if abs(lateral)<=tolerance and abs(forward)<=tolerance:
+    return None,'centered'
+  key = ('w' if forward>tolerance else 's' if forward<-tolerance else '') + ('d' if lateral>tolerance else 'a' if lateral<-tolerance else '')
+  ms = 180 if max(abs(lateral),abs(forward))<.30 else 300 if max(abs(lateral),abs(forward))<.8 else 450
+  return (key,ms),'move'
+
+
+def debug_image(frame,result,show_click_area=True):
+  image = frame.copy()
+  if show_click_area:
+    cv2.polylines(image,[CLICK_AREA],True,(80,229,138),2)
+  cv2.circle(image,PLAYER_FOOT,7,(255,255,0),2)
+  if result is not None:
+    x1,y1,x2,y2 = result['boxes'][0]['rect']
+    center = tuple(np.rint(result['center']).astype(int))
+    cv2.rectangle(image,(x1,y1),(x2,y2),(255,200,60),2)
+    cv2.arrowedLine(image,PLAYER_FOOT,center,(255,200,60),2)
+    cv2.drawMarker(image,center,(0,215,255),cv2.MARKER_CROSS,18,2)
+    for p in result['points']:
+      cv2.circle(image,tuple(np.rint(p).astype(int)),2,(0,255,0),-1)
+  return image
+
+
+
+def load_candidate_detectors():
+  specs = json.loads((CANDIDATE_DIR/'references.json').read_text(encoding='utf-8'))
+  result = {}
+  for target in sorted({r['junction'] for r in specs}):
+    refs = [(r['name'],r['center'],r['ellipse_center'],r['axes'],r['angle'])
+            for r in specs if r['junction']==target]
+    if refs:
+      result[target] = Detector(refs,CANDIDATE_DIR)
+  return result
+
+
+def detect_floor(target, frame, detector, junction_detector, candidate_detectors):
+  if target in DEDICATED_FLOOR_WAYPOINTS:
+    dedicated = candidate_detectors.get(target)
+    result = dedicated.detect(frame) if dedicated is not None else None
+    if target in ('R18', 'R02', 'R07', 'R13', 'R21', 'R22') and result is not None and result['counts'] < 35:
+      result = None
+    if target == 'R06' and result is not None:
+      if result['counts'] < R06_MIN_INLIERS:
+        result = None
+      else:
+        result['tolerance'] = R06_TOLERANCE
+    return result, 'dedicated'
+  result = detector.detect(frame) if target == 'R01' else junction_detector.detect(frame)
+  source = 'existing'
+  if result is None and target in candidate_detectors:
+    result = candidate_detectors[target].detect(frame)
+    source = 'video_candidate'
+
+  if target == 'J02' and result is not None:
+    result['tolerance'] = .30
+  if target == 'J03' and result is not None:
+    result['tolerance'] = .20
+
+  return result, source
+
+
+def screen_click(center, region):
+  if not click_allowed(center):
+    return None
+  gx,gy,gw,gh = region
+  x = gx+int(round(center[0]*gw/1280))
+  y = gy+int(round(center[1]*gh/720))
+  if not (gx<=x<gx+gw and gy<=y<gy+gh):
+    return None
+  if not click_allowed(((x-gx)*1280/gw,(y-gy)*720/gh)):
+    return None
+  return x,y
+
+
+def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
+  target = edge['target']
+  if target == 'J01':
+    x,y = current
+    if not (junction.J01_WALL_X[0] <= x <= junction.J01_WALL_X[1]
+            and junction.J01_WALL_Y[0] <= y <= J01_FALLBACK_Y_MAX):
+      return False
+    try:
+      nav.nearest_open(grid,current)
+    except RuntimeError:
+      return False
+    return True
+  return junction.reached(nav,grid,edge,current,nodes)
+
+
+def align_waypoint(target, observe, map_step, visual_move, click, wait, check, log,
+                   region, initial_map=False, clock=time.monotonic):
+  deadline = clock()+MAX_SECONDS
+  map_moves = visual_moves = at_target_scans = 0
+  last_map_status = None
+  click_attempts = verify_misses = 0
+  verify_pending = False
+
+  def map_approach():
+    nonlocal map_moves, at_target_scans, last_map_status
+    nonlocal verify_pending, verify_misses
+
+    if map_moves>=MAX_MAP_MOVES:
+      raise RuntimeError(target+' 지도 보조 이동 횟수 초과')
+
+    status = map_step(target)
+
+    if status is True:
+      map_moves += 1
+      at_target_scans = 0
+      last_map_status = None
+      verify_pending = False
+      verify_misses = 0
+    else:
+      if status != last_map_status:
+        at_target_scans = 0
+
+      last_map_status = status
+      at_target_scans += 1
+
+      if at_target_scans>=MAX_AT_TARGET_SCANS:
+        if status == 'arrival_candidate' and target != 'R01':
+          log({'event':'waypoint_ready','target':target,'method':'map_fallback',
+               'arrival_verified':False,'map_arrival_confirmed':True,
+               'map_checks':at_target_scans,'map_moves':map_moves,
+               'visual_moves':visual_moves})
+          return True
+
+        raise RuntimeError(target+' 지도 목표 근처에서도 문양 미검출')
+
+      wait(.25)
+
+    return False
+
+  if initial_map:
+    check()
+    map_approach()
+
+  while clock()<deadline:
+    check()
+    result = observe(target)
+    check()
+
+    if result is None:
+      if verify_pending and verify_misses < 2:
+        verify_misses += 1
+        wait(.25)
+        continue
+
+      if map_approach():
+        return 'map_fallback'
+
+      continue
+
+    at_target_scans = 0
+    last_map_status = None
+    verify_misses = 0
+    action,status = command(result)
+
+    if verify_pending and status == 'centered':
+      log({'event':'waypoint_ready','target':target,
+           'method':'click_verified','arrival_verified':True,
+           'click_attempts':click_attempts,
+           'map_moves':map_moves,'visual_moves':visual_moves})
+      return 'click_verified'
+
+    verify_pending = False
+
+    if click_attempts >= 3:
+      raise RuntimeError(target+' 중앙 클릭 후 도착 확인 실패')
+
+    xy = screen_click(result['center'],region)
+
+    if xy is not None:
+      check()
+      log({'event':'floor_click','target':target,
+           'center':result['center'],'screen_click':list(xy)})
+
+      click(*xy)
+      click_attempts += 1
+
+      log({'event':'floor_click_ack','target':target,
+           'wait_seconds':CLICK_WAIT_SECONDS})
+
+      wait(CLICK_WAIT_SECONDS)
+      verify_pending = True
+      continue
+
+    approach = dict(result)
+    approach['tolerance'] = min(result.get('tolerance', TOLERANCE), TOLERANCE)
+    action, _ = command(approach)
+
+    if action is None or visual_moves>=MAX_VISUAL_MOVES:
+      raise RuntimeError(target+' 클릭 가능 영역 접근 실패')
+
+    key,ms = action
+    visual_move(target,key,min(ms,MAX_VISUAL_STEP_MS))
+    visual_moves += 1
+
+  raise RuntimeError(target+' 정렬 제한 시간 초과')
+
+
+def load_recordings(nodes, recorder, directory=ROUTE_DIR):
+  recordings = {}
+  for path in sorted(directory.glob('*_route.json')):
+    route = json.loads(path.read_text(encoding='utf-8'))
+    segment = route.get('segment', '')
+    parts = segment.split('_') if isinstance(segment,str) else []
+    if len(parts)!=2 or path.name!=segment.lower()+'_route.json':
+      raise ValueError('녹화 구간과 파일명 불일치: '+path.name)
+    source,target = parts
+    if source not in nodes or target not in nodes[source]['segments']:
+      raise ValueError('지도에 없는 정방향 녹화: '+path.name)
+    if any(route.get(k) is False for k in ('j01_confirmed','j02_confirmed')):
+      raise ValueError('미확정 기존 녹화: '+path.name)
+    events,duration = recorder.validate_route(route)
+    recordings[(source,target)] = (path,events,duration)
+  return recordings
+
+
+def recorded_paths(recordings):
+  paths = {'R01': ['R01']}
+  queue = ['R01']
+  for source in queue:
+    for a,b in sorted(recordings):
+      if a==source and b not in paths:
+        paths[b] = paths[source]+[b]
+        queue.append(b)
+  return paths
+
+
+def select_route(recordings, goal=None):
+  paths = recorded_paths(recordings)
+  choices = sorted(n for n in paths if n!='R01')
+  if not choices:
+    raise RuntimeError('R01에서 시작할 수 있는 녹화 경로 없음')
+  if goal is None:
+    print('이동 가능 목적지: '+', '.join(choices))
+    goal = input('도착 웨이포인트: ').strip().upper()
+  else:
+    goal = goal.strip().upper()
+  if goal not in choices:
+    raise ValueError('녹화 경로가 연결되지 않은 목적지: '+goal)
+  path = paths[goal]
+  routes = []
+  files = []
+  for source,target in zip(path,path[1:]):
+    file,events,duration = recordings[(source,target)]
+    routes.append((source,target,events,duration))
+    files.append(file.name)
+  return path,routes,files
+
+
+def align_room(target, map_step, wait, check, log, clock=time.monotonic):
+  # Room patterns are not used. Existing arrival area is the only test here.
+  deadline = clock()+MAX_SECONDS
+  moves = confirmations = misses = 0
+  while clock()<deadline:
+    check()
+    status = map_step(target)
+    if status == 'arrival_candidate':
+      confirmations += 1
+      misses = 0
+      if confirmations>=2:
+        log({'event':'waypoint_ready','target':target,'method':'room_map',
+             'map_arrival_confirmed':True,'map_checks':confirmations,'map_moves':moves})
+        return 'room_map'
+      wait(.25)
+    elif status is True:
+      confirmations = misses = 0
+      moves += 1
+      if moves>=MAX_MAP_MOVES:
+        raise RuntimeError(target+' 방 지도 보조 이동 횟수 초과')
+    else:
+      confirmations = 0
+      misses += 1
+      if misses>=MAX_AT_TARGET_SCANS:
+        raise RuntimeError(target+' 방 도착 영역 미확인')
+      wait(.25)
+  raise RuntimeError(target+' 방 도착 제한 시간 초과')
+
+
+def alignment_mode(target, kind, goal=None):
+  if target == 'R05' and goal is not None and target != goal:
+    return 'replay_only'
+  if target in FLOOR_WAYPOINTS:
+    return 'floor'
+  if kind == 'room':
+    return 'room_map'
+  return 'replay_only'
+
+
+def run_sequence(routes, align, replay):
+  align('R01',False)
+  for source,target,events,duration in routes:
+    replay(source,target,events,duration)
+    align(target,False)
+
+
+def live(show_overlay=True, use_candidates=True, goal=None):
+  cv2.setNumThreads(3)
+  if not CALIBRATION.exists():
+    raise RuntimeError('r01_floor_position.json 없음: 기존 3번으로 R01 문양 중앙 좌표 저장')
+  r01 = junction.point(json.loads(CALIBRATION.read_text(encoding='utf-8'))['position'])
+  full_map,_,grid,clearance,nodes,_ = nav.load_data()
+  recordings = load_recordings(nodes,recorder)
+  route_path,routes,route_files = select_route(recordings,goal)
+  route_label = ' -> '.join(route_path)
+  print('선택 경로: '+route_label)
+  nav.position.MAP_REGION = nav.MAP_REGION
+  room = nodes['R01']['start_cells']
+  area = np.zeros_like(grid,dtype=bool)
+  for x,y in room:
+    area[y,x] = True
+  map_targets = {'R01':r01}
+  map_areas = {'R01':area}
+  incoming_edges = {}
+  for source,target,_,_ in routes:
+    edge = nodes[source]['segments'][target]
+    incoming_edges[target] = edge
+    map_targets[target] = junction.point(nodes[target]['pixel'])
+    allowed = nav.path_area(grid,edge['path'],5)
+    if nodes[target]['kind']=='room':
+      # Permit existing room arrival cells, including those outside the narrow path.
+      for x,y in nav.exit_acceptance(edge,None):
+        allowed[y,x] = True
+    map_areas[target] = allowed
+  for target,point in map_targets.items():
+    x,y = nav.nearest_open(grid,point)
+    if not map_areas[target][y,x]:
+      raise ValueError('{} 저장 좌표가 해당 이동 구역 밖: {}'.format(target,point))
+  if GAME_REGION[2]<=0 or GAME_REGION[3]<=0 or abs(GAME_REGION[2]/GAME_REGION[3]-16/9)>.06:
+    raise ValueError('settings.py의 GAME_REGION 확인')
+  detector = Detector()
+  junction_detector = floor.FloorDetector(detector.sift,PLAYER_FOOT,FORWARD_AXIS)
+  candidate_detectors = load_candidate_detectors() if use_candidates else {}
+  run_dir = BASE/'waypoint_click_debug'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  run_dir.mkdir(parents=True)
+  overlay = Overlay(GAME_REGION,enabled=show_overlay)
+  keys = None
+  serial_used = False
+  seq = 0
+  last_map_position = None
+  since_map_ms = 0
+
+  def log(info):
+    info = dict(info,time=datetime.now().isoformat(timespec='milliseconds'))
+    print(info)
+    with (run_dir/'result.jsonl').open('a',encoding='utf-8') as f:
+      f.write(json.dumps(info,ensure_ascii=False)+'\n')
+
+  def wait(seconds):
+    deadline = time.monotonic()+seconds
+    while True:
+      keys.check()
+      remaining = deadline-time.monotonic()
+      if remaining<=0:
+        return
+      time.sleep(min(.05,remaining))
+
+  def observe(target):
+    nonlocal seq
+    keys.check()
+    started = time.monotonic()
+    with overlay.hidden():
+      image = pyautogui.screenshot(region=GAME_REGION)
+    frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
+    result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors)
+    keys.check()
+    seq += 1
+    boxes = [click_area_box()]
+    info = {'event':'floor_scan','target':target,'frame':seq,'match':result is not None,
+            'processing_ms':round((time.monotonic()-started)*1000)}
+    if result is not None:
+      info.update({k:v for k,v in result.items() if k not in ('points','boxes')})
+      x,y = map(int,np.rint(result['center']))
+      info.update(reference_source=source,status=command(result)[1],
+                  click_allowed=screen_click(result['center'],GAME_REGION) is not None)
+      boxes += result['boxes']+[{'rect':[x-5,y-5,x+5,y+5],
+                                'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
+      overlay.show('SIFT FLOOR',target+' | '+info['status'].upper()+' | '+
+                   ('CLICK OK' if info['click_allowed'] else 'CLICK BLOCKED'),boxes)
+    else:
+      overlay.show('SCAN',target+' floor not found',boxes)
+    log(info)
+    cv2.imwrite(str(run_dir/('%03d_raw.png'%seq)),frame)
+    cv2.imwrite(str(run_dir/('%03d_match.jpg'%seq)),debug_image(frame,result))
+    return result
+
+  def move(target,key,ms,visual):
+    nonlocal serial_used, since_map_ms
+    keys.check()
+    serial_used = True
+    overlay.show('SIFT APPROACH' if visual else 'MAP APPROACH',
+                 '{} | {} {}ms'.format(target,key.upper(),ms),[click_area_box()])
+    log({'event':'floor_move' if visual else 'map_move','target':target,'key':key,'ms':ms})
+    if len(key)>1:
+      keyboard_combo(key,ms)
+    else:
+      keyboard(key,ms)
+    since_map_ms += ms
+    wait(.22 if visual else nav.MOVE_SETTLE)
+
+  def map_step(target):
+    nonlocal serial_used, last_map_position, since_map_ms
+    keys.check()
+    serial_used = True
+    goal = map_targets[target]
+    allowed = map_areas[target]
+    overlay.show('MAP CHECK',target,[click_area_box()])
+
+    def capture(fm, filename):
+      keys.check()
+      with overlay.hidden():
+        pos = nav.position.capture_position(fm,str(run_dir/('map_%d_%s'%(time.time_ns(),filename))))
+      keys.check()
+      return pos
+
+    def validate(pos):
+      x,y = nav.nearest_open(grid,pos)
+      if not allowed[y,x]:
+        raise ValueError(target+' 지도상 기존 통로/시작 방에서 벗어남: '+str(pos))
+
+    def on_failure(attempt, exc, retry):
+      log({'event':'map_position_rejected','target':target,'attempt':attempt,
+           'previous':last_map_position,'movement_ms':since_map_ms,'error':str(exc),'retry':retry})
+      if retry:
+        wait(MAP_RETRY_WAIT_SECONDS)
+
+    current = nav.capture_verified(full_map,grid,capture,last_map_position,since_map_ms,validate,on_failure)
+    last_map_position = current
+    since_map_ms = 0
+    keys.check()
+    start_cell = nav.nearest_open(grid,current)
+    goal_cell = nav.nearest_open(grid,goal)
+    log({'event':'map_position','target':target,'position':current,'goal':goal})
+    if target in incoming_edges and map_arrival_candidate(nav,junction,grid,nodes,incoming_edges[target],current):
+      log({'event':'map_arrival_candidate','target':target,'position':current,'arrival_verified':False})
+      return 'arrival_candidate'
+    if start_cell==goal_cell:
+      log({'event':'map_target_cell','target':target,'position':current,'arrival_verified':False})
+      return False
+    path = nav.grid_search(grid,clearance,start_cell,{goal_cell},allowed)
+    if not path or len(path)<2:
+      raise RuntimeError(target+' 지도 보조 경로 없음')
+    key,ms,_ = nav.next_command(path,current,nav.INITIAL_SPEED)
+    max_step = 800 if target == 'R01' else MAX_MAP_STEP_MS
+    move(target,key,min(max_step,ms),False)
+    return True
+
+  def click(x,y):
+    nonlocal serial_used, last_map_position, since_map_ms
+    keys.check()
+    serial_used = True
+    overlay.show('FLOOR CLICK','({},{}) | wait {}s'.format(x,y,CLICK_WAIT_SECONDS),overlay.state['boxes'])
+    success,message = startClick(x,y,0,0)
+    if not success:
+      raise RuntimeError('클릭 명령 실패: '+str(message))
+    last_map_position = None
+    since_map_ms = 0
+
+  def send_state(mask):
+    nonlocal serial_used
+    serial_used = True
+    send_and_wait('16!{}'.format(mask),timeout=.75)
+
+  def replay(source,target,events,duration):
+    keys.check()
+    segment = source+' -> '+target
+    overlay.show('REPLAY',segment,[click_area_box()])
+    log({'event':'replay_start','segment':segment,'duration_ms':duration})
+    with recorder.timer_resolution():
+      late = recorder.replay_events(events,duration,send_state,keys.check)
+      send_state(0)
+    wait(nav.MOVE_SETTLE)
+    log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late})
+
+  def align(target,initial_map):
+    nonlocal last_map_position, since_map_ms
+    last_map_position = None
+    since_map_ms = 0
+    log({'event':'alignment_start','target':target,'initial_map':initial_map})
+    mode = alignment_mode(target,nodes[target]['kind'],route_path[-1])
+    if mode == 'room_map':
+      return align_room(target,map_step,wait,keys.check,log)
+    if mode == 'replay_only':
+      keys.check()
+      log({'event':'waypoint_ready','target':target,'method':'replay_only',
+           'arrival_verified':False,'reason':'transit_room' if target == 'R05' else 'no_confirmed_floor_marker'})
+      return 'replay_only'
+    result = align_waypoint(target,observe,map_step,lambda t,k,ms: move(t,k,ms,True),
+                            click,wait,keys.check,log,GAME_REGION,initial_map)
+
+    if target == 'R01':
+      randMove(860,560,50,50,0.5)
+      mouseWheel(-15, 0.5)
+
+    return result
+
+  try:
+    log({'event':'start','route_files':route_files,'route':route_path,
+         'map_targets':map_targets,'video_candidates':use_candidates,
+         'click_wait_seconds':CLICK_WAIT_SECONDS})
+    print('R01 시작 방, 북쪽 고정, 자동 사냥/탑승 해제, 지도 닫기. 5초 내 게임 창 활성화. F12 중단.')
+    time.sleep(5)
+    keys = recorder.WindowsKeys()
+    keys.check()
+    send_state(0)
+    randMove(860,560,50,50,0.5)
+    mouseWheel(10, 1)
+    run_sequence(routes,align,replay)
+    log({'result':'route_complete','target':route_path[-1],'note':'click_wait 및 replay_only 방식은 실제 도착 미검증'})
+    overlay.show('COMPLETE',route_label,[click_area_box()])
+    return True
+  except Exception as exc:
+    log({'result':'stopped','error':str(exc),'traceback':traceback.format_exc()})
+    return False
+  finally:
+    try:
+      if serial_used:
+        try:
+          send_state(0)
+        except Exception as exc:
+          log({'event':'release_failed','error':str(exc)})
+        finally:
+          close_serial()
+    finally:
+      overlay.close()
+      print('진단 파일:',run_dir)
+
+
+def main():
+  parser = argparse.ArgumentParser(description='녹화된 웨이포인트 자동 이동')
+  parser.add_argument('--no-overlay',action='store_true')
+  parser.add_argument('--existing-refs-only',action='store_true',help='영상 신규 후보 레퍼런스 사용 안 함')
+  parser.add_argument('--goal',help='도착 웨이포인트 (예: R10)')
+  args = parser.parse_args()
+  return live(not args.no_overlay,not args.existing_refs_only,args.goal)
+
+
+if __name__=='__main__':
+  raise SystemExit(0 if main() else 1)

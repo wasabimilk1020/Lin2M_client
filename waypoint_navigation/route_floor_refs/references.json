@@ -1,0 +1,1070 @@
+[
+  {
+    "junction": "J01",
+    "name": "J01_014",
+    "frame_index": 14,
+    "approx_time_s": 13.5,
+    "center": [
+      812,
+      298
+    ],
+    "ellipse_center": [
+      812,
+      310
+    ],
+    "axes": [
+      151,
+      101
+    ],
+    "angle": -4,
+    "excluded_rectangles": [
+      [
+        530,
+        297,
+        733,
+        460
+      ]
+    ]
+  },
+  {
+    "junction": "J02",
+    "name": "J02_034",
+    "frame_index": 34,
+    "approx_time_s": 33.5,
+    "center": [
+      516,
+      489
+    ],
+    "ellipse_center": [
+      518,
+      500
+    ],
+    "axes": [
+      350,
+      245
+    ],
+    "angle": -15,
+    "excluded_rectangles": [
+      [
+        548,
+        268,
+        870,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "J02",
+    "name": "J02_045",
+    "frame_index": 45,
+    "approx_time_s": 44.5,
+    "center": [
+      238,
+      493
+    ],
+    "ellipse_center": [
+      237,
+      500
+    ],
+    "axes": [
+      340,
+      238
+    ],
+    "angle": -15,
+    "excluded_rectangles": [
+      [
+        250,
+        215,
+        410,
+        386
+      ],
+      [
+        455,
+        320,
+        740,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "J03",
+    "name": "J03_060",
+    "frame_index": 60,
+    "approx_time_s": 59.5,
+    "center": [
+      820,
+      345
+    ],
+    "ellipse_center": [
+      820,
+      365
+    ],
+    "axes": [
+      306,
+      218
+    ],
+    "angle": -12,
+    "excluded_rectangles": [
+      [
+        510,
+        287,
+        745,
+        604
+      ]
+    ]
+  },
+  {
+    "junction": "J03",
+    "name": "J03_069",
+    "frame_index": 69,
+    "approx_time_s": 68.5,
+    "center": [
+      410,
+      501
+    ],
+    "ellipse_center": [
+      410,
+      517
+    ],
+    "axes": [
+      178,
+      143
+    ],
+    "angle": -13,
+    "excluded_rectangles": [
+      [
+        535,
+        300,
+        880,
+        445
+      ]
+    ]
+  },
+  {
+    "junction": "J01",
+    "name": "J01_replay_arrival",
+    "center": [
+      720,
+      516
+    ],
+    "ellipse_center": [
+      720,
+      516
+    ],
+    "axes": [
+      153,
+      123
+    ],
+    "angle": 12,
+    "source": "j01_position.webp; manually estimated center and ring; masked avatar, pet, text and UI"
+  },
+  {
+    "junction": "J06",
+    "name": "J06_142",
+    "frame_index": 142,
+    "approx_time_s": 141.5,
+    "center": [
+      959,
+      224
+    ],
+    "ellipse_center": [
+      960,
+      231
+    ],
+    "axes": [
+      172,
+      111
+    ],
+    "angle": 5,
+    "excluded_rectangles": [
+      [
+        540,
+        300,
+        740,
+        475
+      ]
+    ]
+  },
+  {
+    "junction": "J06",
+    "name": "J06_149",
+    "frame_index": 149,
+    "approx_time_s": 148.5,
+    "center": [
+      362,
+      495
+    ],
+    "ellipse_center": [
+      360,
+      506
+    ],
+    "axes": [
+      153,
+      120
+    ],
+    "angle": -18,
+    "excluded_rectangles": [
+      [
+        550,
+        290,
+        875,
+        480
+      ]
+    ]
+  },
+  {
+    "junction": "R12",
+    "name": "R12_video_08",
+    "center": [
+      310,
+      400
+    ],
+    "ellipse_center": [
+      318,
+      418
+    ],
+    "axes": [
+      226,
+      166
+    ],
+    "angle": -17,
+    "approx_time_s": 8,
+    "source": "Lineage2M_G2cjLtFWIS.mp4",
+    "excluded_rectangles": [
+      [
+        455,
+        278,
+        810,
+        505
+      ],
+      [
+        190,
+        540,
+        285,
+        620
+      ]
+    ]
+  },
+  {
+    "junction": "R12",
+    "name": "R12_video_12",
+    "center": [
+      271,
+      361
+    ],
+    "ellipse_center": [
+      274,
+      380
+    ],
+    "axes": [
+      217,
+      153
+    ],
+    "angle": -17,
+    "approx_time_s": 12,
+    "source": "Lineage2M_G2cjLtFWIS.mp4",
+    "excluded_rectangles": [
+      [
+        428,
+        150,
+        550,
+        277
+      ],
+      [
+        435,
+        286,
+        825,
+        510
+      ],
+      [
+        118,
+        478,
+        218,
+        590
+      ]
+    ]
+  },
+  {
+    "junction": "R18",
+    "name": "R18_video_33",
+    "center": [
+      799,
+      410
+    ],
+    "ellipse_center": [
+      805,
+      414
+    ],
+    "axes": [
+      365,
+      226
+    ],
+    "angle": -15,
+    "approx_time_s": 33,
+    "source": "Lineage2M_G2cjLtFWIS.mp4",
+    "excluded_rectangles": [
+      [
+        485,
+        287,
+        742,
+        482
+      ],
+      [
+        770,
+        374,
+        830,
+        422
+      ]
+    ]
+  },
+  {
+    "junction": "R18",
+    "name": "R18_video_32",
+    "center": [
+      633,
+      321
+    ],
+    "ellipse_center": [
+      648,
+      326
+    ],
+    "axes": [
+      360,
+      220
+    ],
+    "angle": -15,
+    "approx_time_s": 32,
+    "source": "Lineage2M_G2cjLtFWIS.mp4",
+    "excluded_rectangles": [
+      [
+        525,
+        264,
+        758,
+        540
+      ],
+      [
+        750,
+        123,
+        860,
+        235
+      ]
+    ]
+  },
+  {
+    "junction": "R18",
+    "name": "R18_video_42",
+    "center": [
+      656,
+      411
+    ],
+    "ellipse_center": [
+      663,
+      420
+    ],
+    "axes": [
+      360,
+      234
+    ],
+    "angle": -15,
+    "approx_time_s": 42,
+    "source": "Lineage2M_G2cjLtFWIS.mp4",
+    "excluded_rectangles": [
+      [
+        542,
+        272,
+        762,
+        531
+      ],
+      [
+        872,
+        401,
+        1065,
+        600
+      ]
+    ]
+  },
+  {
+    "junction": "R06",
+    "name": "R06_video_10",
+    "center": [
+      605,
+      285
+    ],
+    "ellipse_center": [
+      605,
+      285
+    ],
+    "axes": [
+      390,
+      250
+    ],
+    "angle": 0,
+    "approx_time_s": 10,
+    "source": "Lineage2M_eArwWvy3vA.mp4",
+    "excluded_rectangles": [
+      [
+        530,
+        302,
+        755,
+        550
+      ],
+      [
+        1000,
+        260,
+        1280,
+        605
+      ],
+      [
+        0,
+        0,
+        150,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R06",
+    "name": "R06_video_12",
+    "center": [
+      642,
+      389
+    ],
+    "ellipse_center": [
+      642,
+      389
+    ],
+    "axes": [
+      415,
+      265
+    ],
+    "angle": 0,
+    "approx_time_s": 12,
+    "source": "Lineage2M_eArwWvy3vA.mp4",
+    "excluded_rectangles": [
+      [
+        530,
+        302,
+        750,
+        510
+      ],
+      [
+        1000,
+        60,
+        1200,
+        220
+      ],
+      [
+        0,
+        0,
+        105,
+        605
+      ],
+      [
+        1160,
+        530,
+        1280,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R06",
+    "name": "R06_video_15",
+    "center": [
+      605,
+      426
+    ],
+    "ellipse_center": [
+      605,
+      426
+    ],
+    "axes": [
+      430,
+      270
+    ],
+    "angle": 0,
+    "approx_time_s": 15,
+    "source": "Lineage2M_eArwWvy3vA.mp4",
+    "excluded_rectangles": [
+      [
+        530,
+        302,
+        755,
+        510
+      ],
+      [
+        680,
+        500,
+        950,
+        605
+      ],
+      [
+        0,
+        0,
+        150,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R06",
+    "name": "R06_video_09",
+    "center": [
+      536,
+      235
+    ],
+    "ellipse_center": [
+      536,
+      235
+    ],
+    "axes": [
+      390,
+      250
+    ],
+    "angle": 0,
+    "approx_time_s": 9,
+    "source": "Lineage2M_eArwWvy3vA.mp4",
+    "excluded_rectangles": [
+      [
+        510,
+        305,
+        755,
+        505
+      ],
+      [
+        760,
+        405,
+        1280,
+        605
+      ],
+      [
+        0,
+        0,
+        490,
+        215
+      ]
+    ]
+  },
+  {
+    "junction": "R02",
+    "name": "R02_video_08",
+    "center": [
+      650,
+      482
+    ],
+    "ellipse_center": [
+      680,
+      480
+    ],
+    "axes": [
+      405,
+      265
+    ],
+    "angle": -15,
+    "approx_time_s": 8,
+    "source": "Lineage2M_CEoRP43CKP.mp4",
+    "excluded_rectangles": [
+      [
+        430,
+        250,
+        744,
+        480
+      ],
+      [
+        200,
+        435,
+        354,
+        575
+      ],
+      [
+        900,
+        225,
+        1280,
+        720
+      ]
+    ]
+  },
+  {
+    "junction": "R02",
+    "name": "R02_video_09",
+    "center": [
+      487,
+      380
+    ],
+    "ellipse_center": [
+      503,
+      390
+    ],
+    "axes": [
+      380,
+      270
+    ],
+    "angle": -15,
+    "approx_time_s": 9,
+    "source": "Lineage2M_CEoRP43CKP.mp4",
+    "excluded_rectangles": [
+      [
+        500,
+        212,
+        740,
+        478
+      ],
+      [
+        98,
+        338,
+        225,
+        459
+      ],
+      [
+        815,
+        405,
+        903,
+        558
+      ]
+    ]
+  },
+  {
+    "junction": "R02",
+    "name": "R02_video_10",
+    "center": [
+      655,
+      231
+    ],
+    "ellipse_center": [
+      670,
+      270
+    ],
+    "axes": [
+      350,
+      235
+    ],
+    "angle": -15,
+    "approx_time_s": 10,
+    "source": "Lineage2M_CEoRP43CKP.mp4",
+    "excluded_rectangles": [
+      [
+        291,
+        180,
+        425,
+        281
+      ],
+      [
+        548,
+        302,
+        838,
+        480
+      ],
+      [
+        900,
+        235,
+        1080,
+        405
+      ],
+      [
+        540,
+        63,
+        815,
+        106
+      ]
+    ]
+  },
+  {
+    "junction": "R07",
+    "name": "R07_video_175",
+    "center": [
+      798,
+      437
+    ],
+    "ellipse_center": [
+      790,
+      440
+    ],
+    "axes": [
+      330,
+      195
+    ],
+    "angle": 0,
+    "approx_time_s": 5.83,
+    "source": "Lineage2M_Y5rB0a0p3e.mp4",
+    "excluded_rectangles": [
+      [
+        475,
+        298,
+        758,
+        447
+      ],
+      [
+        250,
+        320,
+        465,
+        535
+      ],
+      [
+        690,
+        555,
+        840,
+        605
+      ],
+      [
+        975,
+        530,
+        1120,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R07",
+    "name": "R07_video_195",
+    "center": [
+      611,
+      425
+    ],
+    "ellipse_center": [
+      610,
+      430
+    ],
+    "axes": [
+      325,
+      195
+    ],
+    "angle": 0,
+    "approx_time_s": 6.5,
+    "source": "Lineage2M_Y5rB0a0p3e.mp4",
+    "excluded_rectangles": [
+      [
+        480,
+        298,
+        750,
+        444
+      ],
+      [
+        0,
+        300,
+        200,
+        605
+      ],
+      [
+        365,
+        540,
+        490,
+        605
+      ],
+      [
+        800,
+        540,
+        1010,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R07",
+    "name": "R07_video_360",
+    "center": [
+      632,
+      438
+    ],
+    "ellipse_center": [
+      630,
+      440
+    ],
+    "axes": [
+      325,
+      195
+    ],
+    "angle": 0,
+    "approx_time_s": 12.0,
+    "source": "Lineage2M_Y5rB0a0p3e.mp4",
+    "excluded_rectangles": [
+      [
+        480,
+        298,
+        755,
+        445
+      ],
+      [
+        735,
+        210,
+        860,
+        335
+      ],
+      [
+        850,
+        535,
+        980,
+        605
+      ]
+    ]
+  },
+  {
+    "junction": "R21",
+    "name": "R21_video_255",
+    "center": [
+      700,
+      445
+    ],
+    "ellipse_center": [
+      702,
+      475
+    ],
+    "axes": [
+      203,
+      138
+    ],
+    "angle": 0,
+    "approx_time_s": 8.5,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        425,
+        315,
+        670,
+        455
+      ],
+      [
+        540,
+        308,
+        747,
+        350
+      ]
+    ]
+  },
+  {
+    "junction": "R21",
+    "name": "R21_video_315",
+    "center": [
+      650,
+      449
+    ],
+    "ellipse_center": [
+      650,
+      476
+    ],
+    "axes": [
+      204,
+      138
+    ],
+    "angle": 0,
+    "approx_time_s": 10.5,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        530,
+        305,
+        779,
+        482
+      ]
+    ]
+  },
+  {
+    "junction": "R21",
+    "name": "R21_video_450",
+    "center": [
+      365,
+      440
+    ],
+    "ellipse_center": [
+      365,
+      466
+    ],
+    "axes": [
+      205,
+      145
+    ],
+    "angle": 0,
+    "approx_time_s": 15,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        420,
+        305,
+        550,
+        415
+      ],
+      [
+        540,
+        300,
+        745,
+        460
+      ]
+    ]
+  },
+  {
+    "junction": "R22",
+    "name": "R22_video_735",
+    "center": [
+      754,
+      288
+    ],
+    "ellipse_center": [
+      750,
+      300
+    ],
+    "axes": [
+      300,
+      150
+    ],
+    "angle": 0,
+    "approx_time_s": 24.5,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        390,
+        303,
+        710,
+        465
+      ],
+      [
+        820,
+        115,
+        960,
+        245
+      ]
+    ]
+  },
+  {
+    "junction": "R22",
+    "name": "R22_video_756",
+    "center": [
+      735,
+      350
+    ],
+    "ellipse_center": [
+      755,
+      384
+    ],
+    "axes": [
+      323,
+      182
+    ],
+    "angle": 0,
+    "approx_time_s": 25.2,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        530,
+        302,
+        730,
+        520
+      ],
+      [
+        825,
+        240,
+        970,
+        385
+      ]
+    ]
+  },
+  {
+    "junction": "R22",
+    "name": "R22_video_825",
+    "center": [
+      620,
+      451
+    ],
+    "ellipse_center": [
+      600,
+      488
+    ],
+    "axes": [
+      338,
+      213
+    ],
+    "angle": 0,
+    "approx_time_s": 27.5,
+    "source": "Lineage2M_DUZpXUa1Ze.mp4",
+    "excluded_rectangles": [
+      [
+        480,
+        300,
+        715,
+        558
+      ],
+      [
+        712,
+        325,
+        860,
+        505
+      ]
+    ]
+  },
+  {
+    "junction": "R13",
+    "name": "R13_video_180",
+    "center": [
+      640,
+      485
+    ],
+    "ellipse_center": [
+      640,
+      492
+    ],
+    "axes": [
+      275,
+      188
+    ],
+    "angle": 0,
+    "approx_time_s": 6.0,
+    "source": "Lineage2M_q1uv5i16V1.mp4",
+    "excluded_rectangles": [
+      [
+        500,
+        290,
+        790,
+        520
+      ],
+      [
+        480,
+        300,
+        820,
+        390
+      ],
+      [
+        300,
+        555,
+        900,
+        720
+      ]
+    ]
+  },
+  {
+    "junction": "R13",
+    "name": "R13_video_300",
+    "center": [
+      640,
+      485
+    ],
+    "ellipse_center": [
+      640,
+      492
+    ],
+    "axes": [
+      275,
+      188
+    ],
+    "angle": 0,
+    "approx_time_s": 10.0,
+    "source": "Lineage2M_q1uv5i16V1.mp4",
+    "excluded_rectangles": [
+      [
+        500,
+        290,
+        790,
+        520
+      ],
+      [
+        480,
+        300,
+        820,
+        390
+      ],
+      [
+        300,
+        555,
+        900,
+        720
+      ]
+    ]
+  }
+]

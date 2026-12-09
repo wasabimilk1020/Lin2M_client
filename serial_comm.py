@@ -54,7 +54,7 @@ def close_serial():
 
 # 명령 전송 및 ACK 대기
 # 정상: (True, 메시지) / 예외: 상위 함수로 전달
-def send_and_wait(cmd, timeout):
+def send_and_wait(cmd, timeout=3.0):
   global ser
 
   log_event("serial.send_and_wait", "START", cmd=cmd, timeout=timeout)
@@ -218,3 +218,12 @@ def randMove(xVal, yVal, xRange, yRange, delay=0):
 
   val = f'14!{randX}!{randY}'
   return execute_command(val, delay)
+
+# 대각선 동시 키 입력 (명령 15). 기존 keyboard()와 분리.
+def keyboard_combo(keys, hold_ms):
+  if keys not in ('wa', 'wd', 'sa', 'sd'):
+    raise ValueError("지원하지 않는 동시 입력 조합")
+  if not isinstance(hold_ms, int) or isinstance(hold_ms, bool) or not 1 <= hold_ms <= 3000:
+    raise ValueError("hold_ms는 1~3000 사이의 정수여야 함")
+  return execute_command('15!{}!{}'.format(keys, hold_ms),
+                         timeout=max(3.0, hold_ms / 1000.0 + 2.0))

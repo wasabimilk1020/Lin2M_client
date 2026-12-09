@@ -9,6 +9,9 @@ from go_to_sleep import *
 import win32gui
 import win32con
 from log_context import trace_step, log_event
+from waypoint_navigation.waypoint_click_route import live
+
+# live(show_overlay=False, goal='R13')
 
 #data=[1142, 375, 10, 10, 0.0]=[x,y,xRange,yRange,delay]
 @trace_step

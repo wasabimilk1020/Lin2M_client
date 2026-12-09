@@ -1,0 +1,27 @@
+{"event": "start", "route_files": ["r01_j01_route.json", "j01_j02_route.json", "j02_j03_route.json", "j03_r02_route.json", "r02_r03_route.json"], "route": ["R01", "J01", "J02", "J03", "R02", "R03"], "map_targets": {"R01": [267, 666], "J01": [307, 580], "J02": [394, 598], "J03": [472, 580], "R02": [503, 655], "R03": [607, 622]}, "video_candidates": true, "click_wait_seconds": 3.0, "time": "2026-12-09T14:16:06.280"}
+{"event": "alignment_start", "target": "R01", "initial_map": false, "time": "2026-12-09T14:16:13.331"}
+{"event": "floor_scan", "target": "R01", "frame": 1, "match": false, "processing_ms": 516, "time": "2026-12-09T14:16:13.853"}
+{"event": "map_position", "target": "R01", "position": [254, 652], "goal": [267, 666], "time": "2026-12-09T14:16:16.878"}
+{"event": "map_move", "target": "R01", "key": "s", "ms": 800, "time": "2026-12-09T14:16:16.881"}
+{"event": "floor_scan", "target": "R01", "frame": 2, "match": true, "processing_ms": 563, "ref": "right40", "center": [1156.34423828125, 541.3609619140625], "width": 522.0670166015625, "counts": 105, "ratio": 0.8536585365853658, "lateral": 0.9998156967220393, "forward": 0.20981131843982692, "reference_source": "existing", "status": "move", "click_allowed": true, "time": "2026-12-09T14:16:18.748"}
+{"event": "floor_click", "target": "R01", "center": [1156.34423828125, 541.3609619140625], "screen_click": [1476, 721], "time": "2026-12-09T14:16:18.823"}
+{"event": "floor_click_ack", "target": "R01", "wait_seconds": 3.0, "time": "2026-12-09T14:16:21.081"}
+{"event": "floor_scan", "target": "R01", "frame": 3, "match": true, "processing_ms": 562, "ref": "right40", "center": [646.5352783203125, 466.1108093261719], "width": 431.4095458984375, "counts": 32, "ratio": 0.5925925925925926, "lateral": 0.06328185121535429, "forward": -0.10026518672696887, "reference_source": "existing", "status": "centered", "click_allowed": true, "time": "2026-12-09T14:16:24.655"}
+{"event": "waypoint_ready", "target": "R01", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 1, "visual_moves": 0, "time": "2026-12-09T14:16:24.729"}
+{"event": "replay_start", "segment": "R01 -> J01", "duration_ms": 10476, "time": "2026-12-09T14:16:25.959"}
+{"event": "replay_end", "segment": "R01 -> J01", "max_schedule_late_ms": 15.0, "time": "2026-12-09T14:16:36.937"}
+{"event": "alignment_start", "target": "J01", "initial_map": false, "time": "2026-12-09T14:16:36.938"}
+{"event": "floor_scan", "target": "J01", "frame": 4, "match": false, "processing_ms": 610, "time": "2026-12-09T14:16:37.547"}
+{"event": "map_position", "target": "J01", "position": [310, 571], "goal": [307, 580], "time": "2026-12-09T14:16:40.793"}
+{"event": "map_arrival_candidate", "target": "J01", "position": [310, 571], "arrival_verified": false, "time": "2026-12-09T14:16:40.794"}
+{"event": "floor_scan", "target": "J01", "frame": 5, "match": false, "processing_ms": 625, "time": "2026-12-09T14:16:41.692"}
+{"event": "map_position", "target": "J01", "position": [310, 571], "goal": [307, 580], "time": "2026-12-09T14:16:44.911"}
+{"event": "map_arrival_candidate", "target": "J01", "position": [310, 571], "arrival_verified": false, "time": "2026-12-09T14:16:44.912"}
+{"event": "floor_scan", "target": "J01", "frame": 6, "match": false, "processing_ms": 609, "time": "2026-12-09T14:16:45.761"}
+{"event": "map_position", "target": "J01", "position": [310, 571], "goal": [307, 580], "time": "2026-12-09T14:16:49.006"}
+{"event": "map_arrival_candidate", "target": "J01", "position": [310, 571], "arrival_verified": false, "time": "2026-12-09T14:16:49.007"}
+{"event": "waypoint_ready", "target": "J01", "method": "map_fallback", "arrival_verified": false, "map_arrival_confirmed": true, "map_checks": 3, "map_moves": 0, "visual_moves": 0, "time": "2026-12-09T14:16:49.008"}
+{"event": "replay_start", "segment": "J01 -> J02", "duration_ms": 9255, "time": "2026-12-09T14:16:49.008"}
+{"event": "replay_end", "segment": "J01 -> J02", "max_schedule_late_ms": 14.8, "time": "2026-12-09T14:16:58.774"}
+{"event": "alignment_start", "target": "J02", "initial_map": false, "time": "2026-12-09T14:16:58.774"}
+{"event": "floor_scan", "target": "J02", "frame": 7, "match": false, "processing_ms": 672, "time": "2026-12-09T14:16:59.444"}

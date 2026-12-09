@@ -9,6 +9,25 @@
 char input_data[5][21];
 int idx = 0;
 
+// 16: WASD 상태 재현. 같은 키는 계속 누른 상태를 유지한다.
+const char routeKeys[] = {'w', 'a', 's', 'd'};
+uint8_t routeMask = 0;
+unsigned long routeLastUpdate = 0;
+const unsigned long ROUTE_WATCHDOG_MS = 1500;
+
+void setRouteKeys(uint8_t mask) {
+    for (uint8_t i = 0; i < 4; i++) {
+        uint8_t bit = 1 << i;
+        if ((routeMask & bit) && !(mask & bit)) Keyboard.release(routeKeys[i]);
+    }
+    for (uint8_t i = 0; i < 4; i++) {
+        uint8_t bit = 1 << i;
+        if (!(routeMask & bit) && (mask & bit)) Keyboard.press(routeKeys[i]);
+    }
+    routeMask = mask;
+    routeLastUpdate = millis();
+}
+
 // 클릭 및 키보드 딜레이
 #define CLICK_HOLD_MS random(90, 120)
 #define KEY_HOLD_MS   random(90, 120)
@@ -25,6 +44,9 @@ void setup() {
 }
 
 void loop() {
+    if (routeMask && millis() - routeLastUpdate >= ROUTE_WATCHDOG_MS) {
+        setRouteKeys(0);
+    }
     if (recvData()) {
         handleCommand();
     }
@@ -102,6 +124,7 @@ void typeString(const char* str, unsigned long holdMs) {
 
 // -------------------- 명령 처리 --------------------
 void handleCommand() {
+    if (routeMask && strcmp(input_data[0], "16") != 0) setRouteKeys(0);
 
     // 1: 랜덤 클릭
     if (strcmp(input_data[0], "1") == 0) {
@@ -290,6 +313,39 @@ void handleCommand() {
         while (!MouseTo.move()) {}
 
         sendAck();
+    }
+
+    // 15: WASD 대각선 동시 입력 (기존 문자열 입력과 분리)
+    else if (strcmp(input_data[0], "15") == 0) {
+        const char* keys = input_data[1];
+        char* end = NULL;
+        long holdMs = strtol(input_data[2], &end, 10);
+        bool validKeys = strcmp(keys, "wa") == 0 || strcmp(keys, "wd") == 0 ||
+                         strcmp(keys, "sa") == 0 || strcmp(keys, "sd") == 0;
+        if (idx == 3 && validKeys && end != input_data[2] && *end == '\0' &&
+            holdMs >= 1 && holdMs <= 3000) {
+            Keyboard.press(keys[0]);
+            Keyboard.press(keys[1]);
+            delay((unsigned long)holdMs);
+            Keyboard.release(keys[1]);
+            Keyboard.release(keys[0]);
+            sendAck();
+        } else {
+            Serial.println("ERR: invalid combo");
+        }
+    }
+
+    // 16: WASD 상태 변경 (0=모두 해제, 1=W, 2=A, 4=S, 8=D, 합산 가능)
+    else if (strcmp(input_data[0], "16") == 0) {
+        char* end = NULL;
+        long mask = strtol(input_data[1], &end, 10);
+        if (idx == 2 && end != input_data[1] && *end == '\0' && mask >= 0 && mask <= 15) {
+            setRouteKeys((uint8_t)mask);
+            sendAck();
+        } else {
+            setRouteKeys(0);
+            Serial.println("ERR: invalid route mask");
+        }
     }
 
     memset(input_data, 0, sizeof(input_data));
