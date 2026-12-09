@@ -23,7 +23,7 @@ from serial_comm import (
   keyboard_combo,
   send_and_wait,
   close_serial,
-  startClick,
+  randClick,
   mouseWheel,
   randMove
 )
@@ -626,7 +626,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     keys.check()
     serial_used = True
     overlay.show('FLOOR CLICK','({},{}) | wait {}s'.format(x,y,CLICK_WAIT_SECONDS),overlay.state['boxes'])
-    success,message = startClick(x,y,0,0)
+    success,message = randClick(x,y,0,0,0)
     if not success:
       raise RuntimeError('클릭 명령 실패: '+str(message))
     last_map_position = None
@@ -675,7 +675,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
          'map_targets':map_targets,'video_candidates':use_candidates,
          'click_wait_seconds':CLICK_WAIT_SECONDS})
     print('R01 시작 방, 북쪽 고정, 자동 사냥/탑승 해제, 지도 닫기. 5초 내 게임 창 활성화. F12 중단.')
-    time.sleep(5)
+    # time.sleep(5)
     keys = recorder.WindowsKeys()
     keys.check()
     send_state(0)
@@ -695,8 +695,8 @@ def live(show_overlay=True, use_candidates=True, goal=None):
           send_state(0)
         except Exception as exc:
           log({'event':'release_failed','error':str(exc)})
-        finally:
-          close_serial()
+        # finally:
+        #   close_serial()
     finally:
       overlay.close()
       print('진단 파일:',run_dir)

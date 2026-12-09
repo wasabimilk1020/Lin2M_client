@@ -256,6 +256,47 @@ def dungeon(sio, data, btn_name, character_name, handle):
       return False, {"message": f"{btn_name} 이동 실패"}
   
     keyboard('6') #순간이동
+  elif btn_name=="오만1층":
+    # for i in range(charging):
+    #   keyboard("2")
+    #   time.sleep(2)
+
+    room=data[5]
+    keyboard("`") #던전
+
+    success, _ = img_search_utils.searchImg('world_dun_btn.png',beforeDelay=1, afterDelay=1, _region=(466, 171, 238, 225))
+    if not success:
+      return False, {"message": "월드 클릭 실패"}
+    
+    success, _ = img_search_utils.searchImg('oman_dun.png',beforeDelay=1, afterDelay=1, _region=(319, 401, 362, 261))
+    if not success:
+      return False, {"message": "오만 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "오만 입장 클릭 실패"}
+
+    img_search_utils.searchImg('confirm.png',beforeDelay=0, afterDelay=5, _region=(920,580,300,200))
+
+    success, _ = img_search_utils.searchImg('oman_enter.png', beforeDelay=0, afterDelay=8, _region=(270, 170, 283, 219))  #입장하기 
+    if not success:
+      return False, {"message": "문지기 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('oman_confirm.png', beforeDelay=0, afterDelay=5, _region=(942, 546, 247, 230))  #입장하기 
+    if not success:
+      return False, {"message": "확인 클릭 실패"}
+    
+    #이동 완료 체크
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
+    
+    success=live(show_overlay=True, goal=room) #오만1층 이동 루틴
+    if not success:
+      return False, {"message": f"{room} 이동 실패"}
+    
+    keyboard('f') #공격
+    
 
   #순간 이동 완료 체크
   success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
@@ -264,6 +305,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
 
   return True, {"action": "sleep", "message": "message:None"}
+
 
 #---------아이템 변경---------#
 @trace_step

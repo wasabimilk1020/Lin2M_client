@@ -6,6 +6,7 @@ import copy
 import logging
 from itertools import count
 from log_context import set_context, clear_context
+import random
 
 ERR_MSG = 0
 STATUS_MSG = 1
@@ -14,6 +15,8 @@ STATUS_MSG = 1
 _run_counter = count(1)
 
 def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
+  rooms = ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23']
+
   try:
     for character_name, handle in id_handle:
       run_id = next(_run_counter)
@@ -62,6 +65,15 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           continue
 
         func_data_copy = copy.deepcopy(func_data)
+
+        if btn_name == "오만1층":
+          if not rooms:
+            raise RuntimeError("남은 목적지 없음")
+
+          room = random.choice(rooms)
+          rooms.remove(room)
+          func_data_copy.append(room)
+
         success, data = btn_func(
           sio, func_data_copy, btn_name, character_name, handle
         )
