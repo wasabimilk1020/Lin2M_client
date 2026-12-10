@@ -113,6 +113,14 @@ def getWindow(handle):
         clicked_handle != handle and
         not win32gui.IsChild(handle, clicked_handle)
       ):
+        print("대상 창:", handle, win32gui.GetWindowRect(handle))
+        print("클릭 좌표:", x, y)
+
+        if clicked_handle:
+          print("감지된 창:", clicked_handle)
+          print("창 제목:", win32gui.GetWindowText(clicked_handle))
+          print("창 클래스:", win32gui.GetClassName(clicked_handle))
+
         return False, "클릭 위치에 대상 창 없음"
 
       # 창 클릭
