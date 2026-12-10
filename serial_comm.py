@@ -227,3 +227,7 @@ def keyboard_combo(keys, hold_ms):
     raise ValueError("hold_ms는 1~3000 사이의 정수여야 함")
   return execute_command('15!{}!{}'.format(keys, hold_ms),
                          timeout=max(3.0, hold_ms / 1000.0 + 2.0))
+
+# ALT (명령 17)
+def altKey():
+  return execute_command('17')

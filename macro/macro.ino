@@ -347,9 +347,21 @@ void handleCommand() {
             Serial.println("ERR: invalid route mask");
         }
     }
+    
+    // 17: ALT
+    else if (strcmp(input_data[0], "17") == 0) {
+        Keyboard.press(KEY_LEFT_ALT);
+        delay(KEY_HOLD_MS);
+        Keyboard.release(KEY_LEFT_ALT);
 
+        sendAck();
+    }
+
+    // if문 전체 초기화 변수
     memset(input_data, 0, sizeof(input_data));
     idx = 0;
+
+    
 }
 
 

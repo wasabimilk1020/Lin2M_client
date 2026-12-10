@@ -294056,3 +294056,6 @@ ValueError: amount는 -127~127 범위여야 함
 2026-12-10 14:59:03,049 [INFO] event=CLIENT_START
 2026-12-10 14:59:03,277 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
 2026-12-10 14:59:03,779 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-10 15:00:45,956 [INFO] event=CLIENT_START
+2026-12-10 15:00:46,170 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-10 15:00:46,673 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
