@@ -101,9 +101,14 @@ def getWindow(handle):
     )
 
     try:
-      # 창을 왼쪽으로 이동
-      win32gui.SetWindowPos(handle, None, 0, 180, 0, 0, flags)
-      time.sleep(0.5)
+      for _ in range(3):
+        win32gui.SetWindowPos(handle, None, 0, 180, 0, 0, flags)
+        time.sleep(0.5)
+
+        if win32gui.GetWindowRect(handle)[:2] == (0, 180):
+          break
+      else:
+        return False, "윈도우 이동 실패"
 
       # 클릭 위치에 대상 창이 있는지 확인
       x, y = 160, 195
@@ -131,9 +136,17 @@ def getWindow(handle):
 
     finally:
       # 기존 위치로 복원
-      win32gui.SetWindowPos(handle, None, 320, 180, 0, 0, flags)
-      time.sleep(0.3)
-      print("복원 결과:", handle, win32gui.GetWindowRect(handle))
+      for attempt in range(3):
+        win32gui.SetWindowPos(handle, None, 320, 180, 0, 0, flags)
+        time.sleep(0.3)
+        rect = win32gui.GetWindowRect(handle)
+        if rect[:2] == (320, 180):
+          print("복원 성공:", handle, rect)
+          break
+         
+        print("복원 실패:", handle, rect, "시도:", attempt + 1)
+      else:
+        raise RuntimeError(f"윈도우 위치 복원 실패: {handle}, {rect}")
 
     # 활성화 여부 확인
     if win32gui.GetForegroundWindow() != handle:
