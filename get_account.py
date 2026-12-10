@@ -109,9 +109,10 @@ def getWindow(handle):
       x, y = 160, 195
       clicked_handle = win32gui.WindowFromPoint((x, y))
 
-      if not clicked_handle or win32gui.GetAncestor(
-        clicked_handle, win32con.GA_ROOT
-      ) != handle:
+      if not clicked_handle or (
+        clicked_handle != handle and
+        not win32gui.IsChild(handle, clicked_handle)
+      ):
         return False, "클릭 위치에 대상 창 없음"
 
       # 창 클릭
