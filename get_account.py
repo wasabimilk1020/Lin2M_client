@@ -118,6 +118,7 @@ def getWindow(handle):
 
         if clicked_handle:
           print("감지된 창:", clicked_handle)
+          print("감지된 창 위치:", win32gui.GetWindowRect(clicked_handle))
           print("창 제목:", win32gui.GetWindowText(clicked_handle))
           print("창 클래스:", win32gui.GetClassName(clicked_handle))
 
@@ -132,6 +133,7 @@ def getWindow(handle):
       # 기존 위치로 복원
       win32gui.SetWindowPos(handle, None, 320, 180, 0, 0, flags)
       time.sleep(0.3)
+      print("복원 결과:", handle, win32gui.GetWindowRect(handle))
 
     # 활성화 여부 확인
     if win32gui.GetForegroundWindow() != handle:
