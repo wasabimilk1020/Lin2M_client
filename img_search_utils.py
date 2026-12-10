@@ -141,8 +141,9 @@ def getWindow(handle):
         break
 
       try:
-        time.sleep(0.1)
-        altKey()
+        time.sleep(0.2)
+        pyautogui.press("alt")  
+        # shell.SendKeys('%')
         time.sleep(0.1)
         win32gui.SetForegroundWindow(handle)
 
