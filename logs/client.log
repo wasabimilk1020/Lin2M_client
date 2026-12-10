@@ -294053,3 +294053,6 @@ ValueError: amount는 -127~127 범위여야 함
 2026-12-09 22:35:47,818 [INFO] run=1 char=건전한직원 routine=오만1층 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-09 22:35:47,818 [INFO] run=1 event=END result=SUCCESS
 2026-12-09 22:35:47,819 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-10 14:59:03,049 [INFO] event=CLIENT_START
+2026-12-10 14:59:03,277 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-10 14:59:03,779 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 

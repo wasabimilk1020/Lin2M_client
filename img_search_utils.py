@@ -142,7 +142,7 @@ def getWindow(handle):
 
       try:
         time.sleep(0.1)
-        pyautogui.press("alt", presses=2, interval=0.1)
+        pyautogui.press("alt")  #이것도 안되면 아두이노 이용한 alt입력으로 변경하자
         # shell.SendKeys('%')
         time.sleep(0.1)
         win32gui.SetForegroundWindow(handle)
