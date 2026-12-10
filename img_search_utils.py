@@ -126,61 +126,62 @@ def capture_failure(name, run_id):
 #     raise RuntimeError(f"윈도우 오류: {e}") from e
 
 
-def getWindow(handle):
-  log_event("getWindow", "START", handle=handle)
+# def getWindow(handle):
+#   log_event("getWindow", "START", handle=handle)
 
-  try:
-    # 최소화된 창이면 복원
-    if win32gui.IsIconic(handle):
-      win32gui.ShowWindow(handle, win32con.SW_RESTORE)
-      time.sleep(0.3)
+#   try:
+#     # 최소화된 창이면 복원
+#     if win32gui.IsIconic(handle):
+#       win32gui.ShowWindow(handle, win32con.SW_RESTORE)
+#       time.sleep(0.3)
 
-    # 최대 3회 활성화 시도
-    for attempt in range(3):
-      if win32gui.GetForegroundWindow() == handle:
-        break
+#     # 최대 3회 활성화 시도
+#     for attempt in range(3):
+#       if win32gui.GetForegroundWindow() == handle:
+#         break
 
-      try:
-        time.sleep(0.2)
-        pyautogui.press("alt")  
-        # shell.SendKeys('%')
-        time.sleep(0.1)
-        win32gui.SetForegroundWindow(handle)
+#       try:
+#         time.sleep(0.2)
+#         pyautogui.press("alt")  
+#         # shell.SendKeys('%')
+#         time.sleep(0.1)
+#         win32gui.SetForegroundWindow(handle)
 
-      except pywintypes.error as e:
-        log_event(
-          "getWindow", "ACTIVATION_ATTEMPT", "FAILED",
-          level=logging.WARNING,
-          attempt=attempt + 1,
-          error=repr(e)
-        )
+#       except pywintypes.error as e:
+#         log_event(
+#           "getWindow", "ACTIVATION_ATTEMPT", "FAILED",
+#           level=logging.WARNING,
+#           attempt=attempt + 1,
+#           error=repr(e)
+#         )
 
-      # 활성화 여부 확인
-      for i in range(10):
-        if win32gui.GetForegroundWindow() == handle:
-          break
-        time.sleep(0.05)
+#       # 활성화 여부 확인
+#       for i in range(10):
+#         if win32gui.GetForegroundWindow() == handle:
+#           break
+#         time.sleep(0.05)
 
-      if win32gui.GetForegroundWindow() == handle:
-        break
+#       if win32gui.GetForegroundWindow() == handle:
+#         break
 
-      time.sleep(0.5)
+#       time.sleep(0.5)
 
-    if win32gui.GetForegroundWindow() != handle:
-      log_event(
-        "getWindow", "END", "ACTIVATION_FAILED",
-        handle=handle
-      )
-      return False, "윈도우 활성화 실패"
+#     if win32gui.GetForegroundWindow() != handle:
+#       log_event(
+#         "getWindow", "END", "ACTIVATION_FAILED",
+#         handle=handle
+#       )
+#       return False, "윈도우 활성화 실패"
 
-    startClick(850, 440, 100, 100, 0)
+#     startClick(850, 440, 100, 100, 0)
 
-    log_event("getWindow", "END", "SUCCESS", handle=handle)
-    return True, "성공"
+#     log_event("getWindow", "END", "SUCCESS", handle=handle)
+#     return True, "성공"
 
-  except Exception as e:
-    raise RuntimeError(f"윈도우 오류: {e}") from e
-    
+#   except Exception as e:
+#     raise RuntimeError(f"윈도우 오류: {e}") from e
+
+
 
 # x, y, width, height = 810, 660, 295, 65 #자동 사냥 범위
 # config="--psm 7 -c preserve_interword_spaces=1"

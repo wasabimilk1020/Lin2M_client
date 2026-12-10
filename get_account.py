@@ -5,6 +5,8 @@ shell = win32com.client.Dispatch("WScript.Shell")
 from serial_comm import *
 import img_search_utils
 import re
+import win32con
+from log_context import log_event
 
 # 현재 실행중인 윈도우 핸들 목록 가져오기
 def get_lin2m_hwnd_list():
@@ -25,60 +27,6 @@ def get_lin2m_hwnd_list():
       lin2m_handle_list.append(hwnd)
   return lin2m_handle_list
 
-# def get_account_list(sio):
-#   account_dict={} #{"아이디":handle value}
-#   lin2m_handle_list=get_lin2m_hwnd_list()
-
-#   for lin2m_hwnd in lin2m_handle_list:
-#     client_utils.getWindow(lin2m_hwnd)
-#     name_server_list=[]
-       
-#     dragValues={'fromStartX':900, 'toStartX':1015,'fromStartY':590,'toStartY':620,'fromEndX':860, 'toEndX':1000,'fromEndY':325,'toEndY':345}
-#     mouseDrag(dragValues)
-#     time.sleep(2)   #실제로는 열렸는지 확인하는 코드 넣어야됨
-
-#     keyboard('x')
-  
-#     result=client_utils.searchImg('information.png',beforeDelay=1, afterDelay=1, _region=(1330, 225, 200, 100))
-#     if(result==0):
-#       print("정보 클릭 실패")
-#       continue
-#       #서버에 실패를 보낼 방법이 없네 이름이 아직 없는 상태라서...
-    
-#     coords=[[1200, 345, 130, 50],[1220,470,100,35]]
-#     for coord in coords:
-#       x, y, width, height = coord
-#       config="--psm 7 -c preserve_interword_spaces=1"
-#       binary_value=130
-
-#       # 문자 추출 실행
-#       for i in range(3):
-#         extracted_text = client_utils.capture_text_from_region(x, y, width, height, config,binary_value)
-#         if extracted_text[0] != "":  #성공
-#           if(extracted_text[0]!=0):
-#             name_server_list.append(extracted_text[0].split(' ')[0].strip())
-#           break
-#         elif extracted_text[0]=="":
-#           print("이름 추출 실패")
-#         time.sleep(1)
-
-#     if extracted_text[0]==0:
-#       continue
-    
-#     name=name_server_list[0]
-#     server=name_server_list[1]
-#     server_and_name=f"({server}) {name}"
-  
-#     account_dict[server_and_name]=lin2m_hwnd
-      
-#     escKey() 
-#     #절전모드
-#     keyboard('g')
-#     randClick(960,535,20,20,1)
-#     sio.emit("logEvent",["어카운트 완료", name, 1])
-
-#   return account_dict
-
 def get_account_list(sio):
   account_dict={} #{"아이디":handle value}
   lin_handles = get_lin2m_hwnd_list()
@@ -95,3 +43,94 @@ def get_account_list(sio):
   sorted_dict = dict(sorted(account_dict.items(), key=lambda x: x[0]))
 
   return sorted_dict
+
+def minimize_other_windows():
+  game_handles = set(get_lin2m_hwnd_list())
+
+  if not game_handles:
+    return
+
+  hwnd_list = []
+
+  def callback(hwnd, result):
+    if hwnd in game_handles:
+      return True
+
+    if not win32gui.IsWindowVisible(hwnd):
+      return True
+
+    if win32gui.IsIconic(hwnd):
+      return True
+
+    title = win32gui.GetWindowText(hwnd)
+
+    if not title or title in ("ngptop", "index.html?type=live"):
+      return True
+
+    if win32gui.GetClassName(hwnd) in (
+      "Progman",
+      "WorkerW",
+      "Shell_TrayWnd",
+      "Shell_SecondaryTrayWnd"
+    ):
+      return True
+    
+    result.append(hwnd)
+    return True
+
+  win32gui.EnumWindows(callback, hwnd_list)
+
+  for hwnd in hwnd_list:
+    if win32gui.IsWindow(hwnd):
+      print(hwnd, win32gui.GetWindowText(hwnd), win32gui.GetClassName(hwnd))
+      win32gui.ShowWindow(hwnd, win32con.SW_MINIMIZE)
+
+def getWindow(handle):
+  log_event("getWindow", "START", handle=handle)
+
+  try:
+    # 최소화된 창이면 복원
+    if win32gui.IsIconic(handle):
+      win32gui.ShowWindow(handle, win32con.SW_RESTORE)
+      time.sleep(0.3)
+
+    flags = (
+      win32con.SWP_NOSIZE |
+      win32con.SWP_NOZORDER |
+      win32con.SWP_NOACTIVATE
+    )
+
+    try:
+      # 창을 왼쪽으로 이동
+      win32gui.SetWindowPos(handle, None, 0, 180, 0, 0, flags)
+      time.sleep(0.5)
+
+      # 클릭 위치에 대상 창이 있는지 확인
+      x, y = 160, 195
+      clicked_handle = win32gui.WindowFromPoint((x, y))
+
+      if not clicked_handle or win32gui.GetAncestor(
+        clicked_handle, win32con.GA_ROOT
+      ) != handle:
+        return False, "클릭 위치에 대상 창 없음"
+
+      # 창 클릭
+      success, message = randClick(x, y, 0, 0, 0.3)
+      if not success:
+        return False, message
+
+    finally:
+      # 기존 위치로 복원
+      win32gui.SetWindowPos(handle, None, 320, 180, 0, 0, flags)
+      time.sleep(0.3)
+
+    # 활성화 여부 확인
+    if win32gui.GetForegroundWindow() != handle:
+      log_event("getWindow", "END", "ACTIVATION_FAILED", handle=handle)
+      return False, "윈도우 활성화 실패"
+
+    log_event("getWindow", "END", "SUCCESS", handle=handle)
+    return True, "성공"
+
+  except Exception as e:
+    raise RuntimeError(f"윈도우 오류: {e}") from e

@@ -7,6 +7,9 @@ import logging
 from itertools import count
 from log_context import set_context, clear_context
 import random
+import serial_comm
+import get_account
+import time
 
 ERR_MSG = 0
 STATUS_MSG = 1
@@ -18,6 +21,9 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
   rooms = ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23']
 
   try:
+    get_account.minimize_other_windows()
+    time.sleep(0.5)
+    serial_comm.startClick(0, 0, 0, 0, 0) #마우스 정렬
     for character_name, handle in id_handle:
       run_id = next(_run_counter)
       set_context(run_id, character_name, handle, btn_name)
@@ -41,7 +47,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         sio.emit("logEvent", [f"{btn_name} 시작", character_name, STATUS_MSG])
 
         # 윈도우 앞으로 가져오기
-        success, message = img_search_utils.getWindow(handle)
+        success, message = get_account.getWindow(handle)
         if not success:
           result = "WINDOW_ACTIVATION_FAILED"
           history_message = str(message)
