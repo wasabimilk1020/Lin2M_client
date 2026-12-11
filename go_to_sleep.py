@@ -5,6 +5,7 @@ from log_context import trace_step, log_event
 
 ERR_MSG = 0
 STATUS_MSG = 1
+RECOVERY_MSG = 2
 
 @trace_step
 def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
@@ -27,5 +28,8 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
     return False, hunting_status
 
   message = f"{btn_name}, {hunting_status} 완료"
-  sio.emit("logEvent", [message, character_name, STATUS_MSG])
+
+  flag = RECOVERY_MSG if btn_name == "사냥" and sleep_found else STATUS_MSG
+
+  sio.emit("logEvent", [message, character_name, flag])
   return True, message
