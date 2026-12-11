@@ -1404,7 +1404,7 @@ def reset(sio, data, btn_name, character_name, handle):
     escKey()
     success, _ = img_search_utils.searchImg(
       'reset_chk.png', beforeDelay=0, afterDelay=0.5,
-      _region=(730, 546, 250, 231)
+      chkCnt=3, _region=(730, 546, 250, 231)
     )
 
     if success:
