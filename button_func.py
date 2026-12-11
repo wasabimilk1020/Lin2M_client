@@ -44,6 +44,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
         mouseWheel(amount)
       else:
         img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
+        break
       
   keyboard('v')
 
