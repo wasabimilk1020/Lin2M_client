@@ -329396,3 +329396,6 @@ TypeError: cannot unpack non-iterable NoneType object
 2026-12-11 15:08:41,438 [INFO] event=CLIENT_START
 2026-12-11 15:08:41,627 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
 2026-12-11 15:08:42,131 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-11 15:40:16,214 [INFO] event=CLIENT_START
+2026-12-11 15:40:16,337 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-11 15:40:16,839 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
