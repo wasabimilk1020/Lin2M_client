@@ -47,13 +47,11 @@ def normalHunting(sio, data,btn_name, character_name, handle):
         if not success:
           return False, {"message": "동상 확인 실패"}
         break
-  else:
-    keyboard('7') #귀환
-      
+
   keyboard('v')
 
-  img_search_utils.searchImg('stop_schedule.png',beforeDelay=0, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
-  randClick(1075,820,10,10,1) #초기화 클릭
+  img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
+  img_search_utils.searchImg('schedule_reset.png',beforeDelay=0, afterDelay=0, chkCnt=2, _region=(983, 725, 256, 221))
 
   success_1, _ = img_search_utils.searchImg('memory_place.png',beforeDelay=0, afterDelay=1, _region=(320,400,200,150)) #기억장소 메뉴 클릭
   if not success_1:
@@ -763,7 +761,7 @@ def guild(sio, data,btn_name, character_name, handle):
   keyboard('.')
 
   #평균 밝기: 12.23 출석완료
-  
+
   success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
   if not success:
     return False, {"message": "혈맹 체크 실패"}
