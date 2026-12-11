@@ -335015,3 +335015,67 @@ TypeError: cannot unpack non-iterable NoneType object
 2026-12-11 21:04:20,279 [INFO] event=CLIENT_START
 2026-12-11 21:04:20,479 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
 2026-12-11 21:04:20,983 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-11 21:23:12,317 [INFO] event=CLIENT_START
+2026-12-11 21:23:12,488 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-11 21:23:12,991 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-11 21:23:25,430 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-11 21:23:25,933 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-11 21:23:25,933 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-11 21:23:27,628 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1695
+2026-12-11 21:23:27,628 [INFO] run=1 char=매운어묵탕 handle=67336 routine=스킬북분해 event=START
+2026-12-11 21:23:27,629 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=getWindow event=START result=- handle=67336
+2026-12-11 21:23:28,159 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=1!160!195 timeout=3.0
+2026-12-11 21:23:28,160 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=1!160!195
+2026-12-11 21:23:28,454 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=294
+2026-12-11 21:23:28,454 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-11 21:23:28,755 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-11 21:23:29,113 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=getWindow event=END result=SUCCESS handle=67336
+2026-12-11 21:23:29,113 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-11 21:23:29,113 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-11 21:23:30,291 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-11 21:23:30,291 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-11 21:23:31,493 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=drag_chk.png checks=2
+2026-12-11 21:23:31,494 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-11 21:23:31,494 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=decomposeBook event=START result=- 
+2026-12-11 21:23:31,494 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=3!9 timeout=3.0
+2026-12-11 21:23:31,495 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=3!9
+2026-12-11 21:23:31,616 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=121
+2026-12-11 21:23:32,617 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=1!1481!740 timeout=3.0
+2026-12-11 21:23:32,620 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=1!1481!740
+2026-12-11 21:23:33,292 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=672
+2026-12-11 21:23:33,292 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-11 21:23:33,793 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-11 21:23:33,794 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=1!1404!733 timeout=3.0
+2026-12-11 21:23:33,794 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=1!1404!733
+2026-12-11 21:23:34,022 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=228
+2026-12-11 21:23:34,023 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-11 21:23:34,524 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-11 21:23:34,524 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=1!1321!739 timeout=3.0
+2026-12-11 21:23:34,524 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=1!1321!739
+2026-12-11 21:23:34,762 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=238
+2026-12-11 21:23:34,762 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-11 21:23:35,263 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-11 21:23:35,263 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=START result=- image=confirm.png max_checks=2 click=True
+2026-12-11 21:23:38,476 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=2
+2026-12-11 21:23:38,476 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=capture_image event=START result=- character=매운어묵탕 region=(1280, 340, 50, 30)
+2026-12-11 21:23:38,746 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=capture_image event=END result=SENT character=매운어묵탕
+2026-12-11 21:23:38,746 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=decomposeBook event=END result=SUCCESS action=sleep
+2026-12-11 21:23:38,746 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-11 21:23:38,746 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-11 21:23:38,747 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-11 21:23:38,853 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=106
+2026-12-11 21:23:38,853 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=START result=- image=sleepChk.png max_checks=2 click=True
+2026-12-11 21:23:39,972 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=START result=- cmd=1!960!538 timeout=3.0
+2026-12-11 21:23:39,972 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=SENT result=- cmd=1!960!538
+2026-12-11 21:23:40,302 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=330
+2026-12-11 21:23:40,302 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-11 21:23:40,302 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=sleep_verify event=END result=FOUND checks=1
+2026-12-11 21:23:40,303 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=checkHunting event=START result=- 
+2026-12-11 21:23:40,303 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-11 21:23:41,498 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.982 checks=3
+2026-12-11 21:23:41,499 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-11 21:23:41,499 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=checkHunting event=END result=SUCCESS 
+2026-12-11 21:23:41,499 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-11 21:23:41,499 [INFO] run=1 char=매운어묵탕 routine=스킬북분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-11 21:23:41,499 [INFO] run=1 event=END result=SUCCESS
+2026-12-11 21:23:41,499 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop

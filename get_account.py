@@ -111,7 +111,7 @@ def getWindow(handle):
         return False, "윈도우 이동 실패"
 
       # 클릭 위치에 대상 창이 있는지 확인
-      x, y = 160, 195
+      x, y = 190, 155
       clicked_handle = win32gui.WindowFromPoint((x, y))
 
       if not clicked_handle or (
