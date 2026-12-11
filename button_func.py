@@ -43,7 +43,9 @@ def normalHunting(sio, data,btn_name, character_name, handle):
         amount=random_position(8,7)
         mouseWheel(amount)
       else:
-        img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
+        success, _=img_search_utils.searchImg('confirm.png',beforeDelay=2, afterDelay=1, _region=(920,580,300,200))
+        if not success:
+          return False, {"message": "동상 확인 실패"}
         break
       
   keyboard('v')
@@ -64,17 +66,29 @@ def normalHunting(sio, data,btn_name, character_name, handle):
       randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
   else:
     return False, {"message": "시간충전 좌표 못찾음"}
+  
+  village_found, _ = img_search_utils.searchImg(
+    'portion.png', beforeDelay=0, afterDelay=0,
+    chkCnt=2, justChk=True, _region=(340,245,200,300)
+  )
 
-  success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)
-  if success: #성공 시 마을 체크
-    randClick(1370, 825, 90, 20, 0.5)  #스케쥴 시작 클릭
-    # village_found, _ = img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
-    #마을에서 바로 사냥터를 간다던가 그래서 스케쥴 시작 이후 마을 체크가 안되는 상황이 있네 정상적으로 수행되어도.
-    # if not village_found:
-    #   return False, {"message": "마을 도착 실패"}
-  else:
-    #여기에 실패 시 어떤 복구 루틴을 넣을까...
+  success, _ = img_search_utils.check_brightness(
+    (1370, 825, 91, 22), threshold=110
+  )
+
+  if not success:
     return False, {"message": "스케쥴 시작 실패"}
+
+  randClick(1370, 825, 90, 20, 0.5)
+
+  if not village_found:
+    village_found, _ = img_search_utils.searchImg(
+      'portion.png', beforeDelay=0, afterDelay=0,
+      chkCnt=30, justChk=True, _region=(340,245,200,300)
+    )
+
+    if not village_found:
+      return False, {"message": "마을 도착 실패"}
     
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
   

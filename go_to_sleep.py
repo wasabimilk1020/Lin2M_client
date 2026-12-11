@@ -10,8 +10,7 @@ RECOVERY_MSG = 2
 
 @trace_step
 def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
-  time.sleep(3) #화면전환 딜레이
-  for i in range(6):
+  for i in range(4):
     serial_comm.keyboard('g')
     sleep_found, _ = img_search_utils.searchImg(
       'sleepChk.png', beforeDelay=1, afterDelay=0, chkCnt=2,
