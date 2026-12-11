@@ -33,7 +33,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
   name=character_name
 
   if flag==1:
-    keyboard('7')
+    keyboard('7') #귀환
     for i in range(2):
       success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
       if not success:
@@ -47,6 +47,8 @@ def normalHunting(sio, data,btn_name, character_name, handle):
         if not success:
           return False, {"message": "동상 확인 실패"}
         break
+  else:
+    keyboard('7') #귀환
       
   keyboard('v')
 
@@ -66,29 +68,17 @@ def normalHunting(sio, data,btn_name, character_name, handle):
       randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
   else:
     return False, {"message": "시간충전 좌표 못찾음"}
-  
-  village_found, _ = img_search_utils.searchImg(
-    'portion.png', beforeDelay=0, afterDelay=0,
-    chkCnt=2, justChk=True, _region=(340,245,200,300)
-  )
 
-  success, _ = img_search_utils.check_brightness(
-    (1370, 825, 91, 22), threshold=110
-  )
-
-  if not success:
+  #정비 할게 있는것과 없는 것 구분할 수 있으면 portion을 하고 안하고 결정 할 수 있을텐데..대부분 "아아템삭제" 후 하기 때문에 괜찮긴 한데....
+  success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)
+  if success: #성공 시 마을 체크
+    randClick(1370, 825, 90, 20, 0.5)  #스케쥴 시작 클릭
+    village_found, _ = img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
+    # if not village_found:
+    #   return False, {"message": "마을 도착 실패"}
+  else:
+    #여기에 실패 시 어떤 복구 루틴을 넣을까...
     return False, {"message": "스케쥴 시작 실패"}
-
-  randClick(1370, 825, 90, 20, 0.5)
-
-  if not village_found:
-    village_found, _ = img_search_utils.searchImg(
-      'portion.png', beforeDelay=0, afterDelay=0,
-      chkCnt=30, justChk=True, _region=(340,245,200,300)
-    )
-
-    if not village_found:
-      return False, {"message": "마을 도착 실패"}
     
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
   
