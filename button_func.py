@@ -64,13 +64,14 @@ def normalHunting(sio, data,btn_name, character_name, handle):
   else:
     return False, {"message": "시간충전 좌표 못찾음"}
 
-  success_2, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
-  if success_2: #마을 체크
+  success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)
+  if success: #성공 시 마을 체크
+    randClick(1370, 825, 90, 20, 0.5)  #스케쥴 시작 클릭
     village_found, _ = img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
-    if village_found: #마을이면 5초 후 다음
-      pass
-      # time.sleep(5)
+    if not village_found:
+      return False, {"message": "마을 도착 실패"}
   else:
+    #여기에 실패 시 어떤 복구 루틴을 넣을까...
     return False, {"message": "스케쥴 시작 실패"}
     
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio

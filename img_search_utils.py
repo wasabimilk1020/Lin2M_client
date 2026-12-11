@@ -404,3 +404,10 @@ def find_hsv_center(x, y, width, height, lower, upper, min_area=300):
 
     log_event("find_hsv_center", "END", "FOUND", x=cx, y=cy)
     return True, (cx, cy)
+
+def check_brightness(region, threshold=110):
+  img = pyautogui.screenshot(region=region)
+  gray = np.array(img.convert("L"))
+  brightness = float(gray.mean())
+
+  return brightness >= threshold, brightness

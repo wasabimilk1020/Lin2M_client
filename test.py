@@ -31,8 +31,11 @@ import serial_comm
 #     mouseWheel(10)
 #     time.sleep(0.4)
 
-#실패 시 드래그 및 휠 조작
-time.sleep(1)
-dragValues={'fromStartX':1400, 'toStartX':1500,'fromStartY':360,'toStartY':400,'fromEndX':1400, 'toEndX':1500,'fromEndY':900,'toEndY':950}
-serial_comm.mouseDrag(dragValues)
-time.sleep(2)
+# #실패 시 드래그 및 휠 조작
+# time.sleep(1)
+# dragValues={'fromStartX':1400, 'toStartX':1500,'fromStartY':360,'toStartY':400,'fromEndX':1400, 'toEndX':1500,'fromEndY':900,'toEndY':950}
+# serial_comm.mouseDrag(dragValues)
+# time.sleep(2)
+
+success_2, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1260,790,300,100))
+print(success_2)
