@@ -173,8 +173,8 @@ button_mapping={
   "힐OFF":button_func.heal,
   "힐ON":button_func.heal,
   "펫가호":button_func.petGaho,
+  "초기화":button_func.reset,
 
- 
 }
 
 @sio.event

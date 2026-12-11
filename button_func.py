@@ -1396,3 +1396,18 @@ def heal(sio, data, btn_name, character_name, handle):
   time.sleep(1)
 
   return True, {"action": "sleep", "message": "message:None"}
+
+@trace_step
+def reset(sio, data, btn_name, character_name, handle):
+
+  for _ in range(3):
+    escKey()
+    success, _ = img_search_utils.searchImg(
+      'reset_chk.png', beforeDelay=0, afterDelay=0.5,
+      _region=(730, 546, 250, 231)
+    )
+
+    if success:
+      return True, {"action": "sleep", "message": "초기화 완료"}
+
+  return False, {"message": "초기화 실패"}
