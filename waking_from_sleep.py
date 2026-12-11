@@ -6,14 +6,24 @@ from log_context import trace_step, log_event
 @trace_step
 def waking_from_sleep_and_deathChk(sleep_time):
   death_found, _ = img_search_utils.searchImg(
-    'deathChk.png', beforeDelay=0, afterDelay=0, chkCnt=2,_region=(735, 590, 450, 200)
+    'deathChk.png', beforeDelay=0, afterDelay=0, chkCnt=2, _region=(735, 590, 450, 200)
     )
-  
-  # 절전모드 해제 (기존 드래그 좌표 유지)
-  dragValues = {'fromStartX':900, 'toStartX':1015, 'fromStartY':590, 'toStartY':620,
-                'fromEndX':860, 'toEndX':1000, 'fromEndY':325, 'toEndY':345}
-  serial_comm.mouseDrag(dragValues)
-  time.sleep(sleep_time)
+
+  if death_found:
+    success = True
+  else:
+    success, _ = img_search_utils.searchImg(
+      'drag_chk.png', beforeDelay=0, afterDelay=0,
+      chkCnt=2, justChk=True, _region=(822, 348, 274, 274)
+    )
+
+  if success:
+    dragValues = {'fromStartX':900, 'toStartX':1015,
+                  'fromStartY':590, 'toStartY':620,
+                  'fromEndX':860, 'toEndX':1000,
+                  'fromEndY':325, 'toEndY':345}
+    serial_comm.mouseDrag(dragValues)
+    time.sleep(sleep_time)
 
   # 페널티 클릭 루틴
   if death_found:

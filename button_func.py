@@ -762,6 +762,8 @@ def guild(sio, data,btn_name, character_name, handle):
   name=character_name
   keyboard('.')
 
+  #평균 밝기: 12.23 출석완료
+  
   success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
   if not success:
     return False, {"message": "혈맹 체크 실패"}
@@ -1418,3 +1420,15 @@ def reset(sio, data, btn_name, character_name, handle):
       return True, {"action": "sleep", "message": "초기화 완료"}
 
   return False, {"message": "초기화 실패"}
+
+@trace_step
+def guild_house(sio, data, btn_name, character_name, handle):
+  keyboard('5')
+  time.sleep(5)
+  return True, {"action": "sleep", "message": "아지트 완료"}
+
+@trace_step
+def raid(sio, data, btn_name, character_name, handle):
+  keyboard('5')
+
+  return True, {"action": "sleep", "message": "초기화 완료"}

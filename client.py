@@ -174,6 +174,9 @@ button_mapping={
   "힐ON":button_func.heal,
   "펫가호":button_func.petGaho,
   "초기화":button_func.reset,
+  "아지트":button_func.guild_house,
+  "레이드":button_func.raid,
+
 
 }
 
