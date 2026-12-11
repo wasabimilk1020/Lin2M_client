@@ -662,6 +662,7 @@ def event_store(sio, data,btn_name, character_name, handle):
   randClick(1450,825,5,5,0.5) #구매 결정
   randClick(1050,650,5,5,0.5) #확인
   escKey()
+  time.sleep(0.5)
 
   # result=client_utils.searchImg('event_store2.png', beforeDelay=1, afterDelay=3, chkCnt=10)  
   # if(result==0):
@@ -760,12 +761,15 @@ def guild(sio, data,btn_name, character_name, handle):
   name=character_name
   keyboard('.')
 
-  #평균 밝기: 12.23 출석완료
-
-  success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
-  if not success:
+  #평균 밝기: 12.23 
+  # 평균 밝기: 59.22
+  # success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
+  # if not success:
+  #   return False, {"message": "혈맹 체크 실패"}
+  success, _ = img_search_utils.check_brightness((622, 684, 90, 22), threshold=35)
+  if not success: 
     return False, {"message": "혈맹 체크 실패"}
-  
+    
   randClick(915, 820, 20, 20, 0)  #기부
   
   success, _ = img_search_utils.searchImg('donation.png', beforeDelay=1, afterDelay=1,_region=(440,660,400,200)) 
