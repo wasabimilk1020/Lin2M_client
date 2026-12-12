@@ -5,6 +5,7 @@ import json
 import time
 import traceback
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 import cv2
@@ -212,6 +213,7 @@ def debug_image(frame,result,show_click_area=True):
 
 
 
+@lru_cache(maxsize=1)
 def load_candidate_detectors():
   specs = json.loads((CANDIDATE_DIR/'references.json').read_text(encoding='utf-8'))
   result = {}
@@ -526,13 +528,26 @@ def run_sequence(routes, align, replay):
     align(target,False)
 
 
-def live(show_overlay=True, use_candidates=True, goal=None):
-  cv2.setNumThreads(3)
+@lru_cache(maxsize=1)
+def load_live_data():
   if not CALIBRATION.exists():
     raise RuntimeError('r01_floor_position.json 없음: 기존 3번으로 R01 문양 중앙 좌표 저장')
   r01 = junction.point(json.loads(CALIBRATION.read_text(encoding='utf-8'))['position'])
   full_map,_,grid,clearance,nodes,_ = nav.load_data()
   recordings = load_recordings(nodes,recorder)
+  return r01,full_map,grid,clearance,nodes,recordings
+
+
+@lru_cache(maxsize=1)
+def load_live_detectors():
+  detector = Detector()
+  junction_detector = floor.FloorDetector(detector.sift,PLAYER_FOOT,FORWARD_AXIS)
+  return detector,junction_detector
+
+
+def live(show_overlay=True, use_candidates=True, goal=None):
+  cv2.setNumThreads(3)
+  r01,full_map,grid,clearance,nodes,recordings = load_live_data()
   route_path,routes,route_files = select_route(recordings,goal)
   route_label = ' -> '.join(route_path)
   print('선택 경로: '+route_label)
@@ -562,8 +577,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       raise ValueError('{} 저장 좌표가 해당 이동 구역 밖: {}'.format(target,point))
   if GAME_REGION[2]<=0 or GAME_REGION[3]<=0 or abs(GAME_REGION[2]/GAME_REGION[3]-16/9)>.06:
     raise ValueError('settings.py의 GAME_REGION 확인')
-  detector = Detector()
-  junction_detector = floor.FloorDetector(detector.sift,PLAYER_FOOT,FORWARD_AXIS)
+  detector,junction_detector = load_live_detectors()
   candidate_detectors = load_candidate_detectors() if use_candidates else {}
   run_dir = BASE/'waypoint_click_debug'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)

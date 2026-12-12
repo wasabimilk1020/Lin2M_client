@@ -56,7 +56,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
   success_1, _ = img_search_utils.searchImg('memory_place.png',beforeDelay=0, afterDelay=1, _region=(320,400,200,150)) #기억장소 메뉴 클릭
   if not success_1:
     return False, {"message": "기억장소 메뉴 실패"}
-
+  #아래 장소 클릭 자체가 안된건지 plus.png를 못찻은 건지 몰라도 가끔 "시간충전 좌표 못찹음"이 나오네
   randClick(660,345,10,10,1)  #장소 클릭
 
   success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
