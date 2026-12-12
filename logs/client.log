@@ -336671,3 +336671,6 @@ TypeError: cannot unpack non-iterable NoneType object
 2026-12-12 08:20:23,232 [INFO] run=7 char=큰소리의끝 routine=이벤트상점 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-12 08:20:23,232 [INFO] run=7 event=END result=SUCCESS
 2026-12-12 08:20:23,232 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-12 09:19:56,425 [INFO] event=CLIENT_START
+2026-12-12 09:19:56,603 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-12 09:19:57,106 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 

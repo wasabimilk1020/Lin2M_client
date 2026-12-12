@@ -760,15 +760,16 @@ def guild(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   keyboard('.')
-
-  #평균 밝기: 12.23 
-  # 평균 밝기: 59.22
+  success, _ = img_search_utils.searchImg('guild_chk.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(1352, 100, 257, 235)) 
+  if not success:
+    return False, {"message": "혈맹 진입 실패"}
+ 
   # success, _ = img_search_utils.searchImg('guildAttendance.png', beforeDelay=1, afterDelay=1, accuracy=0.9,_region=(500,610,300,150)) 
   # if not success:
   #   return False, {"message": "혈맹 체크 실패"}
   success, _ = img_search_utils.check_brightness((622, 684, 90, 22), threshold=35)
   if not success: 
-    return False, {"message": "혈맹 체크 실패"}
+    return False, {"message": "출석 실패"}
     
   randClick(915, 820, 20, 20, 0)  #기부
   
