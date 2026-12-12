@@ -42,6 +42,8 @@ MAX_VISUAL_MOVES = 12
 MAX_MAP_MOVES = 8
 MAX_SECONDS = 120
 CLICK_WAIT_SECONDS = 3.0
+CLICK_CENTER_MOVE_PX = 5.0
+CLICK_WIDTH_CHANGE_RATIO = .03
 MAX_MAP_STEP_MS = 500
 MAP_RETRY_WAIT_SECONDS = 2.0
 MAX_VISUAL_STEP_MS = 300
@@ -51,6 +53,20 @@ CANDIDATE_DIR = BASE / 'route_floor_refs'
 MIN_INLIERS = 12
 FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
 DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}
+ROOM_ARRIVAL_RADIUS = 6
+MAX_ROOM_MAP_MOVES = 20
+MAX_ROOM_SECONDS = 240
+# 지도상 방 외곽에 맞춘 보조 이동 범위 (left, top, right, bottom).
+ROOM_MAP_BOUNDS = {
+  'R02': (456, 616, 554, 700),
+  'R06': (340, 350, 447, 454),
+  'R07': (524, 340, 610, 438),
+  'R12': (259, 326, 316, 416),
+  'R13': (156, 395, 240, 475),
+  'R18': (324, 268, 405, 321),
+  'R21': (493, 153, 546, 254),
+  'R22': (573, 164, 657, 251)
+}
 R06_TOLERANCE = .08
 R06_MIN_INLIERS = 25
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
@@ -61,7 +77,6 @@ CLICK_AREA = np.array([
   (245,605),(85,605),(85,225),(242,225),(242,170),(440,170)
 ], dtype=np.float64)
 CLICK_AREA = np.rint(CLICK_AREA * (1280/1282,720/729)).astype(np.int32)
-ROOM_ARRIVAL_RADIUS = 6
 
 
 def click_allowed(center):
@@ -246,12 +261,25 @@ def screen_click(center, region):
     return None
   return x,y
 
+
+def room_map_area(grid, target, goal):
+  left,top,right,bottom = ROOM_MAP_BOUNDS[target]
+  yy,xx = np.ogrid[:grid.shape[0],:grid.shape[1]]
+  xx = xx*nav.CELL_SIZE+nav.CELL_SIZE//2
+  yy = yy*nav.CELL_SIZE+nav.CELL_SIZE//2
+  area = ((grid==0) & (xx>=left) & (xx<=right) &
+          (yy>=top) & (yy<=bottom)).astype(np.uint8)
+  x,y = nav.nearest_open(grid,goal)
+  if not area[y,x]:
+    raise ValueError(target+' 문양 중심 좌표가 방 보정 영역 밖: '+str(goal))
+  cv2.floodFill(area,None,(x,y),2,flags=4)
+  return area==2
+
+
 def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
   target = edge['target']
-
-  if nodes[target]['kind'] == 'room' and target in FLOOR_WAYPOINTS:
-    return nav.distance(current, nodes[target]['pixel']) <= ROOM_ARRIVAL_RADIUS
-
+  if nodes[target]['kind'] == 'room' and target in DEDICATED_FLOOR_WAYPOINTS:
+    return nav.distance(current,nodes[target]['pixel']) <= ROOM_ARRIVAL_RADIUS
   if target == 'J01':
     x,y = current
     if not (junction.J01_WALL_X[0] <= x <= junction.J01_WALL_X[1]
@@ -267,17 +295,20 @@ def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
 
 def align_waypoint(target, observe, map_step, visual_move, click, wait, check, log,
                    region, initial_map=False, clock=time.monotonic):
-  deadline = clock()+MAX_SECONDS
+  room = target in DEDICATED_FLOOR_WAYPOINTS
+  deadline = clock()+(MAX_ROOM_SECONDS if room else MAX_SECONDS)
+  max_map_moves = MAX_ROOM_MAP_MOVES if room else MAX_MAP_MOVES
   map_moves = visual_moves = at_target_scans = 0
   last_map_status = None
   click_attempts = verify_misses = 0
   verify_pending = False
+  click_before = None
 
   def map_approach():
     nonlocal map_moves, at_target_scans, last_map_status
-    nonlocal verify_pending, verify_misses
+    nonlocal verify_pending, verify_misses, click_before
 
-    if map_moves>=MAX_MAP_MOVES:
+    if map_moves>=max_map_moves:
       raise RuntimeError(target+' 지도 보조 이동 횟수 초과')
 
     status = map_step(target)
@@ -287,6 +318,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
       at_target_scans = 0
       last_map_status = None
       verify_pending = False
+      click_before = None
       verify_misses = 0
     else:
       if status != last_map_status:
@@ -335,13 +367,32 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     action,status = command(result)
 
     if verify_pending and status == 'centered':
+      method = 'click_verified' if click_before is not None else 'visual_recovery_verified'
       log({'event':'waypoint_ready','target':target,
-           'method':'click_verified','arrival_verified':True,
+           'method':method,'arrival_verified':True,
            'click_attempts':click_attempts,
            'map_moves':map_moves,'visual_moves':visual_moves})
-      return 'click_verified'
+      return method
+
+    if verify_pending and click_before is not None:
+      center_before,width_before = click_before
+      center_delta = float(np.linalg.norm(np.asarray(result['center'])-center_before))
+      width_change = abs(result['width']-width_before)/width_before
+      if center_delta<=CLICK_CENTER_MOVE_PX and width_change<=CLICK_WIDTH_CHANGE_RATIO:
+        log({'event':'floor_click_no_movement','target':target,
+             'click_attempts':click_attempts,'center_delta':round(center_delta,2),
+             'width_change_ratio':round(width_change,4)})
+        if action is None or visual_moves>=MAX_VISUAL_MOVES:
+          raise RuntimeError(target+' 클릭 후 문양 보조 이동 실패')
+
+        key,ms = action
+        visual_move(target,key,min(ms,MAX_VISUAL_STEP_MS))
+        visual_moves += 1
+        click_before = None
+        continue
 
     verify_pending = False
+    click_before = None
 
     if click_attempts >= 3:
       raise RuntimeError(target+' 중앙 클릭 후 도착 확인 실패')
@@ -353,6 +404,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
       log({'event':'floor_click','target':target,
            'center':result['center'],'screen_click':list(xy)})
 
+      click_before = (np.asarray(result['center'],dtype=float).copy(),float(result['width']))
       click(*xy)
       click_attempts += 1
 
@@ -496,11 +548,13 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     edge = nodes[source]['segments'][target]
     incoming_edges[target] = edge
     map_targets[target] = junction.point(nodes[target]['pixel'])
-    allowed = nav.path_area(grid,edge['path'],5)
-    if nodes[target]['kind']=='room':
-      # Permit existing room arrival cells, including those outside the narrow path.
-      for x,y in nav.exit_acceptance(edge,None):
-        allowed[y,x] = True
+    if target in DEDICATED_FLOOR_WAYPOINTS:
+      allowed = room_map_area(grid,target,map_targets[target])
+    else:
+      allowed = nav.path_area(grid,edge['path'],5)
+      if nodes[target]['kind']=='room':
+        for x,y in nav.exit_acceptance(edge,None):
+          allowed[y,x] = True
     map_areas[target] = allowed
   for target,point in map_targets.items():
     x,y = nav.nearest_open(grid,point)
@@ -596,6 +650,8 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     def validate(pos):
       x,y = nav.nearest_open(grid,pos)
       if not allowed[y,x]:
+        if target in DEDICATED_FLOOR_WAYPOINTS:
+          raise ValueError(target+' 지도상 방 보정 영역에서 벗어남: '+str(pos))
         raise ValueError(target+' 지도상 기존 통로/시작 방에서 벗어남: '+str(pos))
 
     def on_failure(attempt, exc, retry):
