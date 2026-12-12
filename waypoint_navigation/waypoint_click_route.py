@@ -61,6 +61,7 @@ CLICK_AREA = np.array([
   (245,605),(85,605),(85,225),(242,225),(242,170),(440,170)
 ], dtype=np.float64)
 CLICK_AREA = np.rint(CLICK_AREA * (1280/1282,720/729)).astype(np.int32)
+ROOM_ARRIVAL_RADIUS = 6
 
 
 def click_allowed(center):
@@ -245,9 +246,12 @@ def screen_click(center, region):
     return None
   return x,y
 
-
 def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
   target = edge['target']
+
+  if nodes[target]['kind'] == 'room' and target in FLOOR_WAYPOINTS:
+    return nav.distance(current, nodes[target]['pixel']) <= ROOM_ARRIVAL_RADIUS
+
   if target == 'J01':
     x,y = current
     if not (junction.J01_WALL_X[0] <= x <= junction.J01_WALL_X[1]

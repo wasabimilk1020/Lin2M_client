@@ -283,7 +283,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
 
     img_search_utils.searchImg('confirm.png',beforeDelay=0, afterDelay=5, _region=(920,580,300,200))
 
-    success, _ = img_search_utils.searchImg('oman_enter.png', beforeDelay=0, afterDelay=8, _region=(270, 170, 283, 219))  #입장하기 
+    success, _ = img_search_utils.searchImg('oman_enter.png', beforeDelay=0, afterDelay=8, chkCnt=15, _region=(270, 170, 283, 219))  #입장하기 
     if not success:
       return False, {"message": "문지기 클릭 실패"}
 
