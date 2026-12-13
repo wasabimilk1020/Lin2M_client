@@ -26,13 +26,10 @@ class WindowsKeys:
   def __init__(self):
     if os.name != 'nt':
       raise RuntimeError('Windows 전용 프로그램입니다.')
+
     self.user32 = ctypes.windll.user32
     self.user32.GetAsyncKeyState.argtypes = [ctypes.c_int]
     self.user32.GetAsyncKeyState.restype = ctypes.c_short
-    self.user32.GetForegroundWindow.restype = ctypes.c_void_p
-    self.window = self.user32.GetForegroundWindow()
-    if not self.window:
-      raise RuntimeError('게임 창을 확인할 수 없습니다.')
 
   def down(self, vk):
     return bool(self.user32.GetAsyncKeyState(vk) & 0x8000)
@@ -43,8 +40,6 @@ class WindowsKeys:
   def check(self):
     if self.down(F12):
       raise Cancelled('F12 취소')
-    if self.user32.GetForegroundWindow() != self.window:
-      raise Cancelled('게임 창이 비활성화되어 중단')
 
 
 @contextmanager
