@@ -211,32 +211,61 @@ def dungeon(sio, data, btn_name, character_name, handle):
       
     success_3, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
 
-  if btn_name=="여명의사원":
+  if btn_name == "여명의사원":
     for i in range(charging):
       keyboard("2")
       time.sleep(2)
 
-    keyboard("`") #던전
-    # result=client_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-    dragValues={'fromStartX':680, 'toStartX':980,'fromStartY':650,'toStartY':750,'fromEndX':680, 'toEndX':980,'fromEndY':120,'toEndY':160}
-    serial_comm.mouseDrag(dragValues)
-    time.sleep(2)
-    
-    success, _ = img_search_utils.searchImg('yomyoung.png',beforeDelay=1, afterDelay=1)
+    keyboard("`")  # 던전
+
+    for i in range(3):
+      success, _ = img_search_utils.searchImg(
+        'yomyoung.png', chkCnt=3,
+        beforeDelay=0.5, afterDelay=0.5
+      )
+      if success:
+        break
+
+      if i == 0:
+        dragValues = {
+          'fromStartX': 680, 'toStartX': 980,
+          'fromStartY': 650, 'toStartY': 750,
+          'fromEndX': 680, 'toEndX': 980,
+          'fromEndY': 120, 'toEndY': 160
+        }
+        serial_comm.mouseDrag(dragValues)
+        time.sleep(2)
+      elif i == 1:
+        # 실패 시 휠 재시도
+        randMove(870,545,50,50,0)
+        amount = random_position(40, 20)
+        mouseWheel(-amount)
+
     if not success:
       return False, {"message": "여명의사원 클릭 실패"}
 
-    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
+    # 입장하기
+    success, _ = img_search_utils.searchImg(
+      'dungeon_enter.png',
+      beforeDelay=0, afterDelay=1,
+      _region=(1200, 750, 400, 150)
+    )
     if not success:
       return False, {"message": "여명의사원 입장 클릭 실패"}
-    randClick(coord[0],coord[1],coord[2],coord[3],3)  
 
-    #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    randClick(coord[0], coord[1], coord[2], coord[3], 3)
+
+    # 이동 완료 체크
+    success, _ = img_search_utils.searchImg(
+      'chk.png',
+      beforeDelay=1, afterDelay=2.5,
+      justChk=True, chkCnt=10,
+      _region=(910, 180, 230, 70)
+    )
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
 
-    keyboard('6') #순간이동
+    keyboard('6')  # 순간이동
 
   elif btn_name=="운디네사원":
     for i in range(charging):

@@ -398877,3 +398877,86 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-13 22:01:20,053 [INFO] run=42 char=큰소리의끝 routine=아이템분해 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-13 22:01:20,054 [INFO] run=42 event=END result=SUCCESS
 2026-12-13 22:01:20,054 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-13 22:21:45,110 [INFO] event=CLIENT_START
+2026-12-13 22:21:45,269 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-13 22:21:45,774 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-13 22:22:05,047 [INFO] event=CLIENT_START
+2026-12-13 22:22:05,184 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-13 22:22:05,686 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-13 22:22:07,793 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-13 22:22:08,296 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-13 22:22:08,296 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-13 22:22:09,981 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1685
+2026-12-13 22:22:09,981 [INFO] run=1 char=건전한직원 handle=67496 routine=여명의사원 event=START
+2026-12-13 22:22:09,982 [INFO] run=1 char=건전한직원 routine=여명의사원 step=getWindow event=START result=- handle=67496
+2026-12-13 22:22:10,503 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-13 22:22:10,504 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-13 22:22:10,769 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=265
+2026-12-13 22:22:10,769 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-13 22:22:11,070 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-13 22:22:11,402 [INFO] run=1 char=건전한직원 routine=여명의사원 step=getWindow event=END result=SUCCESS handle=67496
+2026-12-13 22:22:11,402 [INFO] run=1 char=건전한직원 routine=여명의사원 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-13 22:22:11,402 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-13 22:22:12,567 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-13 22:22:12,567 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-13 22:22:12,631 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-13 22:22:12,631 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=2!905!611!952!325 timeout=3.0
+2026-12-13 22:22:12,631 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=2!905!611!952!325
+2026-12-13 22:22:14,473 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1842
+2026-12-13 22:22:16,474 [INFO] run=1 char=건전한직원 routine=여명의사원 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-13 22:22:16,474 [INFO] run=1 char=건전한직원 routine=여명의사원 step=dungeon event=START result=- 
+2026-12-13 22:22:16,474 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-13 22:22:16,474 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-13 22:22:16,591 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=117
+2026-12-13 22:22:16,591 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=yomyoung.png max_checks=5 click=True
+2026-12-13 22:22:22,240 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=NOT_FOUND image=yomyoung.png checks=5
+2026-12-13 22:22:22,240 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=14!897!587 timeout=3.0
+2026-12-13 22:22:22,241 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=14!897!587
+2026-12-13 22:22:22,317 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=77
+2026-12-13 22:22:22,317 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=13!-40 timeout=5
+2026-12-13 22:22:22,318 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=13!-40
+2026-12-13 22:22:24,317 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1999
+2026-12-13 22:22:24,317 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=yomyoung.png max_checks=5 click=True
+2026-12-13 22:22:24,955 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=1!545!592 timeout=3.0
+2026-12-13 22:22:24,956 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=1!545!592
+2026-12-13 22:22:25,254 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=298
+2026-12-13 22:22:25,755 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=yomyoung.png checks=1 click=True
+2026-12-13 22:22:25,755 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=dungeon_enter.png max_checks=5 click=True
+2026-12-13 22:22:25,836 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=1!1376!828 timeout=3.0
+2026-12-13 22:22:25,836 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=1!1376!828
+2026-12-13 22:22:26,308 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=472
+2026-12-13 22:22:27,309 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-13 22:22:27,309 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=1!1146!518 timeout=3.0
+2026-12-13 22:22:27,309 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=1!1146!518
+2026-12-13 22:22:27,652 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=343
+2026-12-13 22:22:27,652 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-13 22:22:30,653 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-13 22:22:30,653 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-13 22:22:34,235 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-13 22:22:34,235 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-13 22:22:34,235 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-13 22:22:34,358 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-13 22:22:34,358 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-13 22:22:35,442 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-13 22:22:35,442 [INFO] run=1 char=건전한직원 routine=여명의사원 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-12-13 22:22:35,729 [INFO] run=1 char=건전한직원 routine=여명의사원 step=capture_image event=END result=SENT character=건전한직원
+2026-12-13 22:22:35,729 [INFO] run=1 char=건전한직원 routine=여명의사원 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-13 22:22:35,729 [INFO] run=1 char=건전한직원 routine=여명의사원 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-13 22:22:35,729 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-13 22:22:35,729 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-13 22:22:35,852 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-13 22:22:35,852 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-13 22:22:36,936 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=START result=- cmd=1!963!521 timeout=3.0
+2026-12-13 22:22:36,937 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=SENT result=- cmd=1!963!521
+2026-12-13 22:22:37,171 [INFO] run=1 char=건전한직원 routine=여명의사원 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=234
+2026-12-13 22:22:37,171 [INFO] run=1 char=건전한직원 routine=여명의사원 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-13 22:22:37,171 [INFO] run=1 char=건전한직원 routine=여명의사원 step=sleep_verify event=END result=FOUND checks=1
+2026-12-13 22:22:37,171 [INFO] run=1 char=건전한직원 routine=여명의사원 step=checkHunting event=START result=- 
+2026-12-13 22:22:37,171 [INFO] run=1 char=건전한직원 routine=여명의사원 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-13 22:22:38,374 [INFO] run=1 char=건전한직원 routine=여명의사원 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.988 checks=3
+2026-12-13 22:22:38,375 [INFO] run=1 char=건전한직원 routine=여명의사원 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-13 22:22:38,375 [INFO] run=1 char=건전한직원 routine=여명의사원 step=checkHunting event=END result=SUCCESS 
+2026-12-13 22:22:38,375 [INFO] run=1 char=건전한직원 routine=여명의사원 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-13 22:22:38,375 [INFO] run=1 char=건전한직원 routine=여명의사원 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-13 22:22:38,375 [INFO] run=1 event=END result=SUCCESS
+2026-12-13 22:22:38,375 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
