@@ -30,7 +30,7 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
 
   message = f"{btn_name}, {hunting_status} 완료"
 
-  flag = RECOVERY_MSG if btn_name in ("사냥", "초기화") and sleep_found else STATUS_MSG
+  flag = RECOVERY_MSG if btn_name in ("사냥", "초기화", "status_check_button") and sleep_found else STATUS_MSG
 
   sio.emit("logEvent", [message, character_name, flag])
   return True, message
