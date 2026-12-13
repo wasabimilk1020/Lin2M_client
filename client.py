@@ -178,7 +178,7 @@ button_mapping={
   "레이드":button_func.raid,
   "스캔ON":button_func.scan,
   "스캔OFF":button_func.scan,
-
+  "스캔OFF":button_func.scan_attack,
 
 
 }

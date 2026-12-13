@@ -970,88 +970,75 @@ def unparty(sio, data,btn_name, character_name, handle):
 
 @trace_step
 def party_dungeon(sio, data, btn_name, character_name, handle):
-  coord=data
-  charging=data[4]
-  name=character_name
+  coord = data
+  charging = data[4]
 
-  keyboard("`") #던전
-  # result=utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-  success, _ = img_search_utils.searchImg('party.png',beforeDelay=1, afterDelay=1, _region=(630, 230, 400, 100))
+  dungeon_info = {
+    "봉인사원": "sealing_temple.png",
+    "카이트해적": "kite_pirates.png",
+    "네뷸라이트": "nebul.png",
+    "회색제단": "gray_ash.png",
+    "최후정원": "last_garden.png",
+    "케트라": "ketra.png"
+  }
+
+  if btn_name not in dungeon_info:
+    return False, {"message": "잘못된 던전 이름"}
+
+  keyboard("`")  # 던전
+  success, _ = img_search_utils.searchImg(
+    'party.png',
+    beforeDelay=1, afterDelay=1,
+    _region=(630, 230, 400, 100)
+  )
   if not success:
     return False, {"message": "파티클릭 실패"}
-  
-  if btn_name=="봉인사원":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
 
-    success, _ = img_search_utils.searchImg('sealing_temple.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "봉인의 사원 클릭 실패"}
+  # 충전석 사용
+  for i in range(charging):
+    keyboard("2")
+    time.sleep(2)
 
-  elif btn_name=="카이트해적":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    success, _ = img_search_utils.searchImg('kite_pirates.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "카이트해적 클릭 실패"}
-    
-  elif btn_name=="네뷸라이트":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    success, _ = img_search_utils.searchImg('nebul.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "네뷸라이트 클릭 실패"}
-    
-  elif btn_name=="회색제단":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    dragValues={'fromStartX':680, 'toStartX':980,'fromStartY':650,'toStartY':750,'fromEndX':680, 'toEndX':980,'fromEndY':120,'toEndY':160}
-    serial_comm.mouseDrag(dragValues)
-    time.sleep(2)   
-
-    success, _ = img_search_utils.searchImg('gray_ash.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "회색제단 클릭 실패"}
-    
-  elif btn_name=="최후정원":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    success, _ = img_search_utils.searchImg('last_garden.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "최후정원 클릭 실패"}
-    
-  elif btn_name=="케트라":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    dragValues={'fromStartX':680, 'toStartX':980,'fromStartY':650,'toStartY':750,'fromEndX':680, 'toEndX':980,'fromEndY':120,'toEndY':160}
+  # 드래그가 필요한 던전
+  if btn_name in ("회색제단", "케트라"):
+    dragValues = {
+      'fromStartX': 680, 'toStartX': 980,
+      'fromStartY': 650, 'toStartY': 750,
+      'fromEndX': 680, 'toEndX': 980,
+      'fromEndY': 120, 'toEndY': 160
+    }
     serial_comm.mouseDrag(dragValues)
     time.sleep(2)
 
-    success, _ = img_search_utils.searchImg('ketra.png',beforeDelay=1, afterDelay=1)
-    if not success:
-      return False, {"message": "케트라 클릭 실패"}
+  # 던전 선택
+  success, _ = img_search_utils.searchImg(
+    dungeon_info[btn_name],
+    beforeDelay=1, afterDelay=1
+  )
+  if not success:
+    return False, {"message": f"{btn_name} 클릭 실패"}
 
-  success, _ = img_search_utils.searchImg('request_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장신청
+  # 입장 신청
+  success, _ = img_search_utils.searchImg(
+    'request_enter.png',
+    beforeDelay=0, afterDelay=1,
+    _region=(1200, 750, 400, 150)
+  )
   if not success:
     return False, {"message": f"{btn_name} 입장 클릭 실패"}
-  
-  randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭
-  success, _ = img_search_utils.searchImg('confirm_enter.png', beforeDelay=0, afterDelay=1, _region=(880, 570, 320, 200))  #입장신청
+
+  # 층 선택
+  randClick(coord[0], coord[1], coord[2], coord[3], 1)
+
+  success, _ = img_search_utils.searchImg(
+    'confirm_enter.png',
+    beforeDelay=0, afterDelay=1,
+    _region=(880, 570, 320, 200)
+  )
   if not success:
     return False, {"message": f"{btn_name} 입장신청 확인 실패"}
 
-  return True, {"action": "sleep", "message": "message:None"}
+  return go_home(sio, data, btn_name, character_name, handle)
 
 @trace_step
 def go_home(sio, data, btn_name, character_name, handle):
@@ -1430,13 +1417,55 @@ def reset(sio, data, btn_name, character_name, handle):
 def guild_house(sio, data, btn_name, character_name, handle):
   keyboard('5')
   time.sleep(5)
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  if not success:
+    return False, {"message": f"{btn_name} 이동 실패"}
+  
+  success, result = scan(sio, data, "스캔ON", character_name, handle)
+  if not success:
+    return False, result
+
   return True, {"action": "sleep", "message": "아지트 완료"}
 
 @trace_step
 def raid(sio, data, btn_name, character_name, handle):
-  keyboard('5')
+  success, _ = img_search_utils.searchImg(
+    'guild_manager.png',
+    beforeDelay=0, afterDelay=0.5,
+    _region=(366, 168, 244, 222)
+  )
+  if not success:
+    return False, {"message": "혈맹관리인 실패"}
 
-  return True, {"action": "sleep", "message": "초기화 완료"}
+  raid_info = {
+    "여왕개미": ("queen_ant.png", (393, 177, 287, 233)),
+    "크루마": ("mutant_cruma.png", (390, 278, 290, 233)),
+    "수스켑터": ("core_sus.png", (444, 383, 286, 229)),
+    "드래곤": ("dragon.png", (391, 484, 267, 232))
+  }
+
+  if btn_name not in raid_info:
+    return False, {"message": "잘못된 레이드 이름"}
+
+  img_name, region = raid_info[btn_name]
+
+  success, _ = img_search_utils.searchImg(
+    img_name,
+    beforeDelay=0, afterDelay=0.5,
+    _region=region
+  )
+  if not success:
+    return False, {"message": f"{btn_name} 실패"}
+
+  # 입장 버튼 클릭 및 입장 확인 로직 추가 필요
+
+  keyboard("r")
+  time.sleep(1)
+  keyboard("w", 4000)
+  keyboard("f")
+  time.sleep(1)
+
+  return True, {"action": "sleep", "message": "레이드 완료"}
 
 @trace_step
 def scan(sio, data, btn_name, character_name, handle):
@@ -1495,5 +1524,10 @@ def scan(sio, data, btn_name, character_name, handle):
 
   return True, {"action": "sleep", "message": "스캔 설정 완료"}
 
+@trace_step
+def scan_attack(sio, data, btn_name, character_name, handle):
+  keyboard('\\')
+  time.sleep(0.5)
 
+  return True, {"action": "sleep", "message": "스캔공격 완료"}
 
