@@ -13,7 +13,7 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
   for i in range(4):
     serial_comm.keyboard('g')
     sleep_found, _ = img_search_utils.searchImg(
-      'sleepChk.png', beforeDelay=1, afterDelay=0, chkCnt=2,
+      'sleepChk.png', beforeDelay=1, afterDelay=0, #chkCnt=2,
       _region=(850, 455, 200, 200)
     )
     if sleep_found:
@@ -30,7 +30,7 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
 
   message = f"{btn_name}, {hunting_status} 완료"
 
-  flag = RECOVERY_MSG if btn_name == "사냥" and sleep_found else STATUS_MSG
+  flag = RECOVERY_MSG if btn_name in ("사냥", "초기화") and sleep_found else STATUS_MSG
 
   sio.emit("logEvent", [message, character_name, flag])
   return True, message

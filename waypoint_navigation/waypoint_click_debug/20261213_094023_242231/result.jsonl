@@ -1,0 +1,50 @@
+{"event": "start", "route_files": ["r01_j01_route.json", "j01_j02_route.json", "j02_r05_route.json", "r05_r06_route.json", "r06_r18_route.json"], "route": ["R01", "J01", "J02", "R05", "R06", "R18"], "map_targets": {"R01": [267, 666], "J01": [307, 580], "J02": [394, 598], "R05": [397, 517], "R06": [394, 403], "R18": [364, 292]}, "video_candidates": true, "click_wait_seconds": 3.0, "time": "2026-12-13T09:40:23.520"}
+{"event": "alignment_start", "target": "R01", "initial_map": false, "time": "2026-12-13T09:40:25.591"}
+{"event": "floor_scan", "target": "R01", "frame": 1, "match": false, "processing_ms": 547, "time": "2026-12-13T09:40:26.139"}
+{"event": "map_position", "target": "R01", "position": [277, 652], "goal": [267, 666], "time": "2026-12-13T09:40:29.015"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 600, "time": "2026-12-13T09:40:29.016"}
+{"event": "floor_scan", "target": "R01", "frame": 2, "match": false, "processing_ms": 503, "time": "2026-12-13T09:40:30.631"}
+{"event": "map_position", "target": "R01", "position": [268, 657], "goal": [267, 666], "time": "2026-12-13T09:40:33.583"}
+{"event": "map_move", "target": "R01", "key": "s", "ms": 800, "time": "2026-12-13T09:40:33.584"}
+{"event": "floor_scan", "target": "R01", "frame": 3, "match": true, "processing_ms": 523, "ref": "near17", "center": [293.4761962890625, 532.1292114257812], "width": 360.1875, "counts": 65, "ratio": 0.9558823529411765, "lateral": -0.7382274194475124, "forward": -0.7095765161940236, "reference_source": "existing", "status": "move", "click_allowed": true, "time": "2026-12-13T09:40:35.420"}
+{"event": "floor_click", "target": "R01", "center": [293.4761962890625, 532.1292114257812], "screen_click": [613, 712], "time": "2026-12-13T09:40:35.478"}
+{"event": "floor_click_ack", "target": "R01", "wait_seconds": 3.0, "time": "2026-12-13T09:40:35.777"}
+{"event": "floor_scan", "target": "R01", "frame": 4, "match": true, "processing_ms": 546, "ref": "right40", "center": [609.5965576171875, 446.7353820800781], "width": 429.57794189453125, "counts": 52, "ratio": 0.7123287671232876, "lateral": -0.033429951490331115, "forward": -0.09724032184712227, "reference_source": "existing", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:40:39.325"}
+{"event": "waypoint_ready", "target": "R01", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 2, "visual_moves": 0, "time": "2026-12-13T09:40:39.383"}
+{"event": "replay_start", "segment": "R01 -> J01", "duration_ms": 10476, "time": "2026-12-13T09:40:41.200"}
+{"event": "replay_end", "segment": "R01 -> J01", "max_schedule_late_ms": 0.8, "time": "2026-12-13T09:40:52.179"}
+{"event": "alignment_start", "target": "J01", "initial_map": false, "time": "2026-12-13T09:40:52.180"}
+{"event": "floor_scan", "target": "J01", "frame": 5, "match": true, "processing_ms": 741, "ref": "J01_replay_arrival", "center": [707.1993408203125, 488.82708740234375], "width": 299.13848876953125, "counts": 104, "ratio": 0.9811320754716981, "lateral": 0.30726586201902534, "forward": -0.12530185680471223, "reference_source": "video_candidate", "status": "move", "click_allowed": true, "time": "2026-12-13T09:40:52.922"}
+{"event": "floor_click", "target": "J01", "center": [707.1993408203125, 488.82708740234375], "screen_click": [1027, 669], "time": "2026-12-13T09:40:52.985"}
+{"event": "floor_click_ack", "target": "J01", "wait_seconds": 3.0, "time": "2026-12-13T09:40:53.242"}
+{"event": "floor_scan", "target": "J01", "frame": 6, "match": true, "processing_ms": 791, "ref": "J01_014", "center": [642.9036254882812, 433.9328918457031], "width": 311.224365234375, "counts": 22, "ratio": 0.7333333333333333, "lateral": 0.03390317270448682, "forward": -0.050812446316419055, "reference_source": "video_candidate", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:40:57.033"}
+{"event": "waypoint_ready", "target": "J01", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 0, "visual_moves": 0, "time": "2026-12-13T09:40:57.094"}
+{"event": "replay_start", "segment": "J01 -> J02", "duration_ms": 9255, "time": "2026-12-13T09:40:57.095"}
+{"event": "replay_end", "segment": "J01 -> J02", "max_schedule_late_ms": 0.9, "time": "2026-12-13T09:41:06.854"}
+{"event": "alignment_start", "target": "J02", "initial_map": false, "time": "2026-12-13T09:41:06.855"}
+{"event": "floor_scan", "target": "J02", "frame": 7, "match": true, "processing_ms": 783, "ref": "J02_034", "center": [662.8267822265625, 547.8828125], "width": 630.549072265625, "counts": 48, "ratio": 0.7619047619047619, "lateral": 0.12097491564332116, "forward": -0.17434616298508734, "tolerance": 0.3, "reference_source": "video_candidate", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:07.639"}
+{"event": "floor_click", "target": "J02", "center": [662.8267822265625, 547.8828125], "screen_click": [983, 728], "time": "2026-12-13T09:41:07.700"}
+{"event": "floor_click_ack", "target": "J02", "wait_seconds": 3.0, "time": "2026-12-13T09:41:07.929"}
+{"event": "floor_scan", "target": "J02", "frame": 8, "match": true, "processing_ms": 761, "ref": "J02_034", "center": [662.6705932617188, 547.6397705078125], "width": 629.3275146484375, "counts": 44, "ratio": 0.6984126984126984, "lateral": 0.12082281735913938, "forward": -0.17444378053319384, "tolerance": 0.3, "reference_source": "video_candidate", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:11.691"}
+{"event": "waypoint_ready", "target": "J02", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 0, "visual_moves": 0, "time": "2026-12-13T09:41:11.751"}
+{"event": "replay_start", "segment": "J02 -> R05", "duration_ms": 7794, "time": "2026-12-13T09:41:11.752"}
+{"event": "replay_end", "segment": "J02 -> R05", "max_schedule_late_ms": 0.3, "time": "2026-12-13T09:41:20.049"}
+{"event": "alignment_start", "target": "R05", "initial_map": false, "time": "2026-12-13T09:41:20.050"}
+{"event": "waypoint_ready", "target": "R05", "method": "replay_only", "arrival_verified": false, "reason": "transit_room", "time": "2026-12-13T09:41:20.050"}
+{"event": "replay_start", "segment": "R05 -> R06", "duration_ms": 11180, "time": "2026-12-13T09:41:20.051"}
+{"event": "replay_end", "segment": "R05 -> R06", "max_schedule_late_ms": 0.5, "time": "2026-12-13T09:41:31.735"}
+{"event": "alignment_start", "target": "R06", "initial_map": false, "time": "2026-12-13T09:41:31.736"}
+{"event": "floor_scan", "target": "R06", "frame": 9, "match": true, "processing_ms": 364, "ref": "R06_video_15", "center": [603.3984375, 408.17388916015625], "width": 850.407958984375, "counts": 85, "ratio": 0.8252427184466019, "lateral": -0.04246160271756688, "forward": -0.011389870436314708, "tolerance": 0.08, "reference_source": "dedicated", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:32.100"}
+{"event": "floor_click", "target": "R06", "center": [603.3984375, 408.17388916015625], "screen_click": [923, 588], "time": "2026-12-13T09:41:32.158"}
+{"event": "floor_click_ack", "target": "R06", "wait_seconds": 3.0, "time": "2026-12-13T09:41:32.415"}
+{"event": "floor_scan", "target": "R06", "frame": 10, "match": true, "processing_ms": 366, "ref": "R06_video_15", "center": [629.7227783203125, 404.1983947753906], "width": 846.6590576171875, "counts": 83, "ratio": 0.8383838383838383, "lateral": -0.016361565682326332, "forward": 0.006249662063938536, "tolerance": 0.08, "reference_source": "dedicated", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:35.782"}
+{"event": "waypoint_ready", "target": "R06", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 0, "visual_moves": 0, "time": "2026-12-13T09:41:35.838"}
+{"event": "replay_start", "segment": "R06 -> R18", "duration_ms": 11727, "time": "2026-12-13T09:41:35.839"}
+{"event": "replay_end", "segment": "R06 -> R18", "max_schedule_late_ms": 0.7, "time": "2026-12-13T09:41:48.070"}
+{"event": "alignment_start", "target": "R18", "initial_map": false, "time": "2026-12-13T09:41:48.070"}
+{"event": "floor_scan", "target": "R18", "frame": 11, "match": true, "processing_ms": 925, "ref": "R18_video_42", "center": [704.441162109375, 371.10174560546875], "width": 682.661376953125, "counts": 292, "ratio": 0.8390804597701149, "lateral": 0.058893397767576364, "forward": 0.09883382316390002, "reference_source": "dedicated", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:48.996"}
+{"event": "floor_click", "target": "R18", "center": [704.441162109375, 371.10174560546875], "screen_click": [1024, 551], "time": "2026-12-13T09:41:49.056"}
+{"event": "floor_click_ack", "target": "R18", "wait_seconds": 3.0, "time": "2026-12-13T09:41:49.310"}
+{"event": "floor_scan", "target": "R18", "frame": 12, "match": true, "processing_ms": 968, "ref": "R18_video_42", "center": [647.3312377929688, 423.2855529785156], "width": 712.66455078125, "counts": 315, "ratio": 0.9210526315789473, "lateral": 0.014206258692415034, "forward": -0.006030522098539405, "reference_source": "dedicated", "status": "centered", "click_allowed": true, "time": "2026-12-13T09:41:53.279"}
+{"event": "waypoint_ready", "target": "R18", "method": "click_verified", "arrival_verified": true, "click_attempts": 1, "map_moves": 0, "visual_moves": 0, "time": "2026-12-13T09:41:53.343"}
+{"result": "route_complete", "target": "R18", "note": "click_wait 및 replay_only 방식은 실제 도착 미검증", "time": "2026-12-13T09:41:53.343"}
