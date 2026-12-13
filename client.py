@@ -176,6 +176,9 @@ button_mapping={
   "초기화":button_func.reset,
   "아지트":button_func.guild_house,
   "레이드":button_func.raid,
+  "스캔ON":button_func.scan,
+  "스캔OFF":button_func.scan,
+
 
 
 }

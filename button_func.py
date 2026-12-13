@@ -331,8 +331,8 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
   for i in range(2):
     success, _ = img_search_utils.searchImg(
       'auto_decompose_pos.png',
-      beforeDelay=2,
-      afterDelay=1,
+      beforeDelay=2, afterDelay=1, 
+      justChk=True,
       _region=(575, 595, 130, 70)
     )
 
@@ -1437,3 +1437,63 @@ def raid(sio, data, btn_name, character_name, handle):
   keyboard('5')
 
   return True, {"action": "sleep", "message": "초기화 완료"}
+
+@trace_step
+def scan(sio, data, btn_name, character_name, handle):
+  keyboard('h')
+
+  for i in range(2):
+    success, _ = img_search_utils.searchImg(
+      'scan_pos.png',
+      beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=3,
+      _region=(378, 292, 267, 226)
+    )
+
+    if success:
+      break
+
+    if i == 0:
+      dragValues = {
+        'fromStartX': 760, 'toStartX': 800,
+        'fromStartY': 390, 'toStartY': 420,
+        'fromEndX': 760, 'toEndX': 800,
+        'fromEndY': 900, 'toEndY': 950
+      }
+      serial_comm.mouseDrag(dragValues)
+
+  if not success:
+    return False, {"message": "스캔 설정 실패"}
+ 
+  if btn_name == "스캔ON":
+    img_name = "scan_on.png"
+    scan_region = (1085, 291, 230, 225)
+    brightness_region = (1185, 393, 30, 21)
+  else:
+    img_name = "scan_off.png"
+    scan_region = (1249, 294, 237, 222)
+    brightness_region = (1351, 394, 37, 20)
+
+  # 버튼 클릭
+  success, _ = img_search_utils.searchImg(
+    img_name,
+    beforeDelay=0.5, afterDelay=0.5,
+    _region=scan_region
+  )
+  if not success:
+    return False, {"message": "버튼 클릭 실패"}
+
+  # 밝기로 활성화 상태 재확인
+  success, _ = img_search_utils.check_brightness(
+    brightness_region, threshold=67, justChk=True
+  )
+  if not success:
+    return False, {"message": "재확인 실패"}
+  
+  escKey()
+  time.sleep(1)
+
+  return True, {"action": "sleep", "message": "스캔 설정 완료"}
+
+
+
