@@ -11,7 +11,7 @@ from waypoint_navigation.debug_overlay import Overlay
 from waypoint_navigation.settings import GAME_REGION
 
 BASE = Path(__file__).resolve().parent
-MODEL_PATH = BASE / 'runs' / 'floor_pattern_v2' / 'weights' / 'best.pt'
+MODEL_PATH = BASE / 'runs' / 'floor_pattern_v3' / 'weights' / 'best.pt'
 SCAN_INTERVAL = 0.2
 
 
