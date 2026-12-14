@@ -10,13 +10,17 @@ def main():
   parser.add_argument('--device', default='0')
   parser.add_argument('--epochs', type=int, default=30)
   parser.add_argument('--batch', type=int, default=1)
+  parser.add_argument('--weights', default='yolo26n.pt')
   args = parser.parse_args()
 
   base = Path(__file__).resolve().parent
   data_dir = base / 'dataset' / 'floor_pattern'
-  weights = base / 'runs' / 'floor_pattern_v2' / 'weights' / 'best.pt'
-  if not weights.is_file():
-    raise FileNotFoundError(f'기존 학습 모델 없음: {weights}')
+  run_dir = base / 'runs' / 'floor_pattern_v3'
+  if run_dir.exists():
+    raise FileExistsError(f'기존 v3 결과 폴더를 다른 이름으로 백업하세요: {run_dir}')
+  weights = args.weights
+  if weights == 'yolo26n.pt':
+    weights = next((str(p) for p in (base / weights, base.parent / weights) if p.is_file()), weights)
 
   for split in ('train', 'val'):
     images = data_dir / 'images' / split
