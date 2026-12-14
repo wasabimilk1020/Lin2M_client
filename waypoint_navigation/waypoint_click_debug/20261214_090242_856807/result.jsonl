@@ -1,0 +1,27 @@
+{"event": "start", "route_files": ["r01_j01_route.json", "j01_j02_route.json", "j02_r05_route.json", "r05_r06_route.json", "r06_r18_route.json", "r18_r19_route.json", "r19_r21_route.json", "r21_r22_route.json"], "route": ["R01", "J01", "J02", "R05", "R06", "R18", "R19", "R21", "R22"], "map_targets": {"R01": [267, 666], "J01": [307, 580], "J02": [394, 598], "R05": [397, 517], "R06": [394, 403], "R18": [364, 292], "R19": [427, 190], "R21": [520, 205], "R22": [616, 205]}, "video_candidates": true, "click_wait_seconds": 3.0, "time": "2026-12-14T09:02:43.210"}
+{"event": "alignment_start", "target": "R01", "initial_map": false, "time": "2026-12-14T09:02:45.269"}
+{"event": "floor_scan", "target": "R01", "frame": 1, "match": false, "processing_ms": 575, "time": "2026-12-14T09:02:45.845"}
+{"event": "map_position", "target": "R01", "position": [282, 678], "goal": [267, 666], "time": "2026-12-14T09:02:49.073"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 200, "time": "2026-12-14T09:02:49.075"}
+{"event": "floor_scan", "target": "R01", "frame": 2, "match": false, "processing_ms": 624, "time": "2026-12-14T09:02:50.415"}
+{"event": "map_position", "target": "R01", "position": [279, 682], "goal": [267, 666], "time": "2026-12-14T09:02:53.604"}
+{"event": "map_move", "target": "R01", "key": "w", "ms": 600, "time": "2026-12-14T09:02:53.606"}
+{"event": "floor_scan", "target": "R01", "frame": 3, "match": false, "processing_ms": 685, "time": "2026-12-14T09:02:55.403"}
+{"event": "map_position", "target": "R01", "position": [281, 672], "goal": [267, 666], "time": "2026-12-14T09:02:58.600"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 700, "time": "2026-12-14T09:02:58.601"}
+{"event": "floor_scan", "target": "R01", "frame": 4, "match": false, "processing_ms": 789, "time": "2026-12-14T09:03:00.606"}
+{"event": "map_position", "target": "R01", "position": [271, 675], "goal": [267, 666], "time": "2026-12-14T09:03:03.650"}
+{"event": "map_move", "target": "R01", "key": "w", "ms": 800, "time": "2026-12-14T09:03:03.652"}
+{"event": "floor_scan", "target": "R01", "frame": 5, "match": false, "processing_ms": 681, "time": "2026-12-14T09:03:05.648"}
+{"event": "map_position", "target": "R01", "position": [273, 664], "goal": [267, 666], "time": "2026-12-14T09:03:08.662"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 500, "time": "2026-12-14T09:03:08.663"}
+{"event": "floor_scan", "target": "R01", "frame": 6, "match": false, "processing_ms": 691, "time": "2026-12-14T09:03:10.367"}
+{"event": "map_position", "target": "R01", "position": [267, 667], "goal": [267, 666], "time": "2026-12-14T09:03:13.431"}
+{"event": "map_target_cell", "target": "R01", "position": [267, 667], "arrival_verified": false, "time": "2026-12-14T09:03:13.432"}
+{"event": "floor_scan", "target": "R01", "frame": 7, "match": false, "processing_ms": 690, "time": "2026-12-14T09:03:14.373"}
+{"event": "map_position", "target": "R01", "position": [267, 667], "goal": [267, 666], "time": "2026-12-14T09:03:17.448"}
+{"event": "map_target_cell", "target": "R01", "position": [267, 667], "arrival_verified": false, "time": "2026-12-14T09:03:17.448"}
+{"event": "floor_scan", "target": "R01", "frame": 8, "match": false, "processing_ms": 672, "time": "2026-12-14T09:03:18.371"}
+{"event": "map_position", "target": "R01", "position": [267, 667], "goal": [267, 666], "time": "2026-12-14T09:03:21.432"}
+{"event": "map_target_cell", "target": "R01", "position": [267, 667], "arrival_verified": false, "time": "2026-12-14T09:03:21.433"}
+{"result": "stopped", "error": "R01 지도 목표 근처에서도 문양 미검출", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 758, in live\n    run_sequence(routes,align,replay)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 525, in run_sequence\n    align('R01',False)\n    ~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 738, in align\n    result = align_waypoint(target,observe,map_step,lambda t,k,ms: move(t,k,ms,True),\n                            click,wait,keys.check,log,GAME_REGION,initial_map)\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 361, in align_waypoint\n    if map_approach():\n       ~~~~~~~~~~~~^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 340, in map_approach\n    raise RuntimeError(target+' 지도 목표 근처에서도 문양 미검출')\nRuntimeError: R01 지도 목표 근처에서도 문양 미검출\n", "time": "2026-12-14T09:03:21.437"}

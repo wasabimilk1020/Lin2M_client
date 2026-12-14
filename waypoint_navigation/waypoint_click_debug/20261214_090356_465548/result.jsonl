@@ -1,0 +1,28 @@
+{"event": "start", "route_files": ["r01_j01_route.json", "j01_j02_route.json", "j02_j03_route.json", "j03_r02_route.json", "r02_r03_route.json"], "route": ["R01", "J01", "J02", "J03", "R02", "R03"], "map_targets": {"R01": [267, 666], "J01": [307, 580], "J02": [394, 598], "J03": [472, 580], "R02": [503, 655], "R03": [607, 622]}, "video_candidates": true, "click_wait_seconds": 3.0, "time": "2026-12-14T09:03:57.288"}
+{"event": "alignment_start", "target": "R01", "initial_map": false, "time": "2026-12-14T09:03:59.338"}
+{"event": "floor_scan", "target": "R01", "frame": 1, "match": false, "processing_ms": 647, "time": "2026-12-14T09:03:59.986"}
+{"event": "map_position", "target": "R01", "position": [276, 676], "goal": [267, 666], "time": "2026-12-14T09:04:03.066"}
+{"event": "map_move", "target": "R01", "key": "w", "ms": 300, "time": "2026-12-14T09:04:03.067"}
+{"event": "floor_scan", "target": "R01", "frame": 2, "match": false, "processing_ms": 765, "time": "2026-12-14T09:04:04.648"}
+{"event": "map_position", "target": "R01", "position": [276, 673], "goal": [267, 666], "time": "2026-12-14T09:04:07.794"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 200, "time": "2026-12-14T09:04:07.795"}
+{"event": "floor_scan", "target": "R01", "frame": 3, "match": false, "processing_ms": 687, "time": "2026-12-14T09:04:09.197"}
+{"event": "map_position", "target": "R01", "position": [272, 677], "goal": [267, 666], "time": "2026-12-14T09:04:12.290"}
+{"event": "map_move", "target": "R01", "key": "w", "ms": 800, "time": "2026-12-14T09:04:12.291"}
+{"event": "floor_scan", "target": "R01", "frame": 4, "match": false, "processing_ms": 754, "time": "2026-12-14T09:04:14.358"}
+{"event": "map_position", "target": "R01", "position": [274, 664], "goal": [267, 666], "time": "2026-12-14T09:04:17.621"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 600, "time": "2026-12-14T09:04:17.622"}
+{"event": "floor_scan", "target": "R01", "frame": 5, "match": false, "processing_ms": 791, "time": "2026-12-14T09:04:19.526"}
+{"event": "map_position", "target": "R01", "position": [265, 666], "goal": [267, 666], "time": "2026-12-14T09:04:22.706"}
+{"event": "map_move", "target": "R01", "key": "d", "ms": 300, "time": "2026-12-14T09:04:22.707"}
+{"event": "floor_scan", "target": "R01", "frame": 6, "match": false, "processing_ms": 752, "time": "2026-12-14T09:04:24.276"}
+{"event": "map_position", "target": "R01", "position": [274, 666], "goal": [267, 666], "time": "2026-12-14T09:04:27.382"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 600, "time": "2026-12-14T09:04:27.383"}
+{"event": "floor_scan", "target": "R01", "frame": 7, "match": false, "processing_ms": 719, "time": "2026-12-14T09:04:29.219"}
+{"event": "map_position", "target": "R01", "position": [261, 664], "goal": [267, 666], "time": "2026-12-14T09:04:32.380"}
+{"event": "map_move", "target": "R01", "key": "d", "ms": 700, "time": "2026-12-14T09:04:32.381"}
+{"event": "floor_scan", "target": "R01", "frame": 8, "match": false, "processing_ms": 846, "time": "2026-12-14T09:04:34.442"}
+{"event": "map_position", "target": "R01", "position": [276, 665], "goal": [267, 666], "time": "2026-12-14T09:04:37.606"}
+{"event": "map_move", "target": "R01", "key": "a", "ms": 800, "time": "2026-12-14T09:04:37.606"}
+{"event": "floor_scan", "target": "R01", "frame": 9, "match": false, "processing_ms": 776, "time": "2026-12-14T09:04:39.696"}
+{"result": "stopped", "error": "R01 지도 보조 이동 횟수 초과", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 758, in live\n    run_sequence(routes,align,replay)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 525, in run_sequence\n    align('R01',False)\n    ~~~~~^^^^^^^^^^^^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 738, in align\n    result = align_waypoint(target,observe,map_step,lambda t,k,ms: move(t,k,ms,True),\n                            click,wait,keys.check,log,GAME_REGION,initial_map)\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 361, in align_waypoint\n    if map_approach():\n       ~~~~~~~~~~~~^^\n  File \"C:\\Users\\eunsu\\Documents\\Lineage2M_client\\waypoint_navigation\\waypoint_click_route.py\", line 314, in map_approach\n    raise RuntimeError(target+' 지도 보조 이동 횟수 초과')\nRuntimeError: R01 지도 보조 이동 횟수 초과\n", "time": "2026-12-14T09:04:39.782"}
