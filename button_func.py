@@ -1460,12 +1460,16 @@ def guild_house(sio, data, btn_name, character_name, handle):
 def raid(sio, data, btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg(
     'guild_manager.png',
-    beforeDelay=0, afterDelay=0.5,
+    beforeDelay=0, afterDelay=3,
     _region=(366, 168, 244, 222)
   )
   if not success:
-    return False, {"message": "혈맹관리인 실패"}
-
+    return False, {"message": "관리인 클릭 실패"}
+  
+  success, _ = img_search_utils.searchImg('raid_chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10, _region=(1158, 98, 358, 234))
+  if not success:
+    return False, {"message": f"혈맹관리인 실패"}
+  
   raid_info = {
     "여왕개미": ("queen_ant.png", (393, 177, 287, 233)),
     "크루마": ("mutant_cruma.png", (390, 278, 290, 233)),
@@ -1486,22 +1490,21 @@ def raid(sio, data, btn_name, character_name, handle):
   if not success:
     return False, {"message": f"{btn_name} 실패"}
 
-  # 입장 버튼 클릭 및 입장 확인 로직 추가 필요
   success, _ = img_search_utils.searchImg(
       "guild_enter.png",
       beforeDelay=0, afterDelay=4,
-      _region=region
+      _region=(1244, 717, 285, 233)
     )
   if not success:
     return False, {"message": "레이드 입장 실패"}
   #이동 완료 체크
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  success, _ = img_search_utils.searchImg('raid_chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10, _region=(1239, 102, 221, 224))
   if not success:
     return False, {"message": f"{btn_name} 이동 실패"}
   
   keyboard("r")
   time.sleep(1)
-  keyboard("w", 4000)
+  # keyboard("w", 4000)
   keyboard("f")
   time.sleep(1)
 

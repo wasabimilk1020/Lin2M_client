@@ -181,7 +181,7 @@ button_mapping={
   "드래곤":button_func.raid,
   "스캔ON":button_func.scan,
   "스캔OFF":button_func.scan,
-  "스캔OFF":button_func.scan_attack,
+  "스캔공격":button_func.scan_attack,
 
 
 }
