@@ -1466,7 +1466,7 @@ def raid(sio, data, btn_name, character_name, handle):
   if not success:
     return False, {"message": "관리인 클릭 실패"}
   
-  success, _ = img_search_utils.searchImg('raid_chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10, _region=(1158, 98, 358, 234))
+  success, _ = img_search_utils.searchImg('guild_manager_chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10, _region=(1158, 98, 358, 234))
   if not success:
     return False, {"message": f"혈맹관리인 실패"}
   
