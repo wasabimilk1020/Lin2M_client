@@ -1,0 +1,103 @@
+﻿review_id,file,source_video,old_split,new_split,decision,old_yolo,new_yolo
+0,frame_002000ms.jpg,v1,val,train,visible stair tread,0 0.409375 0.424074 0.447917 0.448148,0 0.395833 0.414352 0.302083 0.310185
+1,frame_003000ms.jpg,v1,val,train,visible stair tread,0 0.409375 0.424074 0.447917 0.448148,0 0.395833 0.414352 0.302083 0.310185
+2,frame_004000ms.jpg,v1,train,excluded,unclear/partial stair,0 0.452083 0.212963 0.454167 0.396296,
+3,frame_007000ms.jpg,v1,train,train,background,,
+4,frame_009000ms.jpg,v1,train,train,background,,
+5,frame_013000ms.jpg,v1,train,train,background,,
+6,frame_015000ms.jpg,v1,val,train,background,,
+7,frame_019000ms.jpg,v1,val,train,background,,
+8,frame_021000ms.jpg,v1,train,excluded,unclear/partial stair,0 0.783203 0.125000 0.363281 0.250000,
+9,frame_023000ms.jpg,v1,train,train,background,,
+10,frame_025000ms.jpg,v1,train,train,background,,
+11,frame_029000ms.jpg,v1,train,train,visible stair tread,0 0.669792 0.422222 0.547917 0.577778,0 0.584635 0.372685 0.205729 0.254630
+12,frame_030000ms.jpg,v1,train,train,visible stair tread,0 0.526042 0.524074 0.489583 0.485185,0 0.520833 0.530093 0.354167 0.273148
+13,frame_031000ms.jpg,v1,train,train,visible stair tread,0 0.450000 0.527778 0.479167 0.544444,0 0.463542 0.509259 0.343750 0.268519
+14,frame_032000ms.jpg,v1,train,train,visible stair tread,0 0.445833 0.688889 0.525000 0.407407,0 0.442708 0.717593 0.312500 0.231481
+15,frame_034000ms.jpg,v1,train,train,background,,
+16,frame_035000ms.jpg,v1,train,train,background,,
+17,frame_036000ms.jpg,v1,train,train,background,,
+18,frame_037000ms.jpg,v1,train,train,background,,
+19,frame_039000ms.jpg,v1,train,train,background,,
+20,frame_040000ms.jpg,v1,val,train,background,,
+21,frame_044000ms.jpg,v1,train,train,background,,
+22,frame_045000ms.jpg,v1,val,train,background,,
+23,frame_048000ms.jpg,v1,train,train,background,,
+24,frame_052000ms.jpg,v1,train,train,background,,
+25,r01_corridor_v2_002000ms.jpg,v2,train,train,background,,
+26,r01_corridor_v2_005000ms.jpg,v2,train,train,background,,
+27,r01_corridor_v2_006000ms.jpg,v2,train,train,background,,
+28,r01_corridor_v2_009500ms.jpg,v2,train,excluded,unclear/partial stair,0 0.714844 0.201389 0.542969 0.402778,
+29,r01_corridor_v2_010000ms.jpg,v2,train,excluded,unclear/partial stair,0 0.705078 0.253472 0.535156 0.506944,
+30,r01_corridor_v2_010500ms.jpg,v2,train,train,visible stair tread,0 0.653320 0.293403 0.541016 0.475694,0 0.540365 0.289352 0.221354 0.254630
+31,r01_corridor_v2_011000ms.jpg,v2,train,train,visible stair tread,0 0.595703 0.324653 0.500000 0.496528,0 0.533854 0.331019 0.234375 0.236111
+32,r01_corridor_v2_011500ms.jpg,v2,train,train,visible stair tread,0 0.545898 0.375000 0.525391 0.527778,0 0.509115 0.375000 0.309896 0.277778
+33,r01_corridor_v2_012000ms.jpg,v2,train,train,visible stair tread,0 0.526367 0.447917 0.505859 0.583333,0 0.505208 0.439815 0.322917 0.305556
+34,r01_corridor_v2_012500ms.jpg,v2,train,train,visible stair tread,0 0.518555 0.555556 0.501953 0.583333,0 0.496094 0.555556 0.315104 0.305556
+35,r01_corridor_v2_013000ms.jpg,v2,train,train,visible stair tread,0 0.468750 0.534722 0.515625 0.513889,0 0.450521 0.534722 0.328125 0.273148
+36,r01_corridor_v2_013500ms.jpg,v2,train,train,visible stair tread,0 0.465820 0.546875 0.498047 0.489583,0 0.432292 0.548611 0.312500 0.254630
+37,r01_corridor_v2_014000ms.jpg,v2,train,train,visible stair tread,0 0.441406 0.479167 0.496094 0.506944,0 0.416667 0.472222 0.312500 0.250000
+38,r01_corridor_v2_014500ms.jpg,v2,train,train,visible stair tread,0 0.404297 0.359375 0.441406 0.461806,0 0.389323 0.377315 0.283854 0.245370
+39,r01_corridor_v2_015000ms.jpg,v2,train,train,visible stair tread,0 0.417969 0.272569 0.480469 0.482639,0 0.399740 0.287037 0.304688 0.250000
+40,r01_corridor_v2_015500ms.jpg,v2,train,excluded,unclear/partial stair,0 0.407227 0.192708 0.451172 0.385417,
+41,r01_corridor_v2_016000ms.jpg,v2,train,excluded,unclear/partial stair,0 0.340820 0.187500 0.447266 0.375000,
+42,r01_corridor_v2_016500ms.jpg,v2,train,excluded,unclear/partial stair,0 0.269531 0.098958 0.378906 0.197917,
+43,r01_corridor_v2_019000ms.jpg,v2,train,train,background,,
+44,r01_corridor_v2_022000ms.jpg,v2,train,train,background,,
+45,r01_corridor_v2_024000ms.jpg,v2,val,train,background,,
+46,r01_corridor_v2_027000ms.jpg,v2,val,train,background,,
+47,r01_corridor_v2_029000ms.jpg,v2,val,train,background,,
+48,r01_corridor_v2_031000ms.jpg,v2,train,excluded,unclear/partial stair,0 0.743164 0.184028 0.513672 0.368056,
+49,r01_corridor_v2_032000ms.jpg,v2,train,excluded,unclear/partial stair,0 0.560547 0.190972 0.519531 0.381944,
+50,r01_corridor_v2_034000ms.jpg,v2,val,train,visible stair tread,0 0.418945 0.241319 0.482422 0.482639,0 0.401042 0.259259 0.322917 0.240741
+51,r01_corridor_v2_035000ms.jpg,v2,val,train,visible stair tread,0 0.395508 0.404514 0.478516 0.531250,0 0.384115 0.398148 0.325521 0.250000
+52,r01_corridor_v2_036000ms.jpg,v2,val,train,visible stair tread,0 0.393555 0.571181 0.470703 0.489583,0 0.380208 0.571759 0.312500 0.254630
+53,r01_corridor_v2_037000ms.jpg,v2,val,train,visible stair tread,0 0.442383 0.529514 0.513672 0.531250,0 0.421875 0.516204 0.333333 0.263889
+54,r01_corridor_v2_038000ms.jpg,v2,val,train,visible stair tread,0 0.514648 0.336806 0.541016 0.590278,0 0.477865 0.363426 0.341146 0.300926
+55,r01_corridor_v2_039000ms.jpg,v2,val,train,visible stair tread,0 0.478516 0.225694 0.484375 0.451389,0 0.455729 0.236111 0.312500 0.231481
+56,r01_corridor_v2_040000ms.jpg,v2,val,excluded,unclear/partial stair,0 0.473633 0.164931 0.412109 0.329861,
+57,r01_corridor_v3_002000ms.jpg,v3,train,val,background,,
+58,r01_corridor_v3_004000ms.jpg,v3,train,val,background,,
+59,r01_corridor_v3_006000ms.jpg,v3,train,excluded,unclear/partial stair,0 0.812500 0.250000 0.375000 0.500000,
+60,r01_corridor_v3_008000ms.jpg,v3,train,excluded,unclear/partial stair,0 0.695312 0.201389 0.453125 0.402778,
+61,r01_corridor_v3_010000ms.jpg,v3,train,excluded,unclear/partial stair,0 0.472656 0.113889 0.367188 0.227778,
+62,r01_corridor_v3_011000ms.jpg,v3,train,excluded,unclear/partial stair,0 0.507812 0.150000 0.375000 0.300000,
+63,r01_corridor_v3_012000ms.jpg,v3,val,val,background,,
+64,r01_corridor_v3_013000ms.jpg,v3,val,val,background,,
+65,r01_corridor_v3_016000ms.jpg,v3,train,val,visible stair tread,0 0.415625 0.188889 0.425000 0.377778,0 0.403646 0.208333 0.286458 0.157407
+66,r01_corridor_v3_018000ms.jpg,v3,train,val,visible stair tread,0 0.476562 0.184722 0.468750 0.369444,0 0.458333 0.199074 0.302083 0.166667
+67,r01_corridor_v3_019000ms.jpg,v3,train,val,visible stair tread,0 0.503125 0.180556 0.456250 0.361111,0 0.476562 0.194444 0.296875 0.166667
+68,r01_corridor_v3_020000ms.jpg,v3,val,val,visible stair tread,0 0.511719 0.254167 0.429688 0.408333,0 0.496094 0.268519 0.278646 0.185185
+69,r01_corridor_v3_021000ms.jpg,v3,val,val,visible stair tread,0 0.471094 0.388889 0.442188 0.527778,0 0.449219 0.386574 0.289062 0.254630
+70,r01_corridor_v3_022000ms.jpg,v3,val,val,visible stair tread,0 0.370312 0.397222 0.537500 0.488889,0 0.358073 0.393519 0.361979 0.240741
+71,r01_corridor_v3_023000ms.jpg,v3,val,val,visible stair tread,0 0.525781 0.476389 0.479687 0.591667,0 0.494792 0.486111 0.296875 0.305556
+72,r01_corridor_v3_024000ms.jpg,v3,train,val,visible stair tread,0 0.647656 0.590278 0.498437 0.541667,0 0.566406 0.571759 0.195312 0.282407
+73,r01_corridor_v3_026000ms.jpg,v3,train,val,visible stair tread,0 0.734375 0.687500 0.531250 0.625000,0 0.617188 0.636574 0.192708 0.291667
+74,r01_corridor_v3_028000ms.jpg,v3,train,val,visible stair tread,0 0.523438 0.527778 0.515625 0.611111,0 0.494792 0.516204 0.312500 0.319444
+75,r01_corridor_v3_029000ms.jpg,v3,train,val,visible stair tread,0 0.343750 0.388889 0.468750 0.555556,0 0.330729 0.377315 0.317708 0.282407
+76,r01_corridor_v3_030000ms.jpg,v3,train,val,visible stair tread,0 0.349219 0.512500 0.473438 0.580556,0 0.335938 0.483796 0.322917 0.300926
+77,r01_corridor_v3_032000ms.jpg,v3,train,val,visible stair tread,0 0.429688 0.680556 0.546875 0.638889,0 0.401042 0.631944 0.343750 0.300926
+78,r01_corridor_v3_033000ms.jpg,v3,train,val,visible stair tread,0 0.417187 0.743056 0.509375 0.513889,0 0.397135 0.701389 0.335938 0.226852
+79,r01_corridor_v3_034000ms.jpg,v3,train,val,visible stair tread,0 0.410156 0.791667 0.507812 0.416667,0 0.390625 0.750000 0.338542 0.185185
+80,r01_corridor_v3_037000ms.jpg,v3,train,val,visible stair tread,0 0.414062 0.812500 0.484375 0.375000,0 0.397135 0.761574 0.325521 0.134259
+81,r01_corridor_v3_039000ms.jpg,v3,train,val,background,,
+82,r01_corridor_v3_040000ms.jpg,v3,train,val,visible stair tread,0 0.441406 0.761111 0.539062 0.477778,0 0.415365 0.715278 0.361979 0.208333
+83,r01_corridor_v3_042000ms.jpg,v3,train,val,visible stair tread,0 0.460938 0.813889 0.484375 0.372222,0 0.447917 0.759259 0.322917 0.120370
+84,r01_corridor_v3_046000ms.jpg,v3,train,val,visible stair tread,0 0.410156 0.729167 0.539062 0.541667,0 0.388021 0.694444 0.364583 0.250000
+85,r01_corridor_v4_002000ms.jpg,v4,train,train,background,,
+86,r01_corridor_v4_004000ms.jpg,v4,train,excluded,unclear/partial stair,0 0.457813 0.120833 0.306250 0.241667,
+87,r01_corridor_v4_011000ms.jpg,v4,train,train,visible stair tread,0 0.551562 0.241667 0.490625 0.483333,0 0.513021 0.261574 0.281250 0.245370
+88,r01_corridor_v4_015000ms.jpg,v4,train,train,visible stair tread,0 0.618750 0.298611 0.490625 0.597222,0 0.546875 0.333333 0.223958 0.305556
+89,r01_corridor_v4_018000ms.jpg,v4,train,excluded,unclear/partial stair,0 0.762500 0.379167 0.475000 0.591667,
+90,r01_corridor_v4_021000ms.jpg,v4,train,train,visible stair tread,0 0.484375 0.337500 0.437500 0.575000,0 0.468750 0.358796 0.286458 0.319444
+91,r01_corridor_v4_025000ms.jpg,v4,train,train,visible stair tread,0 0.443750 0.659722 0.509375 0.625000,0 0.419271 0.608796 0.317708 0.310185
+92,r01_corridor_v4_027000ms.jpg,v4,train,train,visible stair tread,0 0.446875 0.716667 0.503125 0.566667,0 0.423177 0.675926 0.325521 0.268519
+93,r01_corridor_v4_031000ms.jpg,v4,train,train,visible stair tread,0 0.385156 0.769444 0.448437 0.461111,0 0.375000 0.733796 0.307292 0.180556
+94,r01_corridor_v4_032000ms.jpg,v4,train,train,background,,
+95,r01_corridor_v4_035000ms.jpg,v4,train,train,visible stair tread,0 0.452344 0.730556 0.470313 0.538889,0 0.436198 0.696759 0.309896 0.236111
+96,r01_corridor_v4_037000ms.jpg,v4,train,train,visible stair tread,0 0.400000 0.762500 0.446875 0.475000,0 0.386719 0.715278 0.304688 0.208333
+97,r01_corridor_v4_043000ms.jpg,v4,train,train,visible stair tread,0 0.375781 0.795833 0.470313 0.408333,0 0.360677 0.740741 0.315104 0.157407
+98,r01_corridor_v4_045000ms.jpg,v4,train,train,visible stair tread,0 0.352344 0.831944 0.470313 0.336111,0 0.334635 0.759259 0.320312 0.120370
+99,r01_corridor_v4_047000ms.jpg,v4,train,train,background,,
+100,r01_corridor_v4_049500ms.jpg,v4,train,train,background,,
+101,r01_corridor_v4_050500ms.jpg,v4,train,train,background,,
