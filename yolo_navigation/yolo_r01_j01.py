@@ -15,7 +15,8 @@ SCAN_INTERVAL = .2
 HEARTBEAT = .4
 MAX_SCAN_SECONDS = .9
 MAX_SECONDS = 90
-VISUAL_STALL_SECONDS = 4.0
+VISUAL_STALL_SECONDS = 1.5
+MAX_AVOID_RECOVERIES = 4
 CORRIDOR_MAP_SECONDS = 4.5
 NEAR_MAP_SECONDS = 3.0
 FLOOR_CONFIRM_RADIUS = 24.0
@@ -124,24 +125,32 @@ def validate_start(nav, grid, position, room_cells):
     raise RuntimeError(f'R01 시작 방 밖: {position}')
 
 
-def map_approach_command(nav, grid, clearance, edge, position, area, speed):
+def map_approach_command(nav, grid, clearance, edge, position, area, speed, blocked_key=None):
   # The map provides direction only; YOLO handles precise alignment.
   goal = edge['path'][edge['entry_index']]
   start = nav.nearest_open(grid, position)
   index, offset = nav.progress(edge['path'], position)
   if start == goal or (index >= edge['entry_index'] and offset <= 12):
-    return edge['key'], BLIND_STEP_MS, goal
+    if not blocked_key:
+      return edge['key'], BLIND_STEP_MS, goal
+    goal = edge['path'][min(len(edge['path'])-1, max(index, edge['entry_index'])+3)]
   # Prefer the direction of the entrance itself, if the first grid cells
   # are walkable. Keep the existing planner for an obstructed diagonal.
   tx, ty = nav.to_pixel(goal)
   dx, dy = tx - position[0], ty - position[1]
-  if abs(dx) >= 3 and abs(dy) >= 3:
+  if not blocked_key and abs(dx) >= 3 and abs(dy) >= 3:
     sx, sy = (1 if dx > 0 else -1), (1 if dy > 0 else -1)
     x, y = start
     cells = ((x+sx, y), (x, y+sy), (x+sx, y+sy))
     if all(nav.is_open(grid, (cx, cy)) and area[cy, cx] for cx, cy in cells):
       return ('w' if sy < 0 else 's') + ('d' if sx > 0 else 'a'), BLIND_STEP_MS, goal
-  key, _, _, path = nav.local_command(grid, clearance, position, {goal}, area, speed, set())
+  blocked = set()
+  if blocked_key and len(blocked_key) == 1:
+    bx, by = nav.direction_for(blocked_key)
+    blocked.add((start, (start[0]+bx, start[1]+by)))
+  key, _, _, path = nav.local_command(grid, clearance, position, {goal}, area, speed, blocked)
+  if blocked_key and key == blocked_key:
+    raise RuntimeError('정체 방향을 제외한 지도 보조 경로 없음')
   if path is not None and any(not area[y, x] for x, y in path):
     raise RuntimeError('통로 입구 보조 경로가 허용 구역을 벗어남')
   return key, BLIND_STEP_MS, goal
@@ -204,16 +213,19 @@ def run(preview=False, device=0):
   from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH, suppress_duplicates
   from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
   from .yolo_live_test import MODEL_PATH as FLOOR_PATH
+  from .obstacle_avoidance import MODEL_PATH as OBSTACLE_PATH, detect_obstacles, avoid
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
-  for path in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH):
+  for path in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH, OBSTACLE_PATH):
     if not path.is_file():
       raise FileNotFoundError(path)
-  pillar_model, stair_model, floor_model = (YOLO(str(p)) for p in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH))
+  pillar_model, stair_model, floor_model, obstacle_model = (YOLO(str(p)) for p in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH, OBSTACLE_PATH))
+  if obstacle_model.task != "segment":
+    raise ValueError("obstacle_v1은 segmentation 모델이어야 합니다.")
   # GPU warmup before F8 and before any movement command.
   blank = np.zeros((720, 1280, 3), dtype=np.uint8)
-  for model in (pillar_model, stair_model, floor_model):
+  for model in (pillar_model, stair_model, floor_model, obstacle_model):
     model.predict(source=blank, imgsz=512, conf=.25, device=device, verbose=False)
 
   if not preview:
@@ -234,6 +246,7 @@ def run(preview=False, device=0):
   overlay = Overlay(GAME_REGION)
   mask, last_send, serial_used = 0, 0., False
   seq = 0
+  obstacle_mask, obstacle_boxes = None, []
 
   def log(event, **data):
     info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'), **data)
@@ -279,7 +292,7 @@ def run(preview=False, device=0):
     return suppress_duplicates(result.boxes.data.cpu().tolist())
 
   def observe(mode="approach"):
-    nonlocal seq
+    nonlocal seq, obstacle_mask, obstacle_boxes
     keys.check()
     started = time.monotonic()
     with overlay.hidden():
@@ -288,6 +301,7 @@ def run(preview=False, device=0):
                        interpolation=cv2.INTER_AREA)
     stairs, pillars = (detect(stair_model, frame), detect(pillar_model, frame)) if mode == "approach" else ([], [])
     floors = detect(floor_model, frame) if mode == "floor" or preview else []
+    obstacle_mask, obstacle_boxes = detect_obstacles(obstacle_model, frame, device) if mode == "approach" else (None, [])
     keys.check()
     elapsed = time.monotonic() - started
     if elapsed > MAX_SCAN_SECONDS and not preview:
@@ -297,7 +311,7 @@ def run(preview=False, device=0):
     return frame, stairs, pillars, floors, elapsed
 
   def show(frame, stairs, pillars, target, kind, key, gate, elapsed, floors=()):
-    boxes = []
+    boxes = list(obstacle_boxes)
     for name, detections, color in (('STAIR', stairs, '#50bfff'), ('PILLAR', pillars, '#50e58a'), ('FLOOR', floors, '#60cfff')):
       for b in detections:
         boxes.append({'rect': list(map(round, b[:4])), 'label': f'{name} {b[4]:.0%}', 'color': color})
@@ -316,6 +330,10 @@ def run(preview=False, device=0):
       raise RuntimeError('디버그 오버레이 중단')
     if seq % 5 == 1 or not key:
       cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
+      if obstacle_mask is not None and obstacle_mask.any():
+        marked = frame.copy()
+        marked[obstacle_mask > 0] = (40, 60, 255)
+        cv2.imwrite(str(run_dir / f'{seq:04d}_obstacle.jpg'), cv2.addWeighted(frame, .65, marked, .35, 0))
 
   def entered(index, offset):
     return index >= edge['entry_index'] + ENTRY_PROGRESS_MARGIN and offset <= 12
@@ -344,6 +362,9 @@ def run(preview=False, device=0):
     visual_anchor = None
     visual_progress = started
     phase = 'APPROACH'
+    recovery_key = None
+    recoveries = 0
+    last_motion_key = ''
     while phase == 'APPROACH':
       keys.check()
       if not preview and time.monotonic() - started > MAX_SECONDS:
@@ -366,36 +387,43 @@ def run(preview=False, device=0):
         target, span, kind = gate[1], gate[2], 'PILLAR GATE'
       elif stair_point is not None:
         target, kind = stair_point, 'STAIR'
-      key, forward, lateral = steering(target, span) if target is not None else ('', None, None)
-      lost = 0 if key else lost + 1
+      desired, forward, lateral = steering(target, span) if target is not None else ('', None, None)
       now = time.monotonic()
-      if key:
-        if blind_until is not None:
-          log('map_approach_handoff', source=kind, target=target)
-          blind_until = None
-          blind_start = None
-          blind_stagnant = 0
+      recovery_window = bool(recovery_key and blind_until is not None)
+      recovering = recovery_window and now < blind_until
+      if desired and not recovery_window and blind_until is not None:
+        log('map_approach_handoff', source=kind, target=target)
+        blind_until = None
+        blind_start = None
+        blind_stagnant = 0
+      blind_active = blind_until is not None and now < blind_until
+      wanted = blind_key if blind_active and (recovering or not desired) else '' if recovery_window else desired
+      key = avoid(wanted, None if recovering else target, obstacle_mask, PLAYER_FOOT,
+                  FORWARD_AXIS, RIGHT_AXIS, excluded=(recovery_key,) if recovering else ())
+      blocked = bool(wanted and not key)
+      if wanted and key != wanted:
+        log('obstacle_avoid', frame=seq, desired=wanted, selected=key or 'STOP',
+            target=target, obstacles=len(obstacle_boxes))
+      lost = 0 if desired else lost + 1
+      if desired and key and not recovering and not blind_active:
         if visual_anchor is None or math.dist(visual_anchor, target) >= 12:
           visual_anchor, visual_progress = target, now
       else:
         visual_anchor, visual_progress = None, now
-      stalled = bool(key and now - visual_progress >= VISUAL_STALL_SECONDS)
+      stalled = bool(desired and key and not recovering and not blind_active and
+                     now - visual_progress >= VISUAL_STALL_SECONDS)
       gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -25)
-      if preview:
-        show(frame, stairs, pillars, target, kind, key, gate, elapsed, floors)
-      else:
+      if not preview:
+        set_key(key if not stalled else '')
         if key and not stalled:
-          set_key(key)
           map_dirty = True
-        elif blind_until is not None and now < blind_until:
-          set_key(blind_key)
-        else:
-          set_key('')
-        show(frame, stairs, pillars, target, kind, key if key else blind_key if blind_until and now < blind_until else '', gate, elapsed)
-      log('scan', frame=seq, source=kind, target=target, key=key, forward=forward, lateral=lateral,
+          last_motion_key = key
+      show(frame, stairs, pillars, target, kind, key if not stalled else '', gate, elapsed, floors)
+      log('scan', frame=seq, source=kind, target=target, key=desired, forward=forward, lateral=lateral,
           pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs,
+          obstacles=len(obstacle_boxes), selected_key=key,
           active_key=next(k for k, v in MASKS.items() if v == mask))
-      if not preview and (stalled or gate_passed or
+      if not preview and (stalled or blocked or gate_passed or
                           (blind_until is not None and now >= blind_until) or
                           (blind_until is None and lost >= MAX_LOST_SCANS)):
         set_key('')
@@ -418,13 +446,36 @@ def run(preview=False, device=0):
           phase = 'CORRIDOR'
           log('entry_confirmed', position=pos, index=index)
           break
+        if recovery_window and not (stalled or blocked) and desired:
+          # Recovery was completed and the map verified. Reacquire before moving.
+          recovery_key = None
+          visual_anchor = None
+          previous_gate = previous_stair = None
+          gate_count = lost = 0
+          continue
         if blind_moves >= MAX_BLIND_MOVES:
           raise RuntimeError('통로 입구 지도 보조 이동 횟수 초과')
-        blind_key, ms, goal = map_approach_command(nav, grid, clearance, edge, pos, area, speed)
+        if stalled or blocked:
+          recoveries += 1
+          if recoveries > MAX_AVOID_RECOVERIES:
+            raise RuntimeError('장애물 우회 횟수 초과')
+          recovery_key = last_motion_key if stalled else wanted
+          log('obstacle_recovery', reason='stationary_target' if stalled else 'no_clear_direction',
+              blocked_key=recovery_key, position=pos, count=recoveries)
+        else:
+          recovery_key = None
+        blind_key, ms, goal = map_approach_command(nav, grid, clearance, edge, pos, area, speed,
+                                                    blocked_key=recovery_key)
         blind_moves += 1
         blind_start = (index, nav.distance(pos, nav.to_pixel(goal)), goal)
         log('map_approach', position=pos, goal=nav.to_pixel(goal), key=blind_key, ms=ms, count=blind_moves)
-        set_key(blind_key)
+        # Use the most recent obstacle mask for the first input as well.
+        first_key = avoid(blind_key, None, obstacle_mask, PLAYER_FOOT, FORWARD_AXIS, RIGHT_AXIS,
+                          excluded=(recovery_key,) if recovery_key else ())
+        if not first_key:
+          raise RuntimeError('장애물 회피 가능한 방향 없음')
+        set_key(first_key)
+        last_motion_key = first_key
         map_dirty = True
         blind_until = time.monotonic() + ms / 1000
         lost = 0
