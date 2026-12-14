@@ -18,12 +18,14 @@ MAX_SECONDS = 90
 APPROACH_MAP_SECONDS = 2.0
 CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
 MAX_LOST_SCANS = 5
+MAX_BLIND_MOVES = 12
+BLIND_STEP_MS = 2000
+MAX_BLIND_STAGNANT = 3
 MAX_CORRECTIONS = 5
 ENTRY_PROGRESS_MARGIN = 4
 MIN_PAIR_SPAN = 55
 MAX_PAIR_SPAN = 650
 PAIR_DEPTH_RATIO = .25
-START_TOLERANCE = 12
 MASKS = {'': 0, 'w': 1, 'a': 2, 'd': 8, 'wa': 3, 'wd': 9,
          's': 4, 'sa': 6, 'sd': 12}
 
@@ -111,6 +113,24 @@ def steering(target, span=None):
   return 'w' + turn, forward, lateral
 
 
+def validate_start(nav, grid, position, room_cells):
+  if nav.nearest_open(grid, position) not in room_cells:
+    raise RuntimeError(f'R01 시작 방 밖: {position}')
+
+
+def map_approach_command(nav, grid, clearance, edge, position, area, speed):
+  # The map provides direction only; YOLO handles precise alignment.
+  goal = edge['path'][edge['entry_index']]
+  start = nav.nearest_open(grid, position)
+  index, offset = nav.progress(edge['path'], position)
+  if start == goal or (index >= edge['entry_index'] and offset <= 12):
+    return edge['key'], BLIND_STEP_MS, goal
+  key, _, _, path = nav.local_command(grid, clearance, position, {goal}, area, speed, set())
+  if path is not None and any(not area[y, x] for x, y in path):
+    raise RuntimeError('통로 입구 보조 경로가 허용 구역을 벗어남')
+  return key, BLIND_STEP_MS, goal
+
+
 def box_mark(point, label, color):
   x, y = map(round, point)
   return {'rect': [max(0, x-4), max(0, y-4), min(1279, x+4), min(719, y+4)],
@@ -145,11 +165,11 @@ def run(preview=False, device=0):
     full_map, _, grid, clearance, nodes, _ = nav.load_data()
     edge = nodes['R01']['segments']['J01']
     area = nav.path_area(grid, edge['path'], 6)
+    for x, y in nodes['R01']['start_cells']:
+      area[y, x] = True
     goals = junction.goals(nav, grid, edge)
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
     nav.position.MAP_REGION = MAP_REGION
-    calibration = nav.BASE_DIR / 'r01_floor_position.json'
-    start_point = junction.point(json.loads(calibration.read_text(encoding='utf-8'))['position'])
 
   run_dir = BASE / 'r01_j01_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)
@@ -248,18 +268,18 @@ def run(preview=False, device=0):
     if preview:
       print('인식 및 방향 미리보기(입력 없음). F12 종료.')
     else:
-      print('R01 문양 중앙에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
+      print('R01 방 내부에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
       print('게임 창 활성화 후 F8 시작, F12 중단. 다른 시리얼 사용 프로그램은 종료하세요.')
-      overlay.show('READY', 'R01 floor center | F8 start | F12 stop')
+      overlay.show('READY', 'R01 room | F8 start | F12 stop')
       recorder.wait_for_start(keys)
       set_key('', force=True)
       pos, index, offset = map_position()
-      if nav.distance(pos, start_point) > START_TOLERANCE:
-        raise RuntimeError(f'R01 문양 출발점 불일치: {pos}, 기준 {start_point}')
+      validate_start(nav, grid, pos, nodes['R01']['start_cells'])
     started = time.monotonic()
     last_map = started
     previous_gate = previous_stair = None
     gate_count = lost = 0
+    blind_moves = blind_stagnant = 0
     phase = 'APPROACH'
     while phase == 'APPROACH':
       keys.check()
@@ -301,7 +321,34 @@ def run(preview=False, device=0):
           log('entry_confirmed', position=pos, index=index)
           break
         if lost >= MAX_LOST_SCANS:
-          raise RuntimeError('통로 목표 미검출 또는 진행 불가: 추가 이동 없이 중단')
+          if blind_moves >= MAX_BLIND_MOVES:
+            raise RuntimeError('통로 입구 지도 보조 이동 횟수 초과')
+          move_key, ms, goal = map_approach_command(nav, grid, clearance, edge, pos, area, speed)
+          before_distance = nav.distance(pos, nav.to_pixel(goal))
+          before_index = index
+          blind_moves += 1
+          log('map_approach', position=pos, goal=nav.to_pixel(goal), key=move_key,
+              ms=ms, count=blind_moves)
+          overlay.show('MAP APPROACH', f'{move_key.upper()} {ms}ms | {pos}')
+          wait(ms / 1000, move_key)
+          set_key('')
+          before = pos
+          pos, index, offset = map_position()
+          last_map = time.monotonic()
+          if nav.distance(before, pos) > nav.POSITION_MAX_SPEED * ms / 1000 + nav.POSITION_MARGIN:
+            raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
+          if (index > before_index or
+              nav.distance(pos, nav.to_pixel(goal)) < before_distance - .5):
+            blind_stagnant = 0
+          else:
+            blind_stagnant += 1
+          if blind_stagnant >= MAX_BLIND_STAGNANT:
+            raise RuntimeError('통로 입구 지도 보조 이동 정체')
+          # Always rescan after a map-based move; YOLO takes priority again.
+          lost = 0
+          previous_gate = previous_stair = None
+          gate_count = 0
+          continue
         previous_gate = previous_stair = None
         gate_count = 0
       wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key if preview or mask else '')
