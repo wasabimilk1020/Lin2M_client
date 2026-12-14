@@ -22,7 +22,7 @@ MAP_RETRIES = 2
 CORRIDOR_MAP_SECONDS = 6
 NEAR_MAP_SECONDS = 3.0
 FLOOR_CONFIRM_RADIUS = 24.0
-MAX_FLOOR_MOVES = 20
+MAX_FLOOR_MOVES = 40
 FLOOR_CENTER_SCANS = 2
 FLOOR_CENTER_RATIO = .22
 # CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
@@ -695,6 +695,7 @@ def run(preview=False, device=0):
       keys.check()
       if time.monotonic() - started > MAX_SECONDS:
         raise RuntimeError('이동 최대 시간 초과')
+      cycle = time.monotonic()
       frame, _, _, floors, elapsed = observe('floor')
       box = choose_floor(floors, floor_previous)
       if box is None:
@@ -726,9 +727,8 @@ def run(preview=False, device=0):
       if moves >= MAX_FLOOR_MOVES:
         raise RuntimeError('J01 문양 중앙 정렬 횟수 초과')
       moves += 1
-      wait(ms / 1000, key)
-      set_key('')
-      wait(.22)
+      set_key(key)
+      wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key)
   except (recorder.Cancelled, KeyboardInterrupt) as exc:
     log('cancelled', error=str(exc))
     return False

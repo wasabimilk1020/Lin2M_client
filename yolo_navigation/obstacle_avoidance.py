@@ -7,8 +7,8 @@ import numpy as np
 
 MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v1' / 'weights' / 'best.pt'
 CONFIDENCE = .30
-LOOKAHEAD = 100
-CLEARANCE = 12
+LOOKAHEAD = 150
+CLEARANCE = 25
 DIRECTIONS = {'w': (0, 1), 'wd': (1, 1), 'd': (1, 0), 'sd': (1, -1),
               's': (0, -1), 'sa': (-1, -1), 'a': (-1, 0), 'wa': (-1, 1)}
 
