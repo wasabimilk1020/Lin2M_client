@@ -1,0 +1,384 @@
+# -*- coding: utf-8 -*-
+"""R01 -> J01: YOLO stair/pillar entry, W/WD corridor travel, map arrival check."""
+import argparse
+import json
+import math
+import time
+from datetime import datetime
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+PLAYER_FOOT = (640, 415)
+FORWARD_AXIS = (.46, -1.)
+RIGHT_AXIS = (1., .48)
+SCAN_INTERVAL = .2
+HEARTBEAT = .4
+MAX_SCAN_SECONDS = .9
+MAX_SECONDS = 90
+APPROACH_MAP_SECONDS = 2.0
+CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
+MAX_LOST_SCANS = 5
+MAX_CORRECTIONS = 5
+ENTRY_PROGRESS_MARGIN = 4
+MIN_PAIR_SPAN = 55
+MAX_PAIR_SPAN = 650
+PAIR_DEPTH_RATIO = .25
+START_TOLERANCE = 12
+MASKS = {'': 0, 'w': 1, 'a': 2, 'd': 8, 'wa': 3, 'wd': 9,
+         's': 4, 'sa': 6, 'sd': 12}
+
+
+def project(point, origin=PLAYER_FOOT):
+  """Convert game-screen coordinates to the existing W/D axes."""
+  dx, dy = point[0] - origin[0], point[1] - origin[1]
+  fx, fy = FORWARD_AXIS
+  rx, ry = RIGHT_AXIS
+  det = fx * ry - fy * rx
+  forward = (dx * ry - dy * rx) / det
+  lateral = (fx * dy - fy * dx) / det
+  return forward, lateral
+
+
+def center(box):
+  return ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+
+
+def base_point(box):
+  return ((box[0] + box[2]) / 2, box[3])
+
+
+def choose_stair(boxes, previous=None):
+  candidates = []
+  for box in boxes:
+    point = center(box)
+    forward, lateral = project(point)
+    if forward < -35:
+      continue
+    score = abs(lateral) + .18 * max(0, forward) - 20 * box[4]
+    if previous is not None:
+      score += .45 * abs(project(point, previous)[1])
+    candidates.append((score, point, box))
+  return min(candidates, key=lambda item: item[0]) if candidates else None
+
+
+def choose_gate(pillars, stair=None, previous=None):
+  """Pair bases along the D axis; reject pillars at different depths."""
+  candidates = []
+  for i, first in enumerate(pillars):
+    for second in pillars[i + 1:]:
+      left, right = sorted((first, second), key=lambda box: project(base_point(box))[1])
+      lp, rp = base_point(left), base_point(right)
+      depth, span = project(rp, lp)
+      if not MIN_PAIR_SPAN <= span <= MAX_PAIR_SPAN:
+        continue
+      if abs(depth) > span * PAIR_DEPTH_RATIO:
+        continue
+      target = ((lp[0] + rp[0]) / 2, (lp[1] + rp[1]) / 2)
+      forward, lateral = project(target)
+      if forward < -45:
+        continue
+      # A detected stair provides an independent centreline reference.
+      score = abs(depth) + .15 * abs(lateral) - 12 * (left[4] + right[4])
+      if stair is not None:
+        stair_depth, stair_lateral = project(target, stair)
+        if abs(stair_lateral) > max(70, span * .55) or stair_depth < -80:
+          continue
+        score += abs(stair_lateral) * .8
+      if previous is not None:
+        jump = math.dist(target, previous)
+        if jump > 155:
+          continue
+        score += jump * .5
+      candidates.append((score, target, span, left, right))
+  if not candidates:
+    return None
+  candidates.sort(key=lambda item: item[0])
+  # Without a stair or tracked gate, do not guess among multiple pairs.
+  if stair is None and previous is None and len(candidates) > 1:
+    return None
+  return candidates[0]
+
+
+def steering(target, span=None):
+  forward, lateral = project(target)
+  tolerance = max(20, span * .10) if span is not None else 35
+  turn = 'd' if lateral > tolerance else 'a' if lateral < -tolerance else ''
+  if forward < -25:
+    return '', forward, lateral
+  # Near the gate, correct sideways before going through it.
+  if turn and forward < 25:
+    return turn, forward, lateral
+  return 'w' + turn, forward, lateral
+
+
+def box_mark(point, label, color):
+  x, y = map(round, point)
+  return {'rect': [max(0, x-4), max(0, y-4), min(1279, x+4), min(719, y+4)],
+          'label': label, 'color': color}
+
+
+def run(preview=False, device=0):
+  import cv2
+  import numpy as np
+  import pyautogui
+  from ultralytics import YOLO
+  from waypoint_navigation import c01_route as recorder
+  from waypoint_navigation import junction_arrival as junction
+  from waypoint_navigation import waypoint_navigation as nav
+  from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.settings import GAME_REGION, MAP_REGION
+  from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH, suppress_duplicates
+  from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
+
+  if not preview:
+    from serial_comm import send_and_wait, close_serial
+  for path in (PILLAR_PATH, STAIR_PATH):
+    if not path.is_file():
+      raise FileNotFoundError(path)
+  pillar_model, stair_model = YOLO(str(PILLAR_PATH)), YOLO(str(STAIR_PATH))
+  # GPU warmup before F8 and before any movement command.
+  blank = np.zeros((720, 1280, 3), dtype=np.uint8)
+  for model in (pillar_model, stair_model):
+    model.predict(source=blank, imgsz=512, conf=.25, device=device, verbose=False)
+
+  if not preview:
+    full_map, _, grid, clearance, nodes, _ = nav.load_data()
+    edge = nodes['R01']['segments']['J01']
+    area = nav.path_area(grid, edge['path'], 6)
+    goals = junction.goals(nav, grid, edge)
+    speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
+    nav.position.MAP_REGION = MAP_REGION
+    calibration = nav.BASE_DIR / 'r01_floor_position.json'
+    start_point = junction.point(json.loads(calibration.read_text(encoding='utf-8'))['position'])
+
+  run_dir = BASE / 'r01_j01_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  run_dir.mkdir(parents=True)
+  keys = recorder.WindowsKeys()
+  overlay = Overlay(GAME_REGION)
+  mask, last_send, serial_used = 0, 0., False
+  seq = 0
+
+  def log(event, **data):
+    info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'), **data)
+    print(info)
+    with (run_dir / 'result.jsonl').open('a', encoding='utf-8') as f:
+      f.write(json.dumps(info, ensure_ascii=False) + '\n')
+
+  def set_key(key='', force=False):
+    nonlocal mask, last_send, serial_used
+    if preview:
+      return
+    value = MASKS[key]
+    if force or value != mask or (value and time.monotonic() - last_send >= HEARTBEAT):
+      serial_used = True
+      send_and_wait(f'16!{value}', timeout=.75)
+      if value != mask:
+        log('key', key=key or 'STOP', mask=value)
+      mask, last_send = value, time.monotonic()
+
+  def wait(seconds, key=''):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+      keys.check()
+      set_key(key)
+      time.sleep(min(.03, max(0., end - time.monotonic())))
+
+  def map_position():
+    set_key('')
+    keys.check()
+    overlay.show('MAP CHECK', 'R01 -> J01')
+    with overlay.hidden():
+      position = nav.position.capture_position(full_map, str(run_dir / f'map_{time.time_ns()}.png'))
+    keys.check()
+    snap = nav.nearest_open(grid, position)
+    idx, offset = nav.progress(edge['path'], position)
+    if not (area[snap[1], snap[0]] or snap in nodes['R01']['start_cells']):
+      raise RuntimeError(f'R01-J01 이동 구역 이탈: {position}')
+    log('map', position=position, index=idx, offset=round(offset, 1))
+    return position, idx, offset
+
+  def detect(model, frame):
+    result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
+    return suppress_duplicates(result.boxes.data.cpu().tolist())
+
+  def observe():
+    nonlocal seq
+    keys.check()
+    started = time.monotonic()
+    with overlay.hidden():
+      image = pyautogui.screenshot(region=GAME_REGION)
+    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
+                       interpolation=cv2.INTER_AREA)
+    stairs, pillars = detect(stair_model, frame), detect(pillar_model, frame)
+    keys.check()
+    elapsed = time.monotonic() - started
+    if elapsed > MAX_SCAN_SECONDS and not preview:
+      set_key('')
+      raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
+    seq += 1
+    return frame, stairs, pillars, elapsed
+
+  def show(frame, stairs, pillars, target, kind, key, gate, elapsed):
+    boxes = []
+    for name, detections, color in (('STAIR', stairs, '#50bfff'), ('PILLAR', pillars, '#50e58a')):
+      for b in detections:
+        boxes.append({'rect': list(map(round, b[:4])), 'label': f'{name} {b[4]:.0%}', 'color': color})
+        if name == 'PILLAR':
+          p = base_point(b)
+          boxes.append(box_mark(p, f'BASE {tuple(map(round, p))}', '#ffcf48'))
+    if gate is not None:
+      for b in gate[3:5]:
+        boxes.append({'rect': list(map(round, b[:4])), 'label': 'SELECTED', 'color': '#ffcf48'})
+    if target is not None:
+      boxes.append(box_mark(target, f'{kind} TARGET', '#ff80d0'))
+    boxes.append(box_mark(PLAYER_FOOT, 'PLAYER', '#ffffff'))
+    title = 'PREVIEW' if preview else 'R01 -> J01'
+    overlay.show(title, f'{kind} | {key.upper() or "STOP"} | {elapsed*1000:.0f}ms', boxes)
+    if overlay.proc is None:
+      raise RuntimeError('디버그 오버레이 중단')
+    if seq % 5 == 1 or not key:
+      cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
+
+  def entered(index, offset):
+    return index >= edge['entry_index'] + ENTRY_PROGRESS_MARGIN and offset <= 12
+
+  try:
+    if overlay.proc is None:
+      raise RuntimeError('디버그 오버레이 시작 실패')
+    if preview:
+      print('인식 및 방향 미리보기(입력 없음). F12 종료.')
+    else:
+      print('R01 문양 중앙에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
+      print('게임 창 활성화 후 F8 시작, F12 중단. 다른 시리얼 사용 프로그램은 종료하세요.')
+      overlay.show('READY', 'R01 floor center | F8 start | F12 stop')
+      recorder.wait_for_start(keys)
+      set_key('', force=True)
+      pos, index, offset = map_position()
+      if nav.distance(pos, start_point) > START_TOLERANCE:
+        raise RuntimeError(f'R01 문양 출발점 불일치: {pos}, 기준 {start_point}')
+    started = time.monotonic()
+    last_map = started
+    previous_gate = previous_stair = None
+    gate_count = lost = 0
+    phase = 'APPROACH'
+    while phase == 'APPROACH':
+      keys.check()
+      if not preview and time.monotonic() - started > MAX_SECONDS:
+        raise RuntimeError('이동 최대 시간 초과')
+      cycle = time.monotonic()
+      frame, stairs, pillars, elapsed = observe()
+      stair = choose_stair(stairs, previous_stair)
+      stair_point = stair[1] if stair else None
+      previous_stair = stair_point
+      gate = choose_gate(pillars, stair_point, previous_gate)
+      if gate:
+        gate_count = gate_count + 1 if previous_gate is not None else 1
+        previous_gate = gate[1]
+      else:
+        gate_count, previous_gate = 0, None
+      target, span, kind = None, None, 'NO TARGET'
+      if gate and gate_count >= 2:
+        target, span, kind = gate[1], gate[2], 'PILLAR GATE'
+      elif stair_point is not None:
+        target, kind = stair_point, 'STAIR'
+      key, forward, lateral = steering(target, span) if target is not None else ('', None, None)
+      lost = 0 if key else lost + 1
+      set_key(key)
+      show(frame, stairs, pillars, target, kind, key, gate, elapsed)
+      log('scan', frame=seq, source=kind, target=target, key=key, forward=forward, lateral=lateral,
+          pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs)
+      if not preview and (time.monotonic() - last_map >= APPROACH_MAP_SECONDS or lost >= MAX_LOST_SCANS):
+        before = pos
+        pos, index, offset = map_position()
+        last_map = time.monotonic()
+        if nav.distance(before, pos) > 85:
+          raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
+        if junction.reached(nav, grid, edge, pos, nodes):
+          log('arrived', target='J01', position=pos)
+          return True
+        if entered(index, offset):
+          phase = 'CORRIDOR'
+          log('entry_confirmed', position=pos, index=index)
+          break
+        if lost >= MAX_LOST_SCANS:
+          raise RuntimeError('통로 목표 미검출 또는 진행 불가: 추가 이동 없이 중단')
+        previous_gate = previous_stair = None
+        gate_count = 0
+      wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key if preview or mask else '')
+
+    # Keep W held while briefly adding D between map checks.
+    # Use the existing planner only for bounded corrections if progress stalls.
+    stagnant = corrections = 0
+    best_index = index
+    while phase == 'CORRIDOR':
+      keys.check()
+      if time.monotonic() - started > MAX_SECONDS:
+        raise RuntimeError('이동 최대 시간 초과')
+      if junction.reached(nav, grid, edge, pos, nodes):
+        log('arrived', target='J01', position=pos)
+        overlay.show('COMPLETE', f'J01 confirmed {pos}')
+        return True
+      if index < edge['entry_index'] or offset > 18:
+        raise RuntimeError(f'통로 경로 이탈: {pos}')
+      wall = junction.wall_move(edge, pos)
+      pattern = CORRIDOR_PATTERN
+      if wall:
+        key, ms = wall
+        pattern = ((key, ms / 1000),)
+      elif stagnant >= 1:
+        if corrections >= MAX_CORRECTIONS:
+          raise RuntimeError('통로 보정 한도 초과')
+        key, ms, _, _ = nav.local_command(grid, clearance, pos, goals, area, speed, set())
+        seconds = min(600, ms) / 1000
+        pattern = ((key, seconds),)
+        corrections += 1
+        log('wall_correction', key=key, seconds=seconds, position=pos, count=corrections)
+      pattern_label = ' -> '.join(f'{k.upper()} {round(t * 1000)}ms' for k, t in pattern)
+      overlay.show('CORRIDOR', f'{pattern_label} | {pos} | path {index}')
+      if overlay.proc is None:
+        raise RuntimeError('디버그 오버레이 중단')
+      log('corridor_pattern', pattern=pattern, position=pos)
+      for key, seconds in pattern:
+        wait(seconds, key)
+      set_key('')
+      before = pos
+      pos, index, offset = map_position()
+      if nav.distance(before, pos) > 60:
+        raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
+      if index > best_index:
+        best_index, stagnant = index, 0
+      else:
+        stagnant += 1
+      if stagnant >= 4:
+        raise RuntimeError('통로 이동 정체')
+  except (recorder.Cancelled, KeyboardInterrupt) as exc:
+    log('cancelled', error=str(exc))
+    return False
+  except Exception as exc:
+    import traceback
+    log('stopped', error=str(exc), traceback=traceback.format_exc())
+    return False
+  finally:
+    try:
+      if serial_used:
+        try:
+          set_key('', force=True)
+        except Exception as exc:
+          log('release_failed', error=str(exc))
+        finally:
+          close_serial()
+    finally:
+      overlay.close()
+      print('진단 파일:', run_dir)
+
+
+def main():
+  parser = argparse.ArgumentParser(description='R01 -> J01 YOLO 이동 테스트')
+  parser.add_argument('--preview', action='store_true', help='Arduino 입력 없이 방향 표시')
+  parser.add_argument('--device', default='0')
+  args = parser.parse_args()
+  return run(args.preview, int(args.device) if args.device.isdigit() else args.device)
+
+
+if __name__ == '__main__':
+  main()
