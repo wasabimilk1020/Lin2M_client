@@ -17,6 +17,8 @@ MAX_SCAN_SECONDS = .9
 MAX_SECONDS = 90
 VISUAL_STALL_SECONDS = 1.5
 MAX_AVOID_RECOVERIES = 4
+OBSTACLE_SEARCH_SECONDS = 4.0
+MAP_RETRIES = 2
 CORRIDOR_MAP_SECONDS = 4.5
 NEAR_MAP_SECONDS = 3.0
 FLOOR_CONFIRM_RADIUS = 24.0
@@ -24,7 +26,7 @@ MAX_FLOOR_MOVES = 20
 FLOOR_CENTER_SCANS = 2
 FLOOR_CENTER_RATIO = .22
 # CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
-CORRIDOR_PATTERN = (('w', .25), ('wd', .15))
+CORRIDOR_PATTERN = (('w', .25), ('wd', .20))
 MAX_LOST_SCANS = 5
 MAX_BLIND_MOVES = 12
 BLIND_STEP_MS = 1000
@@ -190,6 +192,58 @@ def floor_command(box):
   return key, ms, f, l
 
 
+def approach_intent(target, desired, has_obstacle, map_hint, blind_active,
+                    recovery_window=False, recovering=False):
+  # The map supplies a heading; a visible obstacle can take over without
+  # waiting for the staircase or a valid pillar pair.
+  if recovering:
+    return 'MAP', map_hint
+  if recovery_window:
+    return 'STOP', ''
+  if desired:
+    return 'TARGET', desired
+  if target is None and has_obstacle and map_hint:
+    return 'OBSTACLE', map_hint
+  if target is None and blind_active:
+    return 'MAP', map_hint
+  return 'STOP', ''
+
+
+def validate_map_position(nav, grid, edge, area, room_cells, position, previous=None, max_jump=150):
+  if previous is not None and nav.distance(previous, position) > max_jump:
+    raise ValueError(f'비정상 지도 위치 변화: {previous} -> {position}')
+  try:
+    snap = nav.nearest_open(grid, position)
+  except RuntimeError as exc:
+    if not str(exc).startswith('현재 위치 주변 이동 가능 격자 없음'):
+      raise
+    raise ValueError(str(exc)) from exc
+  idx, offset = nav.progress(edge['path'], position)
+  if not (area[snap[1], snap[0]] or snap in room_cells):
+    raise ValueError(f'R01-J01 이동 구역 이탈: {position}')
+  return position, idx, offset
+
+
+def retry_map_position(capture, validate, on_retry, check):
+  # Retry only coordinate recognition and validation failures.
+  for attempt in range(MAP_RETRIES + 1):
+    check()
+    try:
+      position = capture()
+    except ValueError as exc:
+      if attempt == MAP_RETRIES:
+        raise
+      on_retry(attempt + 1, str(exc))
+      continue
+    check()
+    try:
+      return validate(position)
+    except ValueError as exc:
+      if attempt == MAP_RETRIES:
+        raise
+      on_retry(attempt + 1, str(exc))
+
+
 def corridor_slot(elapsed):
   t = elapsed % sum(seconds for _, seconds in CORRIDOR_PATTERN)
   for key, seconds in CORRIDOR_PATTERN:
@@ -283,17 +337,24 @@ def run(preview=False, device=0):
       set_key(key)
       time.sleep(min(.03, max(0., end - time.monotonic())))
 
-  def map_position():
+  def map_position(previous=None, max_jump=150):
     set_key('')
     keys.check()
     overlay.show('MAP CHECK', 'R01 -> J01')
-    with overlay.hidden():
-      position = nav.position.capture_position(full_map, str(run_dir / f'map_{time.time_ns()}.png'))
-    keys.check()
-    snap = nav.nearest_open(grid, position)
-    idx, offset = nav.progress(edge['path'], position)
-    if not (area[snap[1], snap[0]] or snap in nodes['R01']['start_cells']):
-      raise RuntimeError(f'R01-J01 이동 구역 이탈: {position}')
+
+    def capture():
+      with overlay.hidden():
+        return nav.position.capture_position(full_map, str(run_dir / f'map_{time.time_ns()}.png'))
+
+    def validate(position):
+      return validate_map_position(nav, grid, edge, area, nodes['R01']['start_cells'],
+                                   position, previous, max_jump)
+
+    def on_retry(attempt, error):
+      log('map_retry', attempt=attempt, max_retries=MAP_RETRIES, error=error)
+      overlay.show('MAP RETRY', f'{attempt}/{MAP_RETRIES}')
+
+    position, idx, offset = retry_map_position(capture, validate, on_retry, keys.check)
     log('map', position=position, index=idx, offset=round(offset, 1))
     return position, idx, offset
 
@@ -370,7 +431,9 @@ def run(preview=False, device=0):
     blind_start = None
     map_dirty = False
     visual_anchor = None
+    visual_mode = None
     visual_progress = started
+    obstacle_search_started = None
     phase = 'APPROACH'
     recovery_key = None
     recoveries = 0
@@ -401,47 +464,72 @@ def run(preview=False, device=0):
       now = time.monotonic()
       recovery_window = bool(recovery_key and blind_until is not None)
       recovering = recovery_window and now < blind_until
-      if desired and not recovery_window and blind_until is not None:
-        log('map_approach_handoff', source=kind, target=target)
-        blind_until = None
-        blind_start = None
-        blind_stagnant = 0
       blind_active = blind_until is not None and now < blind_until
-      wanted = blind_key if blind_active and (recovering or not desired) else '' if recovery_window else desired
+      has_obstacle = bool(obstacle_mask is not None and obstacle_mask.any())
+      if target is None and has_obstacle and not blind_key and not recovery_window:
+        # The initial map position is already known; no new map capture is needed.
+        blind_key = ('wd' if preview else
+                     map_approach_command(nav, grid, clearance, edge, pos, area, speed)[0])
+      motion_mode, wanted = approach_intent(target, desired, has_obstacle, blind_key,
+                                             blind_active, recovery_window, recovering)
+      if motion_mode in ('TARGET', 'OBSTACLE') and blind_until is not None:
+        log('map_approach_handoff', source=kind if motion_mode == 'TARGET' else 'OBSTACLE SEARCH',
+            target=target)
+        blind_until = blind_start = None
+        blind_stagnant = 0
+        blind_active = False
+      if motion_mode == 'OBSTACLE':
+        kind = 'OBSTACLE SEARCH'
+        if obstacle_search_started is None:
+          obstacle_search_started = now
+          log('obstacle_handoff', heading=wanted, obstacles=len(obstacle_boxes))
+      elif obstacle_search_started is not None:
+        log('obstacle_search_end', reason=motion_mode, source=kind)
+        obstacle_search_started = None
       key = avoid(wanted, None if recovering else target, obstacle_mask, PLAYER_FOOT,
                   FORWARD_AXIS, RIGHT_AXIS, excluded=(recovery_key,) if recovering else ())
       blocked = bool(wanted and not key)
       if wanted and key != wanted:
         log('obstacle_avoid', frame=seq, desired=wanted, selected=key or 'STOP',
             target=target, obstacles=len(obstacle_boxes))
-      lost = 0 if desired else lost + 1
-      if desired and key and not recovering and not blind_active:
-        if visual_anchor is None or math.dist(visual_anchor, target) >= 12:
-          visual_anchor, visual_progress = target, now
+      lost = 0 if desired or motion_mode == 'OBSTACLE' else lost + 1
+      # Track a nearby obstacle when there is no stair/gate to track.
+      anchor = target if motion_mode == 'TARGET' else None
+      if motion_mode == 'OBSTACLE' and obstacle_boxes:
+        anchor = min((center(b['rect']) for b in obstacle_boxes),
+                     key=lambda point: math.dist(point, PLAYER_FOOT))
+      if motion_mode != visual_mode:
+        visual_anchor, visual_progress = None, now
+        visual_mode = motion_mode
+      if anchor is not None and key and motion_mode in ('TARGET', 'OBSTACLE'):
+        if visual_anchor is None or math.dist(visual_anchor, anchor) >= 12:
+          visual_anchor, visual_progress = anchor, now
       else:
         visual_anchor, visual_progress = None, now
-      stalled = bool(desired and key and not recovering and not blind_active and
+      stalled = bool(anchor is not None and key and motion_mode in ('TARGET', 'OBSTACLE') and
                      now - visual_progress >= VISUAL_STALL_SECONDS)
+      search_due = bool(obstacle_search_started is not None and
+                        now - obstacle_search_started >= OBSTACLE_SEARCH_SECONDS)
       gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -25)
       if not preview:
-        set_key(key if not stalled else '')
-        if key and not stalled:
+        set_key(key if not (stalled or search_due) else '')
+        if key and not (stalled or search_due):
           map_dirty = True
           last_motion_key = key
-      show(frame, stairs, pillars, target, kind, key if not stalled else '', gate, elapsed, floors)
+      show(frame, stairs, pillars, target, kind, key if not (stalled or search_due) else '', gate, elapsed, floors)
       log('scan', frame=seq, source=kind, target=target, key=desired, forward=forward, lateral=lateral,
           pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs,
-          obstacles=len(obstacle_boxes), selected_key=key,
+          obstacles=len(obstacle_boxes), selected_key=key, motion_mode=motion_mode, heading=wanted,
           active_key=next(k for k, v in MASKS.items() if v == mask))
-      if not preview and (stalled or blocked or gate_passed or
+      if not preview and (stalled or blocked or gate_passed or search_due or
                           (blind_until is not None and now >= blind_until) or
                           (blind_until is None and lost >= MAX_LOST_SCANS)):
         set_key('')
+        if search_due:
+          log('obstacle_search_end', reason='search_timeout', source=kind)
+        obstacle_search_started = None
         if map_dirty:
-          before = pos
-          pos, index, offset = map_position()
-          if nav.distance(before, pos) > 150:
-            raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
+          pos, index, offset = map_position(pos)
           map_dirty = False
         if blind_start is not None:
           before_index, before_distance, goal = blind_start
@@ -534,7 +622,7 @@ def run(preview=False, device=0):
         # A floor class is not a waypoint ID. Verify the vicinity once before
         # switching to pure visual centering (unless already stationary there).
         if corridor_dirty:
-          pos, index, offset = map_position()
+          pos, index, offset = map_position(pos, 160)
           corridor_dirty = False
         near = near_j01(nav, edge, pos, index, offset, marker)
         if near:
@@ -556,11 +644,8 @@ def run(preview=False, device=0):
                          now - corridor_started >= 2.0 and
                          (last_floor_check is None or now - last_floor_check >= CORRIDOR_MAP_SECONDS))
       if corridor_dirty and (now - last_check >= check_interval or candidate_check):
-        before = pos
-        pos, index, offset = map_position()
+        pos, index, offset = map_position(pos, 160)
         corridor_dirty = False
-        if nav.distance(before, pos) > 160:
-          raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
         if candidate_check:
           last_floor_check = time.monotonic()
         last_check = time.monotonic()

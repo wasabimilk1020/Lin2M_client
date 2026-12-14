@@ -26,7 +26,7 @@ class GeometryTests(unittest.TestCase):
   def test_corridor_pattern_keeps_w_held(self):
     self.assertEqual([MASKS[key] for key, _ in CORRIDOR_PATTERN], [1, 9])
     self.assertTrue(all(MASKS[key] & 1 for key, _ in CORRIDOR_PATTERN))
-    self.assertAlmostEqual(sum(seconds for _, seconds in CORRIDOR_PATTERN), .55)
+    self.assertAlmostEqual(sum(seconds for _, seconds in CORRIDOR_PATTERN), .40)
 
   def test_map_fallback_uses_fixed_duration(self):
     nav = Mock()
@@ -83,8 +83,8 @@ class GeometryTests(unittest.TestCase):
     nav.local_command.assert_called_once()
 
   def test_corridor_slots_repeat_without_releasing_w(self):
-    for t, expected in [(0., 'w'), (.39, 'w'), (.41, 'wd'), (.54, 'wd'), (.56, 'w'),
-                        (.94, 'w'), (.96, 'wd'), (1.09, 'wd'), (1.11, 'w')]:
+    for t, expected in [(0., 'w'), (.24, 'w'), (.26, 'wd'), (.39, 'wd'), (.41, 'w'),
+                        (.64, 'w'), (.66, 'wd'), (.79, 'wd'), (.81, 'w')]:
       key, remaining = corridor_slot(t)
       self.assertEqual(key, expected)
       self.assertTrue(MASKS[key] & 1)
