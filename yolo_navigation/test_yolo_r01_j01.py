@@ -98,6 +98,18 @@ class GeometryTests(unittest.TestCase):
                       (494, 467, 'sa')]:
       self.assertEqual(floor_command(box(x, y))[0], key)
 
+  def test_floor_accepts_logged_near_center(self):
+    box = [544.8590698242188, 334.21856689453125, 810.7808837890625, 541.5507202148438, .83, 0]
+    self.assertEqual(floor_command(box)[:2], ('', 0))
+
+  def test_floor_rejects_edges_and_corner(self):
+    for x, y in [(720, 415), (640, 463), (680, 440)]:
+      box = [x-100, y-60, x+100, y+60, .8, 0]
+      self.assertNotEqual(floor_command(box)[0], '')
+
+  def test_small_floor_outside_acceptance_does_not_stop(self):
+    self.assertNotEqual(floor_command([630, 395, 670, 435, .8, 0])[0], '')
+
   def test_floor_target_tracking_and_invalid_box(self):
     near = [540, 355, 740, 475, .5, 0]
     far = [100, 100, 300, 200, .99, 0]

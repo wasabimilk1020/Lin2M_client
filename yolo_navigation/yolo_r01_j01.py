@@ -22,6 +22,7 @@ NEAR_MAP_SECONDS = 3.0
 FLOOR_CONFIRM_RADIUS = 24.0
 MAX_FLOOR_MOVES = 20
 FLOOR_CENTER_SCANS = 2
+FLOOR_CENTER_RATIO = .22
 # CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
 CORRIDOR_PATTERN = (('w', .40), ('wd', .15))
 MAX_LOST_SCANS = 5
@@ -172,10 +173,19 @@ def choose_floor(boxes, previous=None):
 
 
 def floor_command(box):
-  f, l = project(center(box))
-  tolerance = max(10., min(22., (box[2] - box[0]) * .06))
+  point = center(box)
+  f, l = project(point)
+  width, height = box[2] - box[0], box[3] - box[1]
+  # Stop inside the central ellipse, not only at the exact center.
+  dx = (point[0] - PLAYER_FOOT[0]) / (width * FLOOR_CENTER_RATIO)
+  dy = (point[1] - PLAYER_FOOT[1]) / (height * FLOOR_CENTER_RATIO)
+  if dx * dx + dy * dy <= 1.:
+    return '', 0, f, l
+  tolerance = max(10., min(22., width * .06))
   key = ('w' if f > tolerance else 's' if f < -tolerance else '')
   key += ('d' if l > tolerance else 'a' if l < -tolerance else '')
+  if not key:
+    key = ('w' if f > 0 else 's') if abs(f) >= abs(l) else ('d' if l > 0 else 'a')
   ms = 120 if max(abs(f), abs(l)) < 50 else 200 if max(abs(f), abs(l)) < 120 else 300
   return key, ms, f, l
 
