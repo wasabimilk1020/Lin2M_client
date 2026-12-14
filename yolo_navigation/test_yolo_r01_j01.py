@@ -1,7 +1,8 @@
 import unittest
+import math
 from unittest.mock import Mock
 
-from .yolo_r01_j01 import CORRIDOR_PATTERN, MASKS, choose_gate, choose_stair, project, steering, map_approach_command, validate_start
+from .yolo_r01_j01 import CORRIDOR_PATTERN, MASKS, choose_gate, choose_stair, project, steering, map_approach_command, validate_start, choose_floor, floor_command, corridor_slot, near_j01
 
 
 def detection(cx, y2, confidence=.6, width=90):
@@ -32,10 +33,11 @@ class GeometryTests(unittest.TestCase):
     nav.nearest_open.return_value = (1, 1)
     nav.progress.return_value = (0, 0.)
     nav.local_command.return_value = ('wd', 120, (1, -1), None)
+    nav.to_pixel.side_effect = lambda cell: (cell[0] * 3, cell[1] * 3)
     edge = {'path': [(1, 1), (2, 1), (3, 1)], 'entry_index': 1}
     grid, clearance, area, speed = Mock(), Mock(), Mock(), Mock()
     self.assertEqual(map_approach_command(nav, grid, clearance, edge, (3, 3), area, speed),
-                     ('wd', 2000, (2, 1)))
+                     ('wd', 1000, (2, 1)))
     nav.local_command.assert_called_once_with(grid, clearance, (3, 3), {(2, 1)}, area, speed, set())
 
   def test_map_fallback_continues_at_entrance(self):
@@ -44,7 +46,7 @@ class GeometryTests(unittest.TestCase):
     nav.progress.return_value = (1, 0.)
     edge = {'path': [(1, 1), (2, 1), (3, 1)], 'entry_index': 1, 'key': 'wd'}
     self.assertEqual(map_approach_command(nav, None, None, edge, (6, 3), None, None),
-                     ('wd', 2000, (2, 1)))
+                     ('wd', 1000, (2, 1)))
     nav.local_command.assert_not_called()
 
   def test_map_fallback_does_not_turn_back_after_entrance(self):
@@ -53,8 +55,67 @@ class GeometryTests(unittest.TestCase):
     nav.progress.return_value = (2, 3.)
     edge = {'path': [(1, 1), (2, 1), (3, 1)], 'entry_index': 1, 'key': 'wd'}
     self.assertEqual(map_approach_command(nav, None, None, edge, (9, 3), None, None),
-                     ('wd', 2000, (2, 1)))
+                     ('wd', 1000, (2, 1)))
     nav.local_command.assert_not_called()
+
+  def test_map_fallback_prefers_diagonal_for_logged_start(self):
+    nav = Mock()
+    nav.nearest_open.return_value = (80, 221)
+    nav.progress.return_value = (0, 11.)
+    nav.to_pixel.return_value = (274, 649)
+    nav.is_open.return_value = True
+    edge = {'path': [(80, 221), (91, 216)], 'entry_index': 1, 'key': 'wd'}
+    area = {(221, 81): True, (220, 80): True, (220, 81): True}
+    self.assertEqual(map_approach_command(nav, None, None, edge, (242, 665), area, None),
+                     ('wd', 1000, (91, 216)))
+    nav.local_command.assert_not_called()
+
+  def test_map_fallback_blocked_diagonal_uses_planner(self):
+    nav = Mock()
+    nav.nearest_open.return_value = (80, 221)
+    nav.progress.return_value = (0, 11.)
+    nav.to_pixel.return_value = (274, 649)
+    nav.is_open.return_value = False
+    nav.local_command.return_value = ('d', 120, (1, 0), None)
+    edge = {'path': [(80, 221), (91, 216)], 'entry_index': 1, 'key': 'wd'}
+    self.assertEqual(map_approach_command(nav, None, None, edge, (242, 665), {}, None),
+                     ('d', 1000, (91, 216)))
+    nav.local_command.assert_called_once()
+
+  def test_corridor_slots_repeat_without_releasing_w(self):
+    for t, expected in [(0., 'w'), (.59, 'w'), (.61, 'wd'), (.84, 'wd'), (.86, 'w'),
+                        (1.49, 'w'), (1.51, 'w'), (2.11, 'wd'), (4.49, 'w')]:
+      key, remaining = corridor_slot(t)
+      self.assertEqual(key, expected)
+      self.assertTrue(MASKS[key] & 1)
+      self.assertGreater(remaining, 0)
+
+  def test_floor_alignment_at_center_and_all_directions(self):
+    def box(x, y):
+      return [x-100, y-60, x+100, y+60, .8, 0]
+    for x, y, key in [(640, 415, ''), (686, 315, 'w'), (594, 515, 's'),
+                      (740, 463, 'd'), (540, 367, 'a'), (786, 363, 'wd'),
+                      (494, 467, 'sa')]:
+      self.assertEqual(floor_command(box(x, y))[0], key)
+
+  def test_floor_target_tracking_and_invalid_box(self):
+    near = [540, 355, 740, 475, .5, 0]
+    far = [100, 100, 300, 200, .99, 0]
+    self.assertEqual(choose_floor([far, near]), near)
+    self.assertEqual(choose_floor([far, near], (640, 415)), near)
+    self.assertIsNone(choose_floor([far], (640, 415)))
+    self.assertIsNone(choose_floor([[2, 3, 1, 4, .9, 0]]))
+
+  def test_j01_vicinity_is_not_r01_or_early_corridor(self):
+    nav = Mock()
+    nav.distance.side_effect = math.dist
+    edge = {'exit_index': 46}
+    marker = (307, 580)
+    self.assertFalse(near_j01(nav, edge, (268, 667), 5, 3., marker))
+    self.assertFalse(near_j01(nav, edge, (285, 633), 21, 2.8, marker))
+    self.assertTrue(near_j01(nav, edge, (294, 593), 39, 4.1, marker))
+    self.assertTrue(near_j01(nav, edge, (304, 571), 45, 9., marker))
+    self.assertFalse(near_j01(nav, edge, (304, 571), 45, 19., marker))
 
   def test_axes(self):
     self.assertEqual(project((640, 415)), (0., 0.))

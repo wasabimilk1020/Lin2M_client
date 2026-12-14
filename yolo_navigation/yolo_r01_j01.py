@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""R01 -> J01: YOLO stair/pillar entry, W/WD corridor travel, map arrival check."""
+"""R01 -> J01: YOLO stair/pillar entry, continuous corridor travel and J01 floor alignment."""
 import argparse
 import json
 import math
@@ -15,11 +15,16 @@ SCAN_INTERVAL = .2
 HEARTBEAT = .4
 MAX_SCAN_SECONDS = .9
 MAX_SECONDS = 90
-APPROACH_MAP_SECONDS = 2.0
+VISUAL_STALL_SECONDS = 4.0
+CORRIDOR_MAP_SECONDS = 4.5
+NEAR_MAP_SECONDS = 3.0
+FLOOR_CONFIRM_RADIUS = 24.0
+MAX_FLOOR_MOVES = 20
+FLOOR_CENTER_SCANS = 2
 CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
 MAX_LOST_SCANS = 5
 MAX_BLIND_MOVES = 12
-BLIND_STEP_MS = 2000
+BLIND_STEP_MS = 1000
 MAX_BLIND_STAGNANT = 3
 MAX_CORRECTIONS = 5
 ENTRY_PROGRESS_MARGIN = 4
@@ -125,10 +130,58 @@ def map_approach_command(nav, grid, clearance, edge, position, area, speed):
   index, offset = nav.progress(edge['path'], position)
   if start == goal or (index >= edge['entry_index'] and offset <= 12):
     return edge['key'], BLIND_STEP_MS, goal
+  # Prefer the direction of the entrance itself, if the first grid cells
+  # are walkable. Keep the existing planner for an obstructed diagonal.
+  tx, ty = nav.to_pixel(goal)
+  dx, dy = tx - position[0], ty - position[1]
+  if abs(dx) >= 3 and abs(dy) >= 3:
+    sx, sy = (1 if dx > 0 else -1), (1 if dy > 0 else -1)
+    x, y = start
+    cells = ((x+sx, y), (x, y+sy), (x+sx, y+sy))
+    if all(nav.is_open(grid, (cx, cy)) and area[cy, cx] for cx, cy in cells):
+      return ('w' if sy < 0 else 's') + ('d' if sx > 0 else 'a'), BLIND_STEP_MS, goal
   key, _, _, path = nav.local_command(grid, clearance, position, {goal}, area, speed, set())
   if path is not None and any(not area[y, x] for x, y in path):
     raise RuntimeError('통로 입구 보조 경로가 허용 구역을 벗어남')
   return key, BLIND_STEP_MS, goal
+
+
+def choose_floor(boxes, previous=None):
+  candidates = []
+  for box in boxes:
+    x1, y1, x2, y2 = box[:4]
+    if x2 <= x1 or y2 <= y1:
+      continue
+    point = center(box)
+    f, l = project(point)
+    jump = math.dist(point, previous) if previous is not None else 0.
+    if previous is not None and jump > 180:
+      continue
+    candidates.append((abs(l) + .35 * abs(f) + .6 * jump - 20 * box[4], box))
+  return min(candidates, key=lambda item: item[0])[1] if candidates else None
+
+
+def floor_command(box):
+  f, l = project(center(box))
+  tolerance = max(10., min(22., (box[2] - box[0]) * .06))
+  key = ('w' if f > tolerance else 's' if f < -tolerance else '')
+  key += ('d' if l > tolerance else 'a' if l < -tolerance else '')
+  ms = 120 if max(abs(f), abs(l)) < 50 else 200 if max(abs(f), abs(l)) < 120 else 300
+  return key, ms, f, l
+
+
+def corridor_slot(elapsed):
+  t = elapsed % sum(seconds for _, seconds in CORRIDOR_PATTERN)
+  for key, seconds in CORRIDOR_PATTERN:
+    if t < seconds:
+      return key, seconds - t
+    t -= seconds
+  return 'w', CORRIDOR_PATTERN[0][1]
+
+
+def near_j01(nav, edge, position, index, offset, marker):
+  return (index >= edge['exit_index'] - 8 and offset <= 15 and
+          nav.distance(position, marker) <= FLOOR_CONFIRM_RADIUS)
 
 
 def box_mark(point, label, color):
@@ -149,16 +202,17 @@ def run(preview=False, device=0):
   from waypoint_navigation.settings import GAME_REGION, MAP_REGION
   from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH, suppress_duplicates
   from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
+  from .yolo_live_test import MODEL_PATH as FLOOR_PATH
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
-  for path in (PILLAR_PATH, STAIR_PATH):
+  for path in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH):
     if not path.is_file():
       raise FileNotFoundError(path)
-  pillar_model, stair_model = YOLO(str(PILLAR_PATH)), YOLO(str(STAIR_PATH))
+  pillar_model, stair_model, floor_model = (YOLO(str(p)) for p in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH))
   # GPU warmup before F8 and before any movement command.
   blank = np.zeros((720, 1280, 3), dtype=np.uint8)
-  for model in (pillar_model, stair_model):
+  for model in (pillar_model, stair_model, floor_model):
     model.predict(source=blank, imgsz=512, conf=.25, device=device, verbose=False)
 
   if not preview:
@@ -168,6 +222,8 @@ def run(preview=False, device=0):
     for x, y in nodes['R01']['start_cells']:
       area[y, x] = True
     goals = junction.goals(nav, grid, edge)
+    # The map is used only to identify the vicinity of J01, not its center.
+    marker = junction.point(nodes['J01']['pixel'])
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
     nav.position.MAP_REGION = MAP_REGION
 
@@ -221,7 +277,7 @@ def run(preview=False, device=0):
     result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
     return suppress_duplicates(result.boxes.data.cpu().tolist())
 
-  def observe():
+  def observe(mode="approach"):
     nonlocal seq
     keys.check()
     started = time.monotonic()
@@ -229,18 +285,19 @@ def run(preview=False, device=0):
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
                        interpolation=cv2.INTER_AREA)
-    stairs, pillars = detect(stair_model, frame), detect(pillar_model, frame)
+    stairs, pillars = (detect(stair_model, frame), detect(pillar_model, frame)) if mode == "approach" else ([], [])
+    floors = detect(floor_model, frame) if mode == "floor" or preview else []
     keys.check()
     elapsed = time.monotonic() - started
     if elapsed > MAX_SCAN_SECONDS and not preview:
       set_key('')
       raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
     seq += 1
-    return frame, stairs, pillars, elapsed
+    return frame, stairs, pillars, floors, elapsed
 
-  def show(frame, stairs, pillars, target, kind, key, gate, elapsed):
+  def show(frame, stairs, pillars, target, kind, key, gate, elapsed, floors=()):
     boxes = []
-    for name, detections, color in (('STAIR', stairs, '#50bfff'), ('PILLAR', pillars, '#50e58a')):
+    for name, detections, color in (('STAIR', stairs, '#50bfff'), ('PILLAR', pillars, '#50e58a'), ('FLOOR', floors, '#60cfff')):
       for b in detections:
         boxes.append({'rect': list(map(round, b[:4])), 'label': f'{name} {b[4]:.0%}', 'color': color})
         if name == 'PILLAR':
@@ -276,17 +333,24 @@ def run(preview=False, device=0):
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])
     started = time.monotonic()
-    last_map = started
     previous_gate = previous_stair = None
     gate_count = lost = 0
     blind_moves = blind_stagnant = 0
+    blind_until = None
+    blind_key = ''
+    blind_start = None
+    map_dirty = False
+    visual_anchor = None
+    visual_progress = started
     phase = 'APPROACH'
     while phase == 'APPROACH':
       keys.check()
       if not preview and time.monotonic() - started > MAX_SECONDS:
         raise RuntimeError('이동 최대 시간 초과')
       cycle = time.monotonic()
-      frame, stairs, pillars, elapsed = observe()
+      if blind_until is not None and cycle >= blind_until:
+        set_key('')
+      frame, stairs, pillars, floors, elapsed = observe()
       stair = choose_stair(stairs, previous_stair)
       stair_point = stair[1] if stair else None
       previous_stair = stair_point
@@ -303,101 +367,221 @@ def run(preview=False, device=0):
         target, kind = stair_point, 'STAIR'
       key, forward, lateral = steering(target, span) if target is not None else ('', None, None)
       lost = 0 if key else lost + 1
-      set_key(key)
-      show(frame, stairs, pillars, target, kind, key, gate, elapsed)
-      log('scan', frame=seq, source=kind, target=target, key=key, forward=forward, lateral=lateral,
-          pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs)
-      if not preview and (time.monotonic() - last_map >= APPROACH_MAP_SECONDS or lost >= MAX_LOST_SCANS):
-        before = pos
-        pos, index, offset = map_position()
-        last_map = time.monotonic()
-        if nav.distance(before, pos) > 85:
-          raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
-        if junction.reached(nav, grid, edge, pos, nodes):
-          log('arrived', target='J01', position=pos)
-          return True
-        if entered(index, offset):
-          phase = 'CORRIDOR'
-          log('entry_confirmed', position=pos, index=index)
-          break
-        if lost >= MAX_LOST_SCANS:
-          if blind_moves >= MAX_BLIND_MOVES:
-            raise RuntimeError('통로 입구 지도 보조 이동 횟수 초과')
-          move_key, ms, goal = map_approach_command(nav, grid, clearance, edge, pos, area, speed)
-          before_distance = nav.distance(pos, nav.to_pixel(goal))
-          before_index = index
-          blind_moves += 1
-          log('map_approach', position=pos, goal=nav.to_pixel(goal), key=move_key,
-              ms=ms, count=blind_moves)
-          overlay.show('MAP APPROACH', f'{move_key.upper()} {ms}ms | {pos}')
-          wait(ms / 1000, move_key)
+      now = time.monotonic()
+      if key:
+        if blind_until is not None:
+          log('map_approach_handoff', source=kind, target=target)
+          blind_until = None
+          blind_start = None
+          blind_stagnant = 0
+        if visual_anchor is None or math.dist(visual_anchor, target) >= 12:
+          visual_anchor, visual_progress = target, now
+      else:
+        visual_anchor, visual_progress = None, now
+      stalled = bool(key and now - visual_progress >= VISUAL_STALL_SECONDS)
+      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -25)
+      if preview:
+        show(frame, stairs, pillars, target, kind, key, gate, elapsed, floors)
+      else:
+        if key and not stalled:
+          set_key(key)
+          map_dirty = True
+        elif blind_until is not None and now < blind_until:
+          set_key(blind_key)
+        else:
           set_key('')
+        show(frame, stairs, pillars, target, kind, key if key else blind_key if blind_until and now < blind_until else '', gate, elapsed)
+      log('scan', frame=seq, source=kind, target=target, key=key, forward=forward, lateral=lateral,
+          pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs,
+          active_key=next(k for k, v in MASKS.items() if v == mask))
+      if not preview and (stalled or gate_passed or
+                          (blind_until is not None and now >= blind_until) or
+                          (blind_until is None and lost >= MAX_LOST_SCANS)):
+        set_key('')
+        if map_dirty:
           before = pos
           pos, index, offset = map_position()
-          last_map = time.monotonic()
-          if nav.distance(before, pos) > nav.POSITION_MAX_SPEED * ms / 1000 + nav.POSITION_MARGIN:
+          if nav.distance(before, pos) > 150:
             raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
-          if (index > before_index or
-              nav.distance(pos, nav.to_pixel(goal)) < before_distance - .5):
+          map_dirty = False
+        if blind_start is not None:
+          before_index, before_distance, goal = blind_start
+          if index > before_index or nav.distance(pos, nav.to_pixel(goal)) < before_distance - .5:
             blind_stagnant = 0
           else:
             blind_stagnant += 1
           if blind_stagnant >= MAX_BLIND_STAGNANT:
             raise RuntimeError('통로 입구 지도 보조 이동 정체')
-          # Always rescan after a map-based move; YOLO takes priority again.
-          lost = 0
-          previous_gate = previous_stair = None
-          gate_count = 0
-          continue
+        blind_until = blind_start = None
+        if entered(index, offset) or junction.reached(nav, grid, edge, pos, nodes):
+          phase = 'CORRIDOR'
+          log('entry_confirmed', position=pos, index=index)
+          break
+        if blind_moves >= MAX_BLIND_MOVES:
+          raise RuntimeError('통로 입구 지도 보조 이동 횟수 초과')
+        blind_key, ms, goal = map_approach_command(nav, grid, clearance, edge, pos, area, speed)
+        blind_moves += 1
+        blind_start = (index, nav.distance(pos, nav.to_pixel(goal)), goal)
+        log('map_approach', position=pos, goal=nav.to_pixel(goal), key=blind_key, ms=ms, count=blind_moves)
+        set_key(blind_key)
+        map_dirty = True
+        blind_until = time.monotonic() + ms / 1000
+        lost = 0
+        visual_anchor = None
         previous_gate = previous_stair = None
         gate_count = 0
-      wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key if preview or mask else '')
+      # Continue scanning while the blind movement is active. The deadline
+      # is checked every scan; never keep a blind key held through the map.
+      active = next(k for k, v in MASKS.items() if v == mask)
+      delay = max(0., SCAN_INTERVAL - (time.monotonic() - cycle))
+      if blind_until is not None:
+        remaining = max(0., blind_until - time.monotonic())
+        # Finish a short remaining slice rather than start an extra scan
+        # which could hold the movement key past the 1s deadline.
+        delay = remaining if remaining <= SCAN_INTERVAL else min(delay, remaining)
+      wait(delay, active)
+      if blind_until is not None and time.monotonic() >= blind_until:
+        set_key('')
 
-    # Keep W held while briefly adding D between map checks.
-    # Use the existing planner only for bounded corrections if progress stalls.
+    # Keep W held across consecutive patterns. Scan for a floor marker during
+    # the traversal; only stop for a candidate or a coarse progress check.
     stagnant = corrections = 0
     best_index = index
+    floor_previous = None
+    floor_seen = 0
+    near = near_j01(nav, edge, pos, index, offset, marker)
+    corridor_started = last_check = time.monotonic()
+    last_floor_check = None
+    corridor_dirty = False
     while phase == 'CORRIDOR':
       keys.check()
       if time.monotonic() - started > MAX_SECONDS:
         raise RuntimeError('이동 최대 시간 초과')
-      if junction.reached(nav, grid, edge, pos, nodes):
-        log('arrived', target='J01', position=pos)
-        overlay.show('COMPLETE', f'J01 confirmed {pos}')
-        return True
+      cycle = time.monotonic()
       if index < edge['entry_index'] or offset > 18:
         raise RuntimeError(f'통로 경로 이탈: {pos}')
-      wall = junction.wall_move(edge, pos)
-      pattern = CORRIDOR_PATTERN
-      if wall:
-        key, ms = wall
-        pattern = ((key, ms / 1000),)
-      elif stagnant >= 1:
-        if corrections >= MAX_CORRECTIONS:
-          raise RuntimeError('통로 보정 한도 초과')
-        key, ms, _, _ = nav.local_command(grid, clearance, pos, goals, area, speed, set())
-        seconds = min(600, ms) / 1000
-        pattern = ((key, seconds),)
-        corrections += 1
-        log('wall_correction', key=key, seconds=seconds, position=pos, count=corrections)
-      pattern_label = ' -> '.join(f'{k.upper()} {round(t * 1000)}ms' for k, t in pattern)
-      overlay.show('CORRIDOR', f'{pattern_label} | {pos} | path {index}')
-      if overlay.proc is None:
-        raise RuntimeError('디버그 오버레이 중단')
-      log('corridor_pattern', pattern=pattern, position=pos)
-      for key, seconds in pattern:
-        wait(seconds, key)
-      set_key('')
-      before = pos
-      pos, index, offset = map_position()
-      if nav.distance(before, pos) > 60:
-        raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
-      if index > best_index:
-        best_index, stagnant = index, 0
+      frame, _, _, floors, elapsed = observe('floor')
+      floor = choose_floor(floors, floor_previous)
+      if floor is None:
+        floor_seen, floor_previous = 0, None
       else:
-        stagnant += 1
-      if stagnant >= 4:
-        raise RuntimeError('통로 이동 정체')
+        floor_seen += 1
+        floor_previous = center(floor)
+      if near and floor_seen >= FLOOR_CENTER_SCANS:
+        set_key('')
+        # A floor class is not a waypoint ID. Verify the vicinity once before
+        # switching to pure visual centering (unless already stationary there).
+        if corridor_dirty:
+          pos, index, offset = map_position()
+          corridor_dirty = False
+        near = near_j01(nav, edge, pos, index, offset, marker)
+        if near:
+          phase = 'FLOOR'
+          log('floor_handoff', position=pos, target=floor_previous)
+          break
+        last_floor_check = time.monotonic()
+        corridor_started = last_check = time.monotonic()
+      if junction.reached(nav, grid, edge, pos, nodes) and not corridor_dirty:
+        set_key('')
+        show(frame, [], [], floor_previous, 'J01 FLOOR SEARCH', '', None, elapsed, floors)
+        if time.monotonic() - last_check > 2.0:
+          raise RuntimeError('J01 도착 영역에서 문양 미검출')
+        wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)))
+        continue
+      now = time.monotonic()
+      check_interval = NEAR_MAP_SECONDS if nav.distance(pos, marker) <= 30 else CORRIDOR_MAP_SECONDS
+      candidate_check = (floor_seen >= FLOOR_CENTER_SCANS and
+                         now - corridor_started >= 2.0 and
+                         (last_floor_check is None or now - last_floor_check >= CORRIDOR_MAP_SECONDS))
+      if corridor_dirty and (now - last_check >= check_interval or candidate_check):
+        before = pos
+        pos, index, offset = map_position()
+        corridor_dirty = False
+        if nav.distance(before, pos) > 160:
+          raise RuntimeError(f'비정상 지도 위치 변화: {before} -> {pos}')
+        if candidate_check:
+          last_floor_check = time.monotonic()
+        last_check = time.monotonic()
+        near = near_j01(nav, edge, pos, index, offset, marker)
+        if near and floor_seen >= FLOOR_CENTER_SCANS:
+          phase = 'FLOOR'
+          log('floor_handoff', position=pos, target=floor_previous)
+          break
+        if index > best_index:
+          best_index, stagnant = index, 0
+        else:
+          stagnant += 1
+        if stagnant >= 4:
+          raise RuntimeError('통로 이동 정체')
+        if not junction.reached(nav, grid, edge, pos, nodes):
+          wall = junction.wall_move(edge, pos)
+          if wall or stagnant:
+            if corrections >= MAX_CORRECTIONS:
+              raise RuntimeError('통로 보정 한도 초과')
+            key, ms = wall or nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]
+            seconds = min(600, ms) / 1000
+            corrections += 1
+            log('wall_correction', key=key, seconds=seconds, position=pos, count=corrections)
+            wait(seconds, key)
+            set_key('')
+            corridor_dirty = True
+        corridor_started = time.monotonic()
+        continue
+      key, _ = corridor_slot(now - corridor_started)
+      set_key(key)
+      corridor_dirty = True
+      show(frame, [], [], floor_previous, 'CORRIDOR', key, None, elapsed, floors)
+      log('corridor_scan', frame=seq, key=key, floors=len(floors), target=floor_previous)
+      # Update the pulse at its boundary during the interval between scans.
+      scan_deadline = cycle + SCAN_INTERVAL
+      while time.monotonic() < scan_deadline:
+        now = time.monotonic()
+        key, remaining = corridor_slot(now - corridor_started)
+        set_key(key)
+        wait(min(remaining, max(0., scan_deadline - now)), key)
+
+    # J01 is identified by the map vicinity, but the final stopping point is
+    # determined by the visually detected floor center, not a map coordinate.
+    centered = missing = moves = 0
+    # Keep the candidate from the last corridor scan as the initial track.
+    while phase == 'FLOOR':
+      keys.check()
+      if time.monotonic() - started > MAX_SECONDS:
+        raise RuntimeError('이동 최대 시간 초과')
+      frame, _, _, floors, elapsed = observe('floor')
+      box = choose_floor(floors, floor_previous)
+      if box is None:
+        set_key('')
+        missing += 1
+        centered = 0
+        if missing == 2:
+          floor_previous = None
+        if missing >= MAX_LOST_SCANS:
+          raise RuntimeError('J01 중앙 정렬 중 문양 미검출')
+        show(frame, [], [], None, 'J01 FLOOR LOST', '', None, elapsed, floors)
+        wait(SCAN_INTERVAL)
+        continue
+      missing = 0
+      floor_previous = center(box)
+      key, ms, f, l = floor_command(box)
+      show(frame, [], [], floor_previous, 'J01 FLOOR', key, None, elapsed, floors)
+      log('floor_scan', frame=seq, target=floor_previous, key=key, forward=f, lateral=l, box=box)
+      if not key:
+        set_key('')
+        centered += 1
+        if centered >= FLOOR_CENTER_SCANS:
+          log('arrived', target='J01', method='yolo_floor_center', center=floor_previous, map_position_before_alignment=pos, map_verified_near=True)
+          overlay.show('COMPLETE', 'J01 FLOOR CENTERED')
+          return True
+        wait(SCAN_INTERVAL)
+        continue
+      centered = 0
+      if moves >= MAX_FLOOR_MOVES:
+        raise RuntimeError('J01 문양 중앙 정렬 횟수 초과')
+      moves += 1
+      wait(ms / 1000, key)
+      set_key('')
+      wait(.22)
   except (recorder.Cancelled, KeyboardInterrupt) as exc:
     log('cancelled', error=str(exc))
     return False
