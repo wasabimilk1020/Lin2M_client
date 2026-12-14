@@ -1,0 +1,58 @@
+name,split,source,box_512x288_xyxy
+frame_004000ms,train,original,"(115.19974400000001, 4.2667200000000065, 347.733248, 118.399968)"
+frame_007000ms,train,original,
+frame_009000ms,train,original,
+frame_013000ms,train,original,
+frame_021000ms,train,original_relabel,"(308, 0, 494, 72)"
+frame_023000ms,train,original,
+frame_025000ms,train,original,
+frame_029000ms,train,original,"(202.66675200000003, 38.39990399999999, 483.200256, 204.799968)"
+frame_030000ms,train,original,"(144.000256, 81.06667200000001, 394.666752, 220.79995200000002)"
+frame_031000ms,train,original,"(107.733248, 73.60012799999998, 353.066752, 230.4)"
+frame_032000ms,train,original,"(93.86649599999998, 139.73342399999999, 362.666496, 257.06664)"
+frame_034000ms,train,original,
+frame_035000ms,train,original,
+frame_036000ms,train,original,
+frame_037000ms,train,original,
+frame_039000ms,train,original,
+frame_044000ms,train,original,
+frame_048000ms,train,original,
+frame_052000ms,train,original,
+frame_002000ms,val,original,"(94.93324799999999, 57.6, 324.266752, 186.66662399999998)"
+frame_003000ms,val,original,"(94.93324799999999, 57.6, 324.266752, 186.66662399999998)"
+frame_015000ms,val,original,
+frame_019000ms,val,original,
+frame_040000ms,val,original,
+frame_045000ms,val,original,
+r01_corridor_v2_009500ms,train,new_video,"(227, 0, 505, 116)"
+r01_corridor_v2_010000ms,train,new_video,"(224, 0, 498, 146)"
+r01_corridor_v2_010500ms,train,new_video,"(196, 16, 473, 153)"
+r01_corridor_v2_011000ms,train,new_video,"(177, 22, 433, 165)"
+r01_corridor_v2_011500ms,train,new_video,"(145, 32, 414, 184)"
+r01_corridor_v2_012000ms,train,new_video,"(140, 45, 399, 213)"
+r01_corridor_v2_012500ms,train,new_video,"(137, 76, 394, 244)"
+r01_corridor_v2_013000ms,train,new_video,"(108, 80, 372, 228)"
+r01_corridor_v2_013500ms,train,new_video,"(111, 87, 366, 228)"
+r01_corridor_v2_014000ms,train,new_video,"(99, 65, 353, 211)"
+r01_corridor_v2_014500ms,train,new_video,"(94, 37, 320, 170)"
+r01_corridor_v2_015000ms,train,new_video,"(91, 9, 337, 148)"
+r01_corridor_v2_015500ms,train,new_video,"(93, 0, 324, 111)"
+r01_corridor_v2_016000ms,train,new_video,"(60, 0, 289, 108)"
+r01_corridor_v2_016500ms,train,new_video,"(41, 0, 235, 57)"
+r01_corridor_v2_031000ms,train,new_video,"(249, 0, 512, 106)"
+r01_corridor_v2_032000ms,train,new_video,"(154, 0, 420, 110)"
+r01_corridor_v2_002000ms,train,new_video,
+r01_corridor_v2_005000ms,train,new_video,
+r01_corridor_v2_006000ms,train,new_video,
+r01_corridor_v2_019000ms,train,new_video,
+r01_corridor_v2_022000ms,train,new_video,
+r01_corridor_v2_034000ms,val,new_video,"(91, 0, 338, 139)"
+r01_corridor_v2_035000ms,val,new_video,"(80, 40, 325, 193)"
+r01_corridor_v2_036000ms,val,new_video,"(81, 94, 322, 235)"
+r01_corridor_v2_037000ms,val,new_video,"(95, 76, 358, 229)"
+r01_corridor_v2_038000ms,val,new_video,"(125, 12, 402, 182)"
+r01_corridor_v2_039000ms,val,new_video,"(121, 0, 369, 130)"
+r01_corridor_v2_040000ms,val,new_video,"(137, 0, 348, 95)"
+r01_corridor_v2_024000ms,val,new_video,
+r01_corridor_v2_027000ms,val,new_video,
+r01_corridor_v2_029000ms,val,new_video,
