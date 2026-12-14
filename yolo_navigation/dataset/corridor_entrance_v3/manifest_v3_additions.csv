@@ -1,0 +1,29 @@
+name,split,source,nominal_video_second,box_640x360_xyxy
+r01_corridor_v3_002000ms,train,corridor.mp4,2,
+r01_corridor_v3_004000ms,train,corridor.mp4,4,
+r01_corridor_v3_006000ms,train,corridor.mp4,6,"(400, 0, 640, 180)"
+r01_corridor_v3_008000ms,train,corridor.mp4,8,"(300, 0, 590, 145)"
+r01_corridor_v3_010000ms,train,corridor.mp4,10,"(185, 0, 420, 82)"
+r01_corridor_v3_011000ms,train,corridor.mp4,11,"(205, 0, 445, 108)"
+r01_corridor_v3_012000ms,val,corridor.mp4,12,
+r01_corridor_v3_013000ms,val,corridor.mp4,13,
+r01_corridor_v3_016000ms,train,corridor.mp4,16,"(130, 0, 402, 136)"
+r01_corridor_v3_018000ms,train,corridor.mp4,18,"(155, 0, 455, 133)"
+r01_corridor_v3_019000ms,train,corridor.mp4,19,"(176, 0, 468, 130)"
+r01_corridor_v3_020000ms,val,corridor.mp4,20,"(190, 18, 465, 165)"
+r01_corridor_v3_021000ms,val,corridor.mp4,21,"(160, 45, 443, 235)"
+r01_corridor_v3_022000ms,val,corridor.mp4,22,"(65, 55, 409, 231)"
+r01_corridor_v3_023000ms,val,corridor.mp4,23,"(183, 65, 490, 278)"
+r01_corridor_v3_024000ms,train,corridor.mp4,24,"(255, 115, 574, 310)"
+r01_corridor_v3_026000ms,train,corridor.mp4,26,"(300, 135, 640, 360)"
+r01_corridor_v3_028000ms,train,corridor.mp4,28,"(170, 80, 500, 300)"
+r01_corridor_v3_029000ms,train,corridor.mp4,29,"(70, 40, 370, 240)"
+r01_corridor_v3_030000ms,train,corridor.mp4,30,"(72, 80, 375, 289)"
+r01_corridor_v3_032000ms,train,corridor.mp4,32,"(100, 130, 450, 360)"
+r01_corridor_v3_033000ms,train,corridor.mp4,33,"(104, 175, 430, 360)"
+r01_corridor_v3_034000ms,train,corridor.mp4,34,"(100, 210, 425, 360)"
+r01_corridor_v3_037000ms,train,corridor.mp4,37,"(110, 225, 420, 360)"
+r01_corridor_v3_039000ms,train,corridor.mp4,39,
+r01_corridor_v3_040000ms,train,corridor.mp4,40,"(110, 188, 455, 360)"
+r01_corridor_v3_042000ms,train,corridor.mp4,42,"(140, 226, 450, 360)"
+r01_corridor_v3_046000ms,train,corridor.mp4,46,"(90, 165, 435, 360)"
