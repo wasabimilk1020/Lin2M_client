@@ -1487,7 +1487,18 @@ def raid(sio, data, btn_name, character_name, handle):
     return False, {"message": f"{btn_name} 실패"}
 
   # 입장 버튼 클릭 및 입장 확인 로직 추가 필요
-
+  success, _ = img_search_utils.searchImg(
+      "guild_enter.png",
+      beforeDelay=0, afterDelay=4,
+      _region=region
+    )
+  if not success:
+    return False, {"message": "레이드 입장 실패"}
+  #이동 완료 체크
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  if not success:
+    return False, {"message": f"{btn_name} 이동 실패"}
+  
   keyboard("r")
   time.sleep(1)
   keyboard("w", 4000)
