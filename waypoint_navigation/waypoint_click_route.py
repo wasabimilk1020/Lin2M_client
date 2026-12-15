@@ -767,12 +767,9 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     keys = recorder.WindowsKeys()
     keys.check()
     send_state(0)
-    randMove(860,560,50,50,0.5)
-    mouseWheel(10, 1)
     if yolo_count:
       from yolo_navigation.yolo_r01_j03 import run as run_yolo
       # Use the same final zoom as the original replay after R01 alignment.
-      mouseWheel(-15, 0.5)
       keys.check()
       log({'event':'yolo_start','target':yolo_target})
       if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,

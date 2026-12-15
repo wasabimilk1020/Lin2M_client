@@ -7,8 +7,7 @@ from . import yolo_r01_j01, yolo_j01_j02, yolo_j02_j03
 
 
 def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False):
-  import numpy as np
-  from ultralytics import YOLO
+  from .model_cache import load_model
   from serial_comm import close_serial
 
   stage_count = {'J01': 1, 'J02': 2, 'J03': 3}.get(stop_at)
@@ -18,9 +17,7 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
   floor_path = Path(__file__).resolve().parent / 'runs' / 'floor_pattern_v7' / 'weights' / 'best.pt'
   if not floor_path.is_file():
     raise FileNotFoundError(f'통합 이동에 필요한 v7 문양 모델 없음: {floor_path}')
-  floor_model = YOLO(str(floor_path))
-  floor_model.predict(source=np.zeros((720, 1280, 3), np.uint8), imgsz=512,
-                      conf=.25, device=device, verbose=False)
+  floor_model = load_model(floor_path, device)
   shared_floor = (floor_path, floor_model)
   print(f'[ROUTE] FLOOR MODEL {floor_path}', flush=True)
 

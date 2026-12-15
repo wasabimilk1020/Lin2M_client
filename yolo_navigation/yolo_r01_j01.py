@@ -296,7 +296,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
   import cv2
   import numpy as np
   import pyautogui
-  from ultralytics import YOLO
+  from .model_cache import load_model
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
@@ -315,19 +315,13 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
   for path in paths:
     if not path.is_file():
       raise FileNotFoundError(path)
-  pillar_model, stair_model, obstacle_model = (YOLO(str(p)) for p in paths[:3])
+  pillar_model, stair_model, obstacle_model = (load_model(p, device) for p in paths[:3])
   if obstacle_model.task != "segment":
     raise ValueError("obstacle_v1은 segmentation 모델이어야 합니다.")
-  models = (pillar_model, stair_model, obstacle_model)
   if shared_floor is None:
-    floor_model = YOLO(str(FLOOR_PATH))
-    models += (floor_model,)
+    floor_model = load_model(FLOOR_PATH, device)
   else:
     FLOOR_PATH, floor_model = shared_floor
-  # GPU warmup before F8; the shared floor model is already warmed up.
-  blank = np.zeros((720, 1280, 3), dtype=np.uint8)
-  for model in models:
-    model.predict(source=blank, imgsz=512, conf=.25, device=device, verbose=False)
 
   if not preview:
     full_map, _, grid, clearance, nodes, _ = nav.load_data()

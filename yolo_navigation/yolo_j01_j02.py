@@ -34,7 +34,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
   import cv2
   import numpy as np
   import pyautogui
-  from ultralytics import YOLO
+  from .model_cache import load_model
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
@@ -60,9 +60,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
     if not model_path.is_file():
       raise FileNotFoundError(model_path)
-    model = YOLO(str(model_path))
-    model.predict(source=np.zeros((720, 1280, 3), np.uint8), imgsz=512,
-                  conf=.25, device=device, verbose=False)
+    model = load_model(model_path, device)
   else:
     model_path, model = shared_floor
   run_dir = BASE / 'j01_j02_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
