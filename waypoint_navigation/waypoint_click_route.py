@@ -755,10 +755,6 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     result = align_waypoint(target,observe,map_step,lambda t,k,ms: move(t,k,ms,True),
                             click,wait,keys.check,log,GAME_REGION,initial_map)
 
-    if target == 'R01':
-      randMove(860,560,50,50,0.5)
-      mouseWheel(-15, 0.5)
-
     return result
 
   try:
