@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v1' / 'weights' / 'best.pt'
+MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v2' / 'weights' / 'best.pt'
 CONFIDENCE = .30
 LOOKAHEAD = 150
 CLEARANCE = 25
