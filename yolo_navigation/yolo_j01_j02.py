@@ -29,7 +29,7 @@ def corridor_slot(elapsed):
   return CORRIDOR_PATTERN[0]
 
 
-def run(preview=False, device=0, weights=None):
+def run(preview=False, device=0, weights=None, auto_start=False):
   import cv2
   import numpy as np
   import pyautogui
@@ -173,10 +173,14 @@ def run(preview=False, device=0, weights=None):
         show(frame, floors, box, 'J02 FLOOR', key, elapsed)
         wait(SCAN_INTERVAL - (time.monotonic() - cycle))
 
-    print('J01 문양 중앙에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
-    print('게임 창 활성화 후 F8 시작, F12 중단.')
-    overlay.show('READY', 'J01 -> J02 | F8 start | F12 stop')
-    recorder.wait_for_start(keys)
+    if auto_start:
+      print('J01 -> J02 자동 이동 시작. F12 중단.')
+      keys.check()
+    else:
+      print('J01 문양 중앙에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
+      print('게임 창 활성화 후 F8 시작, F12 중단.')
+      overlay.show('READY', 'J01 -> J02 | F8 start | F12 stop')
+      recorder.wait_for_start(keys)
     set_key('', force=True)
     pos, index, offset = map_position()
     started = time.monotonic()
