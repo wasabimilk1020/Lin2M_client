@@ -454446,3 +454446,6 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-15 14:50:00,811 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
 2026-12-15 14:50:00,811 [INFO] run=21 event=END result=SUCCESS
 2026-12-15 14:50:00,812 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-15 14:58:13,437 [INFO] event=CLIENT_START
+2026-12-15 14:58:13,647 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-15 14:58:14,150 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 

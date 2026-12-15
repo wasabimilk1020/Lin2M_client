@@ -27,6 +27,7 @@ MAX_FLOOR_RECOVERIES = 3
 FLOOR_CENTER_SCANS = 2
 FLOOR_CENTER_RATIO = .22
 J01_CENTER_RATIO = .40
+J01_MAP_ARRIVAL_RADIUS = 5.0
 CORRIDOR_PATTERN = (('w', .25), ('wd', .28))
 MAX_LOST_SCANS = 5
 MAX_BLIND_MOVES = 12
@@ -701,6 +702,15 @@ def run(preview=False, device=0):
             pos, index, offset = map_position(pos, 160)
             if index < edge['entry_index'] or offset > 18:
               raise RuntimeError(f'문양 재탐색 중 통로 경로 이탈: {pos}')
+            
+            # 추가 시작
+            if nav.distance(pos, marker) <= J01_MAP_ARRIVAL_RADIUS:
+              log('arrived', target='J01', method='map_floor_recovery',
+                  position=pos)
+              overlay.show('COMPLETE', 'J01 MAP ARRIVAL')
+              return True
+            # 추가 끝
+            
             if index > best_index:
               best_index, stagnant = index, 0
             phase = 'CORRIDOR'
