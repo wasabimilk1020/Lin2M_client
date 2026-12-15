@@ -449984,3 +449984,1526 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-15 10:39:13,683 [INFO] event=CLIENT_START
 2026-12-15 10:39:13,850 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
 2026-12-15 10:39:14,353 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-15 10:40:33,330 [INFO] event=CLIENT_START
+2026-12-15 10:40:33,469 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-15 10:40:33,972 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-15 10:40:46,072 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-15 10:40:46,665 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-15 10:40:46,665 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-15 10:40:48,353 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1688
+2026-12-15 10:40:48,353 [INFO] run=1 char=건전한직원 handle=132930 routine=우편 event=START
+2026-12-15 10:40:48,353 [INFO] run=1 char=건전한직원 routine=우편 step=getWindow event=START result=- handle=132930
+2026-12-15 10:40:48,903 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:40:48,903 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:40:49,191 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=287
+2026-12-15 10:40:49,191 [INFO] run=1 char=건전한직원 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:40:49,491 [INFO] run=1 char=건전한직원 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:40:49,838 [INFO] run=1 char=건전한직원 routine=우편 step=getWindow event=END result=SUCCESS handle=132930
+2026-12-15 10:40:49,839 [INFO] run=1 char=건전한직원 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:40:49,839 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:40:50,987 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:40:50,987 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:40:51,053 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:40:51,053 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!917!607!990!342 timeout=3.0
+2026-12-15 10:40:51,053 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!917!607!990!342
+2026-12-15 10:40:52,898 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1845
+2026-12-15 10:40:54,898 [INFO] run=1 char=건전한직원 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:40:54,899 [INFO] run=1 char=건전한직원 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:40:54,899 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:40:54,899 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:40:55,022 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:40:55,022 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:40:56,121 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1488!823 timeout=3.0
+2026-12-15 10:40:56,122 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1488!823
+2026-12-15 10:40:56,561 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=439
+2026-12-15 10:40:58,562 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:40:58,562 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:40:59,620 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1044!659 timeout=3.0
+2026-12-15 10:40:59,620 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1044!659
+2026-12-15 10:40:59,967 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=347
+2026-12-15 10:41:00,968 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:41:00,968 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:41:00,968 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:41:01,067 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=99
+2026-12-15 10:41:01,067 [INFO] run=1 char=건전한직원 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:41:01,067 [INFO] run=1 char=건전한직원 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:41:01,067 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:41:01,067 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:41:01,200 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=132
+2026-12-15 10:41:01,200 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:41:02,287 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!964!524 timeout=3.0
+2026-12-15 10:41:02,288 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!964!524
+2026-12-15 10:41:02,552 [INFO] run=1 char=건전한직원 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=264
+2026-12-15 10:41:02,552 [INFO] run=1 char=건전한직원 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:41:02,552 [INFO] run=1 char=건전한직원 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:41:02,552 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:41:02,552 [INFO] run=1 char=건전한직원 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:41:03,733 [INFO] run=1 char=건전한직원 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.994 checks=3
+2026-12-15 10:41:03,733 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:41:03,734 [INFO] run=1 char=건전한직원 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:41:03,734 [INFO] run=1 char=건전한직원 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:41:03,734 [INFO] run=1 char=건전한직원 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:41:03,734 [INFO] run=1 event=END result=SUCCESS
+2026-12-15 10:41:03,734 [INFO] run=2 char=나랑드사이다 handle=131674 routine=우편 event=START
+2026-12-15 10:41:03,734 [INFO] run=2 char=나랑드사이다 routine=우편 step=getWindow event=START result=- handle=131674
+2026-12-15 10:41:04,258 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:41:04,258 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:41:04,763 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=505
+2026-12-15 10:41:04,763 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:41:05,064 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:41:05,407 [INFO] run=2 char=나랑드사이다 routine=우편 step=getWindow event=END result=SUCCESS handle=131674
+2026-12-15 10:41:05,407 [INFO] run=2 char=나랑드사이다 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:41:05,407 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:41:06,562 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:41:06,562 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:41:06,627 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:41:06,627 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!1005!617!976!333 timeout=3.0
+2026-12-15 10:41:06,628 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!1005!617!976!333
+2026-12-15 10:41:08,491 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1863
+2026-12-15 10:41:10,492 [INFO] run=2 char=나랑드사이다 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:41:10,492 [INFO] run=2 char=나랑드사이다 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:41:10,492 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:41:10,492 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:41:10,609 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=117
+2026-12-15 10:41:10,609 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:41:11,720 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1513!844 timeout=3.0
+2026-12-15 10:41:11,720 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1513!844
+2026-12-15 10:41:12,188 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=467
+2026-12-15 10:41:14,188 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:41:14,188 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:41:15,253 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1066!665 timeout=3.0
+2026-12-15 10:41:15,253 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1066!665
+2026-12-15 10:41:15,617 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=364
+2026-12-15 10:41:16,617 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:41:16,618 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:41:16,618 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:41:16,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-15 10:41:16,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:41:16,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:41:16,727 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:41:16,728 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:41:16,844 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=116
+2026-12-15 10:41:16,844 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:41:17,922 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!959!517 timeout=3.0
+2026-12-15 10:41:17,922 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!959!517
+2026-12-15 10:41:18,183 [INFO] run=2 char=나랑드사이다 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=260
+2026-12-15 10:41:18,183 [INFO] run=2 char=나랑드사이다 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:41:18,183 [INFO] run=2 char=나랑드사이다 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:41:18,183 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:41:18,183 [INFO] run=2 char=나랑드사이다 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:41:19,363 [INFO] run=2 char=나랑드사이다 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:41:19,364 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:41:19,364 [INFO] run=2 char=나랑드사이다 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:41:19,364 [INFO] run=2 char=나랑드사이다 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:41:19,364 [INFO] run=2 char=나랑드사이다 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:41:19,364 [INFO] run=2 event=END result=SUCCESS
+2026-12-15 10:41:19,364 [INFO] run=3 char=매운어묵탕 handle=131664 routine=우편 event=START
+2026-12-15 10:41:19,365 [INFO] run=3 char=매운어묵탕 routine=우편 step=getWindow event=START result=- handle=131664
+2026-12-15 10:41:19,889 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:41:19,889 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:41:20,384 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=495
+2026-12-15 10:41:20,384 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:41:20,685 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:41:20,997 [INFO] run=3 char=매운어묵탕 routine=우편 step=getWindow event=END result=SUCCESS handle=131664
+2026-12-15 10:41:20,997 [INFO] run=3 char=매운어묵탕 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:41:20,998 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:41:22,118 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:41:22,119 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:41:22,189 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:41:22,189 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!999!605!983!336 timeout=3.0
+2026-12-15 10:41:22,190 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!999!605!983!336
+2026-12-15 10:41:24,041 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1851
+2026-12-15 10:41:26,042 [INFO] run=3 char=매운어묵탕 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:41:26,042 [INFO] run=3 char=매운어묵탕 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:41:26,042 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:41:26,042 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:41:26,172 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 10:41:26,172 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:41:27,280 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1494!847 timeout=3.0
+2026-12-15 10:41:27,281 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1494!847
+2026-12-15 10:41:27,738 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=457
+2026-12-15 10:41:29,738 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:41:29,739 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:41:30,824 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1045!651 timeout=3.0
+2026-12-15 10:41:30,824 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1045!651
+2026-12-15 10:41:31,182 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=357
+2026-12-15 10:41:32,182 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:41:32,182 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:41:32,183 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:41:32,299 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=116
+2026-12-15 10:41:32,299 [INFO] run=3 char=매운어묵탕 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:41:32,299 [INFO] run=3 char=매운어묵탕 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:41:32,299 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:41:32,299 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:41:32,404 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=104
+2026-12-15 10:41:32,404 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:41:33,489 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!979!549 timeout=3.0
+2026-12-15 10:41:33,489 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!979!549
+2026-12-15 10:41:33,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=239
+2026-12-15 10:41:33,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:41:33,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:41:33,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:41:33,728 [INFO] run=3 char=매운어묵탕 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:41:34,862 [INFO] run=3 char=매운어묵탕 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.991 checks=3
+2026-12-15 10:41:34,862 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:41:34,862 [INFO] run=3 char=매운어묵탕 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:41:34,862 [INFO] run=3 char=매운어묵탕 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:41:34,862 [INFO] run=3 char=매운어묵탕 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:41:34,862 [INFO] run=3 event=END result=SUCCESS
+2026-12-15 10:41:34,863 [INFO] run=4 char=복잡한알리사 handle=132948 routine=우편 event=START
+2026-12-15 10:41:34,863 [INFO] run=4 char=복잡한알리사 routine=우편 step=getWindow event=START result=- handle=132948
+2026-12-15 10:41:35,378 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:41:35,378 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:41:35,872 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=493
+2026-12-15 10:41:35,872 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:41:36,173 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:41:36,515 [INFO] run=4 char=복잡한알리사 routine=우편 step=getWindow event=END result=SUCCESS handle=132948
+2026-12-15 10:41:36,515 [INFO] run=4 char=복잡한알리사 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:41:36,515 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:41:37,655 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:41:37,655 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:41:37,722 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:41:37,723 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!916!606!958!342 timeout=3.0
+2026-12-15 10:41:37,723 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!916!606!958!342
+2026-12-15 10:41:39,561 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1838
+2026-12-15 10:41:41,561 [INFO] run=4 char=복잡한알리사 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:41:41,562 [INFO] run=4 char=복잡한알리사 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:41:41,562 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:41:41,562 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:41:41,688 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=126
+2026-12-15 10:41:41,688 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:41:42,785 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1450!846 timeout=3.0
+2026-12-15 10:41:42,785 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1450!846
+2026-12-15 10:41:43,242 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=456
+2026-12-15 10:41:45,242 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:41:45,243 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:41:46,318 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1057!674 timeout=3.0
+2026-12-15 10:41:46,318 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1057!674
+2026-12-15 10:41:46,674 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=356
+2026-12-15 10:41:47,674 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:41:47,675 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:41:47,675 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:41:47,770 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=95
+2026-12-15 10:41:47,770 [INFO] run=4 char=복잡한알리사 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:41:47,770 [INFO] run=4 char=복잡한알리사 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:41:47,770 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:41:47,771 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:41:47,901 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 10:41:47,901 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:41:48,981 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!961!516 timeout=3.0
+2026-12-15 10:41:48,981 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!961!516
+2026-12-15 10:41:49,233 [INFO] run=4 char=복잡한알리사 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=251
+2026-12-15 10:41:49,233 [INFO] run=4 char=복잡한알리사 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:41:49,233 [INFO] run=4 char=복잡한알리사 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:41:49,233 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:41:49,233 [INFO] run=4 char=복잡한알리사 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:41:50,429 [INFO] run=4 char=복잡한알리사 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.995 checks=3
+2026-12-15 10:41:50,429 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:41:50,429 [INFO] run=4 char=복잡한알리사 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:41:50,429 [INFO] run=4 char=복잡한알리사 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:41:50,430 [INFO] run=4 char=복잡한알리사 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:41:50,430 [INFO] run=4 event=END result=SUCCESS
+2026-12-15 10:41:50,430 [INFO] run=5 char=쉬운가을 handle=132956 routine=우편 event=START
+2026-12-15 10:41:50,430 [INFO] run=5 char=쉬운가을 routine=우편 step=getWindow event=START result=- handle=132956
+2026-12-15 10:41:50,959 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:41:50,960 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:41:51,446 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=486
+2026-12-15 10:41:51,446 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:41:51,746 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:41:52,068 [INFO] run=5 char=쉬운가을 routine=우편 step=getWindow event=END result=SUCCESS handle=132956
+2026-12-15 10:41:52,068 [INFO] run=5 char=쉬운가을 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:41:52,068 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:41:53,219 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:41:53,219 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:41:53,289 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:41:53,289 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!1007!606!971!338 timeout=3.0
+2026-12-15 10:41:53,289 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!1007!606!971!338
+2026-12-15 10:41:55,150 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1860
+2026-12-15 10:41:57,150 [INFO] run=5 char=쉬운가을 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:41:57,151 [INFO] run=5 char=쉬운가을 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:41:57,151 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:41:57,151 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:41:57,274 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:41:57,274 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:41:58,378 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1472!821 timeout=3.0
+2026-12-15 10:41:58,379 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1472!821
+2026-12-15 10:41:58,831 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=452
+2026-12-15 10:42:00,831 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:42:00,832 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:42:08,693 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=NOT_FOUND image=confirm.png checks=5
+2026-12-15 10:42:08,694 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:42:08,694 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:42:08,806 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=112
+2026-12-15 10:42:08,806 [INFO] run=5 char=쉬운가을 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:42:08,806 [INFO] run=5 char=쉬운가을 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:42:08,806 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:42:08,807 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:42:08,935 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=128
+2026-12-15 10:42:08,935 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:42:10,020 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!963!555 timeout=3.0
+2026-12-15 10:42:10,020 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!963!555
+2026-12-15 10:42:10,411 [INFO] run=5 char=쉬운가을 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=391
+2026-12-15 10:42:10,411 [INFO] run=5 char=쉬운가을 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:42:10,411 [INFO] run=5 char=쉬운가을 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:42:10,411 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:42:10,411 [INFO] run=5 char=쉬운가을 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:42:11,565 [INFO] run=5 char=쉬운가을 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.976 checks=3
+2026-12-15 10:42:11,565 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:42:11,565 [INFO] run=5 char=쉬운가을 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:42:11,565 [INFO] run=5 char=쉬운가을 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:42:11,566 [INFO] run=5 char=쉬운가을 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:42:11,566 [INFO] run=5 event=END result=SUCCESS
+2026-12-15 10:42:11,566 [INFO] run=6 char=아몬드봉봉 handle=133088 routine=우편 event=START
+2026-12-15 10:42:11,566 [INFO] run=6 char=아몬드봉봉 routine=우편 step=getWindow event=START result=- handle=133088
+2026-12-15 10:42:12,085 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:42:12,085 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:42:12,573 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=488
+2026-12-15 10:42:12,573 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:42:12,874 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:42:13,208 [INFO] run=6 char=아몬드봉봉 routine=우편 step=getWindow event=END result=SUCCESS handle=133088
+2026-12-15 10:42:13,208 [INFO] run=6 char=아몬드봉봉 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:42:13,208 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:42:14,351 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:42:14,351 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:42:14,415 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:42:14,415 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!979!601!976!339 timeout=3.0
+2026-12-15 10:42:14,415 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!979!601!976!339
+2026-12-15 10:42:16,256 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1841
+2026-12-15 10:42:18,257 [INFO] run=6 char=아몬드봉봉 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:42:18,257 [INFO] run=6 char=아몬드봉봉 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:42:18,257 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:42:18,257 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:42:18,371 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=114
+2026-12-15 10:42:18,371 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:42:19,477 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1490!844 timeout=3.0
+2026-12-15 10:42:19,477 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1490!844
+2026-12-15 10:42:19,942 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=465
+2026-12-15 10:42:21,943 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:42:21,943 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:42:23,017 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1079!658 timeout=3.0
+2026-12-15 10:42:23,018 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1079!658
+2026-12-15 10:42:23,354 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=336
+2026-12-15 10:42:24,355 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:42:24,355 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:42:24,355 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:42:24,450 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=95
+2026-12-15 10:42:24,450 [INFO] run=6 char=아몬드봉봉 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:42:24,450 [INFO] run=6 char=아몬드봉봉 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:42:24,451 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:42:24,451 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:42:24,580 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=129
+2026-12-15 10:42:24,580 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:42:25,651 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!950!549 timeout=3.0
+2026-12-15 10:42:25,652 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!950!549
+2026-12-15 10:42:25,905 [INFO] run=6 char=아몬드봉봉 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=253
+2026-12-15 10:42:25,905 [INFO] run=6 char=아몬드봉봉 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:42:25,905 [INFO] run=6 char=아몬드봉봉 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:42:25,905 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:42:25,905 [INFO] run=6 char=아몬드봉봉 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:42:27,100 [INFO] run=6 char=아몬드봉봉 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.993 checks=3
+2026-12-15 10:42:27,101 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:42:27,101 [INFO] run=6 char=아몬드봉봉 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:42:27,101 [INFO] run=6 char=아몬드봉봉 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:42:27,101 [INFO] run=6 char=아몬드봉봉 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:42:27,101 [INFO] run=6 event=END result=SUCCESS
+2026-12-15 10:42:27,101 [INFO] run=7 char=큰소리의끝 handle=133118 routine=우편 event=START
+2026-12-15 10:42:27,101 [INFO] run=7 char=큰소리의끝 routine=우편 step=getWindow event=START result=- handle=133118
+2026-12-15 10:42:27,625 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:42:27,625 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:42:28,132 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=507
+2026-12-15 10:42:28,132 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:42:28,433 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:42:28,775 [INFO] run=7 char=큰소리의끝 routine=우편 step=getWindow event=END result=SUCCESS handle=133118
+2026-12-15 10:42:28,775 [INFO] run=7 char=큰소리의끝 routine=우편 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:42:28,775 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:42:29,915 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:42:29,915 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:42:29,987 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:42:29,987 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=2!980!620!967!333 timeout=3.0
+2026-12-15 10:42:29,987 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=2!980!620!967!333
+2026-12-15 10:42:31,841 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1854
+2026-12-15 10:42:33,841 [INFO] run=7 char=큰소리의끝 routine=우편 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:42:33,841 [INFO] run=7 char=큰소리의끝 routine=우편 step=postBox event=START result=- 
+2026-12-15 10:42:33,842 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!, timeout=3.0
+2026-12-15 10:42:33,842 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!,
+2026-12-15 10:42:33,964 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=122
+2026-12-15 10:42:33,964 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=allAccept.png max_checks=5 click=True
+2026-12-15 10:42:35,086 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1448!816 timeout=3.0
+2026-12-15 10:42:35,086 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1448!816
+2026-12-15 10:42:35,512 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=426
+2026-12-15 10:42:37,513 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=allAccept.png checks=1 click=True
+2026-12-15 10:42:37,513 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 10:42:38,581 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!1044!663 timeout=3.0
+2026-12-15 10:42:38,581 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!1044!663
+2026-12-15 10:42:38,934 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=353
+2026-12-15 10:42:39,935 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 10:42:39,935 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-15 10:42:39,935 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-15 10:42:40,048 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=113
+2026-12-15 10:42:40,048 [INFO] run=7 char=큰소리의끝 routine=우편 step=postBox event=END result=SUCCESS action=sleep
+2026-12-15 10:42:40,048 [INFO] run=7 char=큰소리의끝 routine=우편 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:42:40,048 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:42:40,049 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:42:40,172 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:42:40,172 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:42:41,249 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=START result=- cmd=1!968!566 timeout=3.0
+2026-12-15 10:42:41,250 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=SENT result=- cmd=1!968!566
+2026-12-15 10:42:41,511 [INFO] run=7 char=큰소리의끝 routine=우편 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=261
+2026-12-15 10:42:41,511 [INFO] run=7 char=큰소리의끝 routine=우편 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:42:41,511 [INFO] run=7 char=큰소리의끝 routine=우편 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:42:41,511 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=START result=- 
+2026-12-15 10:42:41,511 [INFO] run=7 char=큰소리의끝 routine=우편 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:42:42,693 [INFO] run=7 char=큰소리의끝 routine=우편 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:42:42,694 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:42:42,694 [INFO] run=7 char=큰소리의끝 routine=우편 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:42:42,694 [INFO] run=7 char=큰소리의끝 routine=우편 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:42:42,694 [INFO] run=7 char=큰소리의끝 routine=우편 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:42:42,694 [INFO] run=7 event=END result=SUCCESS
+2026-12-15 10:42:42,694 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-15 10:46:21,732 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-15 10:46:22,239 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-15 10:46:22,239 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-15 10:46:23,925 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1686
+2026-12-15 10:46:23,925 [INFO] run=8 char=건전한직원 handle=132930 routine=상아탑 event=START
+2026-12-15 10:46:23,926 [INFO] run=8 char=건전한직원 routine=상아탑 step=getWindow event=START result=- handle=132930
+2026-12-15 10:46:24,443 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:46:24,443 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:46:24,730 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=287
+2026-12-15 10:46:24,730 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:25,031 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:25,349 [INFO] run=8 char=건전한직원 routine=상아탑 step=getWindow event=END result=SUCCESS handle=132930
+2026-12-15 10:46:25,349 [INFO] run=8 char=건전한직원 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:46:25,349 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:46:26,523 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:46:26,523 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:46:26,612 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:46:26,613 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!1009!610!860!341 timeout=3.0
+2026-12-15 10:46:26,613 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!1009!610!860!341
+2026-12-15 10:46:28,501 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1888
+2026-12-15 10:46:30,502 [INFO] run=8 char=건전한직원 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:46:30,502 [INFO] run=8 char=건전한직원 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:46:30,502 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:46:30,503 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:46:30,631 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=128
+2026-12-15 10:46:32,631 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:46:32,632 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:46:32,755 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:46:34,756 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:46:34,756 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:46:34,860 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=104
+2026-12-15 10:46:34,860 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:46:35,459 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1458!838 timeout=3.0
+2026-12-15 10:46:35,459 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1458!838
+2026-12-15 10:46:35,916 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=457
+2026-12-15 10:46:36,417 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:46:36,417 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1080!827 timeout=3.0
+2026-12-15 10:46:36,417 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1080!827
+2026-12-15 10:46:36,719 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=302
+2026-12-15 10:46:36,719 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:46:37,220 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:46:37,220 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:46:37,817 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!585!526 timeout=3.0
+2026-12-15 10:46:37,818 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!585!526
+2026-12-15 10:46:38,204 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=387
+2026-12-15 10:46:38,705 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:46:38,705 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!669!678 timeout=3.0
+2026-12-15 10:46:38,705 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!669!678
+2026-12-15 10:46:38,976 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=271
+2026-12-15 10:46:38,976 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:46:39,977 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:46:39,977 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:46:40,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:46:40,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:40,045 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:40,532 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=488
+2026-12-15 10:46:40,532 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:40,833 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:40,833 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:40,833 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:41,041 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=208
+2026-12-15 10:46:41,042 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:41,342 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:41,342 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:41,343 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:41,552 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:46:41,553 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:41,853 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:41,853 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:41,854 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:42,073 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=220
+2026-12-15 10:46:42,073 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:42,374 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:42,374 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:42,374 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:42,583 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:46:42,583 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:42,884 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:42,884 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:42,884 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:43,096 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=212
+2026-12-15 10:46:43,096 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:43,397 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:43,397 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:46:43,397 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:46:43,602 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=205
+2026-12-15 10:46:43,602 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:43,903 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:43,903 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:46:43,981 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1437!829 timeout=3.0
+2026-12-15 10:46:43,982 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1437!829
+2026-12-15 10:46:44,321 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=339
+2026-12-15 10:46:44,321 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:46:44,322 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:46:51,753 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=5 click=False
+2026-12-15 10:46:51,753 [INFO] run=8 char=건전한직원 routine=상아탑 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-12-15 10:46:52,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=capture_image event=END result=SENT character=건전한직원
+2026-12-15 10:46:52,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:46:52,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:46:52,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:46:52,044 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:46:52,150 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=106
+2026-12-15 10:46:52,150 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:46:53,220 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!954!530 timeout=3.0
+2026-12-15 10:46:53,220 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!954!530
+2026-12-15 10:46:53,608 [INFO] run=8 char=건전한직원 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=388
+2026-12-15 10:46:53,608 [INFO] run=8 char=건전한직원 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:46:53,608 [INFO] run=8 char=건전한직원 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:46:53,609 [INFO] run=8 char=건전한직원 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:46:53,609 [INFO] run=8 char=건전한직원 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:46:55,356 [INFO] run=8 char=건전한직원 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=4
+2026-12-15 10:46:55,357 [INFO] run=8 char=건전한직원 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:46:55,357 [INFO] run=8 char=건전한직원 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:46:55,357 [INFO] run=8 char=건전한직원 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:46:55,357 [INFO] run=8 char=건전한직원 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:46:55,357 [INFO] run=8 event=END result=SUCCESS
+2026-12-15 10:46:55,357 [INFO] run=9 char=나랑드사이다 handle=131674 routine=상아탑 event=START
+2026-12-15 10:46:55,358 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=getWindow event=START result=- handle=131674
+2026-12-15 10:46:55,896 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:46:55,896 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:46:56,390 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=494
+2026-12-15 10:46:56,391 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:46:56,691 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:46:57,008 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=getWindow event=END result=SUCCESS handle=131674
+2026-12-15 10:46:57,008 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:46:57,008 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:46:58,147 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:46:58,148 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:46:58,216 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:46:58,216 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!936!591!913!328 timeout=3.0
+2026-12-15 10:46:58,216 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!936!591!913!328
+2026-12-15 10:47:00,049 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1833
+2026-12-15 10:47:02,050 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:47:02,050 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:47:02,050 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:47:02,050 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:47:02,183 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=133
+2026-12-15 10:47:04,184 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:47:04,184 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:47:04,293 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-15 10:47:06,294 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:47:06,294 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:47:06,398 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=104
+2026-12-15 10:47:06,398 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:47:06,988 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1454!829 timeout=3.0
+2026-12-15 10:47:06,989 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1454!829
+2026-12-15 10:47:07,443 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=454
+2026-12-15 10:47:07,944 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:47:07,944 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1080!825 timeout=3.0
+2026-12-15 10:47:07,944 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1080!825
+2026-12-15 10:47:08,244 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=300
+2026-12-15 10:47:08,244 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:47:08,745 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:47:08,745 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:47:09,310 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!565!510 timeout=3.0
+2026-12-15 10:47:09,311 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!565!510
+2026-12-15 10:47:09,705 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=394
+2026-12-15 10:47:10,206 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:47:10,206 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!666!682 timeout=3.0
+2026-12-15 10:47:10,206 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!666!682
+2026-12-15 10:47:10,464 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=258
+2026-12-15 10:47:10,464 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:47:11,465 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:47:11,465 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:47:11,542 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:47:11,542 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:11,543 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:12,024 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=482
+2026-12-15 10:47:12,024 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:12,325 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:12,325 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:12,325 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:12,522 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=197
+2026-12-15 10:47:12,523 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:12,823 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:12,823 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:12,824 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:13,038 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=214
+2026-12-15 10:47:13,038 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:13,339 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:13,339 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:13,339 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:13,551 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=212
+2026-12-15 10:47:13,552 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:13,852 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:13,852 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:13,853 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:14,068 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=216
+2026-12-15 10:47:14,068 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:14,369 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:14,369 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:14,369 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:14,577 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=208
+2026-12-15 10:47:14,577 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:14,878 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:14,878 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:47:14,878 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:47:15,077 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=199
+2026-12-15 10:47:15,077 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:15,378 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:15,378 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:47:15,441 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1448!842 timeout=3.0
+2026-12-15 10:47:15,442 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1448!842
+2026-12-15 10:47:15,782 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=341
+2026-12-15 10:47:15,782 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:47:15,783 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:47:23,111 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=5 click=False
+2026-12-15 10:47:23,112 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=capture_image event=START result=- character=나랑드사이다 region=(387, 258, 50, 30)
+2026-12-15 10:47:23,359 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=capture_image event=END result=SENT character=나랑드사이다
+2026-12-15 10:47:23,359 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:47:23,359 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:47:23,359 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:47:23,360 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:47:23,485 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-15 10:47:23,485 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:47:24,575 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!974!535 timeout=3.0
+2026-12-15 10:47:24,576 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!974!535
+2026-12-15 10:47:24,976 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=400
+2026-12-15 10:47:24,977 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:47:24,977 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:47:24,977 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:47:24,977 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:47:26,153 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.995 checks=3
+2026-12-15 10:47:26,153 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:47:26,154 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:47:26,154 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:47:26,154 [INFO] run=9 char=나랑드사이다 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:47:26,154 [INFO] run=9 event=END result=SUCCESS
+2026-12-15 10:47:26,154 [INFO] run=10 char=매운어묵탕 handle=131664 routine=상아탑 event=START
+2026-12-15 10:47:26,154 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=getWindow event=START result=- handle=131664
+2026-12-15 10:47:26,683 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:47:26,683 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:47:27,192 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=509
+2026-12-15 10:47:27,192 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:27,493 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:27,832 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=getWindow event=END result=SUCCESS handle=131664
+2026-12-15 10:47:27,832 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:47:27,833 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:47:28,978 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:47:28,978 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:47:29,036 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:47:29,037 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!1012!604!938!339 timeout=3.0
+2026-12-15 10:47:29,037 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!1012!604!938!339
+2026-12-15 10:47:30,904 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1867
+2026-12-15 10:47:32,905 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:47:32,905 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:47:32,905 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:47:32,906 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:47:33,023 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=118
+2026-12-15 10:47:35,024 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:47:35,024 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:47:35,147 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:47:37,148 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:47:37,148 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:47:37,257 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=109
+2026-12-15 10:47:37,257 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:47:37,846 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1430!840 timeout=3.0
+2026-12-15 10:47:37,846 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1430!840
+2026-12-15 10:47:38,283 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=437
+2026-12-15 10:47:38,784 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:47:38,784 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1078!826 timeout=3.0
+2026-12-15 10:47:38,784 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1078!826
+2026-12-15 10:47:39,091 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=307
+2026-12-15 10:47:39,091 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:47:39,592 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:47:39,592 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:47:40,170 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!582!503 timeout=3.0
+2026-12-15 10:47:40,170 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!582!503
+2026-12-15 10:47:40,571 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=401
+2026-12-15 10:47:41,072 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:47:41,072 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!672!675 timeout=3.0
+2026-12-15 10:47:41,072 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!672!675
+2026-12-15 10:47:41,345 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=273
+2026-12-15 10:47:41,345 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:47:42,346 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:47:42,346 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:47:42,402 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:47:42,402 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:42,402 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:42,897 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=495
+2026-12-15 10:47:42,897 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:43,198 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:43,198 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:43,198 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:43,402 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=204
+2026-12-15 10:47:43,402 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:43,703 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:43,703 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:43,703 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:43,911 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=208
+2026-12-15 10:47:43,911 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:44,212 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:44,212 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:44,212 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:44,428 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=216
+2026-12-15 10:47:44,428 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:44,729 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:44,729 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:44,729 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:44,938 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:47:44,938 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:45,239 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:45,239 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:45,239 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:45,430 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=191
+2026-12-15 10:47:45,430 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:45,731 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:45,731 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:47:45,732 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:47:45,922 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=191
+2026-12-15 10:47:45,922 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:46,223 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:46,223 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:47:46,304 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1380!842 timeout=3.0
+2026-12-15 10:47:46,304 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1380!842
+2026-12-15 10:47:46,674 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=370
+2026-12-15 10:47:46,674 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:47:46,675 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:47:52,442 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=4 click=False
+2026-12-15 10:47:52,442 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=capture_image event=START result=- character=매운어묵탕 region=(387, 258, 50, 30)
+2026-12-15 10:47:52,687 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=capture_image event=END result=SENT character=매운어묵탕
+2026-12-15 10:47:52,687 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:47:52,688 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:47:52,688 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:47:52,688 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:47:52,803 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=115
+2026-12-15 10:47:52,804 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:47:53,873 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!944!560 timeout=3.0
+2026-12-15 10:47:53,873 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!944!560
+2026-12-15 10:47:54,244 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=371
+2026-12-15 10:47:54,244 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:47:54,245 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:47:54,245 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:47:54,245 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:47:55,412 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:47:55,412 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:47:55,412 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:47:55,412 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:47:55,412 [INFO] run=10 char=매운어묵탕 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:47:55,412 [INFO] run=10 event=END result=SUCCESS
+2026-12-15 10:47:55,413 [INFO] run=11 char=복잡한알리사 handle=132948 routine=상아탑 event=START
+2026-12-15 10:47:55,413 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=getWindow event=START result=- handle=132948
+2026-12-15 10:47:55,962 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:47:55,963 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:47:56,449 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=487
+2026-12-15 10:47:56,449 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:47:56,750 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:47:57,075 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=getWindow event=END result=SUCCESS handle=132948
+2026-12-15 10:47:57,076 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:47:57,076 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:47:58,205 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:47:58,205 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:47:58,273 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:47:58,273 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!958!612!881!338 timeout=3.0
+2026-12-15 10:47:58,273 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!958!612!881!338
+2026-12-15 10:48:00,133 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1860
+2026-12-15 10:48:02,134 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:48:02,134 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:48:02,135 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:48:02,135 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:48:02,249 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=114
+2026-12-15 10:48:04,250 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:48:04,250 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:48:04,363 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=113
+2026-12-15 10:48:06,364 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:48:06,364 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:48:06,477 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=113
+2026-12-15 10:48:06,478 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:48:07,040 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1452!836 timeout=3.0
+2026-12-15 10:48:07,040 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1452!836
+2026-12-15 10:48:07,498 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=458
+2026-12-15 10:48:07,999 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:48:07,999 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1084!821 timeout=3.0
+2026-12-15 10:48:07,999 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1084!821
+2026-12-15 10:48:08,293 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=294
+2026-12-15 10:48:08,293 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:48:08,794 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:48:08,794 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:48:09,373 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!573!513 timeout=3.0
+2026-12-15 10:48:09,373 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!573!513
+2026-12-15 10:48:09,785 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=412
+2026-12-15 10:48:10,286 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:48:10,286 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!668!681 timeout=3.0
+2026-12-15 10:48:10,286 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!668!681
+2026-12-15 10:48:10,547 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=261
+2026-12-15 10:48:10,547 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:48:11,548 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:48:11,548 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:48:11,638 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:48:11,638 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:11,638 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:12,124 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=486
+2026-12-15 10:48:12,125 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:12,425 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:12,425 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:12,426 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:12,622 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=197
+2026-12-15 10:48:12,623 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:12,923 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:12,923 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:12,923 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:13,116 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=193
+2026-12-15 10:48:13,116 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:13,417 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:13,417 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:13,417 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:13,611 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=194
+2026-12-15 10:48:13,612 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:13,912 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:13,912 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:13,912 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:14,112 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=200
+2026-12-15 10:48:14,112 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:14,413 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:14,413 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:14,413 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:14,604 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=191
+2026-12-15 10:48:14,605 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:14,905 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:14,905 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:14,905 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:15,117 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=212
+2026-12-15 10:48:15,117 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:15,418 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:15,418 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:48:15,504 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1455!832 timeout=3.0
+2026-12-15 10:48:15,504 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1455!832
+2026-12-15 10:48:15,825 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=321
+2026-12-15 10:48:15,825 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:48:15,825 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:48:23,205 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=5 click=False
+2026-12-15 10:48:23,205 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-12-15 10:48:23,452 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=capture_image event=END result=SENT character=복잡한알리사
+2026-12-15 10:48:23,452 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:48:23,452 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:48:23,452 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:48:23,453 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:48:23,576 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=124
+2026-12-15 10:48:23,577 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:48:24,637 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!972!547 timeout=3.0
+2026-12-15 10:48:24,638 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!972!547
+2026-12-15 10:48:25,023 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=385
+2026-12-15 10:48:25,023 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:48:25,024 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:48:25,024 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:48:25,024 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:48:26,217 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:48:26,217 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:48:26,217 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:48:26,218 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:48:26,218 [INFO] run=11 char=복잡한알리사 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:48:26,218 [INFO] run=11 event=END result=SUCCESS
+2026-12-15 10:48:26,218 [INFO] run=12 char=쉬운가을 handle=132956 routine=상아탑 event=START
+2026-12-15 10:48:26,218 [INFO] run=12 char=쉬운가을 routine=상아탑 step=getWindow event=START result=- handle=132956
+2026-12-15 10:48:26,741 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:48:26,741 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:48:27,245 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=504
+2026-12-15 10:48:27,245 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:27,546 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:27,880 [INFO] run=12 char=쉬운가을 routine=상아탑 step=getWindow event=END result=SUCCESS handle=132956
+2026-12-15 10:48:27,880 [INFO] run=12 char=쉬운가을 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:48:27,880 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:48:29,002 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:48:29,002 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:48:29,073 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:48:29,073 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!907!596!925!327 timeout=3.0
+2026-12-15 10:48:29,073 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!907!596!925!327
+2026-12-15 10:48:30,901 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1828
+2026-12-15 10:48:32,902 [INFO] run=12 char=쉬운가을 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:48:32,902 [INFO] run=12 char=쉬운가을 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:48:32,902 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:48:32,902 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:48:33,010 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=108
+2026-12-15 10:48:35,011 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:48:35,011 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:48:35,114 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=103
+2026-12-15 10:48:37,115 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:48:37,115 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:48:37,232 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=117
+2026-12-15 10:48:37,232 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:48:37,800 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1445!824 timeout=3.0
+2026-12-15 10:48:37,800 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1445!824
+2026-12-15 10:48:38,244 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=444
+2026-12-15 10:48:38,745 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:48:38,745 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1083!825 timeout=3.0
+2026-12-15 10:48:38,745 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1083!825
+2026-12-15 10:48:39,025 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=280
+2026-12-15 10:48:39,025 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:48:39,526 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:48:39,526 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:48:40,105 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!585!508 timeout=3.0
+2026-12-15 10:48:40,106 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!585!508
+2026-12-15 10:48:40,509 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=404
+2026-12-15 10:48:41,010 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:48:41,010 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!674!678 timeout=3.0
+2026-12-15 10:48:41,011 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!674!678
+2026-12-15 10:48:41,268 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=258
+2026-12-15 10:48:41,268 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:48:42,269 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:48:42,269 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:48:42,335 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:48:42,335 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:42,335 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:42,818 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=483
+2026-12-15 10:48:42,819 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:43,119 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:43,119 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:43,119 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:43,321 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=202
+2026-12-15 10:48:43,322 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:43,622 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:43,622 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:43,623 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:43,843 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=220
+2026-12-15 10:48:43,843 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:44,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:44,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:44,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:44,339 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=195
+2026-12-15 10:48:44,339 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:44,640 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:44,640 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:44,640 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:44,843 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=203
+2026-12-15 10:48:44,843 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:45,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:45,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:45,144 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:45,350 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=206
+2026-12-15 10:48:45,351 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:45,651 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:45,651 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:48:45,652 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:48:45,846 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=194
+2026-12-15 10:48:45,847 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:46,147 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:46,147 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:48:46,234 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1394!825 timeout=3.0
+2026-12-15 10:48:46,235 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1394!825
+2026-12-15 10:48:46,591 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=356
+2026-12-15 10:48:46,592 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:48:46,592 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:48:52,378 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=4 click=False
+2026-12-15 10:48:52,378 [INFO] run=12 char=쉬운가을 routine=상아탑 step=capture_image event=START result=- character=쉬운가을 region=(387, 258, 50, 30)
+2026-12-15 10:48:52,620 [INFO] run=12 char=쉬운가을 routine=상아탑 step=capture_image event=END result=SENT character=쉬운가을
+2026-12-15 10:48:52,620 [INFO] run=12 char=쉬운가을 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:48:52,620 [INFO] run=12 char=쉬운가을 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:48:52,620 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:48:52,621 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:48:52,750 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 10:48:52,751 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:48:53,838 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!947!532 timeout=3.0
+2026-12-15 10:48:53,838 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!947!532
+2026-12-15 10:48:54,211 [INFO] run=12 char=쉬운가을 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=373
+2026-12-15 10:48:54,212 [INFO] run=12 char=쉬운가을 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:48:54,212 [INFO] run=12 char=쉬운가을 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:48:54,212 [INFO] run=12 char=쉬운가을 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:48:54,212 [INFO] run=12 char=쉬운가을 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:48:55,382 [INFO] run=12 char=쉬운가을 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:48:55,382 [INFO] run=12 char=쉬운가을 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:48:55,382 [INFO] run=12 char=쉬운가을 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:48:55,382 [INFO] run=12 char=쉬운가을 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:48:55,382 [INFO] run=12 char=쉬운가을 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:48:55,383 [INFO] run=12 event=END result=SUCCESS
+2026-12-15 10:48:55,383 [INFO] run=13 char=아몬드봉봉 handle=133088 routine=상아탑 event=START
+2026-12-15 10:48:55,383 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=getWindow event=START result=- handle=133088
+2026-12-15 10:48:55,908 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:48:55,908 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:48:56,394 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=486
+2026-12-15 10:48:56,395 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:48:56,695 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:48:57,023 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=getWindow event=END result=SUCCESS handle=133088
+2026-12-15 10:48:57,023 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:48:57,023 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:48:58,173 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:48:58,173 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:48:58,236 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:48:58,236 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!1001!618!966!331 timeout=3.0
+2026-12-15 10:48:58,237 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!1001!618!966!331
+2026-12-15 10:49:00,100 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1864
+2026-12-15 10:49:02,101 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:49:02,101 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:49:02,101 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:49:02,102 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:49:02,204 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=103
+2026-12-15 10:49:04,205 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:49:04,205 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:49:04,326 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=121
+2026-12-15 10:49:06,327 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:49:06,327 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:49:06,459 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=132
+2026-12-15 10:49:06,459 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:49:07,034 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1433!827 timeout=3.0
+2026-12-15 10:49:07,034 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1433!827
+2026-12-15 10:49:07,471 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=437
+2026-12-15 10:49:07,972 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:49:07,972 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1077!824 timeout=3.0
+2026-12-15 10:49:07,972 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1077!824
+2026-12-15 10:49:08,270 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=298
+2026-12-15 10:49:08,270 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:49:08,771 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:49:08,771 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:49:09,335 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!577!517 timeout=3.0
+2026-12-15 10:49:09,335 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!577!517
+2026-12-15 10:49:09,737 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=402
+2026-12-15 10:49:10,238 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:49:10,238 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!674!683 timeout=3.0
+2026-12-15 10:49:10,238 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!674!683
+2026-12-15 10:49:10,495 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=257
+2026-12-15 10:49:10,496 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:49:11,496 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:49:11,496 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:49:11,570 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:49:11,570 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:11,570 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:12,064 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=494
+2026-12-15 10:49:12,065 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:12,365 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:12,365 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:12,365 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:12,562 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=197
+2026-12-15 10:49:12,563 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:12,863 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:12,863 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:12,864 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:13,072 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:49:13,072 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:13,373 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:13,373 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:13,373 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:13,566 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=193
+2026-12-15 10:49:13,567 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:13,867 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:13,867 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:13,867 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:14,087 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=220
+2026-12-15 10:49:14,088 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:14,388 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:14,388 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:14,388 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:14,600 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=212
+2026-12-15 10:49:14,601 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:14,901 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:14,901 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 10:49:14,902 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 10:49:15,120 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-15 10:49:15,121 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:15,421 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:15,421 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:49:15,499 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1438!834 timeout=3.0
+2026-12-15 10:49:15,499 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1438!834
+2026-12-15 10:49:15,848 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=349
+2026-12-15 10:49:15,849 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:49:15,849 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:49:21,645 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=4 click=False
+2026-12-15 10:49:21,645 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=capture_image event=START result=- character=아몬드봉봉 region=(387, 258, 50, 30)
+2026-12-15 10:49:21,918 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=capture_image event=END result=SENT character=아몬드봉봉
+2026-12-15 10:49:21,918 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:49:21,918 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:49:21,919 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:49:21,919 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:49:22,026 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=108
+2026-12-15 10:49:22,027 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:49:23,101 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!956!543 timeout=3.0
+2026-12-15 10:49:23,102 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!956!543
+2026-12-15 10:49:23,490 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=388
+2026-12-15 10:49:23,491 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:49:23,491 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:49:23,491 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:49:23,491 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:49:24,678 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.99 checks=3
+2026-12-15 10:49:24,678 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:49:24,678 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:49:24,678 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:49:24,678 [INFO] run=13 char=아몬드봉봉 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:49:24,678 [INFO] run=13 event=END result=SUCCESS
+2026-12-15 10:49:24,679 [INFO] run=14 char=큰소리의끝 handle=133118 routine=상아탑 event=START
+2026-12-15 10:49:24,679 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=getWindow event=START result=- handle=133118
+2026-12-15 10:49:25,204 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 10:49:25,204 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 10:49:25,692 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=488
+2026-12-15 10:49:25,693 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:25,993 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:26,344 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=getWindow event=END result=SUCCESS handle=133118
+2026-12-15 10:49:26,344 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 10:49:26,344 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 10:49:27,466 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 10:49:27,466 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 10:49:27,537 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 10:49:27,538 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=2!948!600!909!330 timeout=3.0
+2026-12-15 10:49:27,538 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=2!948!600!909!330
+2026-12-15 10:49:29,382 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1845
+2026-12-15 10:49:31,383 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 10:49:31,383 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=dungeon event=START result=- 
+2026-12-15 10:49:31,383 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:49:31,383 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:49:31,506 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 10:49:33,507 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!4 timeout=3.0
+2026-12-15 10:49:33,507 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!4
+2026-12-15 10:49:33,637 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 10:49:35,638 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 10:49:35,639 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 10:49:35,763 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-15 10:49:35,764 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=stop_schedule.png max_checks=5 click=True
+2026-12-15 10:49:36,335 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1464!837 timeout=3.0
+2026-12-15 10:49:36,335 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1464!837
+2026-12-15 10:49:36,786 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=451
+2026-12-15 10:49:37,287 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=stop_schedule.png checks=1 click=True
+2026-12-15 10:49:37,287 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1083!820 timeout=3.0
+2026-12-15 10:49:37,287 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1083!820
+2026-12-15 10:49:37,582 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=294
+2026-12-15 10:49:37,582 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.5
+2026-12-15 10:49:38,082 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.5
+2026-12-15 10:49:38,083 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=sanga.png max_checks=5 click=True
+2026-12-15 10:49:38,670 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!561!517 timeout=3.0
+2026-12-15 10:49:38,671 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!561!517
+2026-12-15 10:49:39,088 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=418
+2026-12-15 10:49:39,589 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=sanga.png checks=1 click=True
+2026-12-15 10:49:39,589 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!665!675 timeout=3.0
+2026-12-15 10:49:39,589 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!665!675
+2026-12-15 10:49:39,851 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=262
+2026-12-15 10:49:39,852 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 10:49:40,852 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 10:49:40,852 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 10:49:40,934 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 10:49:40,935 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:40,935 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:41,422 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=487
+2026-12-15 10:49:41,423 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:41,723 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:41,723 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:41,723 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:41,931 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=208
+2026-12-15 10:49:41,932 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:42,232 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:42,232 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:42,233 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:42,441 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:49:42,442 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:42,742 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:42,742 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:42,742 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:42,954 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=211
+2026-12-15 10:49:42,954 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:43,254 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:43,255 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:43,255 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:43,448 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=193
+2026-12-15 10:49:43,448 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:43,749 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:43,749 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:43,749 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:43,958 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 10:49:43,959 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:44,259 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:44,259 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1536!384 timeout=3.0
+2026-12-15 10:49:44,260 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1536!384
+2026-12-15 10:49:44,464 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=205
+2026-12-15 10:49:44,465 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 10:49:44,765 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 10:49:44,765 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=clk_schedule_start.png max_checks=5 click=True
+2026-12-15 10:49:44,849 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!1414!827 timeout=3.0
+2026-12-15 10:49:44,849 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!1414!827
+2026-12-15 10:49:45,180 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=331
+2026-12-15 10:49:45,181 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=clk_schedule_start.png checks=1 click=True
+2026-12-15 10:49:45,181 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 10:49:50,970 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=chk.png checks=4 click=False
+2026-12-15 10:49:50,970 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=capture_image event=START result=- character=큰소리의끝 region=(387, 258, 50, 30)
+2026-12-15 10:49:51,219 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=capture_image event=END result=SENT character=큰소리의끝
+2026-12-15 10:49:51,219 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 10:49:51,220 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 10:49:51,220 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 10:49:51,220 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 10:49:51,325 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=105
+2026-12-15 10:49:51,326 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 10:49:52,397 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=START result=- cmd=1!962!551 timeout=3.0
+2026-12-15 10:49:52,398 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=SENT result=- cmd=1!962!551
+2026-12-15 10:49:52,767 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=370
+2026-12-15 10:49:52,768 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 10:49:52,768 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 10:49:52,768 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=checkHunting event=START result=- 
+2026-12-15 10:49:52,768 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 10:49:53,946 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=3
+2026-12-15 10:49:53,946 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 10:49:53,946 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=checkHunting event=END result=SUCCESS 
+2026-12-15 10:49:53,946 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=hunting_verify event=END result=FOUND status=auto_schedule
+2026-12-15 10:49:53,946 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 10:49:53,947 [INFO] run=14 event=END result=SUCCESS
+2026-12-15 10:49:53,947 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-15 11:16:06,353 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-15 11:16:06,855 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-15 11:16:06,856 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-15 11:16:08,536 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1680
+2026-12-15 11:16:08,536 [INFO] run=15 char=건전한직원 handle=132930 routine=status_check_button event=START
+2026-12-15 11:16:08,536 [INFO] run=15 char=건전한직원 routine=status_check_button step=getWindow event=START result=- handle=132930
+2026-12-15 11:16:09,077 [INFO] run=15 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:09,077 [INFO] run=15 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:09,346 [INFO] run=15 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=269
+2026-12-15 11:16:09,346 [INFO] run=15 char=건전한직원 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:09,646 [INFO] run=15 char=건전한직원 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:09,978 [INFO] run=15 char=건전한직원 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132930
+2026-12-15 11:16:09,978 [INFO] run=15 char=건전한직원 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:09,978 [INFO] run=15 char=건전한직원 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:09,979 [INFO] run=15 char=건전한직원 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:10,033 [INFO] run=15 char=건전한직원 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.995 checks=1
+2026-12-15 11:16:10,034 [INFO] run=15 char=건전한직원 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:16:10,034 [INFO] run=15 char=건전한직원 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:16:10,034 [INFO] run=15 char=건전한직원 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:16:10,034 [INFO] run=15 event=END result=SUCCESS
+2026-12-15 11:16:10,034 [INFO] run=16 char=나랑드사이다 handle=131674 routine=status_check_button event=START
+2026-12-15 11:16:10,035 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=getWindow event=START result=- handle=131674
+2026-12-15 11:16:10,570 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:10,571 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:10,776 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=205
+2026-12-15 11:16:10,776 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:11,077 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:11,421 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=getWindow event=END result=SUCCESS handle=131674
+2026-12-15 11:16:11,421 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:11,421 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:11,421 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:12,001 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=2
+2026-12-15 11:16:12,001 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:16:12,001 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:16:12,001 [INFO] run=16 char=나랑드사이다 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:16:12,002 [INFO] run=16 event=END result=SUCCESS
+2026-12-15 11:16:12,002 [INFO] run=17 char=매운어묵탕 handle=131664 routine=status_check_button event=START
+2026-12-15 11:16:12,002 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=getWindow event=START result=- handle=131664
+2026-12-15 11:16:12,531 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:12,531 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:12,729 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=198
+2026-12-15 11:16:12,729 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:13,030 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:13,368 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=getWindow event=END result=SUCCESS handle=131664
+2026-12-15 11:16:13,368 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:13,369 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:13,369 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:13,435 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.992 checks=1
+2026-12-15 11:16:13,436 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:16:13,436 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:16:13,436 [INFO] run=17 char=매운어묵탕 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:16:13,436 [INFO] run=17 event=END result=SUCCESS
+2026-12-15 11:16:13,436 [INFO] run=18 char=복잡한알리사 handle=132948 routine=status_check_button event=START
+2026-12-15 11:16:13,436 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=getWindow event=START result=- handle=132948
+2026-12-15 11:16:13,969 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:13,969 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:14,174 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=205
+2026-12-15 11:16:14,174 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:14,475 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:14,819 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132948
+2026-12-15 11:16:14,819 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:14,819 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:14,819 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:14,862 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=1
+2026-12-15 11:16:14,862 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:16:14,862 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:16:14,862 [INFO] run=18 char=복잡한알리사 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:16:14,862 [INFO] run=18 event=END result=SUCCESS
+2026-12-15 11:16:14,863 [INFO] run=19 char=쉬운가을 handle=132956 routine=status_check_button event=START
+2026-12-15 11:16:14,863 [INFO] run=19 char=쉬운가을 routine=status_check_button step=getWindow event=START result=- handle=132956
+2026-12-15 11:16:15,382 [INFO] run=19 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:15,382 [INFO] run=19 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:15,597 [INFO] run=19 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=215
+2026-12-15 11:16:15,597 [INFO] run=19 char=쉬운가을 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:15,898 [INFO] run=19 char=쉬운가을 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:16,232 [INFO] run=19 char=쉬운가을 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132956
+2026-12-15 11:16:16,232 [INFO] run=19 char=쉬운가을 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:16,232 [INFO] run=19 char=쉬운가을 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:16,232 [INFO] run=19 char=쉬운가을 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:16,301 [INFO] run=19 char=쉬운가을 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.995 checks=1
+2026-12-15 11:16:16,301 [INFO] run=19 char=쉬운가을 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:16:16,301 [INFO] run=19 char=쉬운가을 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:16:16,301 [INFO] run=19 char=쉬운가을 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:16:16,301 [INFO] run=19 event=END result=SUCCESS
+2026-12-15 11:16:16,302 [INFO] run=20 char=아몬드봉봉 handle=133088 routine=status_check_button event=START
+2026-12-15 11:16:16,302 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=getWindow event=START result=- handle=133088
+2026-12-15 11:16:16,845 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:16:16,845 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:16:17,044 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=199
+2026-12-15 11:16:17,044 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:17,344 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:17,692 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=getWindow event=END result=SUCCESS handle=133088
+2026-12-15 11:16:17,693 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:16:17,693 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:16:17,693 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:20,003 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:16:20,304 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:22,604 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:16:22,904 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:25,204 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:16:25,505 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:27,804 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:16:28,105 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:16:30,363 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:16:30,363 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-12-15 11:16:30,363 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-12-15 11:16:30,363 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 11:16:30,363 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 11:16:31,487 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 11:16:31,487 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 11:16:31,553 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 11:16:31,553 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=2!903!615!870!329 timeout=3.0
+2026-12-15 11:16:31,553 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=2!903!615!870!329
+2026-12-15 11:16:33,392 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1839
+2026-12-15 11:16:35,393 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 11:16:35,393 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=normalHunting event=START result=- 
+2026-12-15 11:16:35,393 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=3!7 timeout=3.0
+2026-12-15 11:16:35,393 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=3!7
+2026-12-15 11:16:35,524 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=131
+2026-12-15 11:16:35,524 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=eventObj.png max_checks=5 click=True
+2026-12-15 11:16:37,592 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!385!269 timeout=3.0
+2026-12-15 11:16:37,593 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!385!269
+2026-12-15 11:16:37,920 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=327
+2026-12-15 11:16:47,921 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=eventObj.png checks=1 click=True
+2026-12-15 11:16:47,921 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=confirm.png max_checks=5 click=True
+2026-12-15 11:16:49,990 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1050!660 timeout=3.0
+2026-12-15 11:16:49,990 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1050!660
+2026-12-15 11:16:50,448 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=458
+2026-12-15 11:16:51,449 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=confirm.png checks=1 click=True
+2026-12-15 11:16:51,449 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=3!v timeout=3.0
+2026-12-15 11:16:51,449 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=3!v
+2026-12-15 11:16:51,574 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-15 11:16:51,574 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=stop_schedule.png max_checks=2 click=True
+2026-12-15 11:16:53,728 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=stop_schedule.png checks=2
+2026-12-15 11:16:53,729 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=schedule_reset.png max_checks=2 click=True
+2026-12-15 11:16:53,779 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1089!832 timeout=3.0
+2026-12-15 11:16:53,780 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1089!832
+2026-12-15 11:16:54,021 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=241
+2026-12-15 11:16:54,021 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=schedule_reset.png checks=1 click=True
+2026-12-15 11:16:54,021 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=memory_place.png max_checks=5 click=True
+2026-12-15 11:16:54,084 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!369!479 timeout=3.0
+2026-12-15 11:16:54,085 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!369!479
+2026-12-15 11:16:54,556 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=471
+2026-12-15 11:16:55,556 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=memory_place.png checks=1 click=True
+2026-12-15 11:16:55,557 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!670!349 timeout=3.0
+2026-12-15 11:16:55,557 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!670!349
+2026-12-15 11:16:55,868 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=311
+2026-12-15 11:16:55,868 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 11:16:56,868 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 11:16:56,869 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=plus.png max_checks=5 click=False
+2026-12-15 11:16:56,951 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=FOUND image=plus.png checks=1 click=False
+2026-12-15 11:16:56,951 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:56,952 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:57,380 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=428
+2026-12-15 11:16:57,380 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:57,681 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:57,681 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:57,681 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:57,879 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=198
+2026-12-15 11:16:57,879 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:58,180 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:58,180 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:58,180 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:58,389 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=209
+2026-12-15 11:16:58,389 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:58,690 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:58,690 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:58,690 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:58,882 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=191
+2026-12-15 11:16:58,882 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:59,183 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:59,183 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:59,183 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:59,379 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=196
+2026-12-15 11:16:59,379 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:16:59,680 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:16:59,680 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:16:59,680 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:16:59,899 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-15 11:16:59,899 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:17:00,200 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:17:00,200 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!1537!384 timeout=3.0
+2026-12-15 11:17:00,200 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!1537!384
+2026-12-15 11:17:00,416 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=216
+2026-12-15 11:17:00,416 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:17:00,717 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:17:00,758 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=normalHunting event=END result=FAILED reason='스케쥴 시작 실패'
+2026-12-15 11:17:00,758 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=statusChk event=END result=FAILED reason='스케쥴 시작 실패'
+2026-12-15 11:17:00,758 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=capture_failure event=START result=- 
+2026-12-15 11:17:00,943 [INFO] run=20 char=아몬드봉봉 routine=status_check_button step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261215_111700_758989_run20_아몬드봉봉.png
+2026-12-15 11:17:00,944 [INFO] run=20 event=END result=ROUTINE_FAILED
+2026-12-15 11:17:00,944 [INFO] run=21 char=큰소리의끝 handle=133118 routine=status_check_button event=START
+2026-12-15 11:17:00,944 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=getWindow event=START result=- handle=133118
+2026-12-15 11:17:01,484 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:17:01,484 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:17:02,079 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=595
+2026-12-15 11:17:02,079 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:17:02,380 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:17:02,695 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=getWindow event=END result=SUCCESS handle=133118
+2026-12-15 11:17:02,695 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:17:02,695 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:17:02,696 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:17:02,726 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=1
+2026-12-15 11:17:02,726 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:17:02,727 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:17:02,727 [INFO] run=21 char=큰소리의끝 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:17:02,727 [INFO] run=21 event=END result=SUCCESS
+2026-12-15 11:17:02,727 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-15 11:46:06,970 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-15 11:46:07,472 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-15 11:46:07,472 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-15 11:46:08,861 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1388
+2026-12-15 11:46:08,861 [INFO] run=22 char=건전한직원 handle=132930 routine=status_check_button event=START
+2026-12-15 11:46:08,861 [INFO] run=22 char=건전한직원 routine=status_check_button step=getWindow event=START result=- handle=132930
+2026-12-15 11:46:09,408 [INFO] run=22 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:09,408 [INFO] run=22 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:09,672 [INFO] run=22 char=건전한직원 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=264
+2026-12-15 11:46:09,672 [INFO] run=22 char=건전한직원 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:09,973 [INFO] run=22 char=건전한직원 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:10,313 [INFO] run=22 char=건전한직원 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132930
+2026-12-15 11:46:10,313 [INFO] run=22 char=건전한직원 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:10,313 [INFO] run=22 char=건전한직원 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:10,313 [INFO] run=22 char=건전한직원 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:10,360 [INFO] run=22 char=건전한직원 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.99 checks=1
+2026-12-15 11:46:10,361 [INFO] run=22 char=건전한직원 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:46:10,361 [INFO] run=22 char=건전한직원 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:46:10,361 [INFO] run=22 char=건전한직원 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:46:10,361 [INFO] run=22 event=END result=SUCCESS
+2026-12-15 11:46:10,361 [INFO] run=23 char=나랑드사이다 handle=131674 routine=status_check_button event=START
+2026-12-15 11:46:10,361 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=getWindow event=START result=- handle=131674
+2026-12-15 11:46:10,904 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:10,904 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:11,122 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=218
+2026-12-15 11:46:11,122 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:11,423 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:11,754 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=getWindow event=END result=SUCCESS handle=131674
+2026-12-15 11:46:11,755 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:11,755 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:11,755 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:11,791 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.994 checks=1
+2026-12-15 11:46:11,791 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:46:11,791 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:46:11,791 [INFO] run=23 char=나랑드사이다 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:46:11,791 [INFO] run=23 event=END result=SUCCESS
+2026-12-15 11:46:11,791 [INFO] run=24 char=매운어묵탕 handle=131664 routine=status_check_button event=START
+2026-12-15 11:46:11,791 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=getWindow event=START result=- handle=131664
+2026-12-15 11:46:12,298 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:12,299 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:12,497 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=198
+2026-12-15 11:46:12,497 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:12,798 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:13,142 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=getWindow event=END result=SUCCESS handle=131664
+2026-12-15 11:46:13,142 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:13,142 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:13,142 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:13,727 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.995 checks=2
+2026-12-15 11:46:13,727 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:46:13,727 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:46:13,727 [INFO] run=24 char=매운어묵탕 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:46:13,728 [INFO] run=24 event=END result=SUCCESS
+2026-12-15 11:46:13,728 [INFO] run=25 char=복잡한알리사 handle=132948 routine=status_check_button event=START
+2026-12-15 11:46:13,728 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=getWindow event=START result=- handle=132948
+2026-12-15 11:46:14,268 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:14,268 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:14,469 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=200
+2026-12-15 11:46:14,469 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:14,770 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:15,119 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132948
+2026-12-15 11:46:15,119 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:15,119 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:15,119 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:15,162 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=1
+2026-12-15 11:46:15,162 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:46:15,162 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:46:15,162 [INFO] run=25 char=복잡한알리사 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:46:15,163 [INFO] run=25 event=END result=SUCCESS
+2026-12-15 11:46:15,163 [INFO] run=26 char=쉬운가을 handle=132956 routine=status_check_button event=START
+2026-12-15 11:46:15,163 [INFO] run=26 char=쉬운가을 routine=status_check_button step=getWindow event=START result=- handle=132956
+2026-12-15 11:46:15,684 [INFO] run=26 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:15,684 [INFO] run=26 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:15,903 [INFO] run=26 char=쉬운가을 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=219
+2026-12-15 11:46:15,903 [INFO] run=26 char=쉬운가을 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:16,203 [INFO] run=26 char=쉬운가을 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:16,533 [INFO] run=26 char=쉬운가을 routine=status_check_button step=getWindow event=END result=SUCCESS handle=132956
+2026-12-15 11:46:16,533 [INFO] run=26 char=쉬운가을 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:16,533 [INFO] run=26 char=쉬운가을 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:16,533 [INFO] run=26 char=쉬운가을 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:16,597 [INFO] run=26 char=쉬운가을 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.996 checks=1
+2026-12-15 11:46:16,597 [INFO] run=26 char=쉬운가을 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:46:16,597 [INFO] run=26 char=쉬운가을 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:46:16,597 [INFO] run=26 char=쉬운가을 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:46:16,597 [INFO] run=26 event=END result=SUCCESS
+2026-12-15 11:46:16,597 [INFO] run=27 char=아몬드봉봉 handle=133088 routine=status_check_button event=START
+2026-12-15 11:46:16,597 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=getWindow event=START result=- handle=133088
+2026-12-15 11:46:17,131 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:46:17,132 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:46:17,338 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=206
+2026-12-15 11:46:17,338 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:46:17,638 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:46:17,965 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=getWindow event=END result=SUCCESS handle=133088
+2026-12-15 11:46:17,965 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:46:17,965 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:46:17,965 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:20,223 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:46:20,523 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:22,823 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:46:23,124 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:25,459 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:46:25,760 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:28,058 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:46:28,358 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:46:30,660 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=img_matchTemplate event=END result=NOT_FOUND checks=5
+2026-12-15 11:46:30,660 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=checkHunting event=STATE result=NOT_FOUND checks=5
+2026-12-15 11:46:30,660 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=checkHunting event=END result=FAILED reason='사냥 멈춰있음'
+2026-12-15 11:46:30,660 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 11:46:30,660 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 11:46:31,810 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 11:46:31,811 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 11:46:32,955 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=drag_chk.png checks=2
+2026-12-15 11:46:32,956 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 11:46:32,956 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=normalHunting event=START result=- 
+2026-12-15 11:46:32,956 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=3!7 timeout=3.0
+2026-12-15 11:46:32,956 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=3!7
+2026-12-15 11:46:33,085 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=129
+2026-12-15 11:46:33,085 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=eventObj.png max_checks=5 click=True
+2026-12-15 11:46:45,910 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=eventObj.png checks=5
+2026-12-15 11:46:45,910 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=14!460!457 timeout=3.0
+2026-12-15 11:46:45,911 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=14!460!457
+2026-12-15 11:46:46,062 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=151
+2026-12-15 11:46:46,062 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=1
+2026-12-15 11:46:47,062 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=1
+2026-12-15 11:46:47,063 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=13!11 timeout=5
+2026-12-15 11:46:47,063 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=13!11
+2026-12-15 11:46:47,604 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=541
+2026-12-15 11:46:47,604 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=START result=- image=eventObj.png max_checks=5 click=True
+2026-12-15 11:47:00,444 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=searchImg event=END result=NOT_FOUND image=eventObj.png checks=5
+2026-12-15 11:47:00,444 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=normalHunting event=END result=FAILED reason='동상 클릭 실패'
+2026-12-15 11:47:00,444 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=statusChk event=END result=FAILED reason='동상 클릭 실패'
+2026-12-15 11:47:00,444 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=capture_failure event=START result=- 
+2026-12-15 11:47:00,638 [INFO] run=27 char=아몬드봉봉 routine=status_check_button step=capture_failure event=END result=SAVED path=C:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261215_114700_445097_run27_아몬드봉봉.png
+2026-12-15 11:47:00,638 [INFO] run=27 event=END result=ROUTINE_FAILED
+2026-12-15 11:47:00,638 [INFO] run=28 char=큰소리의끝 handle=133118 routine=status_check_button event=START
+2026-12-15 11:47:00,638 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=getWindow event=START result=- handle=133118
+2026-12-15 11:47:01,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 11:47:01,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 11:47:01,524 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=357
+2026-12-15 11:47:01,524 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 11:47:01,825 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 11:47:02,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=getWindow event=END result=SUCCESS handle=133118
+2026-12-15 11:47:02,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=statusChk event=START result=- 
+2026-12-15 11:47:02,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=checkHunting event=START result=- 
+2026-12-15 11:47:02,167 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 11:47:02,223 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=img_matchTemplate event=END result=FOUND image=auto_schedule.png score=0.994 checks=1
+2026-12-15 11:47:02,223 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=checkHunting event=STATE result=FOUND image=auto_schedule.png checks=1
+2026-12-15 11:47:02,224 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=checkHunting event=END result=SUCCESS 
+2026-12-15 11:47:02,224 [INFO] run=28 char=큰소리의끝 routine=status_check_button step=statusChk event=END result=SUCCESS action=status
+2026-12-15 11:47:02,224 [INFO] run=28 event=END result=SUCCESS
+2026-12-15 11:47:02,224 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
