@@ -1455,7 +1455,7 @@ def reset(sio, data, btn_name, character_name, handle):
 def guild_house(sio, data, btn_name, character_name, handle):
   keyboard('5')
   time.sleep(5)
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
   if not success:
     return False, {"message": f"{btn_name} 이동 실패"}
   
@@ -1480,9 +1480,9 @@ def raid(sio, data, btn_name, character_name, handle):
     return False, {"message": f"혈맹관리인 실패"}
   
   raid_info = {
-    "여왕개미": ("queen_ant.png", (393, 177, 287, 233), "w", 3000),
-    "크루마": ("mutant_cruma.png", (390, 278, 290, 233), "a", 3000),
-    "수스켑터": ("core_sus.png", (444, 383, 286, 229), "w", 3000),
+    "여왕개미": ("queen_ant.png", (393, 177, 287, 233), "w", 5000),
+    "크루마": ("mutant_cruma.png", (390, 278, 290, 233), "a", 4000),
+    "수스켑터": ("core_sus.png", (444, 383, 286, 229), "w", 4000),
     "드래곤": ("dragon.png", (391, 484, 267, 232), "s", 2000)
   }
 

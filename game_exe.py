@@ -1,9 +1,10 @@
 import win32gui
 import img_search_utils
+import get_account
 
 def start_game():
   handle=win32gui.FindWindow(None,"PURPLE")
-  img_search_utils.getWindow(handle) #윈도우 얻음
+  get_account.getWindow(handle) #윈도우 얻음
   success, _ =img_search_utils.searchImg('lineage_symbol.png',beforeDelay=0, afterDelay=4, _region=(0, 84, 218, 225))
   if not success:
      return
