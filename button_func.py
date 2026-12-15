@@ -1480,16 +1480,16 @@ def raid(sio, data, btn_name, character_name, handle):
     return False, {"message": f"혈맹관리인 실패"}
   
   raid_info = {
-    "여왕개미": ("queen_ant.png", (393, 177, 287, 233)),
-    "크루마": ("mutant_cruma.png", (390, 278, 290, 233)),
-    "수스켑터": ("core_sus.png", (444, 383, 286, 229)),
-    "드래곤": ("dragon.png", (391, 484, 267, 232))
+    "여왕개미": ("queen_ant.png", (393, 177, 287, 233), "w", 3000),
+    "크루마": ("mutant_cruma.png", (390, 278, 290, 233), "a", 3000),
+    "수스켑터": ("core_sus.png", (444, 383, 286, 229), "w", 3000),
+    "드래곤": ("dragon.png", (391, 484, 267, 232), "s", 2000)
   }
 
   if btn_name not in raid_info:
     return False, {"message": "잘못된 레이드 이름"}
 
-  img_name, region = raid_info[btn_name]
+  img_name, region, move_key, move_ms = raid_info[btn_name]
 
   success, _ = img_search_utils.searchImg(
     img_name,
@@ -1513,7 +1513,7 @@ def raid(sio, data, btn_name, character_name, handle):
   
   keyboard("r")
   time.sleep(1)
-  # keyboard("w", 4000)
+  keyboard(move_key, move_ms)
   keyboard("f")
   time.sleep(1)
 
