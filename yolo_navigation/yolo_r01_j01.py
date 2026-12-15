@@ -466,8 +466,8 @@ def run(preview=False, device=0):
       recovering = recovery_window and now < blind_until
       blind_active = blind_until is not None and now < blind_until
       has_obstacle = bool(obstacle_mask is not None and obstacle_mask.any())
-      if target is None and has_obstacle and not blind_key and not recovery_window:
-        # The initial map position is already known; no new map capture is needed.
+      if target is None and has_obstacle and not blind_key and not recovery_window and not map_dirty:
+        # Reuse a map position only while it is still current.
         blind_key = ('wd' if preview else
                      map_approach_command(nav, grid, clearance, edge, pos, area, speed)[0])
       motion_mode, wanted = approach_intent(target, desired, has_obstacle, blind_key,
@@ -478,6 +478,8 @@ def run(preview=False, device=0):
         blind_until = blind_start = None
         blind_stagnant = 0
         blind_active = False
+      if motion_mode == 'TARGET':
+        blind_key = ''
       if motion_mode == 'OBSTACLE':
         kind = 'OBSTACLE SEARCH'
         if obstacle_search_started is None:
@@ -594,14 +596,13 @@ def run(preview=False, device=0):
         set_key('')
 
     # Keep W held across consecutive patterns. Scan for a floor marker during
-    # the traversal; only stop for a candidate or a coarse progress check.
+    # the traversal; use the map only if floor detection is delayed.
     stagnant = corrections = 0
     best_index = index
     floor_previous = None
     floor_seen = 0
-    near = near_j01(nav, edge, pos, index, offset, marker)
     corridor_started = last_check = time.monotonic()
-    last_floor_check = None
+    last_floor_seen = last_check
     corridor_dirty = False
     while phase == 'CORRIDOR':
       keys.check()
@@ -617,43 +618,26 @@ def run(preview=False, device=0):
       else:
         floor_seen += 1
         floor_previous = center(floor)
-      if near and floor_seen >= FLOOR_CENTER_SCANS:
-        set_key('')
-        # A floor class is not a waypoint ID. Verify the vicinity once before
-        # switching to pure visual centering (unless already stationary there).
-        if corridor_dirty:
-          pos, index, offset = map_position(pos, 160)
-          corridor_dirty = False
-        near = near_j01(nav, edge, pos, index, offset, marker)
-        if near:
-          phase = 'FLOOR'
-          log('floor_handoff', position=pos, target=floor_previous)
-          break
-        last_floor_check = time.monotonic()
-        corridor_started = last_check = time.monotonic()
+        last_floor_seen = time.monotonic()
+      if floor_seen >= FLOOR_CENTER_SCANS:
+        # C01 entry was verified; the next floor marker is assumed to be J01.
+        phase = 'FLOOR'
+        log('floor_handoff', position=pos, target=floor_previous,
+            map_verified_near=False, identification='route_floor')
+        break
       if junction.reached(nav, grid, edge, pos, nodes) and not corridor_dirty:
         set_key('')
         show(frame, [], [], floor_previous, 'J01 FLOOR SEARCH', '', None, elapsed, floors)
-        if time.monotonic() - last_check > 2.0:
+        if time.monotonic() - max(last_check, last_floor_seen) > 2.0:
           raise RuntimeError('J01 도착 영역에서 문양 미검출')
         wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)))
         continue
       now = time.monotonic()
       check_interval = NEAR_MAP_SECONDS if nav.distance(pos, marker) <= 30 else CORRIDOR_MAP_SECONDS
-      candidate_check = (floor_seen >= FLOOR_CENTER_SCANS and
-                         now - corridor_started >= 2.0 and
-                         (last_floor_check is None or now - last_floor_check >= CORRIDOR_MAP_SECONDS))
-      if corridor_dirty and (now - last_check >= check_interval or candidate_check):
+      if corridor_dirty and now - max(last_check, last_floor_seen) >= check_interval:
         pos, index, offset = map_position(pos, 160)
         corridor_dirty = False
-        if candidate_check:
-          last_floor_check = time.monotonic()
         last_check = time.monotonic()
-        near = near_j01(nav, edge, pos, index, offset, marker)
-        if near and floor_seen >= FLOOR_CENTER_SCANS:
-          phase = 'FLOOR'
-          log('floor_handoff', position=pos, target=floor_previous)
-          break
         if index > best_index:
           best_index, stagnant = index, 0
         else:
@@ -687,8 +671,7 @@ def run(preview=False, device=0):
         set_key(key)
         wait(min(remaining, max(0., scan_deadline - now)), key)
 
-    # J01 is identified by the map vicinity, but the final stopping point is
-    # determined by the visually detected floor center, not a map coordinate.
+    # J01 is inferred from the verified corridor; stop at the visual floor center.
     centered = missing = moves = 0
     # Keep the candidate from the last corridor scan as the initial track.
     while phase == 'FLOOR':
@@ -718,7 +701,8 @@ def run(preview=False, device=0):
         set_key('')
         centered += 1
         if centered >= FLOOR_CENTER_SCANS:
-          log('arrived', target='J01', method='yolo_floor_center', center=floor_previous, map_position_before_alignment=pos, map_verified_near=True)
+          log('arrived', target='J01', method='yolo_floor_center', center=floor_previous,
+              map_position_before_alignment=pos, map_verified_near=False, identification='route_floor')
           overlay.show('COMPLETE', 'J01 FLOOR CENTERED')
           return True
         wait(SCAN_INTERVAL)
