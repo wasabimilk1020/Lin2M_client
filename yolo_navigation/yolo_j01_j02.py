@@ -53,8 +53,9 @@ def run(preview=False, device=0, weights=None):
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
     nav.position.MAP_REGION = MAP_REGION
 
-  v5_path = BASE / 'runs' / 'floor_pattern_v5' / 'weights' / 'best.pt'
-  model_path = Path(weights) if weights else (v5_path if v5_path.is_file() else MODEL_PATH)
+  model_paths = [BASE / 'runs' / f'floor_pattern_v{version}' / 'weights' / 'best.pt'
+                 for version in (7, 6, 5)]
+  model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
   if not model_path.is_file():
     raise FileNotFoundError(model_path)
   model = YOLO(str(model_path))

@@ -453017,3 +453017,515 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-15 12:43:41,581 [INFO] run=14 char=큰소리의끝 routine=상아탑 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
 2026-12-15 12:43:41,582 [INFO] run=14 event=END result=SUCCESS
 2026-12-15 12:43:41,582 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-15 13:10:51,477 [INFO] event=CLIENT_START
+2026-12-15 13:10:51,705 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-15 13:10:52,207 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-15 13:17:30,329 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-15 13:17:30,912 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-15 13:17:30,912 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-15 13:17:32,607 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1694
+2026-12-15 13:17:32,607 [INFO] run=1 char=건전한직원 handle=132930 routine=파괴된성채 event=START
+2026-12-15 13:17:32,607 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=getWindow event=START result=- handle=132930
+2026-12-15 13:17:33,128 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:17:33,128 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:17:33,409 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=280
+2026-12-15 13:17:33,409 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:17:33,710 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:17:34,026 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=132930
+2026-12-15 13:17:34,026 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:17:34,026 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:17:35,181 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:17:35,181 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:17:35,241 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:17:35,241 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!982!607!861!343 timeout=3.0
+2026-12-15 13:17:35,241 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!982!607!861!343
+2026-12-15 13:17:37,116 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1874
+2026-12-15 13:17:39,116 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:17:39,116 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:17:39,117 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:17:39,117 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:17:39,229 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=112
+2026-12-15 13:17:41,229 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:17:41,229 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:17:41,336 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=106
+2026-12-15 13:17:41,336 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:17:42,412 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1072!280 timeout=3.0
+2026-12-15 13:17:42,412 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1072!280
+2026-12-15 13:17:42,681 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=268
+2026-12-15 13:17:43,681 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:17:43,681 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:17:43,780 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!518!585 timeout=3.0
+2026-12-15 13:17:43,780 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!518!585
+2026-12-15 13:17:44,203 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=422
+2026-12-15 13:17:45,203 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:17:45,203 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:17:45,275 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1388!834 timeout=3.0
+2026-12-15 13:17:45,275 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1388!834
+2026-12-15 13:17:45,760 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=484
+2026-12-15 13:17:46,760 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:17:46,760 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1147!513 timeout=3.0
+2026-12-15 13:17:46,761 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1147!513
+2026-12-15 13:17:47,098 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=337
+2026-12-15 13:17:47,098 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:17:50,098 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:17:50,098 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:17:56,815 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:17:56,815 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:17:56,815 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:17:56,921 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=105
+2026-12-15 13:17:56,921 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:17:57,979 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:17:57,979 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=capture_image event=START result=- character=건전한직원 region=(387, 258, 50, 30)
+2026-12-15 13:17:58,240 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=capture_image event=END result=SENT character=건전한직원
+2026-12-15 13:17:58,240 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:17:58,240 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:17:58,241 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:17:58,241 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:17:58,355 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=114
+2026-12-15 13:17:58,355 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:17:59,448 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!957!545 timeout=3.0
+2026-12-15 13:17:59,449 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!957!545
+2026-12-15 13:17:59,704 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=255
+2026-12-15 13:17:59,704 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:17:59,704 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:17:59,704 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:17:59,704 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:18:00,888 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.988 checks=3
+2026-12-15 13:18:00,888 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:18:00,888 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:18:00,888 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:18:00,888 [INFO] run=1 char=건전한직원 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:18:00,888 [INFO] run=1 event=END result=SUCCESS
+2026-12-15 13:18:00,888 [INFO] run=2 char=나랑드사이다 handle=131674 routine=파괴된성채 event=START
+2026-12-15 13:18:00,889 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=getWindow event=START result=- handle=131674
+2026-12-15 13:18:01,401 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:18:01,402 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:18:01,889 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=487
+2026-12-15 13:18:01,889 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:18:02,189 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:18:02,501 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=131674
+2026-12-15 13:18:02,501 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:18:02,501 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:18:03,643 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:18:03,644 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:18:03,719 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:18:03,719 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!914!608!865!329 timeout=3.0
+2026-12-15 13:18:03,720 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!914!608!865!329
+2026-12-15 13:18:05,561 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1841
+2026-12-15 13:18:07,561 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:18:07,561 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:18:07,561 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:18:07,561 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:18:07,686 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=124
+2026-12-15 13:18:09,686 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:18:09,686 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:18:09,811 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=124
+2026-12-15 13:18:09,811 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:18:10,876 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1044!294 timeout=3.0
+2026-12-15 13:18:10,876 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1044!294
+2026-12-15 13:18:11,128 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=251
+2026-12-15 13:18:12,129 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:18:12,129 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:18:12,253 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!484!531 timeout=3.0
+2026-12-15 13:18:12,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!484!531
+2026-12-15 13:18:12,640 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=386
+2026-12-15 13:18:13,640 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:18:13,640 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:18:13,709 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1400!829 timeout=3.0
+2026-12-15 13:18:13,710 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1400!829
+2026-12-15 13:18:14,213 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=503
+2026-12-15 13:18:15,213 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:18:15,213 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1148!513 timeout=3.0
+2026-12-15 13:18:15,214 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1148!513
+2026-12-15 13:18:15,553 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=339
+2026-12-15 13:18:15,553 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:18:18,553 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:18:18,553 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:18:25,240 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:18:25,240 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:18:25,240 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:18:25,351 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-15 13:18:25,351 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:18:26,409 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:18:26,409 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=capture_image event=START result=- character=나랑드사이다 region=(387, 258, 50, 30)
+2026-12-15 13:18:26,665 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=capture_image event=END result=SENT character=나랑드사이다
+2026-12-15 13:18:26,665 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:18:26,665 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:18:26,665 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:18:26,666 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:18:26,782 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=116
+2026-12-15 13:18:26,782 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:18:27,841 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!942!522 timeout=3.0
+2026-12-15 13:18:27,841 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!942!522
+2026-12-15 13:18:28,093 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=251
+2026-12-15 13:18:28,093 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:18:28,093 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:18:28,093 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:18:28,093 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:18:29,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.989 checks=3
+2026-12-15 13:18:29,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:18:29,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:18:29,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:18:29,254 [INFO] run=2 char=나랑드사이다 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:18:29,254 [INFO] run=2 event=END result=SUCCESS
+2026-12-15 13:18:29,255 [INFO] run=3 char=매운어묵탕 handle=131664 routine=파괴된성채 event=START
+2026-12-15 13:18:29,255 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=getWindow event=START result=- handle=131664
+2026-12-15 13:18:29,786 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:18:29,786 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:18:30,281 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=495
+2026-12-15 13:18:30,281 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:18:30,581 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:18:30,900 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=131664
+2026-12-15 13:18:30,900 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:18:30,900 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:18:32,042 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:18:32,042 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:18:32,111 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:18:32,111 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!947!595!996!338 timeout=3.0
+2026-12-15 13:18:32,111 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!947!595!996!338
+2026-12-15 13:18:33,953 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1841
+2026-12-15 13:18:35,953 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:18:35,953 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:18:35,953 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:18:35,954 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:18:36,078 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=124
+2026-12-15 13:18:38,079 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:18:38,079 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:18:38,207 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=128
+2026-12-15 13:18:38,207 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:18:39,277 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1065!279 timeout=3.0
+2026-12-15 13:18:39,277 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1065!279
+2026-12-15 13:18:39,526 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=248
+2026-12-15 13:18:40,526 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:18:40,527 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:18:40,650 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!434!574 timeout=3.0
+2026-12-15 13:18:40,650 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!434!574
+2026-12-15 13:18:41,086 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=436
+2026-12-15 13:18:42,086 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:18:42,086 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:18:42,149 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1408!828 timeout=3.0
+2026-12-15 13:18:42,149 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1408!828
+2026-12-15 13:18:42,653 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=503
+2026-12-15 13:18:43,653 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:18:43,653 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1148!520 timeout=3.0
+2026-12-15 13:18:43,654 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1148!520
+2026-12-15 13:18:44,011 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=357
+2026-12-15 13:18:44,011 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:18:47,011 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:18:47,012 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:18:52,145 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=2 click=False
+2026-12-15 13:18:52,146 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:18:52,146 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:18:52,271 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-15 13:18:52,271 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:18:53,341 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:18:53,341 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=capture_image event=START result=- character=매운어묵탕 region=(387, 258, 50, 30)
+2026-12-15 13:18:53,592 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=capture_image event=END result=SENT character=매운어묵탕
+2026-12-15 13:18:53,592 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:18:53,592 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:18:53,592 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:18:53,593 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:18:53,711 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=118
+2026-12-15 13:18:53,711 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:18:54,771 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!972!544 timeout=3.0
+2026-12-15 13:18:54,771 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!972!544
+2026-12-15 13:18:55,010 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=239
+2026-12-15 13:18:55,010 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:18:55,010 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:18:55,010 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:18:55,010 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:18:56,151 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.847 checks=3
+2026-12-15 13:18:56,151 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:18:56,151 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:18:56,151 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:18:56,151 [INFO] run=3 char=매운어묵탕 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:18:56,151 [INFO] run=3 event=END result=SUCCESS
+2026-12-15 13:18:56,151 [INFO] run=4 char=복잡한알리사 handle=132948 routine=파괴된성채 event=START
+2026-12-15 13:18:56,152 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=getWindow event=START result=- handle=132948
+2026-12-15 13:18:56,687 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:18:56,687 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:18:57,179 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=491
+2026-12-15 13:18:57,179 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:18:57,479 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:18:57,827 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=132948
+2026-12-15 13:18:57,827 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:18:57,827 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:18:58,983 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:18:58,983 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:18:59,039 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:18:59,039 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!979!590!994!331 timeout=3.0
+2026-12-15 13:18:59,039 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!979!590!994!331
+2026-12-15 13:19:00,880 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1840
+2026-12-15 13:19:02,880 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:19:02,880 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:19:02,880 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:19:02,881 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:19:02,991 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=110
+2026-12-15 13:19:04,991 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:19:04,992 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:19:05,099 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=107
+2026-12-15 13:19:05,099 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:19:06,172 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1033!271 timeout=3.0
+2026-12-15 13:19:06,172 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1033!271
+2026-12-15 13:19:06,400 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=228
+2026-12-15 13:19:07,400 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:19:07,400 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:19:07,508 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!540!495 timeout=3.0
+2026-12-15 13:19:07,509 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!540!495
+2026-12-15 13:19:07,900 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=391
+2026-12-15 13:19:08,900 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:19:08,900 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:19:08,974 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1417!821 timeout=3.0
+2026-12-15 13:19:08,974 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1417!821
+2026-12-15 13:19:09,462 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=487
+2026-12-15 13:19:10,463 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:19:10,463 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1146!517 timeout=3.0
+2026-12-15 13:19:10,463 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1146!517
+2026-12-15 13:19:10,801 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=338
+2026-12-15 13:19:10,801 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:19:13,801 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:19:13,801 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:19:20,504 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:19:20,504 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:19:20,505 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:19:20,626 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=121
+2026-12-15 13:19:20,626 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:19:21,709 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:19:21,710 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=capture_image event=START result=- character=복잡한알리사 region=(387, 258, 50, 30)
+2026-12-15 13:19:21,963 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=capture_image event=END result=SENT character=복잡한알리사
+2026-12-15 13:19:21,963 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:19:21,963 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:19:21,964 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:19:21,964 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:19:22,084 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=120
+2026-12-15 13:19:22,084 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:19:23,142 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!975!547 timeout=3.0
+2026-12-15 13:19:23,143 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!975!547
+2026-12-15 13:19:23,396 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=253
+2026-12-15 13:19:23,396 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:19:23,396 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:19:23,396 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:19:23,396 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:19:24,553 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.987 checks=3
+2026-12-15 13:19:24,553 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:19:24,553 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:19:24,553 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:19:24,553 [INFO] run=4 char=복잡한알리사 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:19:24,554 [INFO] run=4 event=END result=SUCCESS
+2026-12-15 13:19:24,554 [INFO] run=5 char=쉬운가을 handle=132956 routine=파괴된성채 event=START
+2026-12-15 13:19:24,554 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=getWindow event=START result=- handle=132956
+2026-12-15 13:19:25,085 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:19:25,085 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:19:25,585 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=500
+2026-12-15 13:19:25,585 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:19:25,886 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:19:26,235 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=132956
+2026-12-15 13:19:26,235 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:19:26,235 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:19:27,370 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:19:27,370 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:19:27,445 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:19:27,445 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!901!611!917!327 timeout=3.0
+2026-12-15 13:19:27,445 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!901!611!917!327
+2026-12-15 13:19:29,278 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1832
+2026-12-15 13:19:31,278 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:19:31,278 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:19:31,278 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:19:31,279 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:19:31,402 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=123
+2026-12-15 13:19:33,402 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:19:33,403 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:19:33,524 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=121
+2026-12-15 13:19:33,524 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:19:34,607 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1075!286 timeout=3.0
+2026-12-15 13:19:34,607 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1075!286
+2026-12-15 13:19:34,863 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=255
+2026-12-15 13:19:35,863 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:19:35,863 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:19:35,975 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!436!582 timeout=3.0
+2026-12-15 13:19:35,975 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!436!582
+2026-12-15 13:19:36,421 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=446
+2026-12-15 13:19:37,421 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:19:37,421 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:19:37,503 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1422!844 timeout=3.0
+2026-12-15 13:19:37,503 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1422!844
+2026-12-15 13:19:38,021 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=517
+2026-12-15 13:19:39,021 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:19:39,022 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1150!516 timeout=3.0
+2026-12-15 13:19:39,022 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1150!516
+2026-12-15 13:19:39,371 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=349
+2026-12-15 13:19:39,371 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:19:42,371 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:19:42,371 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:19:49,071 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:19:49,071 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:19:49,071 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:19:49,189 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=118
+2026-12-15 13:19:49,189 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:19:50,273 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:19:50,274 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=capture_image event=START result=- character=쉬운가을 region=(387, 258, 50, 30)
+2026-12-15 13:19:50,519 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=capture_image event=END result=SENT character=쉬운가을
+2026-12-15 13:19:50,519 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:19:50,519 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:19:50,519 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:19:50,520 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:19:50,650 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 13:19:50,650 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:19:51,705 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!957!536 timeout=3.0
+2026-12-15 13:19:51,705 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!957!536
+2026-12-15 13:19:51,947 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=241
+2026-12-15 13:19:51,947 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:19:51,947 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:19:51,947 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:19:51,947 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:19:53,620 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.989 checks=4
+2026-12-15 13:19:53,620 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:19:53,620 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:19:53,620 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:19:53,621 [INFO] run=5 char=쉬운가을 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:19:53,621 [INFO] run=5 event=END result=SUCCESS
+2026-12-15 13:19:53,621 [INFO] run=6 char=아몬드봉봉 handle=133088 routine=파괴된성채 event=START
+2026-12-15 13:19:53,622 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=getWindow event=START result=- handle=133088
+2026-12-15 13:19:54,170 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:19:54,170 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:19:54,666 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=495
+2026-12-15 13:19:54,666 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:19:54,966 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:19:55,281 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=133088
+2026-12-15 13:19:55,281 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:19:55,281 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:19:56,413 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:19:56,413 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:19:56,478 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:19:56,479 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!989!595!883!329 timeout=3.0
+2026-12-15 13:19:56,479 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!989!595!883!329
+2026-12-15 13:19:58,347 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1868
+2026-12-15 13:20:00,347 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:20:00,348 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:20:00,348 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:20:00,348 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:20:00,478 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=130
+2026-12-15 13:20:02,478 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:20:02,478 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:20:02,594 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=115
+2026-12-15 13:20:02,594 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:20:03,678 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1065!290 timeout=3.0
+2026-12-15 13:20:03,678 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1065!290
+2026-12-15 13:20:03,942 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=263
+2026-12-15 13:20:04,942 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:20:04,942 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:20:05,039 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!532!589 timeout=3.0
+2026-12-15 13:20:05,040 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!532!589
+2026-12-15 13:20:05,436 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=396
+2026-12-15 13:20:06,436 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:20:06,437 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:20:06,502 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1394!827 timeout=3.0
+2026-12-15 13:20:06,503 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1394!827
+2026-12-15 13:20:06,973 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=470
+2026-12-15 13:20:07,973 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:20:07,973 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1148!520 timeout=3.0
+2026-12-15 13:20:07,974 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1148!520
+2026-12-15 13:20:08,301 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=327
+2026-12-15 13:20:08,301 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:20:11,301 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:20:11,301 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:20:18,019 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:20:18,019 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:20:18,019 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:20:18,130 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=111
+2026-12-15 13:20:18,130 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:20:19,201 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:20:19,202 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=capture_image event=START result=- character=아몬드봉봉 region=(387, 258, 50, 30)
+2026-12-15 13:20:19,452 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=capture_image event=END result=SENT character=아몬드봉봉
+2026-12-15 13:20:19,453 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:20:19,453 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:20:19,453 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:20:19,453 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:20:19,573 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=119
+2026-12-15 13:20:19,573 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:20:20,635 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!947!527 timeout=3.0
+2026-12-15 13:20:20,636 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!947!527
+2026-12-15 13:20:20,902 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=266
+2026-12-15 13:20:20,902 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:20:20,902 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:20:20,902 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:20:20,902 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:20:22,046 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.987 checks=3
+2026-12-15 13:20:22,047 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:20:22,047 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:20:22,047 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:20:22,047 [INFO] run=6 char=아몬드봉봉 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:20:22,047 [INFO] run=6 event=END result=SUCCESS
+2026-12-15 13:20:22,047 [INFO] run=7 char=큰소리의끝 handle=133118 routine=파괴된성채 event=START
+2026-12-15 13:20:22,047 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=getWindow event=START result=- handle=133118
+2026-12-15 13:20:22,575 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-15 13:20:22,575 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-15 13:20:23,068 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=492
+2026-12-15 13:20:23,068 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-15 13:20:23,368 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-15 13:20:23,686 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=getWindow event=END result=SUCCESS handle=133118
+2026-12-15 13:20:23,687 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-15 13:20:23,687 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-15 13:20:24,838 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-15 13:20:24,838 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-15 13:20:24,900 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-15 13:20:24,900 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=2!906!619!898!337 timeout=3.0
+2026-12-15 13:20:24,900 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=2!906!619!898!337
+2026-12-15 13:20:26,734 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1833
+2026-12-15 13:20:28,734 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-15 13:20:28,735 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=dungeon event=START result=- 
+2026-12-15 13:20:28,735 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!1 timeout=3.0
+2026-12-15 13:20:28,735 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!1
+2026-12-15 13:20:28,860 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=125
+2026-12-15 13:20:30,860 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!` timeout=3.0
+2026-12-15 13:20:30,861 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!`
+2026-12-15 13:20:30,995 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=134
+2026-12-15 13:20:30,995 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=favorite.png max_checks=5 click=True
+2026-12-15 13:20:32,073 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1009!290 timeout=3.0
+2026-12-15 13:20:32,074 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1009!290
+2026-12-15 13:20:32,331 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=257
+2026-12-15 13:20:33,331 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=favorite.png checks=1 click=True
+2026-12-15 13:20:33,331 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=dungeonD.png max_checks=10 click=True
+2026-12-15 13:20:33,433 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!421!557 timeout=3.0
+2026-12-15 13:20:33,433 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!421!557
+2026-12-15 13:20:33,846 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=412
+2026-12-15 13:20:34,846 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeonD.png checks=1 click=True
+2026-12-15 13:20:34,846 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=dungeon_enter.png max_checks=10 click=True
+2026-12-15 13:20:34,918 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1403!826 timeout=3.0
+2026-12-15 13:20:34,919 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1403!826
+2026-12-15 13:20:35,436 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=517
+2026-12-15 13:20:36,436 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=dungeon_enter.png checks=1 click=True
+2026-12-15 13:20:36,437 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!1142!515 timeout=3.0
+2026-12-15 13:20:36,437 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!1142!515
+2026-12-15 13:20:36,771 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=334
+2026-12-15 13:20:36,771 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.execute_command event=WAIT_START result=- seconds=3
+2026-12-15 13:20:39,771 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.execute_command event=WAIT_END result=- seconds=3
+2026-12-15 13:20:39,771 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:20:46,466 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=3 click=False
+2026-12-15 13:20:46,467 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!6 timeout=3.0
+2026-12-15 13:20:46,467 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!6
+2026-12-15 13:20:46,573 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=106
+2026-12-15 13:20:46,573 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=chk.png max_checks=10 click=False
+2026-12-15 13:20:47,642 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=chk.png checks=1 click=False
+2026-12-15 13:20:47,642 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=capture_image event=START result=- character=큰소리의끝 region=(387, 258, 50, 30)
+2026-12-15 13:20:47,891 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=capture_image event=END result=SENT character=큰소리의끝
+2026-12-15 13:20:47,891 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=dungeon event=END result=SUCCESS action=sleep
+2026-12-15 13:20:47,891 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-15 13:20:47,892 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-15 13:20:47,892 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-15 13:20:48,005 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=113
+2026-12-15 13:20:48,005 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-15 13:20:49,068 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=START result=- cmd=1!942!556 timeout=3.0
+2026-12-15 13:20:49,069 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=SENT result=- cmd=1!942!556
+2026-12-15 13:20:49,322 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=253
+2026-12-15 13:20:49,322 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=searchImg event=END result=FOUND image=sleepChk.png checks=1 click=True
+2026-12-15 13:20:49,322 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=sleep_verify event=END result=FOUND checks=1
+2026-12-15 13:20:49,322 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=START result=- 
+2026-12-15 13:20:49,322 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-15 13:20:50,979 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=img_matchTemplate event=END result=FOUND image=auto_hunting.png score=0.989 checks=4
+2026-12-15 13:20:50,979 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=STATE result=FOUND image=auto_hunting.png checks=1
+2026-12-15 13:20:50,979 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=checkHunting event=END result=SUCCESS 
+2026-12-15 13:20:50,979 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=hunting_verify event=END result=FOUND status=auto_hunting
+2026-12-15 13:20:50,979 [INFO] run=7 char=큰소리의끝 routine=파괴된성채 step=go_to_sleep_and_huntingChk event=END result=SUCCESS 
+2026-12-15 13:20:50,980 [INFO] run=7 event=END result=SUCCESS
+2026-12-15 13:20:50,980 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
