@@ -26,14 +26,14 @@ MAX_FLOOR_MOVES = 40
 MAX_FLOOR_RECOVERIES = 3
 FLOOR_CENTER_SCANS = 2
 FLOOR_CENTER_RATIO = .22
-# CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
+J01_CENTER_RATIO = .40
 CORRIDOR_PATTERN = (('w', .25), ('wd', .28))
 MAX_LOST_SCANS = 5
 MAX_BLIND_MOVES = 12
 BLIND_STEP_MS = 800
 MAX_BLIND_STAGNANT = 3
 MAX_CORRECTIONS = 5
-ENTRY_PROGRESS_MARGIN = 4
+ENTRY_PROGRESS_MARGIN = 3
 MIN_PAIR_SPAN = 55
 MAX_PAIR_SPAN = 650
 PAIR_DEPTH_RATIO = .25
@@ -175,13 +175,13 @@ def choose_floor(boxes, previous=None):
   return min(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
-def floor_command(box):
+def floor_command(box, ratio=FLOOR_CENTER_RATIO):
   point = center(box)
   f, l = project(point)
   width, height = box[2] - box[0], box[3] - box[1]
-  # Stop inside the central ellipse, not only at the exact center.
-  dx = (point[0] - PLAYER_FOOT[0]) / (width * FLOOR_CENTER_RATIO)
-  dy = (point[1] - PLAYER_FOOT[1]) / (height * FLOOR_CENTER_RATIO)
+
+  dx = (point[0] - PLAYER_FOOT[0]) / (width * ratio)
+  dy = (point[1] - PLAYER_FOOT[1]) / (height * ratio)
   if dx * dx + dy * dy <= 1.:
     return '', 0, f, l
   tolerance = max(10., min(22., width * .06))
@@ -712,7 +712,7 @@ def run(preview=False, device=0):
           continue
         missing = 0
         floor_previous = center(box)
-        key, ms, f, l = floor_command(box)
+        key, ms, f, l = floor_command(box, J01_CENTER_RATIO)
         show(frame, [], [], floor_previous, 'J01 FLOOR', key, None, elapsed, floors)
         log('floor_scan', frame=seq, target=floor_previous, key=key, forward=f, lateral=l, box=box)
         if not key:
