@@ -15,7 +15,7 @@ from .yolo_r01_j01 import (
 
 BASE = Path(__file__).resolve().parent
 CORRIDOR_PATTERN = (('d', .55), ('sd', .25))
-CORRIDOR_SECONDS = 8.0
+CORRIDOR_SECONDS = 9.0
 MAX_MAP_CORRECTIONS = 8
 MAX_STAGNANT = 4
 
