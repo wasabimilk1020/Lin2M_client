@@ -23,6 +23,7 @@ CORRIDOR_MAP_SECONDS = 7
 NEAR_MAP_SECONDS = 3.0
 FLOOR_CONFIRM_RADIUS = 24.0
 MAX_FLOOR_MOVES = 40
+MAX_FLOOR_RECOVERIES = 3
 FLOOR_CENTER_SCANS = 2
 FLOOR_CENTER_RATIO = .22
 # CORRIDOR_PATTERN = (('w', .60), ('wd', .25), ('w', .65))
@@ -422,6 +423,7 @@ def run(preview=False, device=0):
       set_key('', force=True)
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])
+    log('floor_model', path=str(FLOOR_PATH))
     started = time.monotonic()
     previous_gate = previous_stair = None
     gate_count = lost = 0
@@ -599,120 +601,136 @@ def run(preview=False, device=0):
     # the traversal; use the map only if floor detection is delayed.
     stagnant = corrections = 0
     best_index = index
-    floor_previous = None
-    floor_seen = 0
-    corridor_started = last_check = time.monotonic()
-    last_floor_seen = last_check
-    corridor_dirty = False
-    while phase == 'CORRIDOR':
-      keys.check()
-      if time.monotonic() - started > MAX_SECONDS:
-        raise RuntimeError('이동 최대 시간 초과')
-      cycle = time.monotonic()
-      if index < edge['entry_index'] or offset > 18:
-        raise RuntimeError(f'통로 경로 이탈: {pos}')
-      frame, _, _, floors, elapsed = observe('floor')
-      floor = choose_floor(floors, floor_previous)
-      if floor is None:
-        floor_seen, floor_previous = 0, None
-      else:
-        floor_seen += 1
-        floor_previous = center(floor)
-        last_floor_seen = time.monotonic()
-      if floor_seen >= FLOOR_CENTER_SCANS:
-        # C01 entry was verified; the next floor marker is assumed to be J01.
-        phase = 'FLOOR'
-        log('floor_handoff', position=pos, target=floor_previous,
-            map_verified_near=False, identification='route_floor')
-        break
-      if junction.reached(nav, grid, edge, pos, nodes) and not corridor_dirty:
-        set_key('')
-        show(frame, [], [], floor_previous, 'J01 FLOOR SEARCH', '', None, elapsed, floors)
-        if time.monotonic() - max(last_check, last_floor_seen) > 2.0:
-          raise RuntimeError('J01 도착 영역에서 문양 미검출')
-        wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)))
-        continue
-      now = time.monotonic()
-      check_interval = NEAR_MAP_SECONDS if nav.distance(pos, marker) <= 30 else CORRIDOR_MAP_SECONDS
-      if corridor_dirty and now - max(last_check, last_floor_seen) >= check_interval:
-        pos, index, offset = map_position(pos, 160)
-        corridor_dirty = False
-        last_check = time.monotonic()
-        if index > best_index:
-          best_index, stagnant = index, 0
+    floor_recoveries = moves = 0
+    while phase in ('CORRIDOR', 'FLOOR'):
+      floor_previous = None
+      floor_seen = 0
+      corridor_started = last_check = time.monotonic()
+      last_floor_seen = last_check
+      corridor_dirty = False
+      while phase == 'CORRIDOR':
+        keys.check()
+        if time.monotonic() - started > MAX_SECONDS:
+          raise RuntimeError('이동 최대 시간 초과')
+        cycle = time.monotonic()
+        if index < edge['entry_index'] or offset > 18:
+          raise RuntimeError(f'통로 경로 이탈: {pos}')
+        frame, _, _, floors, elapsed = observe('floor')
+        floor = choose_floor(floors, floor_previous)
+        if floor is None:
+          floor_seen, floor_previous = 0, None
         else:
-          stagnant += 1
-        if stagnant >= 4:
-          raise RuntimeError('통로 이동 정체')
-        if not junction.reached(nav, grid, edge, pos, nodes):
-          wall = junction.wall_move(edge, pos)
-          if wall or stagnant:
-            if corrections >= MAX_CORRECTIONS:
-              raise RuntimeError('통로 보정 한도 초과')
-            key, ms = wall or nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]
-            seconds = min(600, ms) / 1000
-            corrections += 1
-            log('wall_correction', key=key, seconds=seconds, position=pos, count=corrections)
-            wait(seconds, key)
-            set_key('')
-            corridor_dirty = True
-        corridor_started = time.monotonic()
-        continue
-      key, _ = corridor_slot(now - corridor_started)
-      set_key(key)
-      corridor_dirty = True
-      show(frame, [], [], floor_previous, 'CORRIDOR', key, None, elapsed, floors)
-      log('corridor_scan', frame=seq, key=key, floors=len(floors), target=floor_previous)
-      # Update the pulse at its boundary during the interval between scans.
-      scan_deadline = cycle + SCAN_INTERVAL
-      while time.monotonic() < scan_deadline:
+          floor_seen += 1
+          floor_previous = center(floor)
+          last_floor_seen = time.monotonic()
+          if floor_seen <= FLOOR_CENTER_SCANS:
+            cv2.imwrite(str(run_dir / f'{seq:04d}_floor_candidate.jpg'), frame)
+        if floor_seen >= FLOOR_CENTER_SCANS:
+          # C01 entry was verified; the next floor marker is assumed to be J01.
+          phase = 'FLOOR'
+          log('floor_handoff', position=pos, target=floor_previous, frame=seq, box=floor,
+              map_verified_near=False, identification='route_floor')
+          break
+        if junction.reached(nav, grid, edge, pos, nodes) and not corridor_dirty:
+          set_key('')
+          show(frame, [], [], floor_previous, 'J01 FLOOR SEARCH', '', None, elapsed, floors)
+          if time.monotonic() - max(last_check, last_floor_seen) > 2.0:
+            raise RuntimeError('J01 도착 영역에서 문양 미검출')
+          wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)))
+          continue
         now = time.monotonic()
-        key, remaining = corridor_slot(now - corridor_started)
+        check_interval = NEAR_MAP_SECONDS if nav.distance(pos, marker) <= 30 else CORRIDOR_MAP_SECONDS
+        if corridor_dirty and now - max(last_check, last_floor_seen) >= check_interval:
+          pos, index, offset = map_position(pos, 160)
+          corridor_dirty = False
+          last_check = time.monotonic()
+          if index > best_index:
+            best_index, stagnant = index, 0
+          else:
+            stagnant += 1
+          if stagnant >= 4:
+            raise RuntimeError('통로 이동 정체')
+          if not junction.reached(nav, grid, edge, pos, nodes):
+            wall = junction.wall_move(edge, pos)
+            if wall or stagnant:
+              if corrections >= MAX_CORRECTIONS:
+                raise RuntimeError('통로 보정 한도 초과')
+              key, ms = wall or nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]
+              seconds = min(600, ms) / 1000
+              corrections += 1
+              log('wall_correction', key=key, seconds=seconds, position=pos, count=corrections)
+              wait(seconds, key)
+              set_key('')
+              corridor_dirty = True
+          corridor_started = time.monotonic()
+          continue
+        key, _ = corridor_slot(now - corridor_started)
         set_key(key)
-        wait(min(remaining, max(0., scan_deadline - now)), key)
+        corridor_dirty = True
+        show(frame, [], [], floor_previous, 'CORRIDOR', key, None, elapsed, floors)
+        log('corridor_scan', frame=seq, key=key, floors=len(floors), target=floor_previous)
+        # Update the pulse at its boundary during the interval between scans.
+        scan_deadline = cycle + SCAN_INTERVAL
+        while time.monotonic() < scan_deadline:
+          now = time.monotonic()
+          key, remaining = corridor_slot(now - corridor_started)
+          set_key(key)
+          wait(min(remaining, max(0., scan_deadline - now)), key)
 
-    # J01 is inferred from the verified corridor; stop at the visual floor center.
-    centered = missing = moves = 0
-    # Keep the candidate from the last corridor scan as the initial track.
-    while phase == 'FLOOR':
-      keys.check()
-      if time.monotonic() - started > MAX_SECONDS:
-        raise RuntimeError('이동 최대 시간 초과')
-      cycle = time.monotonic()
-      frame, _, _, floors, elapsed = observe('floor')
-      box = choose_floor(floors, floor_previous)
-      if box is None:
-        set_key('')
-        missing += 1
+      # J01 is inferred from the verified corridor; stop at the visual floor center.
+      centered = missing = 0
+      # Keep the candidate from the last corridor scan as the initial track.
+      while phase == 'FLOOR':
+        keys.check()
+        if time.monotonic() - started > MAX_SECONDS:
+          raise RuntimeError('이동 최대 시간 초과')
+        cycle = time.monotonic()
+        frame, _, _, floors, elapsed = observe('floor')
+        box = choose_floor(floors, floor_previous)
+        if box is None:
+          set_key('')
+          missing += 1
+          centered = 0
+          if missing == 2:
+            floor_previous = None
+          if missing >= MAX_LOST_SCANS:
+            if floor_recoveries >= MAX_FLOOR_RECOVERIES:
+              raise RuntimeError('J01 문양 재탐색 횟수 초과')
+            floor_recoveries += 1
+            log('floor_recovery', reason='floor_lost', frame=seq, count=floor_recoveries)
+            pos, index, offset = map_position(pos, 160)
+            if index < edge['entry_index'] or offset > 18:
+              raise RuntimeError(f'문양 재탐색 중 통로 경로 이탈: {pos}')
+            if index > best_index:
+              best_index, stagnant = index, 0
+            phase = 'CORRIDOR'
+            log('floor_recovery_resume', position=pos, index=index,
+                reached=junction.reached(nav, grid, edge, pos, nodes))
+            break
+          show(frame, [], [], None, 'J01 FLOOR LOST', '', None, elapsed, floors)
+          wait(SCAN_INTERVAL)
+          continue
+        missing = 0
+        floor_previous = center(box)
+        key, ms, f, l = floor_command(box)
+        show(frame, [], [], floor_previous, 'J01 FLOOR', key, None, elapsed, floors)
+        log('floor_scan', frame=seq, target=floor_previous, key=key, forward=f, lateral=l, box=box)
+        if not key:
+          set_key('')
+          centered += 1
+          if centered >= FLOOR_CENTER_SCANS:
+            log('arrived', target='J01', method='yolo_floor_center', center=floor_previous,
+                map_position_before_alignment=pos, map_verified_near=False, identification='route_floor')
+            overlay.show('COMPLETE', 'J01 FLOOR CENTERED')
+            return True
+          wait(SCAN_INTERVAL)
+          continue
         centered = 0
-        if missing == 2:
-          floor_previous = None
-        if missing >= MAX_LOST_SCANS:
-          raise RuntimeError('J01 중앙 정렬 중 문양 미검출')
-        show(frame, [], [], None, 'J01 FLOOR LOST', '', None, elapsed, floors)
-        wait(SCAN_INTERVAL)
-        continue
-      missing = 0
-      floor_previous = center(box)
-      key, ms, f, l = floor_command(box)
-      show(frame, [], [], floor_previous, 'J01 FLOOR', key, None, elapsed, floors)
-      log('floor_scan', frame=seq, target=floor_previous, key=key, forward=f, lateral=l, box=box)
-      if not key:
-        set_key('')
-        centered += 1
-        if centered >= FLOOR_CENTER_SCANS:
-          log('arrived', target='J01', method='yolo_floor_center', center=floor_previous,
-              map_position_before_alignment=pos, map_verified_near=False, identification='route_floor')
-          overlay.show('COMPLETE', 'J01 FLOOR CENTERED')
-          return True
-        wait(SCAN_INTERVAL)
-        continue
-      centered = 0
-      if moves >= MAX_FLOOR_MOVES:
-        raise RuntimeError('J01 문양 중앙 정렬 횟수 초과')
-      moves += 1
-      set_key(key)
-      wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key)
+        if moves >= MAX_FLOOR_MOVES:
+          raise RuntimeError('J01 문양 중앙 정렬 횟수 초과')
+        moves += 1
+        set_key(key)
+        wait(max(0., SCAN_INTERVAL - (time.monotonic() - cycle)), key)
   except (recorder.Cancelled, KeyboardInterrupt) as exc:
     log('cancelled', error=str(exc))
     return False
