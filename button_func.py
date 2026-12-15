@@ -295,6 +295,15 @@ def dungeon(sio, data, btn_name, character_name, handle):
     #   keyboard("2")
     #   time.sleep(2)
 
+    #케릭 시야각 정
+    dragValues={'fromStartX':940, 'toStartX':970,'fromStartY':550,'toStartY':570,'fromEndX':940, 'toEndX':970,'fromEndY':940,'toEndY':970}
+    serial_comm.mouseDrag(dragValues)
+    time.sleep(1)
+
+    randMove(870,545,50,50,0)
+    amount = random_position(20, 20)
+    mouseWheel(-amount)
+
     room=data[5]
     keyboard("`") #던전
 

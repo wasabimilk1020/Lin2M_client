@@ -521,8 +521,19 @@ def alignment_mode(target, kind, goal=None):
   return 'replay_only'
 
 
-def run_sequence(routes, align, replay):
-  align('R01',False)
+def yolo_prefix_length(routes):
+  prefix = (('R01','J01'), ('J01','J02'), ('J02','J03'))
+  count = 0
+  for route, segment in zip(routes,prefix):
+    if tuple(route[:2]) != segment:
+      break
+    count += 1
+  return count
+
+
+def run_sequence(routes, align, replay, start_aligned=False):
+  if not start_aligned:
+    align('R01',False)
   for source,target,events,duration in routes:
     replay(source,target,events,duration)
     align(target,False)
@@ -549,6 +560,9 @@ def live(show_overlay=True, use_candidates=True, goal=None):
   cv2.setNumThreads(3)
   r01,full_map,grid,clearance,nodes,recordings = load_live_data()
   route_path,routes,route_files = select_route(recordings,goal)
+  yolo_count = yolo_prefix_length(routes)
+  yolo_target = routes[yolo_count-1][1] if yolo_count else None
+  replay_routes = routes[yolo_count:]
   route_label = ' -> '.join(route_path)
   print('선택 경로: '+route_label)
   nav.position.MAP_REGION = nav.MAP_REGION
@@ -577,11 +591,14 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       raise ValueError('{} 저장 좌표가 해당 이동 구역 밖: {}'.format(target,point))
   if GAME_REGION[2]<=0 or GAME_REGION[3]<=0 or abs(GAME_REGION[2]/GAME_REGION[3]-16/9)>.06:
     raise ValueError('settings.py의 GAME_REGION 확인')
-  detector,junction_detector = load_live_detectors()
-  candidate_detectors = load_candidate_detectors() if use_candidates else {}
+  detector = junction_detector = None
+  candidate_detectors = {}
+  if replay_routes or not yolo_count:
+    detector,junction_detector = load_live_detectors()
+    candidate_detectors = load_candidate_detectors() if use_candidates else {}
   run_dir = BASE/'waypoint_click_debug'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)
-  overlay = Overlay(GAME_REGION,enabled=show_overlay)
+  overlay = Overlay(GAME_REGION,enabled=show_overlay and not yolo_count)
   keys = None
   serial_used = False
   seq = 0
@@ -747,6 +764,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
   try:
     log({'event':'start','route_files':route_files,'route':route_path,
          'map_targets':map_targets,'video_candidates':use_candidates,
+         'yolo_target':yolo_target,'replay_route_files':route_files[yolo_count:],
          'click_wait_seconds':CLICK_WAIT_SECONDS})
     print('R01 시작 방, 북쪽 고정, 자동 사냥/탑승 해제, 지도 닫기. 5초 내 게임 창 활성화. F12 중단.')
     # time.sleep(5)
@@ -755,7 +773,22 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     send_state(0)
     randMove(860,560,50,50,0.5)
     mouseWheel(10, 1)
-    run_sequence(routes,align,replay)
+    if yolo_count:
+      from yolo_navigation.yolo_r01_j03 import run as run_yolo
+      # Use the same final zoom as the original replay after R01 alignment.
+      mouseWheel(-15, 0.5)
+      keys.check()
+      log({'event':'yolo_start','target':yolo_target})
+      if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,
+                  keep_serial=True) is not True:
+        raise RuntimeError(yolo_target+' YOLO 이동 실패')
+      keys.check()
+      log({'event':'yolo_complete','target':yolo_target})
+      if replay_routes:
+        overlay = Overlay(GAME_REGION,enabled=show_overlay)
+        log({'event':'replay_handoff','source':yolo_target,
+             'target':replay_routes[0][1]})
+    run_sequence(replay_routes,align,replay,start_aligned=bool(yolo_count))
     log({'result':'route_complete','target':route_path[-1],'note':'click_wait 및 replay_only 방식은 실제 도착 미검증'})
     overlay.show('COMPLETE',route_label,[click_area_box()])
     return True

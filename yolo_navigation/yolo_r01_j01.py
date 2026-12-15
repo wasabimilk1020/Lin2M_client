@@ -291,7 +291,8 @@ def box_mark(point, label, color):
           'label': label, 'color': color}
 
 
-def run(preview=False, device=0, shared_floor=None, keep_serial=False):
+def run(preview=False, device=0, shared_floor=None, keep_serial=False,
+        auto_start=False, show_overlay=True):
   import cv2
   import numpy as np
   import pyautogui
@@ -343,7 +344,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False):
   run_dir = BASE / 'r01_j01_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)
   keys = recorder.WindowsKeys()
-  overlay = Overlay(GAME_REGION)
+  overlay = Overlay(GAME_REGION, enabled=show_overlay)
   mask, last_send, serial_used = 0, 0., False
   seq = 0
   obstacle_mask, obstacle_boxes = None, []
@@ -433,7 +434,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False):
     boxes.append(box_mark(PLAYER_FOOT, 'PLAYER', '#ffffff'))
     title = 'PREVIEW' if preview else 'R01 -> J01'
     overlay.show(title, f'{kind} | {key.upper() or "STOP"} | {elapsed*1000:.0f}ms', boxes)
-    if overlay.proc is None:
+    if show_overlay and overlay.proc is None:
       raise RuntimeError('디버그 오버레이 중단')
     if seq % 5 == 1 or not key:
       cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
@@ -446,15 +447,19 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False):
     return index >= edge['entry_index'] + ENTRY_PROGRESS_MARGIN and offset <= 12
 
   try:
-    if overlay.proc is None:
+    if show_overlay and overlay.proc is None:
       raise RuntimeError('디버그 오버레이 시작 실패')
     if preview:
       print('인식 및 방향 미리보기(입력 없음). F12 종료.')
     else:
       print('R01 방 내부에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
-      print('게임 창 활성화 후 F8 시작, F12 중단. 다른 시리얼 사용 프로그램은 종료하세요.')
-      overlay.show('READY', 'R01 room | F8 start | F12 stop')
-      recorder.wait_for_start(keys)
+      if auto_start:
+        print('R01 -> J01 자동 이동 시작. F12 중단.')
+        keys.check()
+      else:
+        print('게임 창 활성화 후 F8 시작, F12 중단. 다른 시리얼 사용 프로그램은 종료하세요.')
+        overlay.show('READY', 'R01 room | F8 start | F12 stop')
+        recorder.wait_for_start(keys)
       set_key('', force=True)
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])

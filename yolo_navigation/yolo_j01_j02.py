@@ -29,7 +29,8 @@ def corridor_slot(elapsed):
   return CORRIDOR_PATTERN[0]
 
 
-def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None, keep_serial=False):
+def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None,
+        keep_serial=False, show_overlay=True):
   import cv2
   import numpy as np
   import pyautogui
@@ -67,7 +68,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
   run_dir = BASE / 'j01_j02_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)
   keys = recorder.WindowsKeys()
-  overlay = Overlay(GAME_REGION)
+  overlay = Overlay(GAME_REGION, enabled=show_overlay)
   mask, last_send, serial_used = 0, 0., False
   seq = 0
 
@@ -155,13 +156,13 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     boxes.append(box_mark(PLAYER_FOOT, 'PLAYER', '#ffffff'))
     overlay.show('PREVIEW' if preview else 'J01 -> J02',
                  f'{kind} | {key.upper() or "STOP"} | {elapsed*1000:.0f}ms', boxes)
-    if overlay.proc is None:
+    if show_overlay and overlay.proc is None:
       raise RuntimeError('디버그 오버레이 중단')
     if seq % 5 == 1 or not key:
       cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
 
   try:
-    if overlay.proc is None:
+    if show_overlay and overlay.proc is None:
       raise RuntimeError('디버그 오버레이 시작 실패')
     log('model', path=str(model_path), shared=shared_floor is not None)
     if preview:
