@@ -291,7 +291,7 @@ def box_mark(point, label, color):
           'label': label, 'color': color}
 
 
-def run(preview=False, device=0):
+def run(preview=False, device=0, shared_floor=None, keep_serial=False):
   import cv2
   import numpy as np
   import pyautogui
@@ -308,15 +308,24 @@ def run(preview=False, device=0):
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
-  for path in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH, OBSTACLE_PATH):
+  paths = (PILLAR_PATH, STAIR_PATH, OBSTACLE_PATH)
+  if shared_floor is None:
+    paths += (FLOOR_PATH,)
+  for path in paths:
     if not path.is_file():
       raise FileNotFoundError(path)
-  pillar_model, stair_model, floor_model, obstacle_model = (YOLO(str(p)) for p in (PILLAR_PATH, STAIR_PATH, FLOOR_PATH, OBSTACLE_PATH))
+  pillar_model, stair_model, obstacle_model = (YOLO(str(p)) for p in paths[:3])
   if obstacle_model.task != "segment":
     raise ValueError("obstacle_v1은 segmentation 모델이어야 합니다.")
-  # GPU warmup before F8 and before any movement command.
+  models = (pillar_model, stair_model, obstacle_model)
+  if shared_floor is None:
+    floor_model = YOLO(str(FLOOR_PATH))
+    models += (floor_model,)
+  else:
+    FLOOR_PATH, floor_model = shared_floor
+  # GPU warmup before F8; the shared floor model is already warmed up.
   blank = np.zeros((720, 1280, 3), dtype=np.uint8)
-  for model in (pillar_model, stair_model, floor_model, obstacle_model):
+  for model in models:
     model.predict(source=blank, imgsz=512, conf=.25, device=device, verbose=False)
 
   if not preview:
@@ -449,7 +458,7 @@ def run(preview=False, device=0):
       set_key('', force=True)
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])
-    log('floor_model', path=str(FLOOR_PATH))
+    log('floor_model', path=str(FLOOR_PATH), shared=shared_floor is not None)
     log('obstacle_model', path=str(OBSTACLE_PATH))
     started = time.monotonic()
     previous_gate = previous_stair = None
@@ -808,8 +817,11 @@ def run(preview=False, device=0):
           set_key('', force=True)
         except Exception as exc:
           log('release_failed', error=str(exc))
+          if keep_serial:
+            raise
         finally:
-          close_serial()
+          if not keep_serial:
+            close_serial()
     finally:
       overlay.close()
       print('진단 파일:', run_dir)

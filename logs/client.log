@@ -454455,3 +454455,6 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-15 15:53:05,853 [INFO] event=CLIENT_START
 2026-12-15 15:53:06,126 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
 2026-12-15 15:53:06,629 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-15 16:16:31,999 [INFO] event=CLIENT_START
+2026-12-15 16:16:32,247 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-15 16:16:32,754 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 

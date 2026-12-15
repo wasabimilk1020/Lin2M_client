@@ -29,7 +29,7 @@ def corridor_slot(elapsed):
   return CORRIDOR_PATTERN[0]
 
 
-def run(preview=False, device=0, weights=None, auto_start=False):
+def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None, keep_serial=False):
   import cv2
   import numpy as np
   import pyautogui
@@ -53,14 +53,17 @@ def run(preview=False, device=0, weights=None, auto_start=False):
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
     nav.position.MAP_REGION = MAP_REGION
 
-  model_paths = [BASE / 'runs' / f'floor_pattern_v{version}' / 'weights' / 'best.pt'
-                 for version in (8, 7, 6, 5)]
-  model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
-  if not model_path.is_file():
-    raise FileNotFoundError(model_path)
-  model = YOLO(str(model_path))
-  model.predict(source=np.zeros((720, 1280, 3), np.uint8), imgsz=512,
-                conf=.25, device=device, verbose=False)
+  if shared_floor is None:
+    model_paths = [BASE / 'runs' / f'floor_pattern_v{version}' / 'weights' / 'best.pt'
+                   for version in (8, 7, 6, 5)]
+    model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
+    if not model_path.is_file():
+      raise FileNotFoundError(model_path)
+    model = YOLO(str(model_path))
+    model.predict(source=np.zeros((720, 1280, 3), np.uint8), imgsz=512,
+                  conf=.25, device=device, verbose=False)
+  else:
+    model_path, model = shared_floor
   run_dir = BASE / 'j02_j03_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir.mkdir(parents=True)
   keys = recorder.WindowsKeys()
@@ -160,7 +163,7 @@ def run(preview=False, device=0, weights=None, auto_start=False):
   try:
     if overlay.proc is None:
       raise RuntimeError('디버그 오버레이 시작 실패')
-    log('model', path=str(model_path))
+    log('model', path=str(model_path), shared=shared_floor is not None)
     if preview:
       print('문양 인식 미리보기(입력 없음). F12 종료.')
       previous = None
@@ -282,8 +285,11 @@ def run(preview=False, device=0, weights=None, auto_start=False):
           set_key('', force=True)
         except Exception as exc:
           log('release_failed', error=str(exc))
+          if keep_serial:
+            raise
         finally:
-          close_serial()
+          if not keep_serial:
+            close_serial()
     finally:
       overlay.close()
       print('진단 파일:', run_dir)
