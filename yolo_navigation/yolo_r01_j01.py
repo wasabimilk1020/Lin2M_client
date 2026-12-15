@@ -18,6 +18,11 @@ MAX_SECONDS = 90
 VISUAL_STALL_SECONDS = 1.5
 MAX_AVOID_RECOVERIES = 4
 OBSTACLE_SEARCH_SECONDS = 4.0
+LEFT_ROCK_CONFIDENCE = .50
+LEFT_ROCK_SEARCH_SECONDS = 4.0
+LEFT_ROCK_FRONT_FORWARD = 1.05
+LEFT_ROCK_FRONT_RIGHT = .25
+LEFT_ROCK_ARRIVAL_PX = 40.0
 MAP_RETRIES = 2
 CORRIDOR_MAP_SECONDS = 7
 NEAR_MAP_SECONDS = 3.0
@@ -111,6 +116,26 @@ def choose_gate(pillars, stair=None, previous=None):
   if stair is None and previous is None and len(candidates) > 1:
     return None
   return candidates[0]
+
+
+def choose_left_rock(boxes, mask):
+  # Use the learned physical landmark, not the leftmost screen object.
+  candidates = [b for b in boxes if b.get('class_id') == 1 and
+                b.get('confidence', 0.) >= LEFT_ROCK_CONFIDENCE]
+  if len(candidates) != 1 or mask is None:
+    return None
+  x1, y1, x2, y2 = candidates[0]['rect']
+  h, w = mask.shape
+  width = x2 - x1
+  if width < 24 or x1 <= 2 or y1 <= 2 or x2 >= w-3 or y2 >= h-3:
+    return None
+  # Scale the ground target with the rock width to follow automatic zoom.
+  point = ((x1 + x2) / 2 + width * (-LEFT_ROCK_FRONT_FORWARD * FORWARD_AXIS[0] + LEFT_ROCK_FRONT_RIGHT * RIGHT_AXIS[0]),
+           y2 + width * (-LEFT_ROCK_FRONT_FORWARD * FORWARD_AXIS[1] + LEFT_ROCK_FRONT_RIGHT * RIGHT_AXIS[1]))
+  x, y = map(round, point)
+  if not (0 <= x < w and 0 <= y < h) or mask[y, x]:
+    return None
+  return point
 
 
 def steering(target, span=None):
@@ -279,7 +304,7 @@ def run(preview=False, device=0):
   from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH, suppress_duplicates
   from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
   from .yolo_live_test import MODEL_PATH as FLOOR_PATH
-  from .obstacle_avoidance import MODEL_PATH as OBSTACLE_PATH, detect_obstacles, avoid
+  from .obstacle_avoidance import MODEL_PATH as OBSTACLE_PATH, LOOKAHEAD, detect_obstacles, avoid
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
@@ -425,6 +450,7 @@ def run(preview=False, device=0):
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])
     log('floor_model', path=str(FLOOR_PATH))
+    log('obstacle_model', path=str(OBSTACLE_PATH))
     started = time.monotonic()
     previous_gate = previous_stair = None
     gate_count = lost = 0
@@ -437,6 +463,8 @@ def run(preview=False, device=0):
     visual_mode = None
     visual_progress = started
     obstacle_search_started = None
+    rock_started = None
+    rock_done = False
     phase = 'APPROACH'
     recovery_key = None
     recoveries = 0
@@ -463,8 +491,24 @@ def run(preview=False, device=0):
         target, span, kind = gate[1], gate[2], 'PILLAR GATE'
       elif stair_point is not None:
         target, kind = stair_point, 'STAIR'
-      desired, forward, lateral = steering(target, span) if target is not None else ('', None, None)
       now = time.monotonic()
+      if rock_started is not None and not rock_done:
+        if target is not None or gate is not None:
+          rock_done = True
+          log('left_rock_end', reason='entrance_visible', frame=seq)
+        elif now - rock_started >= LEFT_ROCK_SEARCH_SECONDS:
+          rock_done = True
+          log('left_rock_end', reason='search_timeout', frame=seq)
+      if target is None and gate is None and not rock_done:
+        rock_point = choose_left_rock(obstacle_boxes, obstacle_mask)
+        if rock_point is not None:
+          rock_forward, _ = project(rock_point)
+          if math.dist(rock_point, PLAYER_FOOT) <= LEFT_ROCK_ARRIVAL_PX or rock_forward < -25:
+            rock_done = True
+            log('left_rock_end', reason='near_or_behind', frame=seq, target=rock_point)
+          else:
+            target, kind = rock_point, 'LEFT ROCK'
+      desired, forward, lateral = steering(target, span) if target is not None else ('', None, None)
       recovery_window = bool(recovery_key and blind_until is not None)
       recovering = recovery_window and now < blind_until
       blind_active = blind_until is not None and now < blind_until
@@ -491,8 +535,14 @@ def run(preview=False, device=0):
       elif obstacle_search_started is not None:
         log('obstacle_search_end', reason=motion_mode, source=kind)
         obstacle_search_started = None
+      rock_active = kind == 'LEFT ROCK' and motion_mode == 'TARGET'
+      if rock_active and rock_started is None:
+        rock_started = now
+        log('left_rock_start', frame=seq, target=target)
+      lookahead = min(LOOKAHEAD, max(40, math.ceil(math.dist(target, PLAYER_FOOT)))) if rock_active else LOOKAHEAD
       key = avoid(wanted, None if recovering else target, obstacle_mask, PLAYER_FOOT,
-                  FORWARD_AXIS, RIGHT_AXIS, excluded=(recovery_key,) if recovering else ())
+                  FORWARD_AXIS, RIGHT_AXIS, excluded=(recovery_key,) if recovering else (),
+                  lookahead=lookahead)
       blocked = bool(wanted and not key)
       if wanted and key != wanted:
         log('obstacle_avoid', frame=seq, desired=wanted, selected=key or 'STOP',
@@ -515,6 +565,9 @@ def run(preview=False, device=0):
                      now - visual_progress >= VISUAL_STALL_SECONDS)
       search_due = bool(obstacle_search_started is not None and
                         now - obstacle_search_started >= OBSTACLE_SEARCH_SECONDS)
+      if rock_active and (stalled or blocked):
+        rock_done = True
+        log('left_rock_end', reason='stalled_or_blocked', frame=seq)
       gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -25)
       if not preview:
         set_key(key if not (stalled or search_due) else '')

@@ -5,7 +5,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v2' / 'weights' / 'best.pt'
+MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v3' / 'weights' / 'best.pt'
+if not MODEL_PATH.is_file():
+  MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v2' / 'weights' / 'best.pt'
 CONFIDENCE = .30
 LOOKAHEAD = 150
 CLEARANCE = 25
@@ -23,8 +25,11 @@ def detect_obstacles(model, frame, device):
       polygon = np.rint(polygon).astype(np.int32)
       if len(polygon) >= 3:
         cv2.fillPoly(mask, [polygon], 1)
+        class_id = int(box[5])
+        name = 'LEFT ROCK' if class_id == 1 else 'OBSTACLE'
         boxes.append({'rect': list(map(round, box[:4])),
-                      'label': f'OBSTACLE {box[4]:.0%}', 'color': '#ff6060'})
+                      'label': f'{name} {box[4]:.0%}', 'color': '#ff6060',
+                      'class_id': class_id, 'confidence': float(box[4])})
   if mask.any():
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*CLEARANCE+1, 2*CLEARANCE+1))
     mask = cv2.dilate(mask, kernel)
@@ -60,13 +65,13 @@ def ray_clearance(mask, origin, vector, distance=LOOKAHEAD):
   return distance if escaped else 0
 
 
-def avoid(key, target, mask, origin, forward_axis, right_axis, excluded=()):
+def avoid(key, target, mask, origin, forward_axis, right_axis, excluded=(), lookahead=LOOKAHEAD):
   """Keep a clear desired direction. Otherwise choose a short clear local
   detour toward the target. If none exists, return STOP for map recovery."""
   if not key or mask is None or not mask.any():
     return key if key not in excluded else ''
   wanted = direction_vector(key, forward_axis, right_axis)
-  if key not in excluded and ray_clearance(mask, origin, wanted) >= LOOKAHEAD:
+  if key not in excluded and ray_clearance(mask, origin, wanted, lookahead) >= lookahead:
     return key
   if target is not None:
     dx, dy = target[0]-origin[0], target[1]-origin[1]
@@ -79,8 +84,8 @@ def avoid(key, target, mask, origin, forward_axis, right_axis, excluded=()):
     if candidate == key or candidate in excluded:
       continue
     vector = direction_vector(candidate, forward_axis, right_axis)
-    clear = ray_clearance(mask, origin, vector)
-    if clear < LOOKAHEAD:
+    clear = ray_clearance(mask, origin, vector, lookahead)
+    if clear < lookahead:
       continue
     progress = sum(a*b for a, b in zip(vector, aim))
     # Sideways is preferred to retreat; a clear retreat is allowed if needed.
