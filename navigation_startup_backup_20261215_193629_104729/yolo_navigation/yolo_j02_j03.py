@@ -1,0 +1,307 @@
+# -*- coding: utf-8 -*-
+"""J02 -> J03: timed corridor traversal, then visual floor alignment."""
+import argparse
+import json
+import time
+from datetime import datetime
+from pathlib import Path
+
+from .yolo_r01_j01 import (
+  PLAYER_FOOT, SCAN_INTERVAL, HEARTBEAT, MAX_SCAN_SECONDS, MAX_SECONDS,
+  MAX_LOST_SCANS, MAX_FLOOR_MOVES, MAX_FLOOR_RECOVERIES, FLOOR_CENTER_SCANS,
+  FLOOR_CONFIRM_RADIUS, MASKS, choose_floor, center, floor_command, box_mark,
+  retry_map_position,
+)
+
+BASE = Path(__file__).resolve().parent
+CORRIDOR_PATTERN = (('d', .55), ('wd', .25))
+CORRIDOR_SECONDS = 8.0
+MAX_MAP_CORRECTIONS = 8
+MAX_STAGNANT = 4
+
+
+def corridor_slot(elapsed):
+  remaining = elapsed % sum(seconds for _, seconds in CORRIDOR_PATTERN)
+  for key, seconds in CORRIDOR_PATTERN:
+    if remaining < seconds:
+      return key, seconds - remaining
+    remaining -= seconds
+  return CORRIDOR_PATTERN[0]
+
+
+def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None,
+        keep_serial=False, show_overlay=True):
+  import cv2
+  import numpy as np
+  import pyautogui
+  from .model_cache import load_model
+  from waypoint_navigation import c01_route as recorder
+  from waypoint_navigation import junction_arrival as junction
+  from waypoint_navigation import waypoint_navigation as nav
+  from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.settings import GAME_REGION, MAP_REGION
+  from .yolo_live_test import MODEL_PATH
+  from .yolo_pillar_live_test import suppress_duplicates
+
+  if not preview:
+    from serial_comm import send_and_wait, close_serial
+    full_map, _, grid, clearance, nodes, _ = nav.load_data()
+    edge = nodes['J02']['segments']['J03']
+    area = nav.path_area(grid, edge['path'], 6)
+    goals = junction.goals(nav, grid, edge)
+    start_marker = junction.point(nodes['J02']['pixel'])
+    marker = junction.point(nodes['J03']['pixel'])
+    speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
+    nav.position.MAP_REGION = MAP_REGION
+
+  if shared_floor is None:
+    model_paths = [BASE / 'runs' / f'floor_pattern_v{version}' / 'weights' / 'best.pt'
+                   for version in (8, 7, 6, 5)]
+    model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
+    if not model_path.is_file():
+      raise FileNotFoundError(model_path)
+    model = load_model(model_path, device)
+  else:
+    model_path, model = shared_floor
+  run_dir = BASE / 'j02_j03_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  run_dir.mkdir(parents=True)
+  keys = recorder.WindowsKeys()
+  overlay = Overlay(GAME_REGION, enabled=show_overlay)
+  mask, last_send, serial_used = 0, 0., False
+  seq = 0
+
+  def log(event, **data):
+    info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'), **data)
+    print(info)
+    with (run_dir / 'result.jsonl').open('a', encoding='utf-8') as f:
+      f.write(json.dumps(info, ensure_ascii=False) + '\n')
+
+  def set_key(key='', force=False):
+    nonlocal mask, last_send, serial_used
+    if preview:
+      return
+    value = MASKS[key]
+    if force or value != mask or (value and time.monotonic() - last_send >= HEARTBEAT):
+      serial_used = True
+      send_and_wait(f'16!{value}', timeout=.75)
+      if value != mask:
+        log('key', key=key or 'STOP', mask=value)
+      mask, last_send = value, time.monotonic()
+
+  def wait(seconds, key=''):
+    end = time.monotonic() + max(0., seconds)
+    while time.monotonic() < end:
+      keys.check()
+      set_key(key)
+      time.sleep(min(.03, max(0., end - time.monotonic())))
+
+  def map_position(previous=None):
+    set_key('')
+    keys.check()
+    overlay.show('MAP CHECK', 'J02 -> J03')
+
+    def capture():
+      with overlay.hidden():
+        return nav.position.capture_position(full_map, str(run_dir / f'map_{time.time_ns()}.png'))
+
+    def validate(position):
+      if previous is not None and nav.distance(previous, position) > 160:
+        raise ValueError(f'비정상 지도 위치 변화: {previous} -> {position}')
+      try:
+        snap = nav.nearest_open(grid, position)
+      except RuntimeError as exc:
+        if not str(exc).startswith('현재 위치 주변 이동 가능 격자 없음'):
+          raise
+        raise ValueError(str(exc)) from exc
+      index, offset = nav.progress(edge['path'], position)
+      if not area[snap[1], snap[0]] or offset > 18:
+        raise ValueError(f'J02-J03 이동 구역 이탈: {position}')
+      if previous is None and nav.distance(position, start_marker) > FLOOR_CONFIRM_RADIUS:
+        raise ValueError(f'J02 시작 위치 불일치: {position}')
+      return position, index, offset
+
+    def on_retry(attempt, error):
+      log('map_retry', attempt=attempt, error=error)
+      overlay.show('MAP RETRY', str(attempt))
+
+    pos, index, offset = retry_map_position(capture, validate, on_retry, keys.check)
+    log('map', position=pos, index=index, offset=round(offset, 1))
+    return pos, index, offset
+
+  def observe():
+    nonlocal seq
+    keys.check()
+    began = time.monotonic()
+    with overlay.hidden():
+      image = pyautogui.screenshot(region=GAME_REGION)
+    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
+                       interpolation=cv2.INTER_AREA)
+    result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
+    floors = suppress_duplicates(result.boxes.data.cpu().tolist())
+    keys.check()
+    elapsed = time.monotonic() - began
+    if elapsed > MAX_SCAN_SECONDS and not preview:
+      set_key('')
+      raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
+    seq += 1
+    return frame, floors, elapsed
+
+  def show(frame, floors, box, kind, key, elapsed):
+    boxes = [{'rect': list(map(round, b[:4])), 'label': f'FLOOR {b[4]:.0%}',
+              'color': '#60cfff'} for b in floors]
+    if box is not None:
+      boxes.append(box_mark(center(box), 'FLOOR TARGET', '#ff80d0'))
+    boxes.append(box_mark(PLAYER_FOOT, 'PLAYER', '#ffffff'))
+    overlay.show('PREVIEW' if preview else 'J02 -> J03',
+                 f'{kind} | {key.upper() or "STOP"} | {elapsed*1000:.0f}ms', boxes)
+    if show_overlay and overlay.proc is None:
+      raise RuntimeError('디버그 오버레이 중단')
+    if seq % 5 == 1 or not key:
+      cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
+
+  try:
+    if show_overlay and overlay.proc is None:
+      raise RuntimeError('디버그 오버레이 시작 실패')
+    log('model', path=str(model_path), shared=shared_floor is not None)
+    if preview:
+      print('문양 인식 미리보기(입력 없음). F12 종료.')
+      previous = None
+      while True:
+        cycle = time.monotonic()
+        frame, floors, elapsed = observe()
+        box = choose_floor(floors, previous)
+        previous = center(box) if box is not None else None
+        key = floor_command(box)[0] if box is not None else ''
+        show(frame, floors, box, 'J03 FLOOR', key, elapsed)
+        wait(SCAN_INTERVAL - (time.monotonic() - cycle))
+
+    if auto_start:
+      print('J02 -> J03 자동 이동 시작. F12 중단.')
+      keys.check()
+    else:
+      print('J02 문양 중앙에서 시작. 북쪽 고정, 기존 줌, 자동 사냥/탑승 해제, 지도 닫기.')
+      print('게임 창 활성화 후 F8 시작, F12 중단.')
+      overlay.show('READY', 'J02 -> J03 | F8 start | F12 stop')
+      recorder.wait_for_start(keys)
+    set_key('', force=True)
+    pos, index, offset = map_position()
+    started = time.monotonic()
+    log('corridor_start', pattern=CORRIDOR_PATTERN, seconds=CORRIDOR_SECONDS)
+    while time.monotonic() - started < CORRIDOR_SECONDS:
+      elapsed = time.monotonic() - started
+      key, remaining = corridor_slot(elapsed)
+      wait(min(remaining, CORRIDOR_SECONDS - elapsed), key)
+    set_key('')
+    log('corridor_end', seconds=round(time.monotonic() - started, 3))
+
+    phase = 'SEARCH'
+    previous = None
+    seen = missing = centered = moves = corrections = recoveries = stagnant = 0
+    best_distance = nav.distance(pos, marker)
+    while True:
+      keys.check()
+      if time.monotonic() - started > MAX_SECONDS:
+        raise RuntimeError('J02-J03 이동 최대 시간 초과')
+      cycle = time.monotonic()
+      frame, floors, elapsed = observe()
+      box = choose_floor(floors, previous)
+      key = ''
+      if box is None:
+        set_key('')
+        seen = centered = 0
+        missing += 1
+        if missing >= 2:
+          previous = None
+        if missing >= MAX_LOST_SCANS:
+          if phase == 'FLOOR':
+            recoveries += 1
+            log('floor_recovery', count=recoveries, frame=seq)
+            if recoveries > MAX_FLOOR_RECOVERIES:
+              raise RuntimeError('J03 문양 재탐색 횟수 초과')
+          pos, index, offset = map_position(pos)
+          phase, previous = 'SEARCH', None
+          missing = seen = centered = 0
+          distance = nav.distance(pos, marker)
+          if distance < best_distance - .5:
+            best_distance, stagnant = distance, 0
+          else:
+            stagnant += 1
+          if stagnant >= MAX_STAGNANT:
+            raise RuntimeError('J03 지도 보조 이동 정체')
+          if junction.reached(nav, grid, edge, pos, nodes):
+            log('floor_search', position=pos, reached=True)
+            # Already inside J03: stay still and retry vision, never walk past it.
+            wait(SCAN_INTERVAL)
+            continue
+          if corrections >= MAX_MAP_CORRECTIONS:
+            raise RuntimeError('J03 지도 보조 이동 횟수 초과')
+          key, ms = nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]
+          corrections += 1
+          log('map_correction', position=pos, key=key, ms=min(600, ms), count=corrections)
+          wait(min(600, ms) / 1000, key)
+          set_key('')
+          continue
+      else:
+        missing = 0
+        previous = center(box)
+        if phase == 'SEARCH':
+          seen += 1
+          cv2.imwrite(str(run_dir / f'{seq:04d}_floor_candidate.jpg'), frame)
+          if seen >= FLOOR_CENTER_SCANS:
+            phase = 'FLOOR'
+            log('floor_handoff', frame=seq, target=previous, box=box,
+                identification='route_floor', map_verified_near=False)
+        if phase == 'FLOOR':
+          key, ms, f, l = floor_command(box)
+          log('floor_scan', frame=seq, target=previous, key=key, forward=f, lateral=l, box=box)
+          if not key:
+            set_key('')
+            centered += 1
+            if centered >= FLOOR_CENTER_SCANS:
+              log('arrived', target='J03', method='yolo_floor_center', center=previous)
+              overlay.show('COMPLETE', 'J03 FLOOR CENTERED')
+              return True
+          else:
+            centered = 0
+            if moves >= MAX_FLOOR_MOVES:
+              raise RuntimeError('J03 문양 중앙 정렬 횟수 초과')
+            moves += 1
+      set_key(key)
+      show(frame, floors, box, phase, key, elapsed)
+      log('scan', frame=seq, phase=phase, floors=len(floors), target=previous, key=key)
+      wait(SCAN_INTERVAL - (time.monotonic() - cycle), key)
+  except (recorder.Cancelled, KeyboardInterrupt) as exc:
+    log('cancelled', error=str(exc))
+    return False
+  except Exception as exc:
+    import traceback
+    log('stopped', error=str(exc), traceback=traceback.format_exc())
+    return False
+  finally:
+    try:
+      if serial_used:
+        try:
+          set_key('', force=True)
+        except Exception as exc:
+          log('release_failed', error=str(exc))
+          if keep_serial:
+            raise
+        finally:
+          if not keep_serial:
+            close_serial()
+    finally:
+      overlay.close()
+      print('진단 파일:', run_dir)
+
+
+def main():
+  parser = argparse.ArgumentParser(description='J02 -> J03 YOLO 이동 테스트')
+  parser.add_argument('--preview', action='store_true')
+  parser.add_argument('--device', default='0')
+  parser.add_argument('--weights', default=None)
+  args = parser.parse_args()
+  return run(args.preview, int(args.device) if args.device.isdigit() else args.device, args.weights)
+
+
+if __name__ == '__main__':
+  main()

@@ -5,6 +5,21 @@ from pathlib import Path
 
 from . import yolo_r01_j01, yolo_j01_j02, yolo_j02_j03
 
+FLOOR_PATH = Path(__file__).resolve().parent / 'runs' / 'floor_pattern_v7' / 'weights' / 'best.pt'
+
+
+def preload_models(device=0):
+  from .model_cache import load_model
+  from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH
+  from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
+  from .obstacle_avoidance import MODEL_PATH as OBSTACLE_PATH
+
+  for path in (FLOOR_PATH, PILLAR_PATH, STAIR_PATH):
+    load_model(path, device)
+  obstacle_model = load_model(OBSTACLE_PATH, device)
+  if obstacle_model.task != "segment":
+    raise ValueError("장애물 모델은 segmentation 모델이어야 합니다.")
+
 
 def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False):
   from .model_cache import load_model
@@ -14,7 +29,7 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
   if stage_count is None:
     raise ValueError(f'지원하지 않는 YOLO 종료 지점: {stop_at}')
 
-  floor_path = Path(__file__).resolve().parent / 'runs' / 'floor_pattern_v7' / 'weights' / 'best.pt'
+  floor_path = FLOOR_PATH
   if not floor_path.is_file():
     raise FileNotFoundError(f'통합 이동에 필요한 v7 문양 모델 없음: {floor_path}')
   floor_model = load_model(floor_path, device)

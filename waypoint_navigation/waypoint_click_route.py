@@ -544,7 +544,7 @@ def load_live_data():
   if not CALIBRATION.exists():
     raise RuntimeError('r01_floor_position.json 없음: 기존 3번으로 R01 문양 중앙 좌표 저장')
   r01 = junction.point(json.loads(CALIBRATION.read_text(encoding='utf-8'))['position'])
-  full_map,_,grid,clearance,nodes,_ = nav.load_data()
+  full_map,_,grid,clearance,nodes,_ = nav.load_cached_data()
   recordings = load_recordings(nodes,recorder)
   return r01,full_map,grid,clearance,nodes,recordings
 
@@ -554,6 +554,15 @@ def load_live_detectors():
   detector = Detector()
   junction_detector = floor.FloorDetector(detector.sift,PLAYER_FOOT,FORWARD_AXIS)
   return detector,junction_detector
+
+
+def initialize_navigation(device=0):
+  from yolo_navigation.yolo_r01_j03 import preload_models
+
+  preload_models(device)
+  load_live_data()
+  load_live_detectors()
+  load_candidate_detectors()
 
 
 def live(show_overlay=True, use_candidates=True, goal=None):

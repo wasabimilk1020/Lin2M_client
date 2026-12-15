@@ -253,6 +253,18 @@ cfg=utils.load_json("client_config.json","config_json")
 server_url = cfg["server_url"]
 computer_id = cfg["computer_id"]
 
+# 서버 명령을 받기 전에 이동 모델과 참조 데이터를 준비한다.
+print("이동 시스템 초기화 시작", flush=True)
+nav_started = time.perf_counter()
+try:
+  from waypoint_navigation.waypoint_click_route import initialize_navigation
+  initialize_navigation()
+  logging.info("event=NAVIGATION_READY elapsed=%.2fs", time.perf_counter() - nav_started)
+  print(f"이동 시스템 초기화 완료: {time.perf_counter() - nav_started:.2f}초", flush=True)
+except Exception as exc:
+  logging.exception("event=NAVIGATION_INIT_FAILED")
+  print(f"이동 시스템 초기화 실패: {exc}", flush=True)
+
 sio.connect(f"{server_url}?computer_id={computer_id}")
 
 sio.wait()

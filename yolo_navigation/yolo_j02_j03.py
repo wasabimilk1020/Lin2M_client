@@ -45,7 +45,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
-    full_map, _, grid, clearance, nodes, _ = nav.load_data()
+    full_map, _, grid, clearance, nodes, _ = nav.load_cached_data()
     edge = nodes['J02']['segments']['J03']
     area = nav.path_area(grid, edge['path'], 6)
     goals = junction.goals(nav, grid, edge)

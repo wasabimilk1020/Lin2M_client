@@ -15,7 +15,7 @@ from .yolo_r01_j01 import (
 
 BASE = Path(__file__).resolve().parent
 CORRIDOR_PATTERN = (('d', .55), ('sd', .25))
-CORRIDOR_SECONDS = 8.0
+CORRIDOR_SECONDS = 8.5
 MAX_MAP_CORRECTIONS = 8
 MAX_STAGNANT = 4
 
@@ -45,7 +45,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
 
   if not preview:
     from serial_comm import send_and_wait, close_serial
-    full_map, _, grid, clearance, nodes, _ = nav.load_data()
+    full_map, _, grid, clearance, nodes, _ = nav.load_cached_data()
     edge = nodes['J01']['segments']['J02']
     area = nav.path_area(grid, edge['path'], 6)
     goals = junction.goals(nav, grid, edge)

@@ -3,6 +3,7 @@ import heapq
 import json
 import math
 from pathlib import Path
+from functools import lru_cache
 
 import cv2
 import numpy as np
@@ -225,6 +226,11 @@ def load_data():
     raise ValueError('입구에서 접근 불가한 노드가 있음')
   clearance = cv2.distanceTransform((grid == 0).astype(np.uint8), cv2.DIST_L2, 5)
   return full_map, mask, grid, clearance, nodes, graph
+
+
+@lru_cache(maxsize=1)
+def load_cached_data():
+  return load_data()
 
 
 def path_area(grid, path, radius=4):

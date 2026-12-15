@@ -324,7 +324,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     FLOOR_PATH, floor_model = shared_floor
 
   if not preview:
-    full_map, _, grid, clearance, nodes, _ = nav.load_data()
+    full_map, _, grid, clearance, nodes, _ = nav.load_cached_data()
     edge = nodes['R01']['segments']['J01']
     area = nav.path_area(grid, edge['path'], 6)
     for x, y in nodes['R01']['start_cells']:
