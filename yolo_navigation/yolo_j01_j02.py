@@ -182,7 +182,11 @@ def run(preview=False, device=0, weights=None, auto_start=False):
       overlay.show('READY', 'J01 -> J02 | F8 start | F12 stop')
       recorder.wait_for_start(keys)
     set_key('', force=True)
-    pos, index, offset = map_position()
+    if auto_start:
+      pos = start_marker
+      log('start_assumed', position=pos, source='previous_stage', map_verified=False)
+    else:
+      pos, index, offset = map_position()
     started = time.monotonic()
     log('corridor_start', pattern=CORRIDOR_PATTERN, seconds=CORRIDOR_SECONDS)
     while time.monotonic() - started < CORRIDOR_SECONDS:
