@@ -35,7 +35,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
   if flag==1:
     keyboard('7') #귀환
     for i in range(2):
-      success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(333,245,230,300)) 
+      success, _ = img_search_utils.searchImg('eventObj.png',beforeDelay=2, afterDelay=10, _region=(269, 166, 310, 225)) 
       if not success:
         if i==1:
           return False, {"message": "동상 클릭 실패"}
