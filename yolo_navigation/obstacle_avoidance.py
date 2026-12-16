@@ -5,7 +5,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v3' / 'weights' / 'best.pt'
+MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v4' / 'weights' / 'best.pt'
+if not MODEL_PATH.is_file():
+  MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v3' / 'weights' / 'best.pt'
 if not MODEL_PATH.is_file():
   MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v2' / 'weights' / 'best.pt'
 CONFIDENCE = .30

@@ -265,7 +265,7 @@ except Exception as exc:
   logging.exception("event=NAVIGATION_INIT_FAILED")
   print(f"이동 시스템 초기화 실패: {exc}", flush=True)
 
-sio.connect(f"{server_url}?computer_id={computer_id}")
+sio.connect(f"{server_url}?computer_id={computer_id}", wait_timeout=10)
 
 sio.wait()
 
