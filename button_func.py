@@ -1245,7 +1245,7 @@ def magic_ink(sio, data, btn_name, character_name, handle):
   
   randClick(1405,545,10,10,0) #사제의뢰 클릭
 
-  success, _ = img_search_utils.searchImg('ink.png', beforeDelay=0, afterDelay=1, _region=(355,655,1000,200))
+  success, _ = img_search_utils.searchImg('ink.png', beforeDelay=0, afterDelay=1, _region=(355,335,1000,200))
   if not success:
     escKey()
     return False, {"message": "잉크 클릭 실패"}
