@@ -503344,3 +503344,79 @@ TypeError: cannot unpack non-iterable bool object
 2026-12-16 20:55:01,432 [INFO] run=339 char=건전한직원 routine=마력잉크 step=capture_failure event=END result=SAVED path=c:\Users\eunsu\Documents\Lineage2M_client\logs\screenshots\20261216_205501_120121_run339_건전한직원.png
 2026-12-16 20:55:01,432 [INFO] run=339 event=END result=ROUTINE_FAILED
 2026-12-16 20:55:01,432 [INFO] step=task_queue event=END result=COMPLETED func=mainLoop
+2026-12-16 20:56:47,507 [INFO] event=CLIENT_START
+2026-12-16 20:57:31,228 [INFO] event=NAVIGATION_READY elapsed=43.72s
+2026-12-16 20:57:31,363 [INFO] run=- char=- routine=- step=serial.connect event=START result=- port=COM3
+2026-12-16 20:57:31,867 [INFO] run=- char=- routine=- step=serial.connect event=END result=SUCCESS 
+2026-12-16 20:57:39,587 [INFO] step=task_queue event=START func=mainLoop pending=0
+2026-12-16 20:57:40,089 [INFO] run=- char=- routine=- step=serial.send_and_wait event=START result=- cmd=5!0!0 timeout=3.0
+2026-12-16 20:57:40,090 [INFO] run=- char=- routine=- step=serial.send_and_wait event=SENT result=- cmd=5!0!0
+2026-12-16 20:57:41,890 [INFO] run=- char=- routine=- step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1800
+2026-12-16 20:57:41,890 [INFO] run=1 char=건전한직원 handle=67310 routine=마력잉크 event=START
+2026-12-16 20:57:41,890 [INFO] run=1 char=건전한직원 routine=마력잉크 step=getWindow event=START result=- handle=67310
+2026-12-16 20:57:42,436 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=1!55!240 timeout=3.0
+2026-12-16 20:57:42,436 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=1!55!240
+2026-12-16 20:57:42,710 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=273
+2026-12-16 20:57:42,710 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.execute_command event=WAIT_START result=- seconds=0.3
+2026-12-16 20:57:43,010 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.execute_command event=WAIT_END result=- seconds=0.3
+2026-12-16 20:57:43,327 [INFO] run=1 char=건전한직원 routine=마력잉크 step=getWindow event=END result=SUCCESS handle=67310
+2026-12-16 20:57:43,327 [INFO] run=1 char=건전한직원 routine=마력잉크 step=waking_from_sleep_and_deathChk event=START result=- 
+2026-12-16 20:57:43,327 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=deathChk.png max_checks=2 click=True
+2026-12-16 20:57:44,480 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=deathChk.png checks=2
+2026-12-16 20:57:44,480 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=drag_chk.png max_checks=2 click=False
+2026-12-16 20:57:44,553 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=FOUND image=drag_chk.png checks=1 click=False
+2026-12-16 20:57:44,553 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=2!986!601!985!339 timeout=3.0
+2026-12-16 20:57:44,554 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=2!986!601!985!339
+2026-12-16 20:57:46,396 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=1842
+2026-12-16 20:57:48,396 [INFO] run=1 char=건전한직원 routine=마력잉크 step=waking_from_sleep_and_deathChk event=END result=SUCCESS 
+2026-12-16 20:57:48,397 [INFO] run=1 char=건전한직원 routine=마력잉크 step=magic_ink event=START result=- 
+2026-12-16 20:57:48,397 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=3!u timeout=3.0
+2026-12-16 20:57:48,397 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=3!u
+2026-12-16 20:57:48,523 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=126
+2026-12-16 20:57:48,523 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=adChk.png max_checks=5 click=True
+2026-12-16 20:58:11,386 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=adChk.png checks=5
+2026-12-16 20:58:11,386 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=exchange.png max_checks=5 click=True
+2026-12-16 20:58:11,452 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=1!981!296 timeout=3.0
+2026-12-16 20:58:11,452 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=1!981!296
+2026-12-16 20:58:11,669 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=216
+2026-12-16 20:58:12,669 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=FOUND image=exchange.png checks=1 click=True
+2026-12-16 20:58:12,669 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=1!1405!550 timeout=3.0
+2026-12-16 20:58:12,670 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=1!1405!550
+2026-12-16 20:58:13,051 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=381
+2026-12-16 20:58:13,051 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=ink.png max_checks=5 click=True
+2026-12-16 20:58:13,718 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=1!979!487 timeout=3.0
+2026-12-16 20:58:13,719 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=1!979!487
+2026-12-16 20:58:14,028 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=309
+2026-12-16 20:58:15,028 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=FOUND image=ink.png checks=2 click=True
+2026-12-16 20:58:15,028 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=1!1048!714 timeout=3.0
+2026-12-16 20:58:15,029 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=1!1048!714
+2026-12-16 20:58:15,314 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=285
+2026-12-16 20:58:15,314 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=9 timeout=3.0
+2026-12-16 20:58:15,314 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=9
+2026-12-16 20:58:15,407 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=93
+2026-12-16 20:58:15,407 [INFO] run=1 char=건전한직원 routine=마력잉크 step=magic_ink event=END result=SUCCESS action=sleep
+2026-12-16 20:58:15,407 [INFO] run=1 char=건전한직원 routine=마력잉크 step=go_to_sleep_and_huntingChk event=START result=- 
+2026-12-16 20:58:15,407 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-16 20:58:15,407 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-16 20:58:15,530 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=122
+2026-12-16 20:58:15,530 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-16 20:58:23,426 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-12-16 20:58:23,426 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-16 20:58:23,426 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-16 20:58:23,555 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=129
+2026-12-16 20:58:23,555 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-16 20:58:31,416 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-12-16 20:58:31,416 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-16 20:58:31,416 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-16 20:58:31,550 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=133
+2026-12-16 20:58:31,550 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-16 20:58:39,380 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-12-16 20:58:39,380 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=START result=- cmd=3!g timeout=3.0
+2026-12-16 20:58:39,381 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=SENT result=- cmd=3!g
+2026-12-16 20:58:39,509 [INFO] run=1 char=건전한직원 routine=마력잉크 step=serial.send_and_wait event=ACK result=COMMAND_COMPLETED elapsed_ms=128
+2026-12-16 20:58:39,509 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=START result=- image=sleepChk.png max_checks=5 click=True
+2026-12-16 20:58:47,368 [INFO] run=1 char=건전한직원 routine=마력잉크 step=searchImg event=END result=NOT_FOUND image=sleepChk.png checks=5
+2026-12-16 20:58:47,368 [INFO] run=1 char=건전한직원 routine=마력잉크 step=sleep_verify event=END result=NOT_FOUND checks=4
+2026-12-16 20:58:47,368 [INFO] run=1 char=건전한직원 routine=마력잉크 step=checkHunting event=START result=- 
+2026-12-16 20:58:47,368 [INFO] run=1 char=건전한직원 routine=마력잉크 step=img_matchTemplate event=START result=- templates=3 max_checks=5 find_all=False
+2026-12-16 20:58:49,692 [INFO] run=1 char=건전한직원 routine=마력잉크 step=img_matchTemplate event=END result=NOT_FOUND checks=5

@@ -1250,9 +1250,10 @@ def magic_ink(sio, data, btn_name, character_name, handle):
     escKey()
     return False, {"message": "잉크 클릭 실패"}
 
-  randClick(1045,705,10,10,0) #구매
+  randClick(1045,705,10,10,1) #구매
     
   escKey()  #나가기
+  time.sleep(1)
 
   return True, {"action": "sleep", "message": "message:None"}
 
