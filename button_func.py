@@ -946,6 +946,7 @@ def seasonpass(sio, data,btn_name, character_name, handle):
         'getSeason.png',
         beforeDelay=0,
         afterDelay=1,
+        chkCnt=3,
         _region=(1080, 330, 240, 475)
       )
 
@@ -962,6 +963,7 @@ def seasonpass(sio, data,btn_name, character_name, handle):
           'getSeason.png',
           beforeDelay=0,
           afterDelay=1,
+          chkCnt=3,
           _region=(1080, 330, 240, 475)
         )
         if not success:
