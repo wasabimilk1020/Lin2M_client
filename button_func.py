@@ -216,56 +216,35 @@ def dungeon(sio, data, btn_name, character_name, handle):
       keyboard("2")
       time.sleep(2)
 
-    keyboard("`")  # 던전
+    keyboard('v')
+    
+    img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
+    img_search_utils.searchImg('schedule_reset.png',beforeDelay=0, afterDelay=0, chkCnt=2, _region=(983, 725, 256, 221))
+
+    success, result_coord = img_search_utils.searchImg('yomyoung_chk.png',beforeDelay=0, afterDelay=0, _region=(444, 644, 297, 233)) 
+    if not success:
+      return False, {"message": "여명사원 클릭 실패"}
 
     for i in range(3):
-      success, _ = img_search_utils.searchImg(
-        'yomyoung.png', chkCnt=3,
-        beforeDelay=0.5, afterDelay=0.5
-      )
-      if success:
-        break
-
-      if i == 0:
-        dragValues = {
-          'fromStartX': 680, 'toStartX': 980,
-          'fromStartY': 650, 'toStartY': 750,
-          'fromEndX': 680, 'toEndX': 980,
-          'fromEndY': 120, 'toEndY': 160
-        }
-        serial_comm.mouseDrag(dragValues)
-        time.sleep(2)
-      elif i == 1:
-        # 실패 시 휠 재시도
-        randMove(870,545,50,50,0)
-        amount = random_position(40, 20)
-        mouseWheel(-amount)
-
+      randMove(result_coord[0], result_coord[1], result_coord[2], result_coord[3],0)
+      amount = random_position(8, 3)
+      mouseWheel(-amount)
+      time.sleep(0.5)
+    
+    success, result_coord = img_search_utils.searchImg('yomyoung_level.png',beforeDelay=0.5, afterDelay=0.5, _region=(582, 590, 271, 120)) 
     if not success:
-      return False, {"message": "여명의사원 클릭 실패"}
+      return False, {"message": "여명사원 층 실패"}
 
-    # 입장하기
-    success, _ = img_search_utils.searchImg(
-      'dungeon_enter.png',
-      beforeDelay=0, afterDelay=1,
-      _region=(1200, 750, 400, 150)
-    )
-    if not success:
-      return False, {"message": "여명의사원 입장 클릭 실패"}
+    success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
 
-    randClick(coord[0], coord[1], coord[2], coord[3], 3)
-
-    # 이동 완료 체크
-    success, _ = img_search_utils.searchImg(
-      'chk.png',
-      beforeDelay=1, afterDelay=2.5,
-      justChk=True, chkCnt=10,
-      _region=(910, 180, 230, 70)
-    )
-    if not success:
-      return False, {"message": f"{btn_name} 이동 실패"}
-
-    keyboard('6')  # 순간이동
+    #디폴트 1시간
+    # if success:
+    #   for i in range(1):
+    #     randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
+    # else:
+    #   return False, {"message": "시간충전 좌표 못찾음"}
+    
+    success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)  #스케쥴 시작 클릭
 
   elif btn_name=="운디네사원":
     for i in range(charging):
