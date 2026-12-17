@@ -247,6 +247,19 @@ def game_start(data):
 def update_code(data):
   code_update.run_git_update()
 
+@sio.event
+def delete_screenshots(data):
+  folder = os.path.join(log_dir, "screenshots")
+
+  if not os.path.isdir(folder):
+    return
+
+  for name in os.listdir(folder):
+    path = os.path.join(folder, name)
+
+    if os.path.isfile(path):
+      os.remove(path)
+
 #client_config.json에서 클라이언트 설정
 cfg=utils.load_json("client_config.json","config_json")
 
