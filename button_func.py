@@ -219,7 +219,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     keyboard('v')
     
     img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
-    img_search_utils.searchImg('schedule_reset.png',beforeDelay=0, afterDelay=0, chkCnt=2, _region=(983, 725, 256, 221))
+    img_search_utils.searchImg('schedule_reset.png',beforeDelay=0, afterDelay=0.5, chkCnt=2, _region=(983, 725, 256, 221))
 
     success, result_coord = img_search_utils.searchImg('yomyoung_chk.png',beforeDelay=0, afterDelay=0, _region=(444, 644, 297, 233)) 
     if not success:
