@@ -358,3 +358,19 @@ def check_brightness(region, threshold=110, justChk=False):
     return True, brightness
 
   return False, None
+
+def check_hsv_pixels(x, y, width, height, ranges, min_pixels=30):
+  img = ImageGrab.grab(bbox=(x, y, x+width, y+height))
+  hsv = cv2.cvtColor(np.array(img.convert("RGB")), cv2.COLOR_RGB2HSV)
+
+  mask = np.zeros(hsv.shape[:2], dtype=np.uint8)
+
+  for lower, upper in ranges:
+    mask |= cv2.inRange(hsv, np.array(lower), np.array(upper))
+
+  count = cv2.countNonZero(mask)
+
+  if count >= min_pixels:
+    return True, count
+
+  return False, None

@@ -917,24 +917,71 @@ def seasonpass(sio, data,btn_name, character_name, handle):
   cnt=data[4]
   name=character_name
 
-  keyboard("z") #시즌패스
-  time.sleep(2)
+  #빨간 픽셀
+  ranges = [
+    ((0, 120, 80), (10, 255, 255)),
+    ((170, 120, 80), (179, 255, 255))
+  ]
+  
+  keyboard("z") #시즌패스 
+  success, _ = img_search_utils.searchImg(
+          'seasonpass_chk.png',
+          beforeDelay=1,
+          afterDelay=0.5,
+          justChk=True,
+          _region=(1286, 97, 325, 240)
+        )
+  if not success:
+    raise RuntimeError("시즌패스 진입 실패")
 
-  x_coord=700
-  for i in range(cnt):
-    while(True):
-      success, _ = img_search_utils.searchImg('getSeason.png', beforeDelay=0, afterDelay=1,_region=(1110,330,350,150))
+  for x in range(580, 1541, 240): #목록 탐색
+    success, _ = img_search_utils.check_hsv_pixels(x-12, 253, 25, 25, ranges)
+
+    if not success:
+      continue
+
+    randClick(x-100, 280, 30, 10, 0.5)  #목록 클릭
+    for _ in range(15): #매일 패스
+      success, _ = img_search_utils.searchImg(
+        'getSeason.png',
+        beforeDelay=0,
+        afterDelay=1,
+        _region=(1080, 330, 240, 475)
+      )
+
       if not success:
-        randClick(1325,825,10,10,0)
-        success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=1, afterDelay=0, _region=(920,580,300,200))
-        randClick(x_coord,280,30,10,1)
         break
-    x_coord=x_coord+240
+    else:
+      raise RuntimeError("시즌패스 획득 반복 횟수 초과")
     
-   
+    success, _ = img_search_utils.check_hsv_pixels(353, 405, 25, 25, ranges) #주간 패스
+    if success:
+      randClick(380, 430, 10, 10, 0.5) #주간 패스 클릭
+      for _ in range(10): #주간 패스
+        success, _ = img_search_utils.searchImg(
+          'getSeason.png',
+          beforeDelay=0,
+          afterDelay=1,
+          _region=(1080, 330, 240, 475)
+        )
+        if not success:
+          break
+      else:
+        raise RuntimeError("시즌패스 획득 반복 횟수 초과")
+
+    randClick(1325, 825, 10, 10, 1) #보상 받기
+    img_search_utils.searchImg(
+      'confirm.png',
+      beforeDelay=0,
+      afterDelay=0,
+      chkCnt=3,
+      _region=(920, 580, 300, 200)
+    )
+
   img_search_utils.caputure_image(name, 1175,365, sio) #name, x, y, sio
   
   escKey()  #나가기
+  time.sleep(0.5)
 
   return True, {"action": "sleep", "message": "message:None"}
 
