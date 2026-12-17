@@ -971,7 +971,7 @@ def seasonpass(sio, data,btn_name, character_name, handle):
       else:
         raise RuntimeError("시즌패스 획득 반복 횟수 초과")
 
-    randClick(1325, 825, 10, 10, 1) #보상 받기
+    randClick(1325, 825, 10, 10, 2) #보상 받기
     img_search_utils.searchImg(
       'confirm.png',
       beforeDelay=0,
