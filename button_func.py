@@ -85,7 +85,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
 @trace_step
 def postBox(sio, data,btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg(
-    'chk.png', beforeDelay=1, afterDelay=0,
+    'chk.png', beforeDelay=0, afterDelay=3,
     justChk=True, chkCnt=10,
     _region=(1237, 100, 225, 223)
   )
@@ -110,7 +110,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
   name=character_name
 
   success, _ = img_search_utils.searchImg(
-    'chk.png', beforeDelay=1, afterDelay=0,
+    'chk.png', beforeDelay=0, afterDelay=3,
     justChk=True, chkCnt=10,
     _region=(1237, 100, 225, 223)
   )
@@ -321,7 +321,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
       return False, {"message": "확인 클릭 실패"}
     
     #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=1, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
     
@@ -348,7 +348,7 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -445,7 +445,7 @@ def decomposeItem(sio, data,btn_name, character_name, handle):
   name=character_name
 
   success, _ = img_search_utils.searchImg(
-    'chk.png', beforeDelay=1, afterDelay=0,
+    'chk.png', beforeDelay=0, afterDelay=3,
     justChk=True, chkCnt=10,
     _region=(1237, 100, 225, 223)
   )
@@ -470,7 +470,7 @@ def decomposeBook(sio, data,btn_name, character_name,handle):
   name=character_name
 
   success, _ = img_search_utils.searchImg(
-    'chk.png', beforeDelay=1, afterDelay=0,
+    'chk.png', beforeDelay=0, afterDelay=3,
     justChk=True, chkCnt=10,
     _region=(1237, 100, 225, 223)
   )
@@ -503,7 +503,7 @@ def deathChk(sio, data,btn_name, character_name, handle):
 @trace_step
 def showDiamond(sio, data, btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -539,7 +539,7 @@ def useItem(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -596,7 +596,7 @@ def agasion(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -629,7 +629,7 @@ def itemDelete(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -675,7 +675,7 @@ def paper(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -718,7 +718,7 @@ def event_store(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -767,7 +767,7 @@ def fourty(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -791,7 +791,7 @@ def unlimit(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -816,7 +816,7 @@ def daily(sio, data,btn_name, character_name, handle):
   list_cnt=data[4]  #궁극적으로는 출석체크 목록갯수를 저절로 파악하게 만들어야된다.
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -853,7 +853,7 @@ def guild(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )
@@ -889,7 +889,7 @@ def store(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=1, afterDelay=0,
+      'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
       _region=(1237, 100, 225, 223)
     )

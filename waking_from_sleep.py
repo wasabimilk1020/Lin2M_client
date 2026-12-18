@@ -176,7 +176,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     success, _ = img_search_utils.check_brightness(
       (1370, 825, 91, 22), threshold=110
     )
-
+    time.sleep(3) #안정화를 위한
     if not success:
       return False, "스케쥴 시작 실패"
 
