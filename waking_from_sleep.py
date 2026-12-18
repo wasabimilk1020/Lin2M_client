@@ -44,7 +44,7 @@ import check_hunting
 #   return True, "절전해제 실행"
 
 @trace_step
-def wake_and_recover(sleep_time, hunting_found=None):
+def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
   death_found = False
 
   # 사냥 상태 확인
@@ -106,7 +106,7 @@ def wake_and_recover(sleep_time, hunting_found=None):
       return False, "페널티 체크 루틴 실패"
 
   # 사망 복구 및 휴식 상태 공통 처리 루틴
-  if death_found or hunting_found is False:
+  if restart_hunting and (death_found or hunting_found is False):
 
     success, _ = img_search_utils.searchImg(
       'portion.png', beforeDelay=0, afterDelay=5,

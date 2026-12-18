@@ -54,9 +54,12 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           sio.emit("logEvent", [message, character_name, ERR_MSG])
           continue
 
-        # 절전 해제 및 사망 체크
+        # 절전 해제 및 상태 복구
         if btn_name not in ("status_check_button", "임시"):
-          success, message = waking_from_sleep.wake_and_recover(2)
+          success, message = waking_from_sleep.wake_and_recover(
+            2, restart_hunting=(btn_name != "사냥")
+          )
+
           if not success:
             result = "WAKE_FAILED"
             history_message = str(message)

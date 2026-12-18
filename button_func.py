@@ -84,6 +84,12 @@ def normalHunting(sio, data,btn_name, character_name, handle):
 
 @trace_step
 def postBox(sio, data,btn_name, character_name, handle):
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=1, afterDelay=0,
+    justChk=True, chkCnt=10,
+    _region=(1237, 100, 225, 223)
+  )
+
   keyboard(',')
   
   success, _ = img_search_utils.searchImg('allAccept.png',beforeDelay=1, afterDelay=2)
@@ -102,6 +108,12 @@ def dungeon(sio, data, btn_name, character_name, handle):
   coord=data
   charging=data[4]
   name=character_name
+
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=1, afterDelay=0,
+    justChk=True, chkCnt=10,
+    _region=(1237, 100, 225, 223)
+  )
   
   if btn_name=="격전의섬":
     for i in range(charging):
@@ -121,7 +133,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
 
@@ -146,7 +158,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
   
@@ -264,7 +276,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
 
     #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
   
@@ -309,7 +321,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
       return False, {"message": "확인 클릭 실패"}
     
     #이동 완료 체크
-    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
     
@@ -321,7 +333,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     
 
   #순간 이동 완료 체크
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
   if not success:
     return False, {"message": f"{btn_name} 순간이동 실패"}
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
@@ -335,7 +347,12 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard("x") #환경설정
   success, _ = img_search_utils.searchImg('setting_get_btn.png', beforeDelay=1, afterDelay=1, _region=(355,370,200,200))
   if not success:
@@ -427,6 +444,12 @@ def decomposeItem(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
 
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=1, afterDelay=0,
+    justChk=True, chkCnt=10,
+    _region=(1237, 100, 225, 223)
+  )
+  
   keyboard("0") #분해
   time.sleep(1)
 
@@ -446,6 +469,12 @@ def decomposeBook(sio, data,btn_name, character_name,handle):
   delay=data[4]
   name=character_name
 
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=1, afterDelay=0,
+    justChk=True, chkCnt=10,
+    _region=(1237, 100, 225, 223)
+  )
+  
   keyboard("9") #분해
   time.sleep(1)
 
@@ -458,7 +487,8 @@ def decomposeBook(sio, data,btn_name, character_name,handle):
   img_search_utils.caputure_image(name, 1280, 340, sio) #name, x, y, sio
 
   return True, {"action": "sleep", "message": "message:None"}
-  
+
+#사망체크 함수 이제 필요 없는 듯 한데.  
 @trace_step
 def deathChk(sio, data,btn_name, character_name, handle):
   coord=data
@@ -472,6 +502,12 @@ def deathChk(sio, data,btn_name, character_name, handle):
 
 @trace_step
 def showDiamond(sio, data, btn_name, character_name, handle):
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard('x')
   success_1, result_1 = img_search_utils.searchImg('diamondChk_1.png', beforeDelay=1, afterDelay=0, justChk=True, _region=(840,180,100,60), accuracy=0.7)
   success_2, result_2 = img_search_utils.searchImg('diamondChk_2.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(920,180,80,60), accuracy=0.7)
@@ -502,7 +538,12 @@ def useItem(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   x, y, width, height = 1255,315, 310, 330 #매칭 위치
   match_list=["gift_1.png","gift_2.png"]
   
@@ -554,7 +595,12 @@ def agasion(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard("i")
   time.sleep(1)
   randClick(925,460,5,5,1) #왼쪽 메뉴 클릭
@@ -582,7 +628,12 @@ def itemDelete(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard('v')
   img_search_utils.searchImg('stop_schedule.png',beforeDelay=2, afterDelay=1, chkCnt=2, _region=(1329, 724, 236, 222))
   
@@ -623,6 +674,11 @@ def paper(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
   
   keyboard("i")
   time.sleep(1)
@@ -661,7 +717,12 @@ def event_store(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard('7')
   
   success, _ = img_search_utils.searchImg('event_store1.png', beforeDelay=1, afterDelay=4, chkCnt=10)  
@@ -705,7 +766,12 @@ def fourty(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard("x") #환경설정
 
   success, _ = img_search_utils.searchImg('fourty_meter.png', beforeDelay=1, afterDelay=1, _region=(1065,710,550,200)) 
@@ -724,7 +790,12 @@ def unlimit(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard("x") #환경설정
   
 
@@ -744,7 +815,12 @@ def daily(sio, data,btn_name, character_name, handle):
   coord=data
   list_cnt=data[4]  #궁극적으로는 출석체크 목록갯수를 저절로 파악하게 만들어야된다.
   name=character_name
-
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard(";") #출석
 
   #빨간색 점 없애는 루틴
@@ -767,7 +843,6 @@ def daily(sio, data,btn_name, character_name, handle):
  
   #데일리 나가기
   escKey()
-  time.sleep(0.5)
 
   return True, {"action": "sleep", "message": "출석 완료"}
 
@@ -777,6 +852,12 @@ def guild(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   keyboard('.')
   success, _ = img_search_utils.searchImg('guild_chk.png', beforeDelay=0, afterDelay=0.5, justChk=True, _region=(1352, 100, 257, 235)) 
   if not success:
@@ -799,7 +880,6 @@ def guild(sio, data,btn_name, character_name, handle):
   
   escKey()  #기부 나가기
   escKey()  #혈맹 나가기
-  time.sleep(0.5)
 
   return True, {"action": "sleep", "message": "message:None"}
 
@@ -808,6 +888,12 @@ def store(sio, data,btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
+  success, _ = img_search_utils.searchImg(
+      'chk.png', beforeDelay=1, afterDelay=0,
+      justChk=True, chkCnt=10,
+      _region=(1237, 100, 225, 223)
+    )
+  
   #상점 클릭
   keyboard('u')
   
@@ -860,9 +946,9 @@ def store(sio, data,btn_name, character_name, handle):
   
     randClick(1045,780,10,10,5) #구매 클릭  #여기 시간을 3초, 5초 이런식으로 조절하고 싶은대 루틴마다 다르게
 
-
   #상점 나가기
   escKey()
+  time.sleep(0.5)
 
   return True, {"action": "sleep", "message": "message:None"}
 
@@ -1115,7 +1201,7 @@ def go_home(sio, data, btn_name, character_name, handle):
   img_search_utils.caputure_image(name, 355, 410, sio) #name, x, y, sio
 
   keyboard('7') #귀환
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=7, afterDelay=2, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=7, afterDelay=2, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
   if not success:
     return False, {"message": f"{btn_name} 이동 실패"}
   
@@ -1484,7 +1570,7 @@ def reset(sio, data, btn_name, character_name, handle):
 def guild_house(sio, data, btn_name, character_name, handle):
   keyboard('5')
   time.sleep(5)
-  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0.5, justChk=True, chkCnt=10,_region=(910,180,230,70))
+  success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0.5, justChk=True, chkCnt=10, _region=(1237, 100, 225, 223))
   if not success:
     return False, {"message": f"{btn_name} 이동 실패"}
   
