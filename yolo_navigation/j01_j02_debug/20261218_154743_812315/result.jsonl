@@ -1,0 +1,75 @@
+{"event": "model", "time": "2026-12-18T15:47:44.094", "path": "C:\\Users\\eunsu\\Documents\\Lineage2M_client\\yolo_navigation\\runs\\floor_pattern_v7\\weights\\best.pt", "shared": true}
+{"event": "start_assumed", "time": "2026-12-18T15:47:44.096", "position": [307, 580], "source": "previous_stage", "map_verified": false}
+{"event": "corridor_start", "time": "2026-12-18T15:47:44.097", "pattern": [["d", 0.55], ["sd", 0.25]], "seconds": 8.5}
+{"event": "key", "time": "2026-12-18T15:47:44.099", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:44.648", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:44.899", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:45.449", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:45.699", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:46.249", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:46.498", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:47.049", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:47.298", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:47.848", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:48.098", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:48.648", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:48.898", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:49.448", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:49.700", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:50.249", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:50.498", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:51.049", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:51.299", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:51.849", "key": "sd", "mask": 12}
+{"event": "key", "time": "2026-12-18T15:47:52.099", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:52.599", "key": "STOP", "mask": 0}
+{"event": "corridor_end", "time": "2026-12-18T15:47:52.599", "seconds": 8.502}
+{"event": "scan", "time": "2026-12-18T15:47:52.761", "frame": 1, "phase": "SEARCH", "floors": 0, "target": null, "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:52.965", "frame": 2, "phase": "SEARCH", "floors": 0, "target": null, "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:53.163", "frame": 3, "phase": "SEARCH", "floors": 0, "target": null, "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:53.360", "frame": 4, "phase": "SEARCH", "floors": 0, "target": null, "key": ""}
+{"event": "map", "time": "2026-12-18T15:47:56.917", "position": [389, 601], "index": 33, "offset": 3.2}
+{"event": "map_correction", "time": "2026-12-18T15:47:56.918", "position": [389, 601], "key": "d", "ms": 500, "count": 1}
+{"event": "key", "time": "2026-12-18T15:47:56.920", "key": "d", "mask": 8}
+{"event": "key", "time": "2026-12-18T15:47:57.420", "key": "STOP", "mask": 0}
+{"event": "scan", "time": "2026-12-18T15:47:57.609", "frame": 6, "phase": "SEARCH", "floors": 1, "target": [985.390625, 431.37083435058594], "key": ""}
+{"event": "floor_handoff", "time": "2026-12-18T15:47:57.808", "frame": 7, "target": [984.9344482421875, 431.3834533691406], "box": [689.868896484375, 153.68316650390625, 1280.0, 709.083740234375, 0.6520736217498779, 0.0], "identification": "route_floor", "map_verified_near": false}
+{"event": "floor_scan", "time": "2026-12-18T15:47:57.809", "frame": 7, "target": [984.9344482421875, 431.3834533691406], "key": "wd", "forward": 122.20272099206205, "lateral": 288.7211965858389, "box": [689.868896484375, 153.68316650390625, 1280.0, 709.083740234375, 0.6520736217498779, 0.0]}
+{"event": "key", "time": "2026-12-18T15:47:57.810", "key": "wd", "mask": 9}
+{"event": "scan", "time": "2026-12-18T15:47:57.811", "frame": 7, "phase": "FLOOR", "floors": 1, "target": [984.9344482421875, 431.3834533691406], "key": "wd"}
+{"event": "floor_scan", "time": "2026-12-18T15:47:57.970", "frame": 8, "target": [963.99658203125, 456.97613525390625], "key": "wd", "forward": 93.00640901138084, "lateral": 281.21363388601475, "box": [647.9931640625, 197.71820068359375, 1280.0, 716.2340698242188, 0.758945643901825, 0.0]}
+{"event": "scan", "time": "2026-12-18T15:47:57.971", "frame": 8, "phase": "FLOOR", "floors": 1, "target": [963.99658203125, 456.97613525390625], "key": "wd"}
+{"event": "key", "time": "2026-12-18T15:47:58.207", "key": "STOP", "mask": 0}
+{"event": "scan", "time": "2026-12-18T15:47:58.212", "frame": 9, "phase": "FLOOR", "floors": 1, "target": [963.99658203125, 456.97613525390625], "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:58.379", "frame": 10, "phase": "FLOOR", "floors": 0, "target": null, "key": ""}
+{"event": "floor_scan", "time": "2026-12-18T15:47:58.568", "frame": 11, "target": [677.5434722900391, 547.4608612060547], "key": "sd", "forward": -93.74180415042262, "lateral": 80.66470219923347, "box": [421.8890075683594, 374.9217224121094, 933.1979370117188, 720.0, 0.4649115204811096, 0.0]}
+{"event": "key", "time": "2026-12-18T15:47:58.571", "key": "sd", "mask": 12}
+{"event": "scan", "time": "2026-12-18T15:47:58.578", "frame": 11, "phase": "FLOOR", "floors": 1, "target": [677.5434722900391, 547.4608612060547], "key": "sd"}
+{"event": "floor_scan", "time": "2026-12-18T15:47:58.769", "frame": 12, "target": [700.1883239746094, 516.1863403320312], "key": "sd", "forward": -59.220138289825314, "lateral": 87.42958758792902, "box": [342.67108154296875, 312.3726806640625, 1057.70556640625, 720.0, 0.5573742389678955, 0.0]}
+{"event": "scan", "time": "2026-12-18T15:47:58.771", "frame": 12, "phase": "FLOOR", "floors": 1, "target": [700.1883239746094, 516.1863403320312], "key": "sd"}
+{"event": "key", "time": "2026-12-18T15:47:59.002", "key": "STOP", "mask": 0}
+{"event": "scan", "time": "2026-12-18T15:47:59.008", "frame": 13, "phase": "FLOOR", "floors": 1, "target": [700.1883239746094, 516.1863403320312], "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:59.220", "frame": 14, "phase": "FLOOR", "floors": 1, "target": null, "key": ""}
+{"event": "floor_scan", "time": "2026-12-18T15:47:59.417", "frame": 15, "target": [394.2724609375, 428.4927444458008], "key": "sa", "forward": -107.66871166104256, "lateral": -196.1999316984204, "box": [22.9913330078125, 163.96583557128906, 765.5535888671875, 693.0196533203125, 0.7854727506637573, 0.0]}
+{"event": "key", "time": "2026-12-18T15:47:59.418", "key": "sa", "mask": 6}
+{"event": "scan", "time": "2026-12-18T15:47:59.419", "frame": 15, "phase": "FLOOR", "floors": 1, "target": [394.2724609375, 428.4927444458008], "key": "sa"}
+{"event": "floor_scan", "time": "2026-12-18T15:47:59.611", "frame": 16, "target": [490.6881561279297, 375.80879974365234], "key": "", "forward": -26.60426343565374, "lateral": -137.07388269166958, "box": [33.915863037109375, 52.65861511230469, 947.46044921875, 698.958984375, 0.40248027443885803, 0.0]}
+{"event": "key", "time": "2026-12-18T15:47:59.613", "key": "STOP", "mask": 0}
+{"event": "scan", "time": "2026-12-18T15:47:59.620", "frame": 16, "phase": "FLOOR", "floors": 1, "target": [490.6881561279297, 375.80879974365234], "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:59.814", "frame": 17, "phase": "FLOOR", "floors": 0, "target": [490.6881561279297, 375.80879974365234], "key": ""}
+{"event": "scan", "time": "2026-12-18T15:47:59.980", "frame": 18, "phase": "FLOOR", "floors": 0, "target": null, "key": ""}
+{"event": "scan", "time": "2026-12-18T15:48:00.213", "frame": 19, "phase": "FLOOR", "floors": 0, "target": null, "key": ""}
+{"event": "scan", "time": "2026-12-18T15:48:00.416", "frame": 20, "phase": "FLOOR", "floors": 0, "target": null, "key": ""}
+{"event": "floor_recovery", "time": "2026-12-18T15:48:00.611", "count": 1, "frame": 21}
+{"event": "map", "time": "2026-12-18T15:48:03.928", "position": [394, 603], "index": 35, "offset": 5.0}
+{"event": "floor_search", "time": "2026-12-18T15:48:03.929", "position": [394, 603], "reached": true}
+{"event": "scan", "time": "2026-12-18T15:48:04.314", "frame": 22, "phase": "SEARCH", "floors": 1, "target": [572.6021270751953, 291.2148742675781], "key": ""}
+{"event": "floor_handoff", "time": "2026-12-18T15:48:04.509", "frame": 23, "target": [581.8666305541992, 291.24835205078125], "box": [105.01243591308594, 0.0, 1058.7208251953125, 582.4967041015625, 0.6225770711898804, 0.0], "identification": "route_floor", "map_verified_near": false}
+{"event": "floor_scan", "time": "2026-12-18T15:48:04.510", "frame": 23, "target": [581.8666305541992, 291.24835205078125], "key": "wa", "forward": 78.51214827591282, "lateral": -94.24895765272068, "box": [105.01243591308594, 0.0, 1058.7208251953125, 582.4967041015625, 0.6225770711898804, 0.0]}
+{"event": "key", "time": "2026-12-18T15:48:04.513", "key": "wa", "mask": 3}
+{"event": "scan", "time": "2026-12-18T15:48:04.513", "frame": 23, "phase": "FLOOR", "floors": 1, "target": [581.8666305541992, 291.24835205078125], "key": "wa"}
+{"event": "floor_scan", "time": "2026-12-18T15:48:04.706", "frame": 24, "target": [639.5606079101562, 333.5384063720703], "key": "", "forward": 66.55527967300515, "lateral": -31.05482073942612, "box": [197.205810546875, 41.941070556640625, 1081.9154052734375, 625.1357421875, 0.5778675079345703, 0.0]}
+{"event": "key", "time": "2026-12-18T15:48:04.709", "key": "STOP", "mask": 0}
+{"event": "scan", "time": "2026-12-18T15:48:04.714", "frame": 24, "phase": "FLOOR", "floors": 1, "target": [639.5606079101562, 333.5384063720703], "key": ""}
+{"event": "floor_scan", "time": "2026-12-18T15:48:04.910", "frame": 25, "target": [651.0981750488281, 388.3730239868164], "key": "", "forward": 26.174721524099844, "lateral": -0.9421968522578045, "box": [341.06903076171875, 145.17799377441406, 961.1273193359375, 631.5680541992188, 0.37340009212493896, 0.0]}
+{"event": "arrived", "time": "2026-12-18T15:48:04.910", "target": "J02", "method": "yolo_floor_center", "center": [651.0981750488281, 388.3730239868164]}
