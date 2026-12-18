@@ -20,7 +20,7 @@ def statusChk(sio, data, btn_name, character_name, handle):
     success, message = waking_from_sleep_and_deathChk(2, check_hunting_status=False)
     if not success:
       return False, {"message": message}
-    return normalHunting(sio, data, btn_name, character_name, handle)
+    return normalHunting(sio, data, btn_name, character_name, handle) #어차피 사냥 안하고 있는것을 체크하는거니까 waking에서 hunting도 되게 하는게 맞나?
 
   return True, {"action": "status", "message": hunting_status}
 

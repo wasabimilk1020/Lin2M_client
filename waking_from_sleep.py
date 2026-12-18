@@ -120,7 +120,7 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
 
     success, _ = img_search_utils.searchImg(
       'auto_get.png', beforeDelay=0, afterDelay=0.5,
-      _region=(1182, 720, 295, 228)
+      _region=(1182, 720, 295, 228), chkCnt=10,
     )
 
     if not success:
