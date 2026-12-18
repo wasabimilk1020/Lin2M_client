@@ -1,6 +1,6 @@
 import win32gui
 import img_search_utils
-from waking_from_sleep import waking_from_sleep_and_deathChk
+import waking_from_sleep 
 from go_to_sleep import go_to_sleep_and_huntingChk
 import copy
 import logging
@@ -56,7 +56,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
 
         # 절전 해제 및 사망 체크
         if btn_name not in ("status_check_button", "임시"):
-          success, message = waking_from_sleep_and_deathChk(2)
+          success, message = waking_from_sleep.wake_and_recover(2)
           if not success:
             result = "WAKE_FAILED"
             history_message = str(message)

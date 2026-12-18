@@ -16,13 +16,15 @@ from waypoint_navigation.waypoint_click_route import live
 def statusChk(sio, data, btn_name, character_name, handle):
   success, hunting_status = check_hunting.checkHunting()
 
-  if not success:
-    success, message = waking_from_sleep_and_deathChk(2, check_hunting_status=False)
-    if not success:
-      return False, {"message": message}
-    return normalHunting(sio, data, btn_name, character_name, handle) #어차피 사냥 안하고 있는것을 체크하는거니까 waking에서 hunting도 되게 하는게 맞나?
+  if success:
+    return True, {"action": "status", "message": hunting_status}
 
-  return True, {"action": "status", "message": hunting_status}
+  success, message = wake_and_recover(2, hunting_found=False)
+
+  if not success:
+    return False, {"message": message}
+
+  return True, {"action": "sleep", "message": message}
 
 @trace_step
 def normalHunting(sio, data,btn_name, character_name, handle):

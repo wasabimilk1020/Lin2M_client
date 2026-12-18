@@ -44,13 +44,11 @@ import check_hunting
 #   return True, "절전해제 실행"
 
 @trace_step
-def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
-
-  hunting_found = None
+def wake_and_recover(sleep_time, hunting_found=None):
   death_found = False
 
   # 사냥 상태 확인
-  if check_hunting_status:
+  if hunting_found is None:
     hunting_found, _ = check_hunting.checkHunting()
 
   # 사냥 상태 미검출 또는 사냥 검사 생략 시
@@ -88,12 +86,13 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
       'death_penalty_chk.png', beforeDelay=0, afterDelay=1,
       _region=(779, 663, 367, 227)
     )
+
     if not success:
       success, _ = img_search_utils.searchImg(
         'recover_on_village.png', beforeDelay=0, afterDelay=5,
         _region=(789, 659, 342, 233)
       )
-    
+
     success, _ = img_search_utils.searchImg(
       'chk.png', beforeDelay=0, afterDelay=0,
       justChk=True,
@@ -106,10 +105,9 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
     if not success:
       return False, "페널티 체크 루틴 실패"
 
-    return True, "사망체크 완료"
+  # 사망 복구 및 휴식 상태 공통 처리 루틴
+  if death_found or hunting_found is False:
 
-  # 휴식 처리 루틴
-  if hunting_found is False:
     success, _ = img_search_utils.searchImg(
       'portion.png', beforeDelay=0, afterDelay=5,
       _region=(355, 255, 200, 220)
@@ -120,7 +118,7 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
 
     success, _ = img_search_utils.searchImg(
       'auto_get.png', beforeDelay=0, afterDelay=0.5,
-      _region=(1182, 720, 295, 228), chkCnt=10,
+      _region=(1182, 720, 295, 228), chkCnt=15
     )
 
     if not success:
@@ -166,13 +164,13 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
       justChk=True, _region=(1450, 340, 200, 100)
     )
 
-    if success:
-      for i in range(7):
-        serial_comm.randClick(
-          result_coord[0], result_coord[1], 0, 0, 0.3
-        )
-    else:
+    if not success:
       return False, "시간충전 좌표 못찾음"
+
+    for i in range(7):
+      serial_comm.randClick(
+        result_coord[0], result_coord[1], 0, 0, 0.3
+      )
 
     # 스케쥴 시작
     success, _ = img_search_utils.check_brightness(
@@ -181,6 +179,9 @@ def waking_from_sleep_and_deathChk(sleep_time, check_hunting_status=True):
 
     if not success:
       return False, "스케쥴 시작 실패"
+
+    if death_found:
+      return True, "사망 복구 및 스케쥴 재시작 완료"
 
     return True, "스케쥴 재시작 완료"
 
