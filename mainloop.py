@@ -128,7 +128,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         continue
 
       finally:
-        if btn_name != "status_check_button":
+        if btn_name != "status_check_button" or result not in ("SUCCESS", "SKIPPED"):
           try:
             sio.emit("execution_result", {
               "button_name": btn_name,
