@@ -11,15 +11,13 @@ import win32con
 from log_context import trace_step, log_event
 from waypoint_navigation.waypoint_click_route import live
 
-# live(show_overlay=False, goal='R13')
-
 #data=[1142, 375, 10, 10, 0.0]=[x,y,xRange,yRange,delay]
 @trace_step
 def statusChk(sio, data, btn_name, character_name, handle):
   success, hunting_status = check_hunting.checkHunting()
 
   if not success:
-    success, message = waking_from_sleep_and_deathChk(2)
+    success, message = waking_from_sleep_and_deathChk(2, check_hunting_status=False)
     if not success:
       return False, {"message": message}
     return normalHunting(sio, data, btn_name, character_name, handle)

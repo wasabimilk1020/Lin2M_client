@@ -7,9 +7,10 @@ match_list = ["auto_hunting.png", "auto_organize.png", "auto_schedule.png"]
 
 @trace_step
 def checkHunting():
-  for i in range(5):
+  for i in range(6):
     success, match_data = img_search_utils.img_matchTemplate(
-      match_list, x, y, width, height
+      match_list, x, y, width, height,
+      chk_cnt=1
     )
 
     if success:
@@ -17,7 +18,7 @@ def checkHunting():
       log_event("checkHunting", "STATE", "FOUND", image=title, checks=i + 1)
       return True, title.replace(".png", "")
 
-    if i < 4:
+    if i < 5:
       time.sleep(0.3)
 
   log_event("checkHunting", "STATE", "NOT_FOUND", checks=5)
