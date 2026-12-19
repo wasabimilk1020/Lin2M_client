@@ -294,6 +294,8 @@ def dungeon(sio, data, btn_name, character_name, handle):
     randMove(870,545,50,50,0)
     amount = random_position(20, 20)
     mouseWheel(-amount)
+    
+    keyboard('r') #스캔 전환
 
     room=data[5]
     keyboard("`") #던전
@@ -1582,7 +1584,7 @@ def guild_house(sio, data, btn_name, character_name, handle):
   success, result = scan(sio, data, "스캔ON", character_name, handle)
   if not success:
     return False, result
-
+  keyboard('f') #공격
   return True, {"action": "sleep", "message": "아지트 완료"}
 
 @trace_step
