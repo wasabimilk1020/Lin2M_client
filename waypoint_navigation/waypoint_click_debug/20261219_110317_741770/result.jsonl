@@ -1,0 +1,13 @@
+{"event": "start", "route_files": ["r01_j01_route.json", "j01_j02_route.json", "j02_j03_route.json", "j03_r04_route.json"], "route": ["R01", "J01", "J02", "J03", "R04"], "map_targets": {"R01": [267, 666], "J01": [307, 580], "J02": [394, 598], "J03": [472, 580], "R04": [568, 544]}, "video_candidates": true, "yolo_target": "J03", "replay_route_files": ["j03_r04_route.json"], "click_wait_seconds": 3.0, "time": "2026-12-19T11:03:17.742"}
+{"event": "yolo_start", "target": "J03", "time": "2026-12-19T11:03:17.745"}
+{"event": "yolo_complete", "target": "J03", "time": "2026-12-19T11:03:58.764"}
+{"event": "replay_handoff", "source": "J03", "target": "R04", "time": "2026-12-19T11:03:59.045"}
+{"event": "replay_start", "segment": "J03 -> R04", "duration_ms": 11042, "time": "2026-12-19T11:03:59.046"}
+{"event": "replay_end", "segment": "J03 -> R04", "max_schedule_late_ms": 1.1, "time": "2026-12-19T11:04:10.592"}
+{"event": "alignment_start", "target": "R04", "initial_map": false, "time": "2026-12-19T11:04:10.593"}
+{"event": "map_position", "target": "R04", "position": [564, 552], "goal": [568, 544], "time": "2026-12-19T11:04:13.715"}
+{"event": "map_arrival_candidate", "target": "R04", "position": [564, 552], "arrival_verified": false, "time": "2026-12-19T11:04:13.715"}
+{"event": "map_position", "target": "R04", "position": [564, 552], "goal": [568, 544], "time": "2026-12-19T11:04:17.066"}
+{"event": "map_arrival_candidate", "target": "R04", "position": [564, 552], "arrival_verified": false, "time": "2026-12-19T11:04:17.067"}
+{"event": "waypoint_ready", "target": "R04", "method": "room_map", "map_arrival_confirmed": true, "map_checks": 2, "map_moves": 0, "time": "2026-12-19T11:04:17.067"}
+{"result": "route_complete", "target": "R04", "note": "click_wait 및 replay_only 방식은 실제 도착 미검증", "time": "2026-12-19T11:04:17.068"}

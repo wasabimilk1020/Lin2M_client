@@ -1553,7 +1553,12 @@ def heal(sio, data, btn_name, character_name, handle):
 
 @trace_step
 def reset(sio, data, btn_name, character_name, handle):
-
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=0, afterDelay=3,
+    justChk=True, chkCnt=10,
+    _region=(1237, 100, 225, 223)
+  )
+  
   for _ in range(3):
     escKey()
     success, _ = img_search_utils.searchImg(
