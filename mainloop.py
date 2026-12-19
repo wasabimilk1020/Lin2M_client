@@ -128,16 +128,15 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         continue
 
       finally:
-        if btn_name != "status_check_button" or result not in ("SUCCESS", "SKIPPED"):
-          try:
-            sio.emit("execution_result", {
-              "button_name": btn_name,
-              "character_name": str(character_name),
-              "result": result,
-              "message": history_message
-            })
-          except Exception:
-            logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
+        try:
+          sio.emit("execution_result", {
+            "button_name": btn_name,
+            "character_name": str(character_name),
+            "result": result,
+            "message": history_message
+          })
+        except Exception:
+          logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
 
         # 실패 또는 예외 발생 시 화면 캡처
         if result in (
