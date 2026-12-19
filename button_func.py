@@ -117,11 +117,11 @@ def postBox(sio, data,btn_name, character_name, handle):
 
   keyboard(',')
   
-  success, _ = img_search_utils.searchImg('allAccept.png',beforeDelay=1, afterDelay=2)
+  success, _ = img_search_utils.searchImg('allAccept.png',beforeDelay=1, afterDelay=3)
   if not success:  
     return False, {"message": "우편 모두받기 실패"}
 
-  img_search_utils.searchImg('confirm.png',beforeDelay=1, afterDelay=1, _region=(920,580,300,200))
+  img_search_utils.searchImg('confirm.png',beforeDelay=0, afterDelay=1.5, _region=(920,580,300,200))
 
   escKey()  #우편 나가기
   
@@ -1069,7 +1069,7 @@ def seasonpass(sio, data,btn_name, character_name, handle):
     img_search_utils.searchImg(
       'confirm.png',
       beforeDelay=0,
-      afterDelay=0,
+      afterDelay=1.5,
       chkCnt=3,
       _region=(920, 580, 300, 200)
     )
