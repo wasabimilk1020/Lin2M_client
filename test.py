@@ -37,5 +37,12 @@ import serial_comm
 # serial_comm.mouseDrag(dragValues)
 # time.sleep(2)
 
-success_2, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1260,790,300,100))
-print(success_2)
+# success_2, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1260,790,300,100))
+# print(success_2)
+
+# ===== 밝기 분석 결과 =====
+# 영역: (1339, 527, 43, 41)
+# 평균 밝기: 71.27
+
+# ===== 함수 호출 코드 (기준값 예시: 110) =====
+# check_brightness((1339, 527, 43, 41), threshold=110)
