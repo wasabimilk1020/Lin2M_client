@@ -57,7 +57,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     success, _ = img_search_utils.searchImg(
       'chk.png', beforeDelay=0, afterDelay=0,
       justChk=True,
-      _region=(910, 180, 230, 70)
+      _region=(498, 710, 223, 226)
     )
 
     log_event("recovery_check", "END",
