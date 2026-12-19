@@ -11,6 +11,31 @@ import win32con
 from log_context import trace_step, log_event
 from waypoint_navigation.waypoint_click_route import live
 
+def start_attack():
+  x, y, width, height = (1340, 530, 40, 35)
+  green_ranges = [((40, 70, 75), (85, 255, 255))]
+  gray_ranges = [((0, 0, 70), (179, 30, 200))]
+
+  keyboard('f')
+
+  for i in range(3):
+    time.sleep(1)
+
+    success, _ = img_search_utils.check_hsv_pixels(
+      x, y, width, height, green_ranges, min_pixels=80
+    )
+    if success:
+      return True, "공격 활성화 성공"
+
+    success, _ = img_search_utils.check_hsv_pixels(
+      x, y, width, height, gray_ranges, min_pixels=80
+    )
+    if success and i < 2:
+      keyboard('f')
+
+  return False, "공격 활성화 실패"
+
+
 #data=[1142, 375, 10, 10, 0.0]=[x,y,xRange,yRange,delay]
 @trace_step
 def statusChk(sio, data, btn_name, character_name, handle):
@@ -331,7 +356,9 @@ def dungeon(sio, data, btn_name, character_name, handle):
     if not success:
       return False, {"message": f"{room} 이동 실패"}
     
-    keyboard('f') #공격
+    success, message = start_attack()
+    if not success:
+      return False, {"message": message}
     
 
   #순간 이동 완료 체크
@@ -1207,8 +1234,9 @@ def go_home(sio, data, btn_name, character_name, handle):
   if not success:
     return False, {"message": f"{btn_name} 이동 실패"}
   
-  keyboard('f') #자동사냥
-  time.sleep(0.5)
+  success, message = start_attack()
+  if not success:
+    return False, {"message": message}
 
   return True, {"action": "sleep", "message": "message:None"}
 
@@ -1584,7 +1612,9 @@ def guild_house(sio, data, btn_name, character_name, handle):
   success, result = scan(sio, data, "스캔ON", character_name, handle)
   if not success:
     return False, result
-  keyboard('f') #공격
+  success, message = start_attack()
+  if not success:
+    return False, {"message": message}
   return True, {"action": "sleep", "message": "아지트 완료"}
 
 @trace_step
@@ -1636,8 +1666,9 @@ def raid(sio, data, btn_name, character_name, handle):
   keyboard("r")
   time.sleep(1)
   keyboard(move_key, move_ms)
-  keyboard("f")
-  time.sleep(1)
+  success, message = start_attack()
+  if not success:
+    return False, {"message": message}
 
   return True, {"action": "sleep", "message": "레이드 완료"}
 
