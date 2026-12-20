@@ -840,10 +840,8 @@ def unlimit(sio, data,btn_name, character_name, handle):
 
 #데일리 출석 루틴
 @trace_step
-def daily(sio, data,btn_name, character_name, handle):
-  coord=data
+def daily(sio, data, btn_name, character_name, handle):
   list_cnt=data[4]  #궁극적으로는 출석체크 목록갯수를 저절로 파악하게 만들어야된다.
-  name=character_name
   success, _ = img_search_utils.searchImg(
       'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
@@ -873,14 +871,11 @@ def daily(sio, data,btn_name, character_name, handle):
   #데일리 나가기
   escKey()
 
-  return True, {"action": "sleep", "message": "출석 완료"}
+  return True, {"action": "sleep", "message": "데일리 출석 완료"}
 
 #혈맹 출석 루틴
 @trace_step
-def guild(sio, data,btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
+def guild(sio, data, btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg(
       'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
@@ -910,13 +905,10 @@ def guild(sio, data,btn_name, character_name, handle):
   escKey()  #기부 나가기
   escKey()  #혈맹 나가기
 
-  return True, {"action": "sleep", "message": "message:None"}
+  return True, {"action": "sleep", "message": "혈맹 출석 및 기부 완료"}
 
 @trace_step
-def store(sio, data,btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
+def store(sio, data, btn_name, character_name, handle):
   success, _ = img_search_utils.searchImg(
       'chk.png', beforeDelay=0, afterDelay=3,
       justChk=True, chkCnt=10,
@@ -979,31 +971,7 @@ def store(sio, data,btn_name, character_name, handle):
   escKey()
   time.sleep(0.5)
 
-  return True, {"action": "sleep", "message": "message:None"}
-
-#------------모닝 루틴------------#
-@trace_step
-def morning(sio, data,btn_name, character_name, handle):
-  coord=data
-  delay=data[4]
-  name=character_name
-
-  # 데일리 
-  success, result = daily(sio, data, btn_name, character_name, handle)
-  if not success:
-    return False, result
-  # 혈맹 
-  success, result = guild(sio, data, btn_name, character_name, handle)
-  if not success:
-    return False, result
-  #상점
-  success, result = store(sio, data, btn_name, character_name, handle)
-  if not success:
-    return False, result
-
-  img_search_utils.caputure_image(name, 387,258, sio) #name, x, y, sio
-
-  return True, {"action": "sleep", "message": "message:None"}
+  return True, {"action": "sleep", "message": "상점 구매 완료"}
 
 @trace_step
 def seasonpass(sio, data,btn_name, character_name, handle):
