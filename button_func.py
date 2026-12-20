@@ -146,16 +146,29 @@ def dungeon(sio, data, btn_name, character_name, handle):
       time.sleep(2)
 
     keyboard("`") #던전
-    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-
-    success, _ = img_search_utils.searchImg('dungeonG.png',beforeDelay=1, afterDelay=1)
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
     if not success:
-      return False, {"message": "격전의 섬 클릭 실패"}
+      return False, {"message": "던전메뉴 진입 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeonG.png',beforeDelay=0, afterDelay=0.5)
+    if not success:
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('dungeonG.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "격전의 섬 클릭 실패"}
 
     success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
     if not success:
-      return False, {"message": "격섬 입장 클릭 실패"}
-    randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
 
     #이동 완료 체크
     success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
@@ -170,141 +183,220 @@ def dungeon(sio, data, btn_name, character_name, handle):
       time.sleep(2)
 
     keyboard("`") #던전
-    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-
-    success, _ = img_search_utils.searchImg('dungeonD.png',beforeDelay=0, afterDelay=1, chkCnt=10)
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
     if not success:
-      print("파괴된 성채 실패")
-      return False, {"message": "파괴된성채 클릭 실패"}
+      return False, {"message": "던전메뉴 진입 실패"}
 
-    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, chkCnt=10, _region=(1200, 750, 400, 150))  #입장하기 
+    success, _ = img_search_utils.searchImg('dungeonD.png',beforeDelay=0, afterDelay=0.5)
     if not success:
-      return False, {"message": "파괴성 입장 클릭 실패"}
-    randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('dungeonD.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "파괴된성채 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
 
     #이동 완료 체크
     success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
-  
+
     keyboard('6') #순간이동
 
   elif btn_name=="크루마탑":
-    # for i in range(charging):
-    #   keyboard("1")
-    #   time.sleep(2)
+    for i in range(charging):
+      keyboard("5") #임시
+      time.sleep(2)
+
     keyboard("`") #던전
-    success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-
-    success, _ = img_search_utils.searchImg('cruma.png',beforeDelay=0, afterDelay=1, chkCnt=10)
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
     if not success:
-      return False, {"message": "크루마탑 클릭 실패"}
+      return False, {"message": "던전메뉴 진입 실패"}
 
-    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기
+    success, _ = img_search_utils.searchImg('cruma.png',beforeDelay=0, afterDelay=0.5)
     if not success:
-      return False, {"message": "크루마 입장 클릭 실패"}
-    randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭 
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('cruma.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "크루마 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
+
+    #이동 완료 체크
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
+
+    keyboard('6') #순간이동 
 
   elif btn_name=="안타라스":
-    print(f"{btn_name} 실행") #임시
-  
-    # for i in range(charging):
-    #     keyboard("1")
-    #     time.sleep(2)
+    for i in range(charging):
+      keyboard("3")
+      time.sleep(2)
+    
+    keyboard("`") #던전
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
+    if not success:
+      return False, {"message": "던전메뉴 진입 실패"}
 
-    # keyboard("`") #던전
-    # result=client_utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
+    success, _ = img_search_utils.searchImg('antaras.png',beforeDelay=0, afterDelay=0.5)
+    if not success:
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('antaras.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "안타라스 클릭 실패"}
 
-    # result=client_utils.searchImg('antaras.png',beforeDelay=1, afterDelay=1)
-    # if(result==0):
-    #   return 0, "안타라스 클릭 실패"
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
 
-    # result=client_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=0, _region=(1200, 750, 400, 150))  #입장하기
-    # if(result==0):
-    #   return 0, "안타 입장 클릭 실패"
-    # # randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭 (설정 해줘야함 json에서)
+    #이동 완료 체크
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
+
+    keyboard('6') #순간이동
 
   elif btn_name=="상아탑":
     for i in range(charging):
       keyboard("4")
       time.sleep(2)
-
-    keyboard('v')
-    img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0.5, _region=(1260,790,300,100))
-    randClick(1075,820,10,10,0.5) #초기화 클릭
-
-    success, _ = img_search_utils.searchImg('sanga.png',beforeDelay=0.5, afterDelay=0.5, _region=(480, 455, 400, 300))
-    if not success:
-      return False, {"message": "상아탑 클릭 실패"}
-    
-    randClick(coord[0],coord[1],coord[2],coord[3],1)  #층 클릭 (설정 해줘야함 json에서)
-    
-    success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
-    if not success:
-      return False, {"message": "시간충전 좌표 못찾음"}
- 
-    for i in range(7):
-      randClick(result_coord[0],result_coord[1],0,0,0.3) #시간 충전
-      
-    success_3, _ = img_search_utils.searchImg('clk_schedule_start.png',beforeDelay=0, afterDelay=0, _region=(1260,790,300,100))
-
-  if btn_name == "여명의사원":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
-    keyboard('v')
-    
-    img_search_utils.searchImg('stop_schedule.png',beforeDelay=0.5, afterDelay=0, chkCnt=2, _region=(1260,790,300,100))
-    img_search_utils.searchImg('schedule_reset.png',beforeDelay=0, afterDelay=0.5, chkCnt=2, _region=(983, 725, 256, 221))
-
-    success, result_coord = img_search_utils.searchImg('yomyoung_chk.png',beforeDelay=0, afterDelay=0.5, _region=(444, 644, 297, 233)) 
-    if not success:
-      return False, {"message": "여명사원 클릭 실패"}
-
-    for i in range(3):
-      # randMove(result_coord[0], result_coord[1], result_coord[2], result_coord[3],0)
-      amount = random_position(8, 3)
-      mouseWheel(-amount)
-      time.sleep(0.5)
-    
-    success, result_coord = img_search_utils.searchImg('yomyoung_level.png',beforeDelay=0.5, afterDelay=0.5, _region=(582, 590, 271, 120)) 
-    if not success:
-      return False, {"message": "여명사원 층 실패"}
-
-    success, result_coord = img_search_utils.searchImg('plus.png',beforeDelay=0, afterDelay=0, justChk=True, _region=(1450,340,200,100)) #시간충전 좌표
-
-    #디폴트 1시간
-    # if success:
-    #   for i in range(1):
-    #     randClick(result_coord[0], result_coord[1], 0, 0, 0.3)
-    # else:
-    #   return False, {"message": "시간충전 좌표 못찾음"}
-    
-    success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)  #스케쥴 시작 클릭
-
-  elif btn_name=="운디네사원":
-    for i in range(charging):
-      keyboard("2")
-      time.sleep(2)
-
+        
     keyboard("`") #던전
-    # result=utils.searchImg('favorite.png', beforeDelay=1, afterDelay=1,  _region=(700, 230, 800, 120))  #즐겨찾기 클릭
-
-    success, _ = img_search_utils.searchImg('undine.png',beforeDelay=1, afterDelay=1)
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
     if not success:
-      return False, {"message": "운디네사원 클릭 실패"}
+      return False, {"message": "던전메뉴 진입 실패"}
+
+    success, _ = img_search_utils.searchImg('sanga.png',beforeDelay=0, afterDelay=0.5)
+    if not success:
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('sanga.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "상아탑 클릭 실패"}
 
     success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
     if not success:
-      return False, {"message": "운디네사원 입장 클릭 실패"}
-    randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
 
     #이동 완료 체크
     success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
-  
+
+    keyboard('6') #순간이동
+
+  if btn_name == "여명의사원":
+    for i in range(charging):
+      keyboard("5") #임시
+      time.sleep(2)
+        
+    keyboard("`") #던전
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
+    if not success:
+      return False, {"message": "던전메뉴 진입 실패"}
+
+    success, _ = img_search_utils.searchImg('yomyoung.png',beforeDelay=0, afterDelay=0.5)
+    if not success:
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('yomyoung.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "여명사원 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
+
+    #이동 완료 체크
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
+
+    keyboard('6') #순간이동
+
+  elif btn_name=="운디네사원":
+    for i in range(charging):
+      keyboard("5") #임시
+      time.sleep(2)
+        
+    keyboard("`") #던전
+    success, _ = img_search_utils.searchImg('dugeon_chk.png', beforeDelay=1, afterDelay=0, chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)) 
+    if not success:
+      return False, {"message": "던전메뉴 진입 실패"}
+
+    success, _ = img_search_utils.searchImg('undine.png',beforeDelay=0, afterDelay=0.5)
+    if not success:
+      for i in range(4):  #실패 시 휠 이동 후 재시도
+        randMove(805,410,50,50,0)
+        amount = random_position(9, 3)
+        mouseWheel(-amount)
+        time.sleep(0.5)
+      success, _ = img_search_utils.searchImg('undine.png',beforeDelay=0, afterDelay=0.5)
+      if not success:
+        return False, {"message": "운디네 클릭 실패"}
+
+    success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
+    if not success:
+      return False, {"message": "입장 클릭 실패"}
+    success, _ = img_search_utils.searchImg('teleport_list_chk.png', beforeDelay=0, afterDelay=0.5, chkCnt=2, justChk=True, _region=(643, 147, 308, 225))   
+    if success:
+      randClick(coord[0],coord[1],coord[2],coord[3],3)  #층 클릭
+    else:
+      return False, {"message": "텔레포트 리스트 실패"}
+
+    #이동 완료 체크
+    success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=2.5, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
+    if not success:
+      return False, {"message": f"{btn_name} 이동 실패"}
+
     keyboard('6') #순간이동
   elif btn_name=="오만1층":
     # for i in range(charging):
