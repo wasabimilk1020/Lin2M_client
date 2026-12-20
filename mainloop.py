@@ -1,5 +1,4 @@
 import win32gui
-import img_search_utils
 import waking_from_sleep 
 from go_to_sleep import go_to_sleep_and_huntingChk
 import copy
@@ -137,16 +136,6 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           })
         except Exception:
           logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
-
-        # 실패 또는 예외 발생 시 화면 캡처
-        if result in (
-          "WINDOW_ACTIVATION_FAILED",
-          "WAKE_FAILED",
-          "ROUTINE_FAILED",
-          "SLEEP_FAILED",
-          "EXCEPTION"
-        ):
-          img_search_utils.capture_failure(character_name, run_id)
 
         logging.info("run=%s event=END result=%s", run_id, result)
         clear_context()
