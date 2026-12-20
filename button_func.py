@@ -137,11 +137,11 @@ def dungeon(sio, data, btn_name, character_name, handle):
   dungeon_info = {
     "격전의섬": ("dungeonG.png", "2"),
     "파괴된성채": ("dungeonD.png", "1"),
-    "크루마탑": ("cruma.png", "5"), # 임시
+    "크루마탑": ("cruma.png", "5"), # 충전석 임시
     "안타라스": ("antaras.png", "3"),
     "상아탑": ("sanga.png", "4"),
-    "여명의사원": ("yomyoung.png", "5"), # 임시
-    "운디네사원": ("undine.png", "5") # 임시
+    "여명의사원": ("yomyoung.png", "5"), # 충전석 임시
+    "운디네사원": ("undine.png", "5") # 충전석 임시
   }
 
   oman_info = {
