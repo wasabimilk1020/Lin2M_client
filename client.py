@@ -14,6 +14,7 @@ import get_account
 import serial_comm
 import json
 import logging
+from logging.handlers import TimedRotatingFileHandler
 import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "computer_restart"))
 import computer_restart
@@ -26,7 +27,13 @@ import code_update
 # 로컬 상세 로그 파일 추가 (서버 알림과 별도)
 log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
 os.makedirs(log_dir, exist_ok=True)
-file_handler = logging.FileHandler(os.path.join(log_dir, "client.log"), encoding="utf-8") #FileHandler가 로그를 파일에 저장함 "client.log"
+file_handler = TimedRotatingFileHandler(
+  os.path.join(log_dir, "client.log"),
+  when="midnight",
+  interval=1,
+  backupCount=7,
+  encoding="utf-8"
+)
 file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
