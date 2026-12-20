@@ -6,6 +6,7 @@ import datetime
 import threading
 import time
 from mainloop import mainLoop
+from screen_recorder import delete_screenshot_files
 import button_func
 import queue
 import hashlib
@@ -258,16 +259,7 @@ def update_code(data):
 
 @sio.event
 def delete_screenshots(data):
-  folder = os.path.join(log_dir, "screenshots")
-
-  if not os.path.isdir(folder):
-    return
-
-  for name in os.listdir(folder):
-    path = os.path.join(folder, name)
-
-    if os.path.isfile(path):
-      os.remove(path)
+  delete_screenshot_files()
 
 #client_config.json에서 클라이언트 설정
 cfg=utils.load_json("client_config.json","config_json")
