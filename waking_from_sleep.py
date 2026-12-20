@@ -61,7 +61,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
   # 사망 복구 및 휴식 상태 공통 처리 루틴
   if restart_hunting and (death_found or hunting_found is False):
     success, _ = img_search_utils.searchImg(
-      'portion.png', beforeDelay=0, afterDelay=5,
+      'portion.png', beforeDelay=0, afterDelay=7,
       _region=(355, 255, 200, 220)
     )
 
@@ -76,7 +76,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
         death_found = True
 
         success, _ = img_search_utils.searchImg(
-          'portion.png', beforeDelay=0, afterDelay=5,
+          'portion.png', beforeDelay=0, afterDelay=7,
           _region=(355, 255, 200, 220)
         )
 
@@ -85,7 +85,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
 
     success, _ = img_search_utils.searchImg(
       'auto_get.png', beforeDelay=0, afterDelay=0.5,
-      _region=(1182, 720, 295, 228), chkCnt=15
+      _region=(1182, 720, 295, 228), chkCnt=20
     )
 
     if not success:
