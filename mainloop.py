@@ -1,4 +1,5 @@
 import win32gui
+from screen_recorder import start_recording, stop_recording
 import waking_from_sleep 
 from go_to_sleep import go_to_sleep_and_huntingChk
 import copy
@@ -32,6 +33,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         run_id, character_name, handle, btn_name
       )
 
+      recording = None
       result = "UNKNOWN"
       history_message = ""
 
@@ -52,6 +54,8 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           history_message = str(message)
           sio.emit("logEvent", [message, character_name, ERR_MSG])
           continue
+
+        recording = start_recording(character_name, run_id)
 
         # 절전 해제 및 상태 복구
         if btn_name not in ("status_check_button", "임시"):
@@ -127,6 +131,8 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         continue
 
       finally:
+        stop_recording(recording, run_id, result)
+
         try:
           sio.emit("execution_result", {
             "button_name": btn_name,
