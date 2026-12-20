@@ -42,6 +42,7 @@ def statusChk(sio, data, btn_name, character_name, handle):
   success, hunting_status = check_hunting.checkHunting()
 
   if success:
+    sio.emit("logEvent", [f"{hunting_status} 완료", character_name, 2])
     return True, {"action": "status", "message": hunting_status}
 
   success, message = wake_and_recover(2, hunting_found=False)
