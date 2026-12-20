@@ -7,14 +7,13 @@ import check_hunting
 @trace_step
 def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
   death_found = False
+  wake_required = True
 
   # 사냥 상태 확인
   if hunting_found is None:
     hunting_found, _ = check_hunting.checkHunting()
 
-  # 사냥 상태 미검출 또는 사냥 검사 생략 시
   if hunting_found is not True:
-
     # 사망 상태 확인
     death_found, _ = img_search_utils.img_matchTemplate(
       ["deathChk.png"],
@@ -22,7 +21,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
       chk_cnt=2, gray=True
     )
 
-    # 사망 상태가 아니라면 절전 상태 확인
+    # 사망 미검출 시 절전 상태 확인
     if not death_found:
       success, _ = img_search_utils.searchImg(
         'drag_chk.png', beforeDelay=0, afterDelay=0,
@@ -30,49 +29,56 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
       )
 
       if not success:
-        return True, "절전 모드 미검출"
+        success, death_penalty_found = recover_death_penalty()
 
-  # 절전 모드 해제
-  dragValues = {'fromStartX':900, 'toStartX':1015,
-                'fromStartY':590, 'toStartY':620,
-                'fromEndX':860, 'toEndX':1000,
-                'fromEndY':325, 'toEndY':345}
+        if not death_penalty_found:
+          return True, "절전 모드 미검출"
 
-  serial_comm.mouseDrag(dragValues)
-  time.sleep(sleep_time)
+        if not success:
+          return False, "페널티 체크 루틴 실패"
 
-  # 사망 처리 루틴
-  if death_found:
-    success, _ = img_search_utils.searchImg(
-      'death_penalty_chk.png', beforeDelay=0, afterDelay=1,
-      _region=(779, 663, 367, 227)
-    )
+        death_found = True
+        wake_required = False
 
-    if not success:
-      success, _ = img_search_utils.searchImg(
-        'recover_on_village.png', beforeDelay=0, afterDelay=5,
-        _region=(789, 659, 342, 233)
-      )
+  if wake_required:
 
-    success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=0, afterDelay=0,
-      justChk=True,
-      _region=(498, 710, 223, 226)
-    )
+    # 절전 모드 해제
+    dragValues = {'fromStartX':900, 'toStartX':1015,
+                  'fromStartY':590, 'toStartY':620,
+                  'fromEndX':860, 'toEndX':1000,
+                  'fromEndY':325, 'toEndY':345}
 
-    log_event("recovery_check", "END",
-              "FOUND" if success else "NOT_FOUND", image="chk.png")
+    serial_comm.mouseDrag(dragValues)
+    time.sleep(sleep_time)
 
-    if not success:
-      return False, "페널티 체크 루틴 실패"
+    # 사망 처리 루틴
+    if death_found:
+      success, _ = recover_death_penalty()
+
+      if not success:
+        return False, "페널티 체크 루틴 실패"
 
   # 사망 복구 및 휴식 상태 공통 처리 루틴
   if restart_hunting and (death_found or hunting_found is False):
-
     success, _ = img_search_utils.searchImg(
       'portion.png', beforeDelay=0, afterDelay=5,
       _region=(355, 255, 200, 220)
     )
+
+    # 잡화 클릭 실패 시 미검출된 사망 상태 확인
+    if not success and not death_found:
+      success, death_penalty_found = recover_death_penalty()
+
+      if death_penalty_found:
+        if not success:
+          return False, "페널티 체크 루틴 실패"
+
+        death_found = True
+
+        success, _ = img_search_utils.searchImg(
+          'portion.png', beforeDelay=0, afterDelay=5,
+          _region=(355, 255, 200, 220)
+        )
 
     if not success:
       return False, "잡화 클릭 실패"
@@ -104,7 +110,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     )
 
     img_search_utils.searchImg(
-      'schedule_reset.png', beforeDelay=0, afterDelay=0,
+      'schedule_reset.png', beforeDelay=0, afterDelay=0.5,
       chkCnt=2, _region=(983, 725, 256, 221)
     )
 
@@ -137,7 +143,8 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     success, _ = img_search_utils.check_brightness(
       (1370, 825, 91, 22), threshold=110
     )
-    time.sleep(3) #안정화를 위한
+    time.sleep(3)
+
     if not success:
       return False, "스케쥴 시작 실패"
 
@@ -147,3 +154,29 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     return True, "스케쥴 재시작 완료"
 
   return True, "절전해제 완료"
+
+def recover_death_penalty():
+  death_penalty_found, _ = img_search_utils.searchImg(
+    'death_penalty_chk.png', beforeDelay=0, afterDelay=1,
+    _region=(779, 663, 367, 227)
+  )
+
+  if not death_penalty_found:
+    death_penalty_found, _ = img_search_utils.searchImg(
+      'recover_on_village.png', beforeDelay=0, afterDelay=5,
+      _region=(789, 659, 342, 233)
+    )
+
+  if not death_penalty_found:
+    return False, False
+
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=0, afterDelay=0,
+    justChk=True,
+    _region=(498, 710, 223, 226)
+  )
+
+  log_event("recovery_check", "END",
+            "FOUND" if success else "NOT_FOUND", image="chk.png")
+
+  return success, death_penalty_found
