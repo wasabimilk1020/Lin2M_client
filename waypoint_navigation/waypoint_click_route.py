@@ -835,14 +835,15 @@ def live(show_overlay=True, use_candidates=True, goal=None):
               'color':'#ff9f43'} for b in rows]
     if pair:
       x,y = map(round,pair[:2])
-      boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':'GATE', 'color':'#50e58a'})
+      label = 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
+      boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':label, 'color':'#50e58a'})
     overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected', boxes)
     seq += 1
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,'gate':pair})
     cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
     for box in boxes:
       l,t,r,b = box['rect']
-      color = (138,229,80) if box['label']=='GATE' else (67,159,255)
+      color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH') else (67,159,255)
       cv2.rectangle(frame,(l,t),(r,b),color,2)
       cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
     cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)

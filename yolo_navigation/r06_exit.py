@@ -20,7 +20,7 @@ ROUTES = {
 def events_for(target, initial=False):
   mask, duration, straight, diagonal = ROUTES[target]
   if initial:
-    return [(0, mask), (4500, 0)]
+    return [(0, mask), (4000, 0)]
   events = []
   for start in range(0, duration, straight + diagonal):
     events.append((start, mask))
@@ -39,6 +39,9 @@ def detect(frame, device=0):
 def gate(target, rows):
   centers = [((l+r)/2, (t+b)/2) for l,t,r,b,*_ in rows
              if min(l,t,1280-r,720-b) > 2]
+  if len(centers) == 1:
+    # Zero span marks a single torch for approach only.
+    return (*centers[0], 0)
   matches = []
   for (x,y),(u,v) in combinations(sorted(centers), 2):
     dx, dy = u-x, v-y
@@ -72,11 +75,19 @@ def correction(pair, foot, right, forward):
 def traverse(target, timed, observe, approach, adjust, wait, check):
   timed(target, True)
   in_zone = False
-  misses = moves = map_moves = 0
+  misses = moves = map_moves = single_moves = 0
   previous = None
   for _ in range(60):
     check()
     pair = observe(target)
+    if pair is not None and pair[2] == 0:
+      previous = None
+      if single_moves < 6 and adjust(target, pair):
+        single_moves += 1
+        misses = 0
+        in_zone = False
+        continue
+      pair = None
     if pair is None:
       previous = None
       misses += 1
