@@ -825,6 +825,33 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     since_map_ms += duration
     wait(nav.MOVE_SETTLE)
 
+  exit_mask = 0
+  exit_last_send = exit_accounted_at = 0.
+
+  def set_exit_key(key):
+    nonlocal exit_mask, exit_last_send, exit_accounted_at, since_map_ms
+    value = r06_exit.MASKS[key]
+    now = time.monotonic()
+    if exit_mask:
+      since_map_ms += round((now-exit_accounted_at)*1000)
+    if value != exit_mask or (value and now-exit_last_send >= recorder.HEARTBEAT_SECONDS):
+      send_state(value)
+      sent = time.monotonic()
+      if exit_mask:
+        since_map_ms += round((sent-now)*1000)
+      if value != exit_mask:
+        log({'event':'torch_key','key':key or 'STOP','mask':value})
+      exit_mask, exit_last_send = value, sent
+      now = sent
+    exit_accounted_at = now
+
+  def wait_exit(seconds,key):
+    deadline = time.monotonic()+seconds
+    while time.monotonic() < deadline:
+      keys.check()
+      set_exit_key(key)
+      time.sleep(min(.03,max(0.,deadline-time.monotonic())))
+
   def observe_exit(target):
     nonlocal seq
     frame = capture_frame()
@@ -837,23 +864,24 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       x,y = map(round,pair[:2])
       label = 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
       boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':label, 'color':'#50e58a'})
-    overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected', boxes)
+    active_key = recorder.key_names(exit_mask)
+    overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected | {active_key.upper()}', boxes)
     seq += 1
-    log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,'gate':pair})
-    cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
-    for box in boxes:
-      l,t,r,b = box['rect']
-      color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH') else (67,159,255)
-      cv2.rectangle(frame,(l,t),(r,b),color,2)
-      cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
-    cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)
+    log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,'gate':pair,
+         'active_key':active_key})
+    if seq % 5 == 1 or not exit_mask:
+      cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
+      for box in boxes:
+        l,t,r,b = box['rect']
+        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH') else (67,159,255)
+        cv2.rectangle(frame,(l,t),(r,b),color,2)
+        cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
+      cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)
     return pair
 
-  def adjust_exit(target,pair):
+  def steer_exit(pair):
     cmd = r06_exit.correction(pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS)
-    if cmd:
-      move(target,*cmd,True)
-    return bool(cmd)
+    return cmd[0] if cmd else ''
 
   def replay(source,target,events,duration):
     nonlocal last_map_position, since_map_ms
@@ -862,7 +890,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       last_map_position = None
       since_map_ms = 0
       r06_exit.traverse(target,timed_exit,observe_exit,lambda t: map_step('R06',t),
-                        adjust_exit,wait,keys.check)
+                        steer_exit,set_exit_key,wait_exit,keys.check)
       return
     segment = source+' -> '+target
     overlay.show('REPLAY',segment,[click_area_box()])

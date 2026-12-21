@@ -2,10 +2,12 @@
 from itertools import combinations
 from math import hypot
 from pathlib import Path
+import time
 
 import numpy as np
 
 from .model_cache import load_model
+from .yolo_r01_j01 import MASKS, SCAN_INTERVAL, MAX_SCAN_SECONDS
 
 WEIGHTS = Path(__file__).with_name('r06_torch.pt')
 # Base mask, corridor duration, straight and WA pulse durations (milliseconds).
@@ -72,47 +74,89 @@ def correction(pair, foot, right, forward):
   return key, min(300, max(90, round(max(abs(lateral),abs(ahead))*1.5)))
 
 
-def traverse(target, timed, observe, approach, adjust, wait, check):
+def traverse(target, timed, observe, approach, steer, set_key, wait, check,
+             clock=time.monotonic):
   timed(target, True)
   in_zone = False
-  misses = moves = map_moves = single_moves = 0
+  misses = moves = map_moves = single_moves = centered = 0
   previous = None
-  for _ in range(60):
-    check()
-    pair = observe(target)
-    if pair is not None and pair[2] == 0:
-      previous = None
-      if single_moves < 6 and adjust(target, pair):
-        single_moves += 1
-        misses = 0
-        in_zone = False
+  active_key = ''
+
+  def drive(key, cycle=None):
+    nonlocal active_key
+    set_key(key)
+    active_key = key
+    if cycle is not None:
+      wait(max(0., SCAN_INTERVAL - (clock() - cycle)), key)
+
+  try:
+    for _ in range(60):
+      check()
+      cycle = clock()
+      pair = observe(target)
+      check()
+      if clock() - cycle > MAX_SCAN_SECONDS:
+        raise RuntimeError(target+' 횃불 YOLO 스캔 지연')
+
+      if pair is not None and pair[2] == 0:
+        previous = None
+        centered = 0
+        key = steer(pair) if single_moves < 6 else ''
+        if key:
+          single_moves += 1
+          misses = 0
+          in_zone = False
+          drive(key, cycle)
+          continue
+        pair = None
+
+      if pair is None:
+        drive('')
+        previous = None
+        centered = 0
+        misses += 1
+        if misses >= 3:
+          if in_zone or map_moves >= 8:
+            raise RuntimeError(target+' 입구 횃불 쌍 미검출')
+          in_zone = not approach(target)
+          map_moves += 1
+          misses = 0
+        else:
+          wait(SCAN_INTERVAL, '')
         continue
-      pair = None
-    if pair is None:
-      previous = None
-      misses += 1
-      if misses >= 3:
-        if in_zone or map_moves >= 8:
-          raise RuntimeError(target+' 입구 횃불 쌍 미검출')
-        in_zone = not approach(target)
-        map_moves += 1
-        misses = 0
-      else:
-        wait(.2)
-      continue
-    misses = 0
-    if previous is None or hypot(pair[0]-previous[0], pair[1]-previous[1]) > 30:
+
+      misses = 0
+      key = steer(pair)
+      # Confirm a newly acquired gate while stopped. Allow normal screen
+      # displacement during continuous movement, as in R01 gate tracking.
+      jump_limit = 155 if active_key else 30
+      if previous is None or hypot(pair[0]-previous[0], pair[1]-previous[1]) > jump_limit:
+        previous = pair
+        centered = int(not key)
+        drive('', cycle)
+        continue
       previous = pair
-      wait(.15)
-      continue
-    if adjust(target, pair):
-      moves += 1
-      if moves >= 12:
-        break
-      previous = None
-      in_zone = False
-      continue
-    check()
-    timed(target, False)
-    return
-  raise RuntimeError(target+' 입구 횃불 정렬 횟수 초과')
+
+      if key:
+        centered = 0
+        if moves >= 40:
+          break
+        moves += 1
+        in_zone = False
+        drive(key, cycle)
+      else:
+        drive('')
+        centered += 1
+        if centered >= 2:
+          break
+        wait(SCAN_INTERVAL, '')
+    else:
+      raise RuntimeError(target+' 입구 횃불 정렬 횟수 초과')
+
+    if centered < 2:
+      raise RuntimeError(target+' 입구 횃불 정렬 횟수 초과')
+  finally:
+    set_key('')
+
+  check()
+  timed(target, False)
