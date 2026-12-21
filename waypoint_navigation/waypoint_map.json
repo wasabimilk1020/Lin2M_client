@@ -12447,5 +12447,40 @@
   "excluded_links": [
     "C05",
     "C32"
-  ]
+  ],
+  "r06_exit_targets": {
+    "R12": {
+      "segment": "C09",
+      "entry_pixel": [
+        337,
+        388
+      ],
+      "approach_pixel": [
+        352,
+        388
+      ]
+    },
+    "R18": {
+      "segment": "C10",
+      "entry_pixel": [
+        379,
+        346
+      ],
+      "approach_pixel": [
+        382,
+        358
+      ]
+    },
+    "R07": {
+      "segment": "C08",
+      "entry_pixel": [
+        454,
+        403
+      ],
+      "approach_pixel": [
+        439,
+        403
+      ]
+    }
+  }
 }
