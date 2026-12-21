@@ -90,7 +90,7 @@ def main():
     return
   from ultralytics import YOLO
   net = YOLO(args.base)
-  net.train(data=str(data),device=args.device,epochs=100,imgsz=640,batch=2,
+  net.train(data=str(data),device=args.device,epochs=100,imgsz=640,batch=4,
             workers=0,amp=False,project=str(root),name='fit',mosaic=0.,
             translate=.12,scale=.15,hsv_v=.35,fliplr=.5)
   tmp = WEIGHTS.with_suffix('.tmp')
