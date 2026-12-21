@@ -7,6 +7,7 @@ import threading
 import time
 from mainloop import mainLoop
 from screen_recorder import delete_screenshot_files
+from debug_cleanup import cleanup_debug_folders
 import button_func
 import queue
 import hashlib
@@ -48,8 +49,14 @@ task_queue = queue.Queue()
 
 # 작업 처리 스레드 함수
 def process_tasks():
+  last_cleanup_date = None
   while True:
     try:
+      today = datetime.date.today()
+      if today != last_cleanup_date:
+        last_cleanup_date = today
+        cleanup_debug_folders()
+
       # 큐에서 작업 가져오기
       task = task_queue.get(timeout=10)
       if task is None:

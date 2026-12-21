@@ -4,3 +4,10 @@ client_config.json
 computer_restart/
 config_json/
 /logs/
+
+# 이동 디버그 자료 및 최초 정리 기록
+/waypoint_navigation/waypoint_click_debug/
+/yolo_navigation/r01_j01_debug/
+/yolo_navigation/j01_j02_debug/
+/yolo_navigation/j02_j03_debug/
+/.navigation_debug_cleanup
