@@ -69,7 +69,7 @@ ROOM_MAP_BOUNDS = {
   'R21': (493, 153, 546, 254),
   'R22': (573, 164, 657, 251)
 }
-R06_MIN_INLIERS = 25
+R06_CENTER_SCANS = 2
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
   (440,86),(855,86),(855,94),(1180,94),(1180,245),(880,245),
@@ -217,7 +217,7 @@ def debug_image(frame,result,show_click_area=True):
 def load_candidate_detectors():
   specs = json.loads((CANDIDATE_DIR/'references.json').read_text(encoding='utf-8'))
   result = {}
-  for target in sorted({r['junction'] for r in specs}):
+  for target in sorted({r['junction'] for r in specs} - {'R06'}):
     refs = [(r['name'],r['center'],r['ellipse_center'],r['axes'],r['angle'])
             for r in specs if r['junction']==target]
     if refs:
@@ -228,28 +228,24 @@ def load_candidate_detectors():
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None):
   if target == 'R06':
     from yolo_navigation import route_landmarks as landmarks
-    if landmarks.WEIGHTS.is_file():
-      rows = landmarks.boxes(frame, 1)
-      if landmark_rows is not None:
-        landmark_rows.extend(rows)
-      result = landmarks.star(rows)
-      if result is not None:
-        axes = np.column_stack((np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS),
-                                np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
-        offset = np.array(result['center']) - PLAYER_FOOT
-        lateral, forward = np.linalg.solve(axes, offset) / result['width']
-        result.update(lateral=float(lateral), forward=float(forward), tolerance=TOLERANCE)
-      return result, 'yolo_star'
+    if not landmarks.WEIGHTS.is_file():
+      raise FileNotFoundError(landmarks.WEIGHTS)
+    rows = landmarks.boxes(frame, 1)
+    if landmark_rows is not None:
+      landmark_rows.extend(rows)
+    result = landmarks.star(rows)
+    if result is not None:
+      axes = np.column_stack((np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS),
+                              np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
+      offset = np.array(result['center']) - PLAYER_FOOT
+      lateral, forward = np.linalg.solve(axes, offset) / result['width']
+      result.update(lateral=float(lateral), forward=float(forward), tolerance=TOLERANCE)
+    return result, 'yolo_star'
   if target in DEDICATED_FLOOR_WAYPOINTS:
     dedicated = candidate_detectors.get(target)
     result = dedicated.detect(frame) if dedicated is not None else None
     if target in ('R18', 'R02', 'R07', 'R13', 'R21', 'R22') and result is not None and result['counts'] < 35:
       result = None
-    if target == 'R06' and result is not None:
-      if result['counts'] < R06_MIN_INLIERS:
-        result = None
-      else:
-        result['tolerance'] = TOLERANCE
     return result, 'dedicated'
   result = detector.detect(frame) if target == 'R01' else junction_detector.detect(frame)
   source = 'existing'
@@ -315,6 +311,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
   deadline = clock()+(MAX_ROOM_SECONDS if room else MAX_SECONDS)
   max_map_moves = MAX_ROOM_MAP_MOVES if room else MAX_MAP_MOVES
   map_moves = visual_moves = at_target_scans = 0
+  centered_scans = 0
   last_map_status = None
   click_attempts = verify_misses = 0
   verify_pending = False
@@ -344,7 +341,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
       at_target_scans += 1
 
       if at_target_scans>=MAX_AT_TARGET_SCANS:
-        if status == 'arrival_candidate' and target != 'R01':
+        if status == 'arrival_candidate' and target not in ('R01', 'R06'):
           log({'event':'waypoint_ready','target':target,'method':'map_fallback',
                'arrival_verified':False,'map_arrival_confirmed':True,
                'map_checks':at_target_scans,'map_moves':map_moves,
@@ -367,6 +364,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     check()
 
     if result is None:
+      centered_scans = 0
       if verify_pending and verify_misses < 2:
         verify_misses += 1
         wait(.25)
@@ -381,6 +379,23 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     last_map_status = None
     verify_misses = 0
     action,status = command(result)
+
+    if target == 'R06':
+      if status == 'centered':
+        centered_scans += 1
+        if centered_scans >= R06_CENTER_SCANS:
+          log({'event':'waypoint_ready','target':target,'method':'yolo_star_center',
+               'arrival_verified':True,'map_moves':map_moves,'visual_moves':visual_moves})
+          return 'yolo_star_center'
+        wait(.15)
+      else:
+        centered_scans = 0
+        if visual_moves >= MAX_VISUAL_MOVES:
+          raise RuntimeError('R06 YOLO 문양 정렬 횟수 초과')
+        key,ms = action
+        visual_move(target,key,min(ms,MAX_VISUAL_STEP_MS))
+        visual_moves += 1
+      continue
 
     if verify_pending and status == 'centered':
       method = 'click_verified' if click_before is not None else 'visual_recovery_verified'
@@ -659,7 +674,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows)
     keys.check()
     seq += 1
-    boxes = [click_area_box()]
+    boxes = [] if target == 'R06' else [click_area_box()]
     info = {'event':'floor_scan','target':target,'frame':seq,'match':result is not None,
             'processing_ms':round((time.monotonic()-started)*1000)}
     rejected_boxes = []
@@ -669,11 +684,14 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       info.update({k:v for k,v in result.items() if k not in ('points','boxes')})
       x,y = map(int,np.rint(result['center']))
       info.update(reference_source=source,status=command(result)[1],
-                  click_allowed=screen_click(result['center'],GAME_REGION) is not None)
+                  click_allowed=target != 'R06' and screen_click(result['center'],GAME_REGION) is not None)
       boxes += result['boxes']+[{'rect':[x-5,y-5,x+5,y+5],
                                 'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
-      overlay.show('YOLO FLOOR' if source == 'yolo_star' else 'SIFT FLOOR',target+' | '+info['status'].upper()+' | '+
-                   ('CLICK OK' if info['click_allowed'] else 'CLICK BLOCKED'),boxes)
+      detail = target+' | '+info['status'].upper()
+      if source == 'yolo_star':
+        overlay.show('YOLO FLOOR',detail+' | WASD',boxes)
+      else:
+        overlay.show('SIFT FLOOR',detail+(' | CLICK OK' if info['click_allowed'] else ' | CLICK BLOCKED'),boxes)
     elif source == 'yolo_star':
       rejected_boxes = [{'rect':list(map(round,b[:4])), 'label':f'R06 HUB {b[4]:.2f}',
                          'color':'#ff9f43'} for b in landmark_rows]
@@ -685,7 +703,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       overlay.show('SCAN',target+' floor not found',boxes)
     log(info)
     cv2.imwrite(str(run_dir/('%03d_raw.png'%seq)),frame)
-    marked = debug_image(frame,result)
+    marked = debug_image(frame,result,show_click_area=target != 'R06')
     for b in rejected_boxes:
       x1,y1,x2,y2 = b['rect']
       cv2.rectangle(marked,(x1,y1),(x2,y2),(67,159,255),2)

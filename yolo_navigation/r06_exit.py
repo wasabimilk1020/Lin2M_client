@@ -20,7 +20,7 @@ ROUTES = {
 def events_for(target, initial=False):
   mask, duration, straight, diagonal = ROUTES[target]
   if initial:
-    return [(0, mask), (3000, 0)]
+    return [(0, mask), (4500, 0)]
   events = []
   for start in range(0, duration, straight + diagonal):
     events.append((start, mask))
