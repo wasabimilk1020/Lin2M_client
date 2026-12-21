@@ -159,6 +159,32 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     if seq % 5 == 1 or not key:
       cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
 
+  def show_gate(frame, rows, x, status, key=''):
+    boxes = [{'rect': list(map(round, b[:4])), 'label': f'BRAZIER {b[4]:.0%}',
+              'color': '#ff9f43'} for b in rows]
+    dx = None if x is None else x - PLAYER_FOOT[0]
+    detail = f'{status} | {len(rows)} detected | {key.upper() or "STOP"}'
+    if dx is not None:
+      y = sum((b[1] + b[3]) / 2 for b in rows) / len(rows)
+      boxes.append(box_mark((x, y), 'GATE CENTER', '#ff80d0'))
+      detail += f' | DX {dx:+.0f}px'
+    boxes.append(box_mark(PLAYER_FOOT, 'PLAYER', '#ffffff'))
+    overlay.show('J02 BRAZIERS', detail, boxes)
+    if show_overlay and overlay.proc is None:
+      raise RuntimeError('디버그 오버레이 중단')
+    log('gate_scan', frame=seq, status=status, boxes=rows, center_x=x, dx=dx, key=key)
+    marked = frame.copy()
+    for b in boxes:
+      x1, y1, x2, y2 = b['rect']
+      color = tuple(int(b['color'][i:i+2], 16) for i in (5, 3, 1))
+      cv2.rectangle(marked, (x1, y1), (x2, y2), color, 2)
+      cv2.putText(marked, b['label'], (x1, max(15, y1-5)),
+                  cv2.FONT_HERSHEY_SIMPLEX, .5, color, 1, cv2.LINE_AA)
+    cv2.putText(marked, detail, (15, 30), cv2.FONT_HERSHEY_SIMPLEX,
+                .6, (255, 255, 255), 2, cv2.LINE_AA)
+    cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
+    cv2.imwrite(str(run_dir / f'{seq:04d}_gate.jpg'), marked)
+
   try:
     if show_overlay and overlay.proc is None:
       raise RuntimeError('디버그 오버레이 시작 실패')
@@ -221,28 +247,40 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
           if r05_exit and gate_moves <= 6:
             from . import route_landmarks as landmarks
             if landmarks.WEIGHTS.is_file():
-              x = landmarks.gate_x(landmarks.boxes(frame, 0, device))
+              rows = landmarks.boxes(frame, 0, device)
+              x = landmarks.gate_x(rows)
+              show_gate(frame, rows, x, 'CANDIDATE' if x is not None else
+                        'REJECTED' if rows else 'NOT FOUND')
               if x is not None:
                 wait(SCAN_INTERVAL)
-                fresh, candidates, _ = observe()
-                if choose_floor(candidates, previous) is not None:
+                fresh, candidates, fresh_elapsed = observe()
+                fresh_floor = choose_floor(candidates, previous)
+                if fresh_floor is not None:
+                  show(fresh, candidates, fresh_floor, 'FLOOR REDETECTED', '', fresh_elapsed)
                   missing = 0
                   continue
-                confirmed = landmarks.gate_x(landmarks.boxes(fresh, 0, device))
+                rows = landmarks.boxes(fresh, 0, device)
+                confirmed = landmarks.gate_x(rows)
                 keys.check()
                 if confirmed is not None and abs(confirmed-x) <= 35:
                   dx = confirmed - PLAYER_FOOT[0]
                   if abs(dx) <= 40:
+                    show_gate(fresh, rows, confirmed, 'ARRIVED')
                     log('arrived', target='J02', method='gate_aligned', x=confirmed)
                     return True
                   if gate_moves < 6:
                     gate_moves += 1
                     key = 'd' if dx > 0 else 'a'
+                    show_gate(fresh, rows, confirmed, 'ALIGN', key)
                     log('gate_align', key=key, dx=dx, attempt=gate_moves)
                     wait(.12, key)
                     set_key('')
                     wait(.20)
                     continue
+                  show_gate(fresh, rows, confirmed, 'ALIGN LIMIT')
+                else:
+                  show_gate(fresh, rows, confirmed, 'UNSTABLE' if confirmed is not None else
+                            'REJECTED' if rows else 'NOT FOUND')
           if phase == 'FLOOR':
             recoveries += 1
             log('floor_recovery', count=recoveries, frame=seq)
