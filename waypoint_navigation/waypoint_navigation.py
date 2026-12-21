@@ -179,6 +179,7 @@ def load_data():
     raise ValueError('그리드 크기 불일치')
   nodes = {n: dict(v, segments={}) for n, v in data['nodes'].items()}
   nodes['R01']['start_cells'] = {tuple(p) for p in data['start_cells']}
+  nodes['R06']['exit_targets'] = data['r06_exit_targets']
   graph = {n: {} for n in nodes}
   parents = set()
   for raw in data['segments']:

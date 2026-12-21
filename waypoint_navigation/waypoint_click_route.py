@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 import pyautogui
 
+from yolo_navigation import r06_exit
 from . import c01_route as recorder
 from . import junction_visual as floor
 from . import junction_arrival as junction
@@ -68,7 +69,6 @@ ROOM_MAP_BOUNDS = {
   'R21': (493, 153, 546, 254),
   'R22': (573, 164, 657, 251)
 }
-R06_TOLERANCE = .08
 R06_MIN_INLIERS = 25
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
@@ -238,7 +238,7 @@ def detect_floor(target, frame, detector, junction_detector, candidate_detectors
                                 np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
         offset = np.array(result['center']) - PLAYER_FOOT
         lateral, forward = np.linalg.solve(axes, offset) / result['width']
-        result.update(lateral=float(lateral), forward=float(forward), tolerance=R06_TOLERANCE)
+        result.update(lateral=float(lateral), forward=float(forward), tolerance=TOLERANCE)
       return result, 'yolo_star'
   if target in DEDICATED_FLOOR_WAYPOINTS:
     dedicated = candidate_detectors.get(target)
@@ -249,7 +249,7 @@ def detect_floor(target, frame, detector, junction_detector, candidate_detectors
       if result['counts'] < R06_MIN_INLIERS:
         result = None
       else:
-        result['tolerance'] = R06_TOLERANCE
+        result['tolerance'] = TOLERANCE
     return result, 'dedicated'
   result = detector.detect(frame) if target == 'R01' else junction_detector.detect(frame)
   source = 'existing'
@@ -574,6 +574,7 @@ def initialize_navigation(device=0):
   from yolo_navigation.yolo_r01_j03 import preload_models
 
   preload_models(device)
+  r06_exit.load_model(r06_exit.WEIGHTS, device)
   load_live_data()
   load_live_detectors()
   load_candidate_detectors()
@@ -643,13 +644,17 @@ def live(show_overlay=True, use_candidates=True, goal=None):
         return
       time.sleep(min(.05,remaining))
 
-  def observe(target):
-    nonlocal seq
+  def capture_frame():
     keys.check()
-    started = time.monotonic()
     with overlay.hidden():
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
+    return frame
+
+  def observe(target):
+    nonlocal seq
+    started = time.monotonic()
+    frame = capture_frame()
     landmark_rows = []
     result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows)
     keys.check()
@@ -703,7 +708,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     since_map_ms += ms
     wait(.22 if visual else nav.MOVE_SETTLE)
 
-  def map_step(target):
+  def map_step(target, exit_target=None):
     nonlocal serial_used, last_map_position, since_map_ms
     keys.check()
     serial_used = True
@@ -736,6 +741,24 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     since_map_ms = 0
     keys.check()
     start_cell = nav.nearest_open(grid,current)
+    if exit_target:
+      bounds = nodes['R06']['exit_targets'][exit_target]['approach_bounds']
+      left, top, right, bottom = bounds
+      goals = set()
+      for y,x in zip(*np.nonzero(allowed)):
+        px,py = nav.to_pixel((x,y))
+        if left <= px <= right and top <= py <= bottom:
+          goals.add((int(x),int(y)))
+      log({'event':'torch_map','target':exit_target,'position':current,
+           'bounds':bounds,'in_zone':start_cell in goals})
+      if start_cell in goals:
+        return False
+      path = nav.grid_search(grid,clearance,start_cell,goals,allowed)
+      if not path or len(path)<2:
+        raise RuntimeError(exit_target+' 횃불 입구 보조 경로 없음')
+      key,ms,_ = nav.next_command(path,current,nav.INITIAL_SPEED)
+      move(exit_target,key,min(MAX_MAP_STEP_MS,ms),False)
+      return True
     goal_cell = nav.nearest_open(grid,goal)
     log({'event':'map_position','target':target,'position':current,'goal':goal})
     if target in incoming_edges and map_arrival_candidate(nav,junction,grid,nodes,incoming_edges[target],current):
@@ -768,8 +791,60 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     serial_used = True
     send_and_wait('16!{}'.format(mask),timeout=.75)
 
-  def replay(source,target,events,duration):
+  def timed_exit(target, initial):
+    nonlocal since_map_ms
+    events = r06_exit.events_for(target, initial)
+    duration = events[-1][0]
+    stage = 'initial' if initial else 'corridor'
+    overlay.show('R06 '+stage.upper(), f'{target} | {duration}ms', [])
+    log({'event':'torch_'+stage,'target':target,'duration_ms':duration})
     keys.check()
+    with recorder.timer_resolution():
+      try:
+        recorder.replay_events(events,duration,send_state,keys.check)
+      finally:
+        send_state(0)
+    since_map_ms += duration
+    wait(nav.MOVE_SETTLE)
+
+  def observe_exit(target):
+    nonlocal seq
+    frame = capture_frame()
+    rows = r06_exit.detect(frame)
+    keys.check()
+    pair = r06_exit.gate(target,rows)
+    boxes = [{'rect':list(map(round,b[:4])), 'label':f'TORCH {b[4]:.2f}',
+              'color':'#ff9f43'} for b in rows]
+    if pair:
+      x,y = map(round,pair[:2])
+      boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':'GATE', 'color':'#50e58a'})
+    overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected', boxes)
+    seq += 1
+    log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,'gate':pair})
+    cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
+    for box in boxes:
+      l,t,r,b = box['rect']
+      color = (138,229,80) if box['label']=='GATE' else (67,159,255)
+      cv2.rectangle(frame,(l,t),(r,b),color,2)
+      cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
+    cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)
+    return pair
+
+  def adjust_exit(target,pair):
+    cmd = r06_exit.correction(pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS)
+    if cmd:
+      move(target,*cmd,True)
+    return bool(cmd)
+
+  def replay(source,target,events,duration):
+    nonlocal last_map_position, since_map_ms
+    keys.check()
+    if source == 'R06' and target in r06_exit.ROUTES:
+      last_map_position = None
+      since_map_ms = 0
+      r06_exit.traverse(target,timed_exit,observe_exit,lambda t: map_step('R06',t),
+                        adjust_exit,wait,keys.check)
+      return
     segment = source+' -> '+target
     overlay.show('REPLAY',segment,[click_area_box()])
     log({'event':'replay_start','segment':segment,'duration_ms':duration})
