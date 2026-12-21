@@ -1,0 +1,44 @@
+"""Optional J02 gate and R06 star hub model. Coordinates are 1280x720."""
+from functools import lru_cache
+from pathlib import Path
+
+WEIGHTS = Path(__file__).resolve().with_name('route_landmarks.pt')
+NAMES = ('j02_brazier', 'r06_star_hub')
+
+
+@lru_cache(maxsize=1)
+def model(device):
+  from ultralytics import YOLO
+  net = YOLO(str(WEIGHTS))
+  if [net.names[i] for i in range(len(net.names))] != list(NAMES):
+    raise ValueError('route_landmarks.pt 클래스 불일치')
+  return net
+
+
+def boxes(frame, cls, device=0):
+  net = model(device)
+  result = net.predict(source=frame, device=device, imgsz=640, conf=.4,
+                       classes=[cls], verbose=False)[0]
+  return result.boxes.data.cpu().tolist()
+
+
+def gate_x(rows):
+  if len(rows) != 2:
+    return None
+  left, right = sorted(rows)
+  x, y = [(a+c)/2 for a,b,c,d,*_ in (left,right)], [(b+d)/2 for a,b,c,d,*_ in (left,right)]
+  if abs(y[0]-y[1]) > 55 or not 390 <= x[1]-x[0] <= 860:
+    return None
+  return sum(x)/2
+
+
+def star(rows):
+  if len(rows) != 1:
+    return None
+  x1,y1,x2,y2,score,_ = rows[0]
+  if min(x1,y1,1280-x2,720-y2) < 3:
+    return None
+  return {'ref':NAMES[1], 'center':[(x1+x2)/2,(y1+y2)/2],
+          'confidence':score, 'points':[], 'width':5*(x2-x1),
+          'boxes':[{'rect':list(map(int,(x1,y1,x2,y2))),
+                    'label':f'R06 HUB {score:.2f}', 'color':'#60cfff'}]}

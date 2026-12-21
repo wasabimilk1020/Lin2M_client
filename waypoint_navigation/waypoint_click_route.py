@@ -226,6 +226,17 @@ def load_candidate_detectors():
 
 
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors):
+  if target == 'R06':
+    from yolo_navigation import route_landmarks as landmarks
+    if landmarks.WEIGHTS.is_file():
+      result = landmarks.star(landmarks.boxes(frame, 1))
+      if result is not None:
+        axes = np.column_stack((np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS),
+                                np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
+        offset = np.array(result['center']) - PLAYER_FOOT
+        lateral, forward = np.linalg.solve(axes, offset) / result['width']
+        result.update(lateral=float(lateral), forward=float(forward), tolerance=R06_TOLERANCE)
+      return result, 'yolo_star'
   if target in DEDICATED_FLOOR_WAYPOINTS:
     dedicated = candidate_detectors.get(target)
     result = dedicated.detect(frame) if dedicated is not None else None
@@ -649,7 +660,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
                   click_allowed=screen_click(result['center'],GAME_REGION) is not None)
       boxes += result['boxes']+[{'rect':[x-5,y-5,x+5,y+5],
                                 'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
-      overlay.show('SIFT FLOOR',target+' | '+info['status'].upper()+' | '+
+      overlay.show('YOLO FLOOR' if source == 'yolo_star' else 'SIFT FLOOR',target+' | '+info['status'].upper()+' | '+
                    ('CLICK OK' if info['click_allowed'] else 'CLICK BLOCKED'),boxes)
     else:
       overlay.show('SCAN',target+' floor not found',boxes)
@@ -662,7 +673,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     nonlocal serial_used, since_map_ms
     keys.check()
     serial_used = True
-    overlay.show('SIFT APPROACH' if visual else 'MAP APPROACH',
+    overlay.show('VISUAL APPROACH' if visual else 'MAP APPROACH',
                  '{} | {} {}ms'.format(target,key.upper(),ms),[click_area_box()])
     log({'event':'floor_move' if visual else 'map_move','target':target,'key':key,'ms':ms})
     if len(key)>1:
@@ -782,6 +793,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       keys.check()
       log({'event':'yolo_start','target':yolo_target})
       if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,
+                  r05_exit=bool(yolo_target == 'J02' and replay_routes and replay_routes[0][1] == 'R05'),
                   keep_serial=True) is not True:
         raise RuntimeError(yolo_target+' YOLO 이동 실패')
       keys.check()

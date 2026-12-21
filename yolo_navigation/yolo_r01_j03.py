@@ -21,7 +21,7 @@ def preload_models(device=0):
     raise ValueError("장애물 모델은 segmentation 모델이어야 합니다.")
 
 
-def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False):
+def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False, r05_exit=False):
   from .model_cache import load_model
   from serial_comm import close_serial
 
@@ -38,7 +38,7 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
 
   stages = (
     ('R01 -> J01', yolo_r01_j01.run, {'auto_start': auto_start}),
-    ('J01 -> J02', yolo_j01_j02.run, {'auto_start': True}),
+    ('J01 -> J02', yolo_j01_j02.run, {'auto_start': True, 'r05_exit': r05_exit and stop_at == 'J02'}),
     ('J02 -> J03', yolo_j02_j03.run, {'auto_start': True}),
   )
   try:

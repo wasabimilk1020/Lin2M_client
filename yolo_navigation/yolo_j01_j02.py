@@ -30,7 +30,7 @@ def corridor_slot(elapsed):
 
 
 def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None,
-        keep_serial=False, show_overlay=True):
+        keep_serial=False, show_overlay=True, r05_exit=False):
   import cv2
   import numpy as np
   import pyautogui
@@ -201,6 +201,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     phase = 'SEARCH'
     previous = None
     seen = missing = centered = moves = corrections = recoveries = stagnant = 0
+    gate_moves = 0
     best_distance = nav.distance(pos, marker)
     while True:
       keys.check()
@@ -217,6 +218,31 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
         if missing >= 2:
           previous = None
         if missing >= MAX_LOST_SCANS:
+          if r05_exit and gate_moves <= 6:
+            from . import route_landmarks as landmarks
+            if landmarks.WEIGHTS.is_file():
+              x = landmarks.gate_x(landmarks.boxes(frame, 0, device))
+              if x is not None:
+                wait(SCAN_INTERVAL)
+                fresh, candidates, _ = observe()
+                if choose_floor(candidates, previous) is not None:
+                  missing = 0
+                  continue
+                confirmed = landmarks.gate_x(landmarks.boxes(fresh, 0, device))
+                keys.check()
+                if confirmed is not None and abs(confirmed-x) <= 35:
+                  dx = confirmed - PLAYER_FOOT[0]
+                  if abs(dx) <= 40:
+                    log('arrived', target='J02', method='gate_aligned', x=confirmed)
+                    return True
+                  if gate_moves < 6:
+                    gate_moves += 1
+                    key = 'd' if dx > 0 else 'a'
+                    log('gate_align', key=key, dx=dx, attempt=gate_moves)
+                    wait(.12, key)
+                    set_key('')
+                    wait(.20)
+                    continue
           if phase == 'FLOOR':
             recoveries += 1
             log('floor_recovery', count=recoveries, frame=seq)
