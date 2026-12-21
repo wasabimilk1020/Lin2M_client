@@ -590,6 +590,7 @@ def initialize_navigation(device=0):
 
   preload_models(device)
   r06_exit.load_model(r06_exit.WEIGHTS, device)
+  r06_exit.load_model(r06_exit.R07_WEIGHTS, device)
   load_live_data()
   load_live_detectors()
   load_candidate_detectors()
@@ -855,9 +856,9 @@ def live(show_overlay=True, use_candidates=True, goal=None):
   def observe_exit(target):
     nonlocal seq
     frame = capture_frame()
-    rows = r06_exit.detect(frame)
+    rows = r06_exit.detect(frame,target=target)
     keys.check()
-    pair = r06_exit.gate(target,rows)
+    pair = r06_exit.gate(target,rows,with_centers=target == 'R07')
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'TORCH {b[4]:.2f}',
               'color':'#ff9f43'} for b in rows]
     if pair:
@@ -867,8 +868,9 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     active_key = recorder.key_names(exit_mask)
     overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected | {active_key.upper()}', boxes)
     seq += 1
-    log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,'gate':pair,
-         'active_key':active_key})
+    log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
+         'gate':pair[:3] if pair else None,'active_key':active_key,
+         'torch_centers':pair[3] if pair and len(pair) == 4 else None})
     if seq % 5 == 1 or not exit_mask:
       cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
       for box in boxes:
@@ -890,7 +892,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       last_map_position = None
       since_map_ms = 0
       r06_exit.traverse(target,timed_exit,observe_exit,lambda t: map_step('R06',t),
-                        steer_exit,set_exit_key,wait_exit,keys.check)
+                        steer_exit,set_exit_key,wait_exit,keys.check,log=log)
       return
     segment = source+' -> '+target
     overlay.show('REPLAY',segment,[click_area_box()])
