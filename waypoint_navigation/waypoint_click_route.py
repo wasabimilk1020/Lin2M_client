@@ -225,11 +225,14 @@ def load_candidate_detectors():
   return result
 
 
-def detect_floor(target, frame, detector, junction_detector, candidate_detectors):
+def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None):
   if target == 'R06':
     from yolo_navigation import route_landmarks as landmarks
     if landmarks.WEIGHTS.is_file():
-      result = landmarks.star(landmarks.boxes(frame, 1))
+      rows = landmarks.boxes(frame, 1)
+      if landmark_rows is not None:
+        landmark_rows.extend(rows)
+      result = landmarks.star(rows)
       if result is not None:
         axes = np.column_stack((np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS),
                                 np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
@@ -647,12 +650,16 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     with overlay.hidden():
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
-    result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors)
+    landmark_rows = []
+    result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows)
     keys.check()
     seq += 1
     boxes = [click_area_box()]
     info = {'event':'floor_scan','target':target,'frame':seq,'match':result is not None,
             'processing_ms':round((time.monotonic()-started)*1000)}
+    rejected_boxes = []
+    if source == 'yolo_star':
+      info.update(reference_source=source, landmark_detections=landmark_rows)
     if result is not None:
       info.update({k:v for k,v in result.items() if k not in ('points','boxes')})
       x,y = map(int,np.rint(result['center']))
@@ -662,11 +669,24 @@ def live(show_overlay=True, use_candidates=True, goal=None):
                                 'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
       overlay.show('YOLO FLOOR' if source == 'yolo_star' else 'SIFT FLOOR',target+' | '+info['status'].upper()+' | '+
                    ('CLICK OK' if info['click_allowed'] else 'CLICK BLOCKED'),boxes)
+    elif source == 'yolo_star':
+      rejected_boxes = [{'rect':list(map(round,b[:4])), 'label':f'R06 HUB {b[4]:.2f}',
+                         'color':'#ff9f43'} for b in landmark_rows]
+      status = 'REJECTED' if landmark_rows else 'NOT FOUND'
+      info['status'] = status.lower()
+      overlay.show('YOLO FLOOR', f'{target} | {status} | {len(landmark_rows)} detected',
+                   boxes + rejected_boxes)
     else:
       overlay.show('SCAN',target+' floor not found',boxes)
     log(info)
     cv2.imwrite(str(run_dir/('%03d_raw.png'%seq)),frame)
-    cv2.imwrite(str(run_dir/('%03d_match.jpg'%seq)),debug_image(frame,result))
+    marked = debug_image(frame,result)
+    for b in rejected_boxes:
+      x1,y1,x2,y2 = b['rect']
+      cv2.rectangle(marked,(x1,y1),(x2,y2),(67,159,255),2)
+      cv2.putText(marked,b['label'],(x1,max(15,y1-5)),cv2.FONT_HERSHEY_SIMPLEX,
+                  .5,(67,159,255),1,cv2.LINE_AA)
+    cv2.imwrite(str(run_dir/('%03d_match.jpg'%seq)),marked)
     return result
 
   def move(target,key,ms,visual):
