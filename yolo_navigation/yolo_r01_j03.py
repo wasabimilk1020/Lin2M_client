@@ -6,6 +6,7 @@ from pathlib import Path
 from . import yolo_r01_j01, yolo_j01_j02, yolo_j02_j03
 
 FLOOR_PATH = Path(__file__).resolve().parent / 'runs' / 'floor_pattern_v7' / 'weights' / 'best.pt'
+J02_FLOOR_PATH = FLOOR_PATH.parent.parent.parent / 'floor_pattern_v9' / 'weights' / 'best.pt'
 
 
 def preload_models(device=0):
@@ -16,6 +17,8 @@ def preload_models(device=0):
 
   for path in (FLOOR_PATH, PILLAR_PATH, STAIR_PATH):
     load_model(path, device)
+  if J02_FLOOR_PATH.is_file():
+    load_model(J02_FLOOR_PATH, device)
   obstacle_model = load_model(OBSTACLE_PATH, device)
   if obstacle_model.task != "segment":
     raise ValueError("장애물 모델은 segmentation 모델이어야 합니다.")
@@ -44,7 +47,11 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
   try:
     for route, stage, options in stages[:stage_count]:
       print(f'[ROUTE] START {route}', flush=True)
-      if stage(device=device, shared_floor=shared_floor, keep_serial=True,
+      stage_floor = shared_floor
+      if stage is yolo_j01_j02.run and J02_FLOOR_PATH.is_file():
+        stage_floor = (J02_FLOOR_PATH, load_model(J02_FLOOR_PATH, device))
+        print(f'[ROUTE] FLOOR MODEL {J02_FLOOR_PATH}', flush=True)
+      if stage(device=device, shared_floor=stage_floor, keep_serial=True,
                show_overlay=show_overlay, **options) is not True:
         print(f'[ROUTE] STOP {route}', flush=True)
         return False

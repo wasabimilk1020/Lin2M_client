@@ -1,0 +1,267 @@
+[
+  {
+    "split": "train",
+    "time_ms": 2000,
+    "image": "j02_close_20261221_002000ms.jpg",
+    "bbox": null
+  },
+  {
+    "split": "train",
+    "time_ms": 3500,
+    "image": "j02_close_20261221_003500ms.jpg",
+    "bbox": null
+  },
+  {
+    "split": "train",
+    "time_ms": 5000,
+    "image": "j02_close_20261221_005000ms.jpg",
+    "bbox": [
+      875,
+      295,
+      1280,
+      720
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 6000,
+    "image": "j02_close_20261221_006000ms.jpg",
+    "bbox": [
+      570,
+      0,
+      1280,
+      635
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 7500,
+    "image": "j02_close_20261221_007500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1280,
+      420
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 8000,
+    "image": "j02_close_20261221_008000ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1280,
+      372
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 8500,
+    "image": "j02_close_20261221_008500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      875,
+      376
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 10500,
+    "image": "j02_close_20261221_010500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      460,
+      577
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 11000,
+    "image": "j02_close_20261221_011000ms.jpg",
+    "bbox": [
+      0,
+      0,
+      625,
+      605
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 11500,
+    "image": "j02_close_20261221_011500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      910,
+      608
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 12500,
+    "image": "j02_close_20261221_012500ms.jpg",
+    "bbox": [
+      430,
+      0,
+      1280,
+      637
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 13000,
+    "image": "j02_close_20261221_013000ms.jpg",
+    "bbox": [
+      800,
+      0,
+      1280,
+      500
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 13500,
+    "image": "j02_close_20261221_013500ms.jpg",
+    "bbox": [
+      770,
+      0,
+      1280,
+      544
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 14000,
+    "image": "j02_close_20261221_014000ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1015,
+      579
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 19500,
+    "image": "j02_close_20261221_019500ms.jpg",
+    "bbox": [
+      712,
+      0,
+      1280,
+      421
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 20000,
+    "image": "j02_close_20261221_020000ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1280,
+      413
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 20500,
+    "image": "j02_close_20261221_020500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      800,
+      383
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 21500,
+    "image": "j02_close_20261221_021500ms.jpg",
+    "bbox": [
+      0,
+      110,
+      460,
+      720
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 22000,
+    "image": "j02_close_20261221_022000ms.jpg",
+    "bbox": [
+      0,
+      185,
+      493,
+      720
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 23500,
+    "image": "j02_close_20261221_023500ms.jpg",
+    "bbox": [
+      540,
+      285,
+      1210,
+      720
+    ]
+  },
+  {
+    "split": "train",
+    "time_ms": 24500,
+    "image": "j02_close_20261221_024500ms.jpg",
+    "bbox": [
+      825,
+      143,
+      1280,
+      720
+    ]
+  },
+  {
+    "split": "val",
+    "time_ms": 15000,
+    "image": "j02_close_20261221_015000ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1280,
+      430
+    ]
+  },
+  {
+    "split": "val",
+    "time_ms": 16500,
+    "image": "j02_close_20261221_016500ms.jpg",
+    "bbox": [
+      0,
+      0,
+      1280,
+      426
+    ]
+  },
+  {
+    "split": "val",
+    "time_ms": 17500,
+    "image": "j02_close_20261221_017500ms.jpg",
+    "bbox": [
+      470,
+      0,
+      1280,
+      360
+    ]
+  },
+  {
+    "split": "val",
+    "time_ms": 23000,
+    "image": "j02_close_20261221_023000ms.jpg",
+    "bbox": [
+      118,
+      295,
+      890,
+      720
+    ]
+  }
+]

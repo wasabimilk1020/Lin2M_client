@@ -56,7 +56,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
 
   if shared_floor is None:
     model_paths = [BASE / 'runs' / f'floor_pattern_v{version}' / 'weights' / 'best.pt'
-                   for version in (7, 6, 5)]
+                   for version in (9, 7, 6, 5)]
     model_path = Path(weights) if weights else next((p for p in model_paths if p.is_file()), MODEL_PATH)
     if not model_path.is_file():
       raise FileNotFoundError(model_path)
