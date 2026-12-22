@@ -94,7 +94,7 @@ def correction(pair, foot, right, forward):
   x,y,span = pair[:3]
   axes = np.column_stack((right,forward))
   lateral, ahead = np.linalg.solve(axes / np.linalg.norm(axes,axis=0), (x-foot[0],y-foot[1]))
-  tolerance = max(20, .12*span)
+  tolerance = max(20, .15*span)
   key = 'w' if ahead > tolerance else 's' if ahead < -tolerance else ''
   key += 'd' if lateral > tolerance else 'a' if lateral < -tolerance else ''
   if not key:
