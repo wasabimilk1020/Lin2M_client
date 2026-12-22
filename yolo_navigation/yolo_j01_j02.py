@@ -16,6 +16,7 @@ from .yolo_r01_j01 import (
 BASE = Path(__file__).resolve().parent
 CORRIDOR_PATTERN = (('d', .55), ('sd', .25))
 CORRIDOR_SECONDS = 9.0
+J02_CENTER_RATIO = .30
 MAX_MAP_CORRECTIONS = 8
 MAX_STAGNANT = 4
 
@@ -212,7 +213,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
         frame, floors, elapsed = observe()
         box = choose_floor(floors, previous)
         previous = center(box) if box is not None else None
-        key = floor_command(box)[0] if box is not None else ''
+        key = floor_command(box, J02_CENTER_RATIO)[0] if box is not None else ''
         show(frame, floors, box, 'J02 FLOOR', key, elapsed)
         wait(SCAN_INTERVAL - (time.monotonic() - cycle))
 
@@ -333,7 +334,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
             log('floor_handoff', frame=seq, target=previous, box=box,
                 identification='route_floor', map_verified_near=False)
         if phase == 'FLOOR':
-          key, ms, f, l = floor_command(box)
+          key, ms, f, l = floor_command(box, J02_CENTER_RATIO)
           log('floor_scan', frame=seq, target=previous, key=key, forward=f, lateral=l, box=box)
           if not key:
             set_key('')
