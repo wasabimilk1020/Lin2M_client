@@ -228,8 +228,8 @@ def load_candidate_detectors():
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None):
   if target == 'R06':
     from yolo_navigation import route_landmarks as landmarks
-    if not landmarks.WEIGHTS.is_file():
-      raise FileNotFoundError(landmarks.WEIGHTS)
+    if not landmarks.R06_WEIGHTS.is_file():
+      raise FileNotFoundError(landmarks.R06_WEIGHTS)
     rows = landmarks.boxes(frame, 1)
     if landmark_rows is not None:
       landmark_rows.extend(rows)

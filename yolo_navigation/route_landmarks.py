@@ -3,20 +3,24 @@ from functools import lru_cache
 from pathlib import Path
 
 WEIGHTS = Path(__file__).resolve().with_name('route_landmarks.pt')
+R06_WEIGHTS = WEIGHTS.with_name('r06_star_wide.pt')
+# New label width 320px vs. old 160px; preserve the normalized arrival tolerance.
+R06_WIDTH_SCALE = 2.5
 NAMES = ('j02_brazier', 'r06_star_hub')
 
 
-@lru_cache(maxsize=1)
-def model(device):
+@lru_cache(maxsize=2)
+def model(device, r06=False):
   from ultralytics import YOLO
-  net = YOLO(str(WEIGHTS))
+  weights = R06_WEIGHTS if r06 else WEIGHTS
+  net = YOLO(str(weights))
   if [net.names[i] for i in range(len(net.names))] != list(NAMES):
-    raise ValueError('route_landmarks.pt 클래스 불일치')
+    raise ValueError(f'{weights.name} 클래스 불일치')
   return net
 
 
 def boxes(frame, cls, device=0):
-  net = model(device)
+  net = model(device, r06=cls == 1)
   result = net.predict(source=frame, device=device, imgsz=640, conf=.4,
                        classes=[cls], verbose=False)[0]
   return result.boxes.data.cpu().tolist()
@@ -39,6 +43,6 @@ def star(rows):
   if min(x1,y1,1280-x2,720-y2) < 3:
     return None
   return {'ref':NAMES[1], 'center':[(x1+x2)/2,(y1+y2)/2],
-          'confidence':score, 'points':[], 'width':5*(x2-x1),
+          'confidence':score, 'points':[], 'width':R06_WIDTH_SCALE*(x2-x1),
           'boxes':[{'rect':list(map(int,(x1,y1,x2,y2))),
                     'label':f'R06 HUB {score:.2f}', 'color':'#60cfff'}]}
