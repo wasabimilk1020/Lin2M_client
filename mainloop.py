@@ -60,7 +60,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         # 절전 해제 및 상태 복구
         if btn_name not in ("status_check_button", "임시"):
           success, message = waking_from_sleep.wake_and_recover(
-            2, restart_hunting=(btn_name not in ("사냥", "오만1층","파티해제","초기화","이벤트상점"))
+            2, restart_hunting=(btn_name not in ("사냥", "오만1층","파티해제","초기화","이벤트상점","여왕개미","크루마","수스켑터","드래곤"))
           )
 
           if not success:
