@@ -66,8 +66,6 @@ def gate(target, rows, with_centers=False):
     if (clipped and (other_clipped or y <= v)) or (other_clipped and v <= y):
       continue
     # Perspective of each doorway in the fixed north-facing camera.
-    if target == 'R12' and not (-1.85*dx <= dy <= -.55*dx):
-      continue
     if target == 'R18' and abs(dy) > .32*dx:
       continue
     if target == 'R07' and dx > .48*abs(dy):
