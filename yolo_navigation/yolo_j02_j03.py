@@ -35,6 +35,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
   import numpy as np
   import pyautogui
   from .model_cache import load_model
+  from .scan_timing import predict, scan_times
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
@@ -136,14 +137,19 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
                        interpolation=cv2.INTER_AREA)
-    result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
+    captured = time.monotonic()
+    timing = {}
+    result = predict(model, timing, source=frame, imgsz=512, conf=.25, device=device, verbose=False)
     floors = suppress_duplicates(result.boxes.data.cpu().tolist())
     keys.check()
-    elapsed = time.monotonic() - began
+    finished = time.monotonic()
+    elapsed = finished - began
     if elapsed > MAX_SCAN_SECONDS and not preview:
       set_key('')
+      log('yolo_timing', frame=seq+1, mode='floor', **scan_times(began, captured, finished, timing))
       raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
     seq += 1
+    log('yolo_timing', frame=seq, mode='floor', **scan_times(began, captured, finished, timing))
     return frame, floors, elapsed
 
   def show(frame, floors, box, kind, key, elapsed):

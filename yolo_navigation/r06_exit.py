@@ -7,6 +7,7 @@ import time
 import numpy as np
 
 from .model_cache import load_model
+from .scan_timing import predict
 from .yolo_r01_j01 import MASKS, SCAN_INTERVAL, MAX_SCAN_SECONDS
 
 WEIGHTS = Path(__file__).with_name('r06_torch.pt')
@@ -35,9 +36,10 @@ def events_for(target, initial=False):
   return events
 
 
-def detect(frame, device=0, target=None):
+def detect(frame, device=0, target=None, timing=None):
+  started = time.monotonic()
   model = load_model(R07_WEIGHTS if target == 'R07' else WEIGHTS, device)
-  result = model.predict(source=frame, imgsz=640, conf=.35, device=device, verbose=False)[0]
+  result = predict(model, timing, started=started, source=frame, imgsz=640, conf=.35, device=device, verbose=False)
   return result.boxes.data.cpu().tolist()
 
 

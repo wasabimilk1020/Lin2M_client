@@ -297,6 +297,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
   import numpy as np
   import pyautogui
   from .model_cache import load_model
+  from .scan_timing import predict, scan_times
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
@@ -389,8 +390,8 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     log('map', position=position, index=idx, offset=round(offset, 1))
     return position, idx, offset
 
-  def detect(model, frame):
-    result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
+  def detect(model, frame, timing):
+    result = predict(model, timing, source=frame, imgsz=512, conf=.25, device=device, verbose=False)
     return suppress_duplicates(result.boxes.data.cpu().tolist())
 
   def observe(mode="approach"):
@@ -401,15 +402,20 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
                        interpolation=cv2.INTER_AREA)
-    stairs, pillars = (detect(stair_model, frame), detect(pillar_model, frame)) if mode == "approach" else ([], [])
-    floors = detect(floor_model, frame) if mode == "floor" or preview else []
-    obstacle_mask, obstacle_boxes = detect_obstacles(obstacle_model, frame, device) if mode == "approach" else (None, [])
+    captured = time.monotonic()
+    timing = {}
+    stairs, pillars = (detect(stair_model, frame, timing), detect(pillar_model, frame, timing)) if mode == "approach" else ([], [])
+    floors = detect(floor_model, frame, timing) if mode == "floor" or preview else []
+    obstacle_mask, obstacle_boxes = detect_obstacles(obstacle_model, frame, device, timing=timing) if mode == "approach" else (None, [])
     keys.check()
-    elapsed = time.monotonic() - started
+    finished = time.monotonic()
+    elapsed = finished - started
     if elapsed > MAX_SCAN_SECONDS and not preview:
       set_key('')
+      log('yolo_timing', frame=seq+1, mode=mode, **scan_times(started, captured, finished, timing))
       raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
     seq += 1
+    log('yolo_timing', frame=seq, mode=mode, **scan_times(started, captured, finished, timing))
     return frame, stairs, pillars, floors, elapsed
 
   def show(frame, stairs, pillars, target, kind, key, gate, elapsed, floors=()):

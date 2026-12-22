@@ -1,6 +1,9 @@
 """Optional J02 gate and R06 star hub model. Coordinates are 1280x720."""
 from functools import lru_cache
 from pathlib import Path
+import time
+
+from .scan_timing import predict
 
 WEIGHTS = Path(__file__).resolve().with_name('route_landmarks.pt')
 R06_WEIGHTS = WEIGHTS.with_name('r06_star_wide.pt')
@@ -19,10 +22,11 @@ def model(device, r06=False):
   return net
 
 
-def boxes(frame, cls, device=0):
+def boxes(frame, cls, device=0, timing=None):
+  started = time.monotonic()
   net = model(device, r06=cls == 1)
-  result = net.predict(source=frame, device=device, imgsz=640, conf=.4,
-                       classes=[cls], verbose=False)[0]
+  result = predict(net, timing, started=started, source=frame, device=device, imgsz=640, conf=.4,
+                   classes=[cls], verbose=False)
   return result.boxes.data.cpu().tolist()
 
 

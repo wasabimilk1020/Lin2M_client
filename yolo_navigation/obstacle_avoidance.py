@@ -5,6 +5,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from .scan_timing import predict
+
 MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v4' / 'weights' / 'best.pt'
 if not MODEL_PATH.is_file():
   MODEL_PATH = Path(__file__).resolve().parent / 'runs' / 'obstacle_v3' / 'weights' / 'best.pt'
@@ -17,9 +19,9 @@ DIRECTIONS = {'w': (0, 1), 'wd': (1, 1), 'd': (1, 0), 'sd': (1, -1),
               's': (0, -1), 'sa': (-1, -1), 'a': (-1, 0), 'wa': (-1, 1)}
 
 
-def detect_obstacles(model, frame, device):
-  result = model.predict(source=frame, imgsz=512, conf=CONFIDENCE,
-                         device=device, verbose=False, retina_masks=True)[0]
+def detect_obstacles(model, frame, device, timing=None):
+  result = predict(model, timing, source=frame, imgsz=512, conf=CONFIDENCE,
+                   device=device, verbose=False, retina_masks=True)
   mask = np.zeros(frame.shape[:2], np.uint8)
   boxes = []
   if result.masks is not None:

@@ -13,6 +13,7 @@ import numpy as np
 import pyautogui
 
 from yolo_navigation import r06_exit
+from yolo_navigation.scan_timing import scan_times
 from . import c01_route as recorder
 from . import junction_visual as floor
 from . import junction_arrival as junction
@@ -225,12 +226,12 @@ def load_candidate_detectors():
   return result
 
 
-def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None):
+def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None, timing=None):
   if target == 'R06':
     from yolo_navigation import route_landmarks as landmarks
     if not landmarks.R06_WEIGHTS.is_file():
       raise FileNotFoundError(landmarks.R06_WEIGHTS)
-    rows = landmarks.boxes(frame, 1)
+    rows = landmarks.boxes(frame, 1, timing=timing)
     if landmark_rows is not None:
       landmark_rows.extend(rows)
     result = landmarks.star(rows)
@@ -671,16 +672,20 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     nonlocal seq
     started = time.monotonic()
     frame = capture_frame()
+    captured = time.monotonic()
     landmark_rows = []
-    result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows)
+    timing = {}
+    result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows, timing)
     keys.check()
     seq += 1
     boxes = [] if target == 'R06' else [click_area_box()]
+    finished = time.monotonic()
     info = {'event':'floor_scan','target':target,'frame':seq,'match':result is not None,
-            'processing_ms':round((time.monotonic()-started)*1000)}
+            'processing_ms':round((finished-started)*1000)}
     rejected_boxes = []
     if source == 'yolo_star':
-      info.update(reference_source=source, landmark_detections=landmark_rows)
+      info.update(reference_source=source, landmark_detections=landmark_rows,
+                  **scan_times(started, captured, finished, timing))
     if result is not None:
       info.update({k:v for k,v in result.items() if k not in ('points','boxes')})
       x,y = map(int,np.rint(result['center']))
@@ -855,10 +860,14 @@ def live(show_overlay=True, use_candidates=True, goal=None):
 
   def observe_exit(target):
     nonlocal seq
+    started = time.monotonic()
     frame = capture_frame()
-    rows = r06_exit.detect(frame,target=target)
+    captured = time.monotonic()
+    timing = {}
+    rows = r06_exit.detect(frame,target=target,timing=timing)
     keys.check()
     pair = r06_exit.gate(target,rows,with_centers=target == 'R07')
+    times = scan_times(started, captured, time.monotonic(), timing)
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'TORCH {b[4]:.2f}',
               'color':'#ff9f43'} for b in rows]
     if pair:
@@ -870,7 +879,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     seq += 1
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
          'gate':pair[:3] if pair else None,'active_key':active_key,
-         'torch_centers':pair[3] if pair and len(pair) == 4 else None})
+         'torch_centers':pair[3] if pair and len(pair) == 4 else None, **times})
     if seq % 5 == 1 or not exit_mask:
       cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
       for box in boxes:

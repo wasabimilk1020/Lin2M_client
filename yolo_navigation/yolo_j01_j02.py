@@ -35,6 +35,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
   import numpy as np
   import pyautogui
   from .model_cache import load_model
+  from .scan_timing import predict, scan_times
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
@@ -136,14 +137,19 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       image = pyautogui.screenshot(region=GAME_REGION)
     frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
                        interpolation=cv2.INTER_AREA)
-    result = model.predict(source=frame, imgsz=512, conf=.25, device=device, verbose=False)[0]
+    captured = time.monotonic()
+    timing = {}
+    result = predict(model, timing, source=frame, imgsz=512, conf=.25, device=device, verbose=False)
     floors = suppress_duplicates(result.boxes.data.cpu().tolist())
     keys.check()
-    elapsed = time.monotonic() - began
+    finished = time.monotonic()
+    elapsed = finished - began
     if elapsed > MAX_SCAN_SECONDS and not preview:
       set_key('')
+      log('yolo_timing', frame=seq+1, mode='floor', **scan_times(began, captured, finished, timing))
       raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
     seq += 1
+    log('yolo_timing', frame=seq, mode='floor', **scan_times(began, captured, finished, timing))
     return frame, floors, elapsed
 
   def show(frame, floors, box, kind, key, elapsed):
@@ -158,6 +164,15 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       raise RuntimeError('디버그 오버레이 중단')
     if seq % 5 == 1 or not key:
       cv2.imwrite(str(run_dir / f'{seq:04d}_raw.jpg'), frame)
+
+  def observe_gate(frame, landmarks):
+    began = time.monotonic()
+    timing = {}
+    rows = landmarks.boxes(frame, 0, device, timing=timing)
+    x = landmarks.gate_x(rows)
+    log('yolo_timing', frame=seq, mode='gate', frame_reused=True,
+        **scan_times(began, began, time.monotonic(), timing))
+    return rows, x
 
   def show_gate(frame, rows, x, status, key=''):
     boxes = [{'rect': list(map(round, b[:4])), 'label': f'BRAZIER {b[4]:.0%}',
@@ -247,8 +262,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
           if r05_exit and gate_moves <= 6:
             from . import route_landmarks as landmarks
             if landmarks.WEIGHTS.is_file():
-              rows = landmarks.boxes(frame, 0, device)
-              x = landmarks.gate_x(rows)
+              rows, x = observe_gate(frame, landmarks)
               show_gate(frame, rows, x, 'CANDIDATE' if x is not None else
                         'REJECTED' if rows else 'NOT FOUND')
               if x is not None:
@@ -259,8 +273,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
                   show(fresh, candidates, fresh_floor, 'FLOOR REDETECTED', '', fresh_elapsed)
                   missing = 0
                   continue
-                rows = landmarks.boxes(fresh, 0, device)
-                confirmed = landmarks.gate_x(rows)
+                rows, confirmed = observe_gate(fresh, landmarks)
                 keys.check()
                 if confirmed is not None and abs(confirmed-x) <= 35:
                   dx = confirmed - PLAYER_FOOT[0]
