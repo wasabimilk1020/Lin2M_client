@@ -142,7 +142,7 @@ def steering(target, span=None):
   forward, lateral = project(target)
   tolerance = max(20, span * .10) if span is not None else 35
   turn = 'd' if lateral > tolerance else 'a' if lateral < -tolerance else ''
-  if forward < (-10 if span is not None else -25):
+  if forward < (0 if span is not None else -25):
     return '', forward, lateral
   # Near the gate, correct sideways before going through it.
   if turn and forward < 25:
@@ -583,7 +583,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
       if rock_active and (stalled or blocked):
         rock_done = True
         log('left_rock_end', reason='stalled_or_blocked', frame=seq)
-      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -10)
+      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < 0)
       if not preview:
         set_key(key if not (stalled or search_due) else '')
         if key and not (stalled or search_due):
