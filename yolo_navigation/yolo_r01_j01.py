@@ -94,7 +94,7 @@ def choose_gate(pillars, stair=None, previous=None):
         continue
       target = ((lp[0] + rp[0]) / 2, (lp[1] + rp[1]) / 2)
       forward, lateral = project(target)
-      if forward < -45:
+      if forward < -60:
         continue
       # A detected stair provides an independent centreline reference.
       score = abs(depth) + .15 * abs(lateral) - 12 * (left[4] + right[4])
@@ -142,7 +142,7 @@ def steering(target, span=None):
   forward, lateral = project(target)
   tolerance = max(20, span * .10) if span is not None else 35
   turn = 'd' if lateral > tolerance else 'a' if lateral < -tolerance else ''
-  if forward < -25:
+  if forward < (-10 if span is not None else -25):
     return '', forward, lateral
   # Near the gate, correct sideways before going through it.
   if turn and forward < 25:
@@ -583,7 +583,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
       if rock_active and (stalled or blocked):
         rock_done = True
         log('left_rock_end', reason='stalled_or_blocked', frame=seq)
-      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -25)
+      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < -10)
       if not preview:
         set_key(key if not (stalled or search_due) else '')
         if key and not (stalled or search_due):
