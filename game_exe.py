@@ -2,6 +2,7 @@ import win32gui
 import win32com.client
 import img_search_utils
 import time
+import serial_comm
 
 shell = win32com.client.Dispatch("WScript.Shell")
 
@@ -18,7 +19,8 @@ def getWindow(handle):
 
     if win32gui.GetForegroundWindow() != handle:
       return False, "윈도우 활성화 실패"
-
+    
+    serial_comm.startClick(0, 0, 0, 0, 0)
     return True, "성공"
 
   except Exception as e:
