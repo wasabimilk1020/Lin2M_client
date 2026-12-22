@@ -3,6 +3,8 @@ import heapq
 import json
 import math
 from pathlib import Path
+
+from . import dungeon_paths as data_paths
 from functools import lru_cache
 
 import cv2
@@ -163,12 +165,12 @@ def next_command(path, current, speed):
 
 
 def load_data():
-  full_map = cv2.imread(str(BASE_DIR / 'merged_map.png'))
-  mask = cv2.imread(str(BASE_DIR / 'map_mask.png'), cv2.IMREAD_GRAYSCALE)
-  grid = np.load(str(BASE_DIR / 'map_grid.npy'), allow_pickle=False)
-  with open(str(BASE_DIR / 'waypoint_map.json'), encoding='utf-8') as f:
+  full_map = cv2.imread(str(data_paths.MAPS / 'merged_map.png'))
+  mask = cv2.imread(str(data_paths.MAPS / 'map_mask.png'), cv2.IMREAD_GRAYSCALE)
+  grid = np.load(str(data_paths.MAPS / 'map_grid.npy'), allow_pickle=False)
+  with open(str(data_paths.MAPS / 'waypoint_map.json'), encoding='utf-8') as f:
     data = json.load(f)
-  with open(str(BASE_DIR / 'movement_config.json'), encoding='utf-8') as f:
+  with open(str(data_paths.MAPS / 'movement_config.json'), encoding='utf-8') as f:
     movement_config = json.load(f)
   expected = {e['from'] + '_' + e['to'] for e in data['segments'] if 'key' in e}
   if not isinstance(movement_config, dict) or set(movement_config) != expected:

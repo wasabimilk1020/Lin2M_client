@@ -1,7 +1,7 @@
 """R06 exit alignment on a 1280x720 frame."""
 from itertools import combinations
 from math import hypot
-from pathlib import Path
+from waypoint_navigation import dungeon_paths as data_paths
 import time
 
 import numpy as np
@@ -10,8 +10,8 @@ from .model_cache import load_model
 from .scan_timing import predict
 from .yolo_r01_j01 import MASKS, SCAN_INTERVAL, MAX_SCAN_SECONDS
 
-WEIGHTS = Path(__file__).with_name('r06_torch.pt')
-R07_WEIGHTS = Path(__file__).with_name('r06_torch_r07.pt')
+WEIGHTS = data_paths.MODELS / 'r06_torch.pt'
+R07_WEIGHTS = data_paths.MODELS / 'r06_torch_r07.pt'
 PARTIAL_MAX_SCANS = 3
 PARTIAL_MAX_SECONDS = .8
 # Base mask, corridor duration, straight and WA pulse durations (milliseconds).

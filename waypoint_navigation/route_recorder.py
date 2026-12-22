@@ -4,10 +4,12 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from . import dungeon_paths as data_paths
+
 from . import c01_route as recorder
 
 BASE = Path(__file__).resolve().parent
-ROUTE_DIR = BASE / 'recordings'
+ROUTE_DIR = data_paths.RECORDINGS
 
 
 def save_recording(source, target, events, duration):
@@ -34,7 +36,7 @@ def save_recording(source, target, events, duration):
 
 
 def main():
-  data = json.loads((BASE / 'waypoint_map.json').read_text(encoding='utf-8'))
+  data = json.loads((data_paths.MAPS / 'waypoint_map.json').read_text(encoding='utf-8'))
   nodes = data['nodes']
   print('사용 가능한 웨이포인트:', ', '.join(sorted(nodes)))
   source = input('출발 웨이포인트: ').strip().upper()

@@ -1,11 +1,11 @@
 """Optional J02 gate and R06 star hub model. Coordinates are 1280x720."""
 from functools import lru_cache
-from pathlib import Path
+from waypoint_navigation import dungeon_paths as data_paths
 import time
 
 from .scan_timing import predict
 
-WEIGHTS = Path(__file__).resolve().with_name('route_landmarks.pt')
+WEIGHTS = data_paths.MODELS / 'route_landmarks.pt'
 R06_WEIGHTS = WEIGHTS.with_name('r06_star_wide.pt')
 # New label width 320px vs. old 160px; preserve the normalized arrival tolerance.
 R06_WIDTH_SCALE = 2.5

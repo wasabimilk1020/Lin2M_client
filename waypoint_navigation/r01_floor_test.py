@@ -6,15 +6,20 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+if __package__:
+  from . import dungeon_paths as data_paths
+else:
+  import dungeon_paths as data_paths
+
 import cv2
 import numpy as np
 
 BASE = Path(__file__).resolve().parent
-REF_DIR = BASE / 'route_floor_refs'
+REF_DIR = data_paths.REFS / 'route_floor_refs'
 if not (REF_DIR / 'far16.png').exists():
   REF_DIR = BASE / 'r01_floor_refs'
-CALIBRATION = BASE / 'r01_floor_position.json'
-ROUTE_FILE = BASE / 'recordings' / 'r01_j01_route.json'
+CALIBRATION = data_paths.MAPS / 'r01_floor_position.json'
+ROUTE_FILE = data_paths.RECORDINGS / 'r01_j01_route.json'
 START_TOLERANCE = 7.0
 PLAYER_FOOT = (640, 415)
 FORWARD_AXIS = (.46, -1.)
@@ -218,7 +223,7 @@ def live(mode, show_overlay, click_target='R01'):
   if mode in ('replay','chain'):
     route = load_first_route(recorder,stages)
   if mode=='chain':
-    second_path = BASE / 'recordings' / 'j01_j02_route.json'
+    second_path = data_paths.RECORDINGS / 'j01_j02_route.json'
     second_route = json.loads(second_path.read_text(encoding='utf-8'))
     if second_route.get('segment')!='J01_J02' or second_route.get('j02_confirmed') is not True:
       raise ValueError('기존 6번 테스트에는 지도 좌표가 포함된 기존 J01 → J02 녹화가 필요합니다.')

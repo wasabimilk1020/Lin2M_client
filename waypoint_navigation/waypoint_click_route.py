@@ -8,6 +8,8 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
+from . import dungeon_paths as data_paths
+
 import cv2
 import numpy as np
 import pyautogui
@@ -32,11 +34,11 @@ from serial_comm import (
 )
 
 BASE = Path(__file__).resolve().parent
-REF_DIR = BASE / 'route_floor_refs'
+REF_DIR = data_paths.REFS / 'route_floor_refs'
 if not (REF_DIR / 'far16.png').exists():
   REF_DIR = BASE / 'r01_floor_refs'
-CALIBRATION = BASE / 'r01_floor_position.json'
-ROUTE_DIR = BASE / 'recordings'
+CALIBRATION = data_paths.MAPS / 'r01_floor_position.json'
+ROUTE_DIR = data_paths.RECORDINGS
 PLAYER_FOOT = (640, 415)
 FORWARD_AXIS = (.46, -1.)
 RIGHT_AXIS = (1., .48)
@@ -52,7 +54,7 @@ MAP_RETRY_WAIT_SECONDS = 2.0
 MAX_VISUAL_STEP_MS = 300
 MAX_AT_TARGET_SCANS = 3
 J01_FALLBACK_Y_MAX = 576
-CANDIDATE_DIR = BASE / 'route_floor_refs'
+CANDIDATE_DIR = data_paths.REFS / 'route_floor_refs'
 MIN_INLIERS = 12
 FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
 DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}

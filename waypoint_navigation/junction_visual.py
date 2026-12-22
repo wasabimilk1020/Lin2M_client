@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """Visual alignment to a junction floor marker, independent of map correction."""
-from pathlib import Path
+if __package__:
+  from . import dungeon_paths as data_paths
+else:
+  import dungeon_paths as data_paths
 import cv2
 import numpy as np
 
-REF_FILE = Path(__file__).resolve().parent / 'junction_visual_refs' / 'floor.png'
+REF_FILE = data_paths.REFS / 'junction_visual_refs' / 'floor.png'
 # Crop coordinates; ellipse stays inside the user annotation and excludes UI.
 REF_CENTER = (177, 105)
 REF_AXES = (162, 85)

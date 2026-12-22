@@ -2,11 +2,16 @@
 import time
 from pathlib import Path
 
+if __package__:
+  from . import dungeon_paths as data_paths
+else:
+  import dungeon_paths as data_paths
+
 import cv2
 import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parent
-MAP_FILE = BASE_DIR / 'merged_map.png'
+MAP_FILE = data_paths.MAPS / 'merged_map.png'
 
 # 실제 화면의 지도 영역 (x, y, width, height)으로 수정
 MAP_REGION = None
