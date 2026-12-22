@@ -190,7 +190,8 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       overlay.show('READY', 'J02 -> J03 | F8 start | F12 stop')
       recorder.wait_for_start(keys)
     set_key('', force=True)
-    pos, index, offset = map_position()
+    pos = start_marker
+    log('start_assumed', position=pos, source='start_marker', map_verified=False)
     started = time.monotonic()
     log('corridor_start', pattern=CORRIDOR_PATTERN, seconds=CORRIDOR_SECONDS)
     while time.monotonic() - started < CORRIDOR_SECONDS:
