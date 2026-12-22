@@ -1,0 +1,9 @@
+{
+  "path": "C:/Users/eunsu/Documents/Lineage2M_client/r06_star_training_100/dataset",
+  "train": "images/train",
+  "val": "images/val",
+  "names": [
+    "j02_brazier",
+    "r06_star_hub"
+  ]
+}
