@@ -34,11 +34,6 @@ from serial_comm import (
 )
 
 BASE = Path(__file__).resolve().parent
-REF_DIR = data_paths.REFS / 'route_floor_refs'
-if not (REF_DIR / 'far16.png').exists():
-  REF_DIR = BASE / 'r01_floor_refs'
-CALIBRATION = data_paths.MAPS / 'r01_floor_position.json'
-ROUTE_DIR = data_paths.RECORDINGS
 PLAYER_FOOT = (640, 415)
 FORWARD_AXIS = (.46, -1.)
 RIGHT_AXIS = (1., .48)
@@ -54,7 +49,6 @@ MAP_RETRY_WAIT_SECONDS = 2.0
 MAX_VISUAL_STEP_MS = 300
 MAX_AT_TARGET_SCANS = 3
 J01_FALLBACK_Y_MAX = 576
-CANDIDATE_DIR = data_paths.REFS / 'route_floor_refs'
 MIN_INLIERS = 12
 FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
 DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}
@@ -112,7 +106,11 @@ def scene_mask():
 
 
 class Detector:
-  def __init__(self, references=REFERENCES, ref_dir=REF_DIR):
+  def __init__(self, references=REFERENCES, ref_dir=None):
+    if ref_dir is None:
+      ref_dir = data_paths.REFS / 'route_floor_refs'
+      if data_paths.DUNGEON_DIR.name == data_paths.DEFAULT_DUNGEON and not (ref_dir / 'far16.png').exists():
+        ref_dir = BASE / 'r01_floor_refs'
     if hasattr(cv2, 'SIFT_create'):
       self.sift = cv2.SIFT_create(nfeatures=0, contrastThreshold=.012)
     else:
@@ -218,21 +216,23 @@ def debug_image(frame,result,show_click_area=True):
 
 @lru_cache(maxsize=1)
 def load_candidate_detectors():
-  specs = json.loads((CANDIDATE_DIR/'references.json').read_text(encoding='utf-8'))
+  candidate_dir = data_paths.REFS / 'route_floor_refs'
+  specs = json.loads((candidate_dir/'references.json').read_text(encoding='utf-8'))
   result = {}
   for target in sorted({r['junction'] for r in specs} - {'R06'}):
     refs = [(r['name'],r['center'],r['ellipse_center'],r['axes'],r['angle'])
             for r in specs if r['junction']==target]
     if refs:
-      result[target] = Detector(refs,CANDIDATE_DIR)
+      result[target] = Detector(refs,candidate_dir)
   return result
 
 
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None, timing=None):
   if target == 'R06':
     from yolo_navigation import route_landmarks as landmarks
-    if not landmarks.R06_WEIGHTS.is_file():
-      raise FileNotFoundError(landmarks.R06_WEIGHTS)
+    weights = landmarks.weight_path(r06=True)
+    if not weights.is_file():
+      raise FileNotFoundError(weights)
     rows = landmarks.boxes(frame, 1, timing=timing)
     if landmark_rows is not None:
       landmark_rows.extend(rows)
@@ -463,7 +463,9 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
   raise RuntimeError(target+' 정렬 제한 시간 초과')
 
 
-def load_recordings(nodes, recorder, directory=ROUTE_DIR):
+def load_recordings(nodes, recorder, directory=None):
+  if directory is None:
+    directory = data_paths.RECORDINGS
   recordings = {}
   for path in sorted(directory.glob('*_route.json')):
     route = json.loads(path.read_text(encoding='utf-8'))
@@ -573,9 +575,10 @@ def run_sequence(routes, align, replay, start_aligned=False):
 
 @lru_cache(maxsize=1)
 def load_live_data():
-  if not CALIBRATION.exists():
+  calibration = data_paths.MAPS / 'r01_floor_position.json'
+  if not calibration.exists():
     raise RuntimeError('r01_floor_position.json 없음: 기존 3번으로 R01 문양 중앙 좌표 저장')
-  r01 = junction.point(json.loads(CALIBRATION.read_text(encoding='utf-8'))['position'])
+  r01 = junction.point(json.loads(calibration.read_text(encoding='utf-8'))['position'])
   full_map,_,grid,clearance,nodes,_ = nav.load_cached_data()
   recordings = load_recordings(nodes,recorder)
   return r01,full_map,grid,clearance,nodes,recordings
@@ -588,18 +591,31 @@ def load_live_detectors():
   return detector,junction_detector
 
 
-def initialize_navigation(device=0):
+def select_dungeon(dungeon_id):
+  from yolo_navigation import route_landmarks
+
+  if data_paths.select_dungeon(dungeon_id):
+    nav.load_cached_data.cache_clear()
+    load_live_data.cache_clear()
+    load_live_detectors.cache_clear()
+    load_candidate_detectors.cache_clear()
+    route_landmarks.model.cache_clear()
+
+
+def initialize_navigation(device=0, dungeon_id=data_paths.DEFAULT_DUNGEON):
   from yolo_navigation.yolo_r01_j03 import preload_models
 
+  select_dungeon(dungeon_id)
   preload_models(device)
-  r06_exit.load_model(r06_exit.WEIGHTS, device)
-  r06_exit.load_model(r06_exit.R07_WEIGHTS, device)
+  r06_exit.load_model(r06_exit.weight_path(), device)
+  r06_exit.load_model(r06_exit.weight_path('R07'), device)
   load_live_data()
   load_live_detectors()
   load_candidate_detectors()
 
 
-def live(show_overlay=True, use_candidates=True, goal=None):
+def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON):
+  select_dungeon(dungeon_id)
   cv2.setNumThreads(3)
   r01,full_map,grid,clearance,nodes,recordings = load_live_data()
   route_path,routes,route_files = select_route(recordings,goal)
@@ -990,8 +1006,9 @@ def main():
   parser.add_argument('--no-overlay',action='store_true')
   parser.add_argument('--existing-refs-only',action='store_true',help='영상 신규 후보 레퍼런스 사용 안 함')
   parser.add_argument('--goal',help='도착 웨이포인트 (예: R10)')
+  parser.add_argument('--dungeon',default=data_paths.DEFAULT_DUNGEON,help='던전 데이터 폴더 ID')
   args = parser.parse_args()
-  return live(not args.no_overlay,not args.existing_refs_only,args.goal)
+  return live(not args.no_overlay,not args.existing_refs_only,args.goal,dungeon_id=args.dungeon)
 
 
 if __name__=='__main__':

@@ -36,9 +36,13 @@ def events_for(target, initial=False):
   return events
 
 
+def weight_path(target=None):
+  return data_paths.MODELS / (R07_WEIGHTS if target == 'R07' else WEIGHTS).name
+
+
 def detect(frame, device=0, target=None, timing=None):
   started = time.monotonic()
-  model = load_model(R07_WEIGHTS if target == 'R07' else WEIGHTS, device)
+  model = load_model(weight_path(target), device)
   result = predict(model, timing, started=started, source=frame, imgsz=640, conf=.35, device=device, verbose=False)
   return result.boxes.data.cpu().tolist()
 

@@ -24,9 +24,10 @@ class FloorDetector:
     self.forward = np.float32(forward_axis)
     self.right = np.float32((1., .48))
     self.matcher = cv2.BFMatcher(cv2.NORM_L2)
-    image = cv2.imread(str(REF_FILE), cv2.IMREAD_GRAYSCALE)
+    ref_file = data_paths.REFS / 'junction_visual_refs' / REF_FILE.name
+    image = cv2.imread(str(ref_file), cv2.IMREAD_GRAYSCALE)
     if image is None:
-      raise IOError('바닥 문양 참조 이미지 없음: ' + str(REF_FILE))
+      raise IOError('바닥 문양 참조 이미지 없음: ' + str(ref_file))
     mask = np.zeros_like(image)
     cv2.ellipse(mask, REF_CENTER, REF_AXES, REF_ANGLE, 0, 360, 255, -1)
     kp, self.desc = sift.detectAndCompute(image, mask)

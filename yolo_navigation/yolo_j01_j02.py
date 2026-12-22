@@ -262,7 +262,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
         if missing >= MAX_LOST_SCANS:
           if r05_exit and gate_moves <= 6:
             from . import route_landmarks as landmarks
-            if landmarks.WEIGHTS.is_file():
+            if landmarks.weight_path().is_file():
               rows, x = observe_gate(frame, landmarks)
               show_gate(frame, rows, x, 'CANDIDATE' if x is not None else
                         'REJECTED' if rows else 'NOT FOUND')

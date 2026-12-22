@@ -146,7 +146,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
   }
 
   oman_info = {
-    "오만1층": ("oman_dun.png", (319, 401, 362, 261), live)
+    "오만1층": ("oman_dun.png", (319, 401, 362, 261), live, "dungeon_01")
   }
 
   if btn_name not in dungeon_info and btn_name not in oman_info:
@@ -219,7 +219,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     keyboard('6') #순간이동
 
   elif btn_name in oman_info:
-    img_name, region, move_func = oman_info[btn_name]
+    img_name, region, move_func, dungeon_id = oman_info[btn_name]
     if len(data) < 6:
       return False, {"message": f"{btn_name} 이동 목적지 없음"}
 
@@ -264,7 +264,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
     
-    success = move_func(show_overlay=True, goal=room) #오만 이동 루틴
+    success = move_func(show_overlay=True, goal=room, dungeon_id=dungeon_id) #오만 이동 루틴
     if not success:
       return False, {"message": f"{room} 이동 실패"}
     

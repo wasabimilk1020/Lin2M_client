@@ -12,10 +12,14 @@ R06_WIDTH_SCALE = 2.5
 NAMES = ('j02_brazier', 'r06_star_hub')
 
 
+def weight_path(r06=False):
+  return data_paths.MODELS / (R06_WEIGHTS if r06 else WEIGHTS).name
+
+
 @lru_cache(maxsize=2)
 def model(device, r06=False):
   from ultralytics import YOLO
-  weights = R06_WEIGHTS if r06 else WEIGHTS
+  weights = weight_path(r06)
   net = YOLO(str(weights))
   if [net.names[i] for i in range(len(net.names))] != list(NAMES):
     raise ValueError(f'{weights.name} 클래스 불일치')
