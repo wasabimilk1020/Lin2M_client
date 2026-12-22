@@ -738,6 +738,7 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     serial_used = True
     goal = map_targets[target]
     allowed = map_areas[target]
+    entry = nodes[target]['segments'][exit_target]['entry'] if exit_target else ()
     overlay.show('MAP CHECK',target,[click_area_box()])
 
     def capture(fm, filename):
@@ -748,6 +749,8 @@ def live(show_overlay=True, use_candidates=True, goal=None):
       return pos
 
     def validate(pos):
+      if nav.to_grid(pos) in entry:
+        return
       x,y = nav.nearest_open(grid,pos)
       if not allowed[y,x]:
         if target in DEDICATED_FLOOR_WAYPOINTS:
@@ -766,6 +769,10 @@ def live(show_overlay=True, use_candidates=True, goal=None):
     keys.check()
     start_cell = nav.nearest_open(grid,current)
     if exit_target:
+      if nav.to_grid(current) in entry:
+        log({'event':'torch_entry_arrival','target':exit_target,'position':current,
+             'segment':nodes[target]['segments'][exit_target]['id'],'arrival_verified':True})
+        return 'entry_arrived'
       bounds = nodes['R06']['exit_targets'][exit_target]['approach_bounds']
       left, top, right, bottom = bounds
       goals = set()

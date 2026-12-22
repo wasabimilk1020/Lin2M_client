@@ -106,6 +106,7 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
              clock=time.monotonic, log=None):
   timed(target, True)
   in_zone = False
+  entry_arrived = False
   misses = moves = map_moves = single_moves = centered = 0
   previous = None
   active_key = ''
@@ -184,7 +185,11 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
         if misses >= 3:
           if in_zone or map_moves >= 8:
             raise RuntimeError(target+' 입구 횃불 쌍 미검출')
-          in_zone = not approach(target)
+          outcome = approach(target)
+          if outcome == 'entry_arrived':
+            entry_arrived = True
+            break
+          in_zone = not outcome
           if target == 'R07' and not in_zone:
             paired_once = False
             single_moves = 0
@@ -229,7 +234,7 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
     else:
       raise RuntimeError(target+' 입구 횃불 정렬 횟수 초과')
 
-    if centered < 2:
+    if centered < 2 and not entry_arrived:
       raise RuntimeError(target+' 입구 횃불 정렬 횟수 초과')
   finally:
     set_key('')
