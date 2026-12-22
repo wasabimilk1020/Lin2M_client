@@ -301,6 +301,10 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
             if recoveries > MAX_FLOOR_RECOVERIES:
               raise RuntimeError('J02 문양 재탐색 횟수 초과')
           pos, index, offset = map_position(pos)
+          if junction.reached(nav, grid, edge, pos, nodes):
+            log('arrived', target='J02', method='map_fallback', position=pos)
+            overlay.show('COMPLETE', 'J02 MAP ARRIVED')
+            return True
           phase, previous = 'SEARCH', None
           missing = seen = centered = 0
           distance = nav.distance(pos, marker)
@@ -310,11 +314,6 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
             stagnant += 1
           if stagnant >= MAX_STAGNANT:
             raise RuntimeError('J02 지도 보조 이동 정체')
-          if junction.reached(nav, grid, edge, pos, nodes):
-            log('floor_search', position=pos, reached=True)
-            # Already inside J02: stay still and retry vision, never walk past it.
-            wait(SCAN_INTERVAL)
-            continue
           if corrections >= MAX_MAP_CORRECTIONS:
             raise RuntimeError('J02 지도 보조 이동 횟수 초과')
           key, ms = nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]

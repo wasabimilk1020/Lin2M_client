@@ -12,7 +12,7 @@ CORRECTION_MAX_MS = 600
 # Bounds are inclusive grid indices. J01 uses a separate raw-pixel wall test.
 GATES = {
   'J01': {None: (100, 103, 191, 192)},
-  'J02': {None: (131, 133, 198, 200), 'R05': (131, 132, 197, 200), 'J03': (132, 133, 198, 200)},
+  'J02': {None: (130, 132, 194, 200)},
   'J03': {None: (157, 158, 192, 194), 'R04': (158, 159, 192, 193), 'R02': (157, 158, 193, 195)},
   'J06': {None: (83, 84, 85, 86)},
   'J11': {None: (251, 252, 122, 124), 'R09': (251, 253, 123, 124), 'R11': (250, 252, 121, 123)},
@@ -51,6 +51,8 @@ def reached(nav, grid, edge, current, nodes, following=None):
     return True
   if nav.to_grid(current) in cells:
     return True
+  if target == 'J02':
+    return False
   # No blanket 9px expansion into the incoming corridor. A wall-side
   # localization error is accepted only when its nearest cell is in the gate.
   if not nav.is_open(grid, nav.to_grid(current)):
