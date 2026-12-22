@@ -480,6 +480,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     rock_started = None
     rock_done = False
     phase = 'APPROACH'
+    corridor_map_verified = True
     recovery_key = None
     recoveries = 0
     last_motion_key = ''
@@ -593,6 +594,13 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
           pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs,
           obstacles=len(obstacle_boxes), selected_key=key, motion_mode=motion_mode, heading=wanted,
           active_key=next(k for k, v in MASKS.items() if v == mask))
+      if not preview and gate_passed and abs(lateral) <= max(20, span * .10) and not recovering:
+        set_key('')
+        phase = 'CORRIDOR'
+        corridor_map_verified = False
+        log('entry_confirmed', method='yolo_pillar_center', map_verified=False,
+            target=target, forward=forward, lateral=lateral, span=span)
+        break
       if not preview and (stalled or blocked or gate_passed or search_due or
                           (blind_until is not None and now >= blind_until) or
                           (blind_until is None and lost >= MAX_LOST_SCANS)):
@@ -614,7 +622,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
         blind_until = blind_start = None
         if entered(index, offset) or junction.reached(nav, grid, edge, pos, nodes):
           phase = 'CORRIDOR'
-          log('entry_confirmed', position=pos, index=index)
+          log('entry_confirmed', method='map', map_verified=True, position=pos, index=index)
           break
         if recovery_window and not (stalled or blocked) and desired:
           # Recovery was completed and the map verified. Reacquire before moving.
@@ -675,13 +683,13 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
       floor_seen = 0
       corridor_started = last_check = time.monotonic()
       last_floor_seen = last_check
-      corridor_dirty = False
+      corridor_dirty = not corridor_map_verified
       while phase == 'CORRIDOR':
         keys.check()
         if time.monotonic() - started > MAX_SECONDS:
           raise RuntimeError('이동 최대 시간 초과')
         cycle = time.monotonic()
-        if index < edge['entry_index'] or offset > 18:
+        if corridor_map_verified and (index < edge['entry_index'] or offset > 18):
           raise RuntimeError(f'통로 경로 이탈: {pos}')
         frame, _, _, floors, elapsed = observe('floor')
         floor = choose_floor(floors, floor_previous)
@@ -699,7 +707,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
           log('floor_handoff', position=pos, target=floor_previous, frame=seq, box=floor,
               map_verified_near=False, identification='route_floor')
           break
-        if junction.reached(nav, grid, edge, pos, nodes) and not corridor_dirty:
+        if corridor_map_verified and not corridor_dirty and junction.reached(nav, grid, edge, pos, nodes):
           set_key('')
           show(frame, [], [], floor_previous, 'J01 FLOOR SEARCH', '', None, elapsed, floors)
           if time.monotonic() - max(last_check, last_floor_seen) > 2.0:
@@ -710,6 +718,9 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
         check_interval = NEAR_MAP_SECONDS if nav.distance(pos, marker) <= 30 else CORRIDOR_MAP_SECONDS
         if corridor_dirty and now - max(last_check, last_floor_seen) >= check_interval:
           pos, index, offset = map_position(pos, 160)
+          if not corridor_map_verified and (index < edge['entry_index'] or offset > 18):
+            raise RuntimeError(f'통로 경로 이탈: {pos}')
+          corridor_map_verified = True
           corridor_dirty = False
           last_check = time.monotonic()
           if index > best_index:
@@ -767,6 +778,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
             floor_recoveries += 1
             log('floor_recovery', reason='floor_lost', frame=seq, count=floor_recoveries)
             pos, index, offset = map_position(pos, 160)
+            corridor_map_verified = True
             if index < edge['entry_index'] or offset > 18:
               raise RuntimeError(f'문양 재탐색 중 통로 경로 이탈: {pos}')
 
