@@ -43,6 +43,7 @@ ENTRY_PROGRESS_MARGIN = 3
 MIN_PAIR_SPAN = 55
 MAX_PAIR_SPAN = 650
 PAIR_DEPTH_RATIO = .25
+GATE_LATERAL_RATIO = .15
 MASKS = {'': 0, 'w': 1, 'a': 2, 'd': 8, 'wa': 3, 'wd': 9,
          's': 4, 'sa': 6, 'sd': 12}
 
@@ -140,10 +141,10 @@ def choose_left_rock(boxes, mask):
 
 def steering(target, span=None):
   forward, lateral = project(target)
-  tolerance = max(20, span * .10) if span is not None else 35
+  tolerance = max(20, span * GATE_LATERAL_RATIO) if span is not None else 35
   turn = 'd' if lateral > tolerance else 'a' if lateral < -tolerance else ''
   if forward < (0 if span is not None else -25):
-    return '', forward, lateral
+    return (turn if span is not None else ''), forward, lateral
   # Near the gate, correct sideways before going through it.
   if turn and forward < 25:
     return turn, forward, lateral
@@ -555,9 +556,13 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
         rock_started = now
         log('left_rock_start', frame=seq, target=target)
       lookahead = min(LOOKAHEAD, max(40, math.ceil(math.dist(target, PLAYER_FOOT)))) if rock_active else LOOKAHEAD
+      gate_depth_reached = bool(kind == 'PILLAR GATE' and forward is not None and forward < 0)
+      excluded = (recovery_key,) if recovering else ()
+      if gate_depth_reached and motion_mode == 'TARGET' and desired in ('a', 'd'):
+        # Do not advance or retreat when only lateral alignment remains.
+        excluded = tuple(k for k in MASKS if k and k != desired)
       key = avoid(wanted, None if recovering else target, obstacle_mask, PLAYER_FOOT,
-                  FORWARD_AXIS, RIGHT_AXIS, excluded=(recovery_key,) if recovering else (),
-                  lookahead=lookahead)
+                  FORWARD_AXIS, RIGHT_AXIS, excluded=excluded, lookahead=lookahead)
       blocked = bool(wanted and not key)
       if wanted and key != wanted:
         log('obstacle_avoid', frame=seq, desired=wanted, selected=key or 'STOP',
@@ -583,7 +588,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
       if rock_active and (stalled or blocked):
         rock_done = True
         log('left_rock_end', reason='stalled_or_blocked', frame=seq)
-      gate_passed = bool(kind == 'PILLAR GATE' and forward is not None and forward < 0)
+      gate_passed = gate_depth_reached and abs(lateral) <= max(20, span * GATE_LATERAL_RATIO)
       if not preview:
         set_key(key if not (stalled or search_due) else '')
         if key and not (stalled or search_due):
@@ -594,7 +599,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
           pillars=len(pillars), stairs=len(stairs), pillar_boxes=pillars, stair_boxes=stairs,
           obstacles=len(obstacle_boxes), selected_key=key, motion_mode=motion_mode, heading=wanted,
           active_key=next(k for k, v in MASKS.items() if v == mask))
-      if not preview and gate_passed and abs(lateral) <= max(20, span * .10) and not recovering:
+      if not preview and gate_passed and not recovering:
         set_key('')
         phase = 'CORRIDOR'
         corridor_map_verified = False
