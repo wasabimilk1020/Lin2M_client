@@ -71,6 +71,7 @@ ROOM_MAP_BOUNDS = {
 }
 R06_CENTER_TOLERANCE = .10
 R06_CENTER_SCANS = 2
+R06_MAP_MISS_SCANS = 3
 R06_MAX_VISUAL_SCANS = 40
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
@@ -370,6 +371,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
   if target == 'R06':
     if set_visual_key is None or wait_visual_key is None:
       raise ValueError('R06 연속 이동 콜백 필요')
+    missed_scans = 0
     try:
       while clock()<deadline:
         check()
@@ -382,10 +384,16 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
         if result is None:
           set_visual_key('')
           centered_scans = 0
+          missed_scans += 1
+          if missed_scans < R06_MAP_MISS_SCANS:
+            wait(max(0.,r06_exit.SCAN_INTERVAL-(clock()-cycle)))
+            continue
+          missed_scans = 0
           if map_approach():
             return 'map_fallback'
           continue
 
+        missed_scans = 0
         at_target_scans = 0
         last_map_status = None
         action,status = command(result)
