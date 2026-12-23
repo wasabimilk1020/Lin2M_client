@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """R01 -> J01 -> J02 -> J03: run the existing stages in sequence."""
 import argparse
+from debug_cleanup import new_debug_run
 from pathlib import Path
 
 from . import yolo_r01_j01, yolo_j01_j02, yolo_j02_j03
@@ -24,7 +25,7 @@ def preload_models(device=0):
     raise ValueError("장애물 모델은 segmentation 모델이어야 합니다.")
 
 
-def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False, r05_exit=False):
+def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False, r05_exit=False, debug_run=None):
   from .model_cache import load_model
   from serial_comm import close_serial
 
@@ -39,6 +40,7 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
   shared_floor = (floor_path, floor_model)
   print(f'[ROUTE] FLOOR MODEL {floor_path}', flush=True)
 
+  debug_run = debug_run or new_debug_run()
   stages = (
     ('R01 -> J01', yolo_r01_j01.run, {'auto_start': auto_start}),
     ('J01 -> J02', yolo_j01_j02.run, {'auto_start': True, 'r05_exit': r05_exit and stop_at == 'J02'}),
@@ -52,7 +54,7 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
         stage_floor = (J02_FLOOR_PATH, load_model(J02_FLOOR_PATH, device))
         print(f'[ROUTE] FLOOR MODEL {J02_FLOOR_PATH}', flush=True)
       if stage(device=device, shared_floor=stage_floor, keep_serial=True,
-               show_overlay=show_overlay, **options) is not True:
+               show_overlay=show_overlay, debug_run=debug_run, **options) is not True:
         print(f'[ROUTE] STOP {route}', flush=True)
         return False
       print(f'[ROUTE] COMPLETE {route}', flush=True)

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Recorded waypoint routes from R01, with SIFT click alignment at junctions."""
 import argparse
+from debug_cleanup import new_debug_run
 import json
 import time
 import traceback
@@ -686,8 +687,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   if replay_routes or not yolo_count:
     detector,junction_detector = load_live_detectors()
     candidate_detectors = load_candidate_detectors() if use_candidates else {}
-  run_dir = BASE/'waypoint_click_debug'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-  run_dir.mkdir(parents=True)
+  debug_run = new_debug_run()
+  run_dir = debug_run
   overlay = Overlay(GAME_REGION,enabled=show_overlay and not yolo_count)
   keys = None
   serial_used = False
@@ -697,8 +698,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
 
   def log(info):
     info = dict(info,time=datetime.now().isoformat(timespec='milliseconds'))
+    info.update(dungeon_id=dungeon_id, debug_segment=run_dir.name if run_dir!=debug_run else None)
     print(info)
-    with (run_dir/'result.jsonl').open('a',encoding='utf-8') as f:
+    with (debug_run/'result.jsonl').open('a',encoding='utf-8') as f:
       f.write(json.dumps(info,ensure_ascii=False)+'\n')
 
   def wait(seconds):
@@ -985,7 +987,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     return pair
 
   def replay(source,target,events,duration):
-    nonlocal last_map_position, since_map_ms, pillar_model, pillar_pair
+    nonlocal last_map_position, since_map_ms, pillar_model, pillar_pair, run_dir
+    run_dir = debug_run / f'{source}_{target}'.lower()
+    run_dir.mkdir(exist_ok=True)
     keys.check()
     if (source,target)==('R19','R21') and dungeon_id==data_paths.DEFAULT_DUNGEON:
       weights = data_paths.MODELS/'r19_exit.pt'
@@ -1096,7 +1100,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late})
 
   def align(target,initial_map):
-    nonlocal last_map_position, since_map_ms
+    nonlocal last_map_position, since_map_ms, run_dir
+    if run_dir==debug_run:
+      run_dir = debug_run / target.lower()
+      run_dir.mkdir(exist_ok=True)
     last_map_position = None
     since_map_ms = 0
     log({'event':'alignment_start','target':target,'initial_map':initial_map})
@@ -1144,7 +1151,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       log({'event':'yolo_start','target':yolo_target})
       if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,
                   r05_exit=bool(yolo_target == 'J02' and replay_routes and replay_routes[0][1] == 'R05'),
-                  keep_serial=True) is not True:
+                  keep_serial=True,debug_run=debug_run) is not True:
         raise RuntimeError(yolo_target+' YOLO 이동 실패')
       keys.check()
       log({'event':'yolo_complete','target':yolo_target})
@@ -1170,7 +1177,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         #   close_serial()
     finally:
       overlay.close()
-      print('진단 파일:',run_dir)
+      print('진단 파일:',debug_run)
 
 
 def main():

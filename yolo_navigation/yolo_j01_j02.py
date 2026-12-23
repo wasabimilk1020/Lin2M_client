@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """J01 -> J02: scan for the next floor marker during corridor traversal."""
 import argparse
+from debug_cleanup import new_debug_run
 import json
 import time
 from datetime import datetime
@@ -32,7 +33,7 @@ def corridor_slot(elapsed):
 
 
 def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None,
-        keep_serial=False, show_overlay=True, r05_exit=False):
+        keep_serial=False, show_overlay=True, r05_exit=False, debug_run=None):
   import cv2
   import numpy as np
   import pyautogui
@@ -66,8 +67,9 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     model = load_model(model_path, device)
   else:
     model_path, model = shared_floor
-  run_dir = BASE / 'j01_j02_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-  run_dir.mkdir(parents=True)
+  debug_run = debug_run or new_debug_run()
+  run_dir = debug_run / 'j01_j02'
+  run_dir.mkdir(exist_ok=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
   mask, last_send, serial_used = 0, 0., False
@@ -75,8 +77,9 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
 
   def log(event, **data):
     info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'), **data)
+    info.update(dungeon_id=debug_run.parent.name, debug_segment=run_dir.name)
     print(info)
-    with (run_dir / 'result.jsonl').open('a', encoding='utf-8') as f:
+    with (debug_run / 'result.jsonl').open('a', encoding='utf-8') as f:
       f.write(json.dumps(info, ensure_ascii=False) + '\n')
 
   def set_key(key='', force=False):

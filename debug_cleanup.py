@@ -1,4 +1,6 @@
 import logging
+import re
+from datetime import datetime
 import shutil
 import time
 from pathlib import Path
@@ -12,6 +14,30 @@ DEBUG_DIRS = (
   "yolo_navigation/j01_j02_debug",
   "yolo_navigation/j02_j03_debug",
 )
+
+
+def new_debug_run():
+  from waypoint_navigation import dungeon_paths
+  folder = ROOT / 'debug' / dungeon_paths.DUNGEON_DIR.name / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  folder.mkdir(parents=True)
+  return folder
+
+
+def expired_runs(cutoff):
+  root = ROOT / 'debug'
+  if not root.is_dir() or root.is_symlink() or root.is_junction():
+    return
+  for dungeon in root.iterdir():
+    if dungeon.is_symlink() or dungeon.is_junction() or not dungeon.is_dir():
+      continue
+    for run in dungeon.iterdir():
+      if not re.fullmatch(r'[0-9]{8}_[0-9]{6}_[0-9]{6}', run.name):
+        continue
+      if run.is_symlink() or run.is_junction() or not run.is_dir():
+        continue
+      log = run / 'result.jsonl'
+      if run.stat().st_mtime <= cutoff and (not log.exists() or log.stat().st_mtime <= cutoff):
+        yield run
 
 
 def cleanup_debug_folders():
@@ -59,5 +85,15 @@ def cleanup_debug_folders():
           logging.exception("디버그 자료 삭제 실패: %s", entry)
     except OSError:
       logging.exception("디버그 폴더 정리 실패: %s", debug_dir)
+
+  try:
+    for run in expired_runs(time.time() - RETENTION_SECONDS):
+      try:
+        shutil.rmtree(run)
+        deleted += 1
+      except OSError:
+        logging.exception("디버그 실행 폴더 삭제 실패: %s", run)
+  except OSError:
+    logging.exception("던전 디버그 폴더 확인 실패")
 
   logging.info("event=DEBUG_CLEANUP deleted=%s", deleted)

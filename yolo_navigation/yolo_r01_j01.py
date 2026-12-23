@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """R01 -> J01: YOLO stair/pillar entry, continuous corridor travel and J01 floor alignment."""
 import argparse
+from debug_cleanup import new_debug_run
 import json
 import math
 import time
@@ -293,7 +294,7 @@ def box_mark(point, label, color):
 
 
 def run(preview=False, device=0, shared_floor=None, keep_serial=False,
-        auto_start=False, show_overlay=True):
+        auto_start=False, show_overlay=True, debug_run=None):
   import cv2
   import numpy as np
   import pyautogui
@@ -337,8 +338,9 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
     nav.position.MAP_REGION = MAP_REGION
 
-  run_dir = BASE / 'r01_j01_debug' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-  run_dir.mkdir(parents=True)
+  debug_run = debug_run or new_debug_run()
+  run_dir = debug_run / 'r01_j01'
+  run_dir.mkdir(exist_ok=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
   mask, last_send, serial_used = 0, 0., False
@@ -347,8 +349,9 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
 
   def log(event, **data):
     info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'), **data)
+    info.update(dungeon_id=debug_run.parent.name, debug_segment=run_dir.name)
     print(info)
-    with (run_dir / 'result.jsonl').open('a', encoding='utf-8') as f:
+    with (debug_run / 'result.jsonl').open('a', encoding='utf-8') as f:
       f.write(json.dumps(info, ensure_ascii=False) + '\n')
 
   def set_key(key='', force=False):
