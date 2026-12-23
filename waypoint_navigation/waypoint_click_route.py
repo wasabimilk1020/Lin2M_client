@@ -897,6 +897,18 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     overlay.show(('R19 ' if target=='R21' else 'R06 ')+stage.upper(), f'{target} | {duration}ms', [])
     log({'event':'torch_'+stage,'target':target,'duration_ms':duration})
     keys.check()
+    if initial and target in r06_exit.ROUTES:
+      # Preserve the last movement key at the initial-pattern deadline.
+      held_mask = events[-2][1]
+      held_key = recorder.key_names(held_mask)
+      events[-1] = (duration,held_mask)
+      with recorder.timer_resolution():
+        recorder.replay_events(events,duration,
+                               lambda mask: set_exit_key(recorder.key_names(mask) if mask else ''),
+                               keys.check)
+      set_exit_key(held_key)
+      log({'event':'torch_handoff','target':target,'active_key':held_key})
+      return held_key
     with recorder.timer_resolution():
       try:
         recorder.replay_events(events,duration,send_state,keys.check)

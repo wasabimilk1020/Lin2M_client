@@ -110,7 +110,6 @@ def correction(pair, foot, right, forward):
 
 def traverse(target, timed, observe, approach, steer, set_key, wait, check,
              clock=time.monotonic, log=None):
-  timed(target, True)
   in_zone = False
   entry_arrived = False
   misses = moves = map_moves = single_moves = centered = 0
@@ -129,6 +128,7 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
       wait(max(0., SCAN_INTERVAL - (clock() - cycle)), key)
 
   try:
+    active_key = timed(target, True) or ''
     for _ in range(60):
       check()
       cycle = clock()
