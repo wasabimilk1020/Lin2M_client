@@ -994,8 +994,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         last_map_position = None
         since_map_ms = 0
 
+        debug_frame = None
+
         def observe_route(stage):
-          nonlocal seq
+          nonlocal seq, debug_frame
           started = time.monotonic()
           frame = capture_frame()
           captured = time.monotonic()
@@ -1003,16 +1005,25 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
           result = predict(model,timing,source=frame,imgsz=640,conf=.4,device=0,verbose=False)
           rows = result.boxes.data.cpu().tolist()
           seq += 1
+          active_key = recorder.key_names(exit_mask)
           log({'event':'r19_exit_scan','stage':stage,'seq':seq,'detections':rows,
-               'active_key':recorder.key_names(exit_mask),
+               'active_key':active_key,
                **scan_times(started,captured,time.monotonic(),timing)})
-          if seq%5==1 or not rows:
-            cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit.jpg'),frame)
+          debug_frame = (frame, rows, active_key)
           return rows
+
+        def save_route_debug(before, stage, point, key):
+          frame, rows, active_key = debug_frame
+          if seq%5==1 or not rows or before!=stage or not key:
+            cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit_raw.jpg'),frame)
+            annotated = r19_exit.draw_debug(frame,rows,before,stage,point,
+                                            active_key,key,PLAYER_FOOT)
+            cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit.jpg'),annotated)
 
         overlay.show('R19 -> R21','YOLO',[])
         r19_exit.traverse(observe_route,steer_exit,set_exit_key,wait_exit,keys.check,
-                          lambda: map_step('R19','R21'),r06_exit.SCAN_INTERVAL,log)
+                          lambda: map_step('R19','R21'),r06_exit.SCAN_INTERVAL,log,
+                          debug=save_route_debug)
         timed_exit('R21',False)
         return
       log({'event':'r19_exit_replay','reason':'model_missing'})
