@@ -69,6 +69,7 @@ ROOM_MAP_BOUNDS = {
 }
 R06_CENTER_TOLERANCE = .10
 R06_CENTER_SCANS = 2
+R06_MAX_VISUAL_SCANS = 40
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
   (440,86),(855,86),(855,94),(1180,94),(1180,245),(880,245),
@@ -311,7 +312,8 @@ def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
 
 
 def align_waypoint(target, observe, map_step, visual_move, click, wait, check, log,
-                   region, initial_map=False, clock=time.monotonic):
+                   region, initial_map=False, clock=time.monotonic,
+                   set_visual_key=None, wait_visual_key=None):
   room = target in DEDICATED_FLOOR_WAYPOINTS
   deadline = clock()+(MAX_ROOM_SECONDS if room else MAX_SECONDS)
   max_map_moves = MAX_ROOM_MAP_MOVES if room else MAX_MAP_MOVES
@@ -363,6 +365,49 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     check()
     map_approach()
 
+  if target == 'R06':
+    if set_visual_key is None or wait_visual_key is None:
+      raise ValueError('R06 연속 이동 콜백 필요')
+    try:
+      while clock()<deadline:
+        check()
+        cycle = clock()
+        result = observe(target)
+        check()
+        if clock()-cycle > r06_exit.MAX_SCAN_SECONDS:
+          raise RuntimeError('R06 문양 YOLO 스캔 지연')
+
+        if result is None:
+          set_visual_key('')
+          centered_scans = 0
+          if map_approach():
+            return 'map_fallback'
+          continue
+
+        at_target_scans = 0
+        last_map_status = None
+        action,status = command(result)
+        if status == 'centered':
+          set_visual_key('')
+          centered_scans += 1
+          if centered_scans >= R06_CENTER_SCANS:
+            log({'event':'waypoint_ready','target':target,'method':'yolo_star_center',
+                 'arrival_verified':True,'map_moves':map_moves,'visual_moves':visual_moves})
+            return 'yolo_star_center'
+          wait(r06_exit.SCAN_INTERVAL)
+          continue
+
+        centered_scans = 0
+        if visual_moves >= R06_MAX_VISUAL_SCANS:
+          raise RuntimeError('R06 YOLO 문양 정렬 횟수 초과')
+        key,_ = action
+        set_visual_key(key)
+        visual_moves += 1
+        wait_visual_key(max(0.,r06_exit.SCAN_INTERVAL-(clock()-cycle)),key)
+      raise RuntimeError(target+' 정렬 제한 시간 초과')
+    finally:
+      set_visual_key('')
+
   while clock()<deadline:
     check()
     result = observe(target)
@@ -384,23 +429,6 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     last_map_status = None
     verify_misses = 0
     action,status = command(result)
-
-    if target == 'R06':
-      if status == 'centered':
-        centered_scans += 1
-        if centered_scans >= R06_CENTER_SCANS:
-          log({'event':'waypoint_ready','target':target,'method':'yolo_star_center',
-               'arrival_verified':True,'map_moves':map_moves,'visual_moves':visual_moves})
-          return 'yolo_star_center'
-        wait(.15)
-      else:
-        centered_scans = 0
-        if visual_moves >= MAX_VISUAL_MOVES:
-          raise RuntimeError('R06 YOLO 문양 정렬 횟수 초과')
-        key,ms = action
-        visual_move(target,key,min(ms,MAX_VISUAL_STEP_MS))
-        visual_moves += 1
-      continue
 
     if verify_pending and status == 'centered':
       method = 'click_verified' if click_before is not None else 'visual_recovery_verified'
@@ -864,7 +892,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   exit_mask = 0
   exit_last_send = exit_accounted_at = 0.
 
-  def set_exit_key(key):
+  def set_exit_key(key, floor_target=None):
     nonlocal exit_mask, exit_last_send, exit_accounted_at, since_map_ms
     value = r06_exit.MASKS[key]
     now = time.monotonic()
@@ -876,16 +904,19 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       if exit_mask:
         since_map_ms += round((sent-now)*1000)
       if value != exit_mask:
-        log({'event':'torch_key','key':key or 'STOP','mask':value})
+        info = {'event':'torch_key','key':key or 'STOP','mask':value}
+        if floor_target is not None:
+          info.update(event='floor_key',target=floor_target)
+        log(info)
       exit_mask, exit_last_send = value, sent
       now = sent
     exit_accounted_at = now
 
-  def wait_exit(seconds,key):
+  def wait_exit(seconds,key,floor_target=None):
     deadline = time.monotonic()+seconds
     while time.monotonic() < deadline:
       keys.check()
-      set_exit_key(key)
+      set_exit_key(key,floor_target)
       time.sleep(min(.03,max(0.,deadline-time.monotonic())))
 
   def observe_exit(target):
@@ -977,7 +1008,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
            'arrival_verified':False,'reason':'transit_room' if target == 'R05' else 'no_confirmed_floor_marker'})
       return 'replay_only'
     result = align_waypoint(target,observe,map_step,lambda t,k,ms: move(t,k,ms,True),
-                            click,wait,keys.check,log,GAME_REGION,initial_map)
+                            click,wait,keys.check,log,GAME_REGION,initial_map,
+                            set_visual_key=lambda k: set_exit_key(k,target),
+                            wait_visual_key=lambda seconds,k: wait_exit(seconds,k,target))
 
     return result
 
