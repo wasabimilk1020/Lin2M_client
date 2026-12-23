@@ -15,3 +15,20 @@
 현재 공통 이동 로직에는 오만 1층의 구간·판정 좌표가 남아 있으므로 새 던전의 실제 적용 및 검증은 별도로 필요하다.
 학습용 dataset과 runs 및 runs에서 직접 읽는 모델은 yolo_navigation에 유지한다.
 PC별로 Git에 없는 추가 녹화나 참조 파일은 기존 폴더에 남으므로 새 경로로 별도 복사한다.
+
+## 이전 학습 자료 복구
+
+`landmarks_ipigp5lz`(J02/R06 초기 랜드마크 학습)와 `r06_star_training_100`(R06 100 epoch 학습) 폴더는 실행 저장소에서 정리했다. 두 폴더의 best.pt는 현재 `dungeon_01/models/route_landmarks.pt` 및 `dungeon_01/models/r06_star_wide.pt`와 각각 동일하다. 재학습을 위해 이미지, 라벨, 스크립트, 가중치가 필요한 경우 Git 이력에서 복구할 수 있다.
+
+저장소 루트에서 실행한다.
+
+```bash
+git restore --source=3937b23251df503d8cf263bb2c6ee841d777efa9 --worktree -- landmarks_ipigp5lz r06_star_training_100
+```
+
+복구된 학습 폴더와 새로 생성되는 `landmarks_*` 폴더는 Git에서 무시한다.
+R06 재학습 스크립트를 사용할 때는 현재 모델 경로를 명시한다.
+
+```bash
+python r06_star_training_100/train_r06.py --base dungeons/dungeon_01/models/route_landmarks.pt --device 0 --epochs 100
+```

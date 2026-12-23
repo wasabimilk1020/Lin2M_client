@@ -23,14 +23,10 @@ config_json/
 /navigation_startup_backup_*/
 /dungeons/*/recordings/backups/
 /waypoint_navigation/R07_test_results.json
-/landmarks_*/labels/*.cache
 /yolo_navigation/dataset/**/*.cache
 /yolo_navigation/dataset/**/data_local*.yaml
-/r06_star_training_100/dataset/**/*.cache
-/r06_star_training_100/dataset/data.local.yaml
 /yolo_navigation/runs/**/*.jpg
 /yolo_navigation/runs/**/*.png
 /yolo_navigation/runs/**/weights/last.pt
-/r06_star_training_100/runs/**/*.jpg
-/r06_star_training_100/runs/**/*.png
-/r06_star_training_100/runs/**/weights/epoch*.pt
+/landmarks_*/
+/r06_star_training_100/

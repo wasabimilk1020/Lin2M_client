@@ -1,5 +1,0 @@
-train: images/train
-val: images/val
-names:
-  0: j02_brazier
-  1: r06_star_hub

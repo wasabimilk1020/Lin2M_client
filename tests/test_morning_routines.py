@@ -74,6 +74,8 @@ class MorningRoutineTest(unittest.TestCase):
 
   def test_mainloop_records_individual_success_and_failure(self):
     sleep = Mock(return_value=(True, "사냥 중"))
+    start_recording = Mock(side_effect=[object(), object(), object()])
+    stop_recording = Mock()
     main = load_functions("mainloop.py", ("mainLoop",), {
       "win32gui": SimpleNamespace(IsWindow=lambda handle: True),
       "img_search_utils": self.images,
@@ -86,6 +88,8 @@ class MorningRoutineTest(unittest.TestCase):
       "clear_context": Mock(),
       "random": random,
       "serial_comm": Mock(),
+      "start_recording": start_recording,
+      "stop_recording": stop_recording,
       "get_account": SimpleNamespace(minimize_other_windows=Mock(), getWindow=Mock(return_value=(True, ""))),
       "time": Mock(),
       "ERR_MSG": 0,
@@ -100,7 +104,9 @@ class MorningRoutineTest(unittest.TestCase):
                      [("데일리", "SUCCESS"), ("혈맹", "ROUTINE_FAILED"), ("상점", "SUCCESS")])
     self.assertEqual(results[1]["message"], "출석 실패")
     self.assertEqual(sleep.call_count, 2)
-    self.images.capture_failure.assert_called_once()
+    self.assertEqual(start_recording.call_count, 3)
+    self.assertEqual([c.args[2] for c in stop_recording.call_args_list],
+                     ["SUCCESS", "ROUTINE_FAILED", "SUCCESS"])
     self.images.caputure_image.assert_not_called()
 
 
