@@ -1,5 +1,0 @@
-train: images/train
-val: images/val
-names:
-  0: pillar
-path: C:/Users/eunsu/Documents/Lineage2M_client/yolo_navigation/dataset/pillar_v1

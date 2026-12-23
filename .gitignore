@@ -17,3 +17,20 @@ config_json/
 /Lineage2M_WR4118Ceye.mp4
 /r19_exit_training/
 /r19_r21.mp4
+
+# Generated navigation backups and YOLO training artifacts
+/_backup_before_hybrid_navigation/
+/navigation_startup_backup_*/
+/dungeons/*/recordings/backups/
+/waypoint_navigation/R07_test_results.json
+/landmarks_*/labels/*.cache
+/yolo_navigation/dataset/**/*.cache
+/yolo_navigation/dataset/**/data_local*.yaml
+/r06_star_training_100/dataset/**/*.cache
+/r06_star_training_100/dataset/data.local.yaml
+/yolo_navigation/runs/**/*.jpg
+/yolo_navigation/runs/**/*.png
+/yolo_navigation/runs/**/weights/last.pt
+/r06_star_training_100/runs/**/*.jpg
+/r06_star_training_100/runs/**/*.png
+/r06_star_training_100/runs/**/weights/epoch*.pt
