@@ -31,6 +31,7 @@ FLOOR_CONFIRM_RADIUS = 24.0
 MAX_FLOOR_MOVES = 40
 MAX_FLOOR_RECOVERIES = 3
 FLOOR_CENTER_SCANS = 2
+J01_FLOOR_SCAN_DELAY_SECONDS = 4.0
 FLOOR_CENTER_RATIO = .22
 J01_CENTER_RATIO = .40
 J01_MAP_ARRIVAL_RADIUS = 5.0
@@ -447,6 +448,20 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
         marked[obstacle_mask > 0] = (40, 60, 255)
         cv2.imwrite(str(run_dir / f'{seq:04d}_obstacle.jpg'), cv2.addWeighted(frame, .65, marked, .35, 0))
 
+  def save_floor_candidate(frame, floors, selected):
+    cv2.imwrite(str(run_dir / f'{seq:04d}_floor_candidate.jpg'), frame)
+    marked = frame.copy()
+    for box in floors:
+      l,t,r,b = map(round,box[:4])
+      chosen = box is selected
+      color = (80,229,80) if chosen else (255,207,96)
+      label = f'{"SELECTED " if chosen else ""}FLOOR {box[4]:.0%}'
+      cv2.rectangle(marked,(l,t),(r,b),color,2)
+      origin = (max(0,l),max(18,t-5))
+      cv2.putText(marked,label,origin,cv2.FONT_HERSHEY_SIMPLEX,.6,(0,0,0),3)
+      cv2.putText(marked,label,origin,cv2.FONT_HERSHEY_SIMPLEX,.6,color,1)
+    cv2.imwrite(str(run_dir / f'{seq:04d}_floor_candidate_match.jpg'), marked)
+
   def entered(index, offset):
     return index >= edge['entry_index'] + ENTRY_PROGRESS_MARGIN and offset <= 12
 
@@ -686,12 +701,33 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     stagnant = corrections = 0
     best_index = index
     floor_recoveries = moves = 0
+    initial_corridor = True
     while phase in ('CORRIDOR', 'FLOOR'):
       floor_previous = None
       floor_seen = 0
       corridor_started = last_check = time.monotonic()
       last_floor_seen = last_check
       corridor_dirty = not corridor_map_verified
+      if initial_corridor:
+        initial_corridor = False
+        if phase == 'CORRIDOR' and not (corridor_map_verified and junction.reached(nav, grid, edge, pos, nodes)):
+          if corridor_map_verified and (index < edge['entry_index'] or offset > 18):
+            raise RuntimeError(f'통로 경로 이탈: {pos}')
+          overlay.show('R01 -> J01', f'CORRIDOR | FLOOR SCAN DELAY {J01_FLOOR_SCAN_DELAY_SECONDS:g}s')
+          if show_overlay and overlay.proc is None:
+            raise RuntimeError('디버그 오버레이 중단')
+          log('corridor_floor_delay', seconds=J01_FLOOR_SCAN_DELAY_SECONDS)
+          corridor_started = last_check = last_floor_seen = time.monotonic()
+          deadline = corridor_started + J01_FLOOR_SCAN_DELAY_SECONDS
+          while time.monotonic() < deadline:
+            keys.check()
+            now = time.monotonic()
+            if now - started > MAX_SECONDS:
+              raise RuntimeError('이동 최대 시간 초과')
+            key, remaining = corridor_slot(now - corridor_started)
+            wait(min(remaining, max(0., deadline - now)), key)
+          corridor_dirty = True
+          log('corridor_floor_scan_enabled', elapsed=round(time.monotonic()-corridor_started, 3))
       while phase == 'CORRIDOR':
         keys.check()
         if time.monotonic() - started > MAX_SECONDS:
@@ -708,7 +744,8 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
           floor_previous = center(floor)
           last_floor_seen = time.monotonic()
           if floor_seen <= FLOOR_CENTER_SCANS:
-            cv2.imwrite(str(run_dir / f'{seq:04d}_floor_candidate.jpg'), frame)
+            save_floor_candidate(frame, floors, floor)
+            log('floor_candidate', frame=seq, box=floor, consecutive=floor_seen)
         if floor_seen >= FLOOR_CENTER_SCANS:
           # C01 entry was verified; the next floor marker is assumed to be J01.
           phase = 'FLOOR'
