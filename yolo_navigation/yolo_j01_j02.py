@@ -52,7 +52,8 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     full_map, _, grid, clearance, nodes, _ = nav.load_cached_data()
     edge = nodes['J01']['segments']['J02']
     area = nav.path_area(grid, edge['path'], 6)
-    goals = junction.goals(nav, grid, edge)
+    following = 'R05' if r05_exit else None
+    goals = junction.goals(nav, grid, edge, following)
     start_marker = junction.point(nodes['J01']['pixel'])
     marker = junction.point(nodes['J02']['pixel'])
     speed = {key: nav.INITIAL_SPEED for key in nav.MOVE_DIRECTIONS.values()}
@@ -306,7 +307,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
             if recoveries > MAX_FLOOR_RECOVERIES:
               raise RuntimeError('J02 문양 재탐색 횟수 초과')
           pos, index, offset = map_position(pos)
-          if junction.reached(nav, grid, edge, pos, nodes):
+          if junction.reached(nav, grid, edge, pos, nodes, following):
             log('arrived', target='J02', method='map_fallback', position=pos)
             overlay.show('COMPLETE', 'J02 MAP ARRIVED')
             return True
@@ -321,7 +322,11 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
             raise RuntimeError('J02 지도 보조 이동 정체')
           if corrections >= MAX_MAP_CORRECTIONS:
             raise RuntimeError('J02 지도 보조 이동 횟수 초과')
-          key, ms = nav.local_command(grid, clearance, pos, goals, area, speed, set())[:2]
+          correction_goals = goals
+          if r05_exit and not (junction.J02_R05_X[0] <= pos[0] <= junction.J02_R05_X[1]):
+            gx = nav.to_grid(pos)[0]
+            correction_goals = {cell for cell in goals if cell[0] != gx}
+          key, ms = nav.local_command(grid, clearance, pos, correction_goals, area, speed, set())[:2]
           corrections += 1
           log('map_correction', position=pos, key=key, ms=min(600, ms), count=corrections)
           wait(min(600, ms) / 1000, key)

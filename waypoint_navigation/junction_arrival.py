@@ -12,13 +12,14 @@ CORRECTION_MAX_MS = 600
 # Bounds are inclusive grid indices. J01 uses a separate raw-pixel wall test.
 GATES = {
   'J01': {None: (100, 103, 191, 192)},
-  'J02': {None: (130, 132, 194, 200)},
+  'J02': {None: (130, 132, 194, 200), 'R05': (131, 132, 194, 200)},
   'J03': {None: (157, 158, 192, 194), 'R04': (158, 159, 192, 193), 'R02': (157, 158, 193, 195)},
   'J06': {None: (83, 84, 85, 86)},
   'J11': {None: (251, 252, 122, 124), 'R09': (251, 253, 123, 124), 'R11': (250, 252, 121, 123)},
 }
 J01_WALL_X = (300, 313)
 J01_WALL_Y = (567, 573)
+J02_R05_X = (394, 397)
 
 
 def goals(nav, grid, edge, following=None):
@@ -49,6 +50,8 @@ def reached(nav, grid, edge, current, nodes, following=None):
     except RuntimeError:
       return False
     return True
+  if target == 'J02' and following == 'R05' and not (J02_R05_X[0] <= current[0] <= J02_R05_X[1]):
+    return False
   if nav.to_grid(current) in cells:
     return True
   if target == 'J02':
