@@ -14,9 +14,10 @@ import cv2
 import numpy as np
 import pyautogui
 
-from yolo_navigation import r06_exit
+from yolo_navigation import r06_exit, r19_pillars
+from yolo_navigation.model_cache import load_model
 from yolo_navigation.pattern_scan import replay_until_seen
-from yolo_navigation.scan_timing import scan_times
+from yolo_navigation.scan_timing import predict, scan_times
 from . import c01_route as recorder
 from . import junction_visual as floor
 from . import junction_arrival as junction
@@ -955,8 +956,31 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     cmd = r06_exit.correction(pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS)
     return cmd[0] if cmd else ''
 
+  pillar_model = pillar_pair = None
+
+  def observe_pillars(previous=None):
+    nonlocal seq
+    started = time.monotonic()
+    frame = capture_frame()
+    captured = time.monotonic()
+    timing = {}
+    result = predict(pillar_model,timing,source=frame,imgsz=640,conf=.4,device=0,verbose=False)
+    rows = result.boxes.data.cpu().tolist()
+    pair = r19_pillars.choose(rows,previous)
+    seq += 1
+    log({'event':'r19_scan','target':'R19','seq':seq,'detections':rows,'pair':pair,
+         'active_key':recorder.key_names(exit_mask),
+         **scan_times(started,captured,time.monotonic(),timing)})
+    if seq%5 == 1 or pair is None:
+      for l,t,r,b,*_ in rows:
+        cv2.rectangle(frame,(round(l),round(t)),(round(r),round(b)),(0,180,255),2)
+      if pair:
+        cv2.circle(frame,tuple(map(round,pair[:2])),7,(0,255,0),2)
+      cv2.imwrite(str(run_dir/f'{seq:03d}_r19.jpg'),frame)
+    return pair
+
   def replay(source,target,events,duration):
-    nonlocal last_map_position, since_map_ms
+    nonlocal last_map_position, since_map_ms, pillar_model, pillar_pair
     keys.check()
     if source == 'R06' and target in r06_exit.ROUTES:
       last_map_position = None
@@ -964,9 +988,41 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       r06_exit.traverse(target,timed_exit,observe_exit,lambda t: map_step('R06',t),
                         steer_exit,set_exit_key,wait_exit,keys.check,log=log)
       return
+    pillar_model = pillar_pair = None
+    if (source,target) == ('R18','R19') and dungeon_id == data_paths.DEFAULT_DUNGEON:
+      weights = data_paths.MODELS/'r19_pillar.pt'
+      if weights.is_file():
+        pillar_model = load_model(weights,0)
+      else:
+        log({'event':'r19_map_fallback','reason':'model_missing'})
     segment = source+' -> '+target
     overlay.show('REPLAY',segment,[click_area_box()])
     log({'event':'replay_start','segment':segment,'duration_ms':duration})
+    if pillar_model is not None:
+      started = time.monotonic()
+      previous = None
+
+      def scan_pillars():
+        nonlocal previous, pillar_pair
+        if time.monotonic()-started < r19_pillars.SCAN_START_SECONDS:
+          return None
+        pair = observe_pillars()
+        if pair and previous and r19_pillars.consistent(previous,pair):
+          pillar_pair = pair
+          return pair
+        previous = pair
+        return None
+
+      with recorder.timer_resolution():
+        late, detected = replay_until_seen(
+          lambda check: recorder.replay_events(events,duration,send_state,check),
+          scan_pillars,keys.check,lambda: send_state(0))
+      elapsed_ms = round((time.monotonic()-started)*1000)
+      log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late,
+           'reason':'r19_pillars' if detected else 'complete','elapsed_ms':elapsed_ms})
+      if pillar_pair is None:
+        wait(nav.MOVE_SETTLE)
+      return
     if source == 'R05' and target == 'R06':
       seen = 0
 
@@ -1000,6 +1056,18 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     since_map_ms = 0
     log({'event':'alignment_start','target':target,'initial_map':initial_map})
     mode = alignment_mode(target,nodes[target]['kind'],route_path[-1])
+    if target == 'R19' and pillar_model is not None:
+      centered = r19_pillars.align(
+        observe_pillars,pillar_pair,
+        lambda pair: r19_pillars.direction(pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS),
+        lambda key: set_exit_key(key,target),
+        lambda seconds,key: wait_exit(seconds,key,target),keys.check)
+      if centered:
+        log({'event':'waypoint_ready','target':target,'method':'yolo_r19_pillars',
+             'arrival_verified':True})
+        return 'yolo_r19_pillars'
+      log({'event':'r19_map_fallback','reason':'pair_lost_or_scan_limit'})
+      wait(nav.MOVE_SETTLE)
     if mode == 'room_map':
       return align_room(target,map_step,wait,keys.check,log)
     if mode == 'replay_only':

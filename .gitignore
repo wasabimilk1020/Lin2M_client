@@ -11,3 +11,6 @@ config_json/
 /yolo_navigation/j01_j02_debug/
 /yolo_navigation/j02_j03_debug/
 /.navigation_debug_cleanup
+/r19_training/
+/dungeons/dungeon_01/models/r19_pillar.pt
+/Lineage2M_WR4118Ceye.mp4
