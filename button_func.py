@@ -243,7 +243,17 @@ def dungeon(sio, data, btn_name, character_name, handle):
     
     success, _ = img_search_utils.searchImg(img_name, beforeDelay=1, afterDelay=1, _region=region)
     if not success:
-      return False, {"message": "오만 클릭 실패"}
+      randMove(805, 410, 50, 50, 0)
+      amount = random_position(9, 3)
+      mouseWheel(-amount)
+      time.sleep(0.5)
+      #휠 조작 후 재탐색
+      success, _ = img_search_utils.searchImg(
+        img_name, beforeDelay=0, afterDelay=0.5
+      )
+      if not success:
+        return False, {"message": "오만 클릭 실패"}
+      
 
     success, _ = img_search_utils.searchImg('dungeon_enter.png', beforeDelay=0, afterDelay=1, _region=(1200, 750, 400, 150))  #입장하기 
     if not success:
