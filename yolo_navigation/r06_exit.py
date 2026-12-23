@@ -26,6 +26,8 @@ ROUTES = {
 def events_for(target, initial=False):
   mask, duration, straight, diagonal = ROUTES[target]
   if initial:
+    if target == 'R12':
+      return [(0, MASKS['w']), (500, MASKS['a']), (4500, 0)]
     return [(0, mask), (4000, 0)]
   events = []
   for start in range(0, duration, straight + diagonal):
