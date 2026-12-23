@@ -67,6 +67,7 @@ ROOM_MAP_BOUNDS = {
   'R21': (493, 153, 546, 254),
   'R22': (573, 164, 657, 251)
 }
+R06_CENTER_TOLERANCE = .10
 R06_CENTER_SCANS = 2
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
@@ -243,7 +244,7 @@ def detect_floor(target, frame, detector, junction_detector, candidate_detectors
                               np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)))
       offset = np.array(result['center']) - PLAYER_FOOT
       lateral, forward = np.linalg.solve(axes, offset) / result['width']
-      result.update(lateral=float(lateral), forward=float(forward), tolerance=TOLERANCE)
+      result.update(lateral=float(lateral), forward=float(forward), tolerance=R06_CENTER_TOLERANCE)
     return result, 'yolo_star'
   if target in DEDICATED_FLOOR_WAYPOINTS:
     dedicated = candidate_detectors.get(target)
