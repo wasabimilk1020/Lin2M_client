@@ -64,3 +64,36 @@ def scan_corridor(seconds, slot, set_key, check, observe, show, log):
     return box if seen >= FLOOR_CENTER_SCANS else None
 
   return drive_until_seen(seconds, slot, set_key, check, scan)
+
+
+def replay_until_seen(replay, scan, check, stop):
+  """Run the recorded schedule unchanged until a scan confirms the target."""
+  class TargetSeen(Exception):
+    pass
+
+  with ThreadPoolExecutor(max_workers=1) as worker:
+    pending = None
+    next_scan = time.monotonic()
+
+    def poll():
+      nonlocal pending, next_scan
+      check()
+      if pending is not None and pending.done():
+        result = pending.result()
+        pending = None
+        if result is not None:
+          raise TargetSeen
+      now = time.monotonic()
+      if pending is None and now >= next_scan:
+        pending = worker.submit(scan)
+        next_scan = now + SCAN_INTERVAL
+
+    try:
+      late = replay(poll)
+    except TargetSeen:
+      return None, True
+    finally:
+      stop()
+    if pending is not None:
+      pending.result()
+    return late, False

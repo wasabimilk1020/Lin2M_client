@@ -15,7 +15,7 @@ import numpy as np
 import pyautogui
 
 from yolo_navigation import r06_exit
-from yolo_navigation.pattern_scan import drive_until_seen
+from yolo_navigation.pattern_scan import drive_until_seen, replay_until_seen
 from yolo_navigation.scan_timing import scan_times
 from . import c01_route as recorder
 from . import junction_visual as floor
@@ -687,7 +687,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
     return frame
 
-  def observe(target):
+  def observe(target, during_replay=False):
     nonlocal seq
     started = time.monotonic()
     frame = capture_frame()
@@ -699,7 +699,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     seq += 1
     boxes = [] if target == 'R06' else [click_area_box()]
     finished = time.monotonic()
-    info = {'event':'floor_scan','target':target,'frame':seq,'match':result is not None,
+    info = {'event':'replay_floor_scan' if during_replay else 'floor_scan',
+            'target':target,'frame':seq,'match':result is not None,
             'processing_ms':round((finished-started)*1000)}
     rejected_boxes = []
     if source == 'yolo_star':
@@ -727,6 +728,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     else:
       overlay.show('SCAN',target+' floor not found',boxes)
     log(info)
+    if during_replay and result is None and seq % 5 != 1:
+      return result
     cv2.imwrite(str(run_dir/('%03d_raw.png'%seq)),frame)
     marked = debug_image(frame,result,show_click_area=target != 'R06')
     for b in rejected_boxes:
@@ -942,6 +945,27 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     segment = source+' -> '+target
     overlay.show('REPLAY',segment,[click_area_box()])
     log({'event':'replay_start','segment':segment,'duration_ms':duration})
+    if source == 'R05' and target == 'R06':
+      seen = 0
+
+      def scan():
+        nonlocal seen
+        result = observe(target,during_replay=True)
+        seen = seen + 1 if result is not None else 0
+        return result if seen >= R06_CENTER_SCANS else None
+
+      started = time.monotonic()
+      with recorder.timer_resolution():
+        late, detected = replay_until_seen(
+          lambda check: recorder.replay_events(events,duration,send_state,check),
+          scan,keys.check,lambda: send_state(0))
+      elapsed_ms = round((time.monotonic()-started)*1000)
+      if detected:
+        log({'event':'replay_floor_handoff','target':target,'elapsed_ms':elapsed_ms})
+      wait(nav.MOVE_SETTLE)
+      log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late,
+           'reason':'yolo_star' if detected else 'complete','elapsed_ms':elapsed_ms})
+      return
     with recorder.timer_resolution():
       late = recorder.replay_events(events,duration,send_state,keys.check)
       send_state(0)
