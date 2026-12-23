@@ -986,6 +986,12 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     log({'event':'r19_scan','target':'R19','seq':seq,'detections':rows,'pair':pair,
          'active_key':recorder.key_names(exit_mask),
          **scan_times(started,captured,time.monotonic(),timing)})
+    boxes = [{'rect':list(map(round,b[:4])), 'label':f'STONE PILLAR {b[4]:.0%}',
+              'color':'#ffaa1e'} for b in rows]
+    if pair:
+      x,y = map(round,pair[:2])
+      boxes.append({'rect':[x-8,y-8,x+8,y+8], 'label':'PILLAR CENTER', 'color':'#50e58a'})
+    overlay.show('YOLO R19 PILLARS', f'{len(rows)} detected | {recorder.key_names(exit_mask)}', boxes)
     if seq%5 == 1 or pair is None:
       for l,t,r,b,*_ in rows:
         cv2.rectangle(frame,(round(l),round(t)),(round(r),round(b)),(0,180,255),2)
@@ -1026,6 +1032,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
 
         def save_route_debug(before, stage, point, key):
           frame, rows, active_key = debug_frame
+          boxes = r19_exit.overlay_boxes(rows,stage,point,PLAYER_FOOT)
+          overlay.show('R19 -> R21',
+                       f'{stage} | {len(rows)} detected | {active_key} -> {key or "STOP"}',boxes)
           if seq%5==1 or not rows or before!=stage or not key:
             cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit_raw.jpg'),frame)
             annotated = r19_exit.draw_debug(frame,rows,before,stage,point,
@@ -1035,7 +1044,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         overlay.show('R19 -> R21','YOLO',[])
         r19_exit.traverse(observe_route,steer_exit,set_exit_key,wait_exit,keys.check,
                           lambda: map_step('R19','R21'),r06_exit.SCAN_INTERVAL,log,
-                          debug=save_route_debug)
+                          debug=save_route_debug,
+                          steer_rock=lambda pair: r19_exit.rock_direction(
+                            pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS))
         timed_exit('R21',False)
         return
       log({'event':'r19_exit_replay','reason':'model_missing'})
