@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 import pyautogui
 
-from yolo_navigation import r06_exit, r19_pillars
+from yolo_navigation import r06_exit, r19_pillars, r19_exit
 from yolo_navigation.model_cache import load_model
 from yolo_navigation.pattern_scan import replay_until_seen
 from yolo_navigation.scan_timing import predict, scan_times
@@ -788,8 +788,11 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     nonlocal serial_used, last_map_position, since_map_ms
     keys.check()
     serial_used = True
-    goal = map_targets[target]
-    allowed = map_areas[target]
+    if (target,exit_target)==('R19','R21'):
+      allowed = nav.path_area(grid,nodes[target]['segments'][exit_target]['path'],5)
+    else:
+      goal = map_targets[target]
+      allowed = map_areas[target]
     entry = nodes[target]['segments'][exit_target]['entry'] if exit_target else ()
     overlay.show('MAP CHECK',target,[click_area_box()])
 
@@ -825,6 +828,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         log({'event':'torch_entry_arrival','target':exit_target,'position':current,
              'segment':nodes[target]['segments'][exit_target]['id'],'arrival_verified':True})
         return 'entry_arrived'
+      if target=='R19':
+        return 'outside'
       bounds = nodes['R06']['exit_targets'][exit_target]['approach_bounds']
       left, top, right, bottom = bounds
       goals = set()
@@ -876,10 +881,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
 
   def timed_exit(target, initial):
     nonlocal since_map_ms
-    events = r06_exit.events_for(target, initial)
+    events = [(0,8),(4500,0)] if target=='R21' else r06_exit.events_for(target, initial)
     duration = events[-1][0]
     stage = 'initial' if initial else 'corridor'
-    overlay.show('R06 '+stage.upper(), f'{target} | {duration}ms', [])
+    overlay.show(('R19 ' if target=='R21' else 'R06 ')+stage.upper(), f'{target} | {duration}ms', [])
     log({'event':'torch_'+stage,'target':target,'duration_ms':duration})
     keys.check()
     with recorder.timer_resolution():
@@ -982,6 +987,35 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   def replay(source,target,events,duration):
     nonlocal last_map_position, since_map_ms, pillar_model, pillar_pair
     keys.check()
+    if (source,target)==('R19','R21') and dungeon_id==data_paths.DEFAULT_DUNGEON:
+      weights = data_paths.MODELS/'r19_exit.pt'
+      if weights.is_file():
+        model = load_model(weights,0)
+        last_map_position = None
+        since_map_ms = 0
+
+        def observe_route(stage):
+          nonlocal seq
+          started = time.monotonic()
+          frame = capture_frame()
+          captured = time.monotonic()
+          timing = {}
+          result = predict(model,timing,source=frame,imgsz=640,conf=.4,device=0,verbose=False)
+          rows = result.boxes.data.cpu().tolist()
+          seq += 1
+          log({'event':'r19_exit_scan','stage':stage,'seq':seq,'detections':rows,
+               'active_key':recorder.key_names(exit_mask),
+               **scan_times(started,captured,time.monotonic(),timing)})
+          if seq%5==1 or not rows:
+            cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit.jpg'),frame)
+          return rows
+
+        overlay.show('R19 -> R21','YOLO',[])
+        r19_exit.traverse(observe_route,steer_exit,set_exit_key,wait_exit,keys.check,
+                          lambda: map_step('R19','R21'),r06_exit.SCAN_INTERVAL,log)
+        timed_exit('R21',False)
+        return
+      log({'event':'r19_exit_replay','reason':'model_missing'})
     if source == 'R06' and target in r06_exit.ROUTES:
       last_map_position = None
       since_map_ms = 0
