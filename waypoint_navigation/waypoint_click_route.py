@@ -15,7 +15,7 @@ import numpy as np
 import pyautogui
 
 from yolo_navigation import r06_exit
-from yolo_navigation.pattern_scan import drive_until_seen, replay_until_seen
+from yolo_navigation.pattern_scan import replay_until_seen
 from yolo_navigation.scan_timing import scan_times
 from . import c01_route as recorder
 from . import junction_visual as floor
@@ -852,16 +852,6 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     overlay.show('R06 '+stage.upper(), f'{target} | {duration}ms', [])
     log({'event':'torch_'+stage,'target':target,'duration_ms':duration})
     keys.check()
-    if initial:
-      key = recorder.key_names(events[0][1])
-      started = time.monotonic()
-      pair = drive_until_seen(duration / 1000, lambda t: (key, duration / 1000 - t),
-                              set_exit_key, keys.check, lambda k: observe_exit(target))
-      log({'event':'torch_initial_end','target':target,'elapsed_ms':round((time.monotonic()-started)*1000),
-           'reason':'torch' if pair is not None else 'timeout'})
-      if pair is None:
-        wait(nav.MOVE_SETTLE)
-      return pair
     with recorder.timer_resolution():
       try:
         recorder.replay_events(events,duration,send_state,keys.check)

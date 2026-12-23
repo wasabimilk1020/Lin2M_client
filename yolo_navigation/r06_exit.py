@@ -108,7 +108,7 @@ def correction(pair, foot, right, forward):
 
 def traverse(target, timed, observe, approach, steer, set_key, wait, check,
              clock=time.monotonic, log=None):
-  initial_gate = timed(target, True)
+  timed(target, True)
   in_zone = False
   entry_arrived = False
   misses = moves = map_moves = single_moves = centered = 0
@@ -130,10 +130,7 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
     for _ in range(60):
       check()
       cycle = clock()
-      if initial_gate is not None:
-        pair, initial_gate = initial_gate, None
-      else:
-        pair = observe(target)
+      pair = observe(target)
       check()
       if clock() - cycle > MAX_SCAN_SECONDS:
         raise RuntimeError(target+' 횃불 YOLO 스캔 지연')
