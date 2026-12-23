@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""J01 -> J02: timed corridor traversal, then visual floor alignment."""
+"""J01 -> J02: scan for the next floor marker during corridor traversal."""
 import argparse
 import json
 import time
 from datetime import datetime
 from pathlib import Path
 
+from .pattern_scan import scan_corridor
 from .yolo_r01_j01 import (
   PLAYER_FOOT, SCAN_INTERVAL, HEARTBEAT, MAX_SCAN_SECONDS, MAX_SECONDS,
   MAX_LOST_SCANS, MAX_FLOOR_MOVES, MAX_FLOOR_RECOVERIES, FLOOR_CENTER_SCANS,
@@ -130,7 +131,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     log('map', position=pos, index=index, offset=round(offset, 1))
     return pos, index, offset
 
-  def observe():
+  def observe(*, moving=False):
     nonlocal seq
     keys.check()
     began = time.monotonic()
@@ -146,7 +147,8 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     finished = time.monotonic()
     elapsed = finished - began
     if elapsed > MAX_SCAN_SECONDS and not preview:
-      set_key('')
+      if not moving:
+        set_key('')
       log('yolo_timing', frame=seq+1, mode='floor', **scan_times(began, captured, finished, timing))
       raise RuntimeError(f'YOLO 스캔 지연: {elapsed:.2f}s')
     seq += 1
@@ -233,15 +235,15 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       pos, index, offset = map_position()
     started = time.monotonic()
     log('corridor_start', pattern=CORRIDOR_PATTERN, seconds=CORRIDOR_SECONDS)
-    while time.monotonic() - started < CORRIDOR_SECONDS:
-      elapsed = time.monotonic() - started
-      key, remaining = corridor_slot(elapsed)
-      wait(min(remaining, CORRIDOR_SECONDS - elapsed), key)
-    set_key('')
-    log('corridor_end', seconds=round(time.monotonic() - started, 3))
-
-    phase = 'SEARCH'
-    previous = None
+    candidate = scan_corridor(CORRIDOR_SECONDS, corridor_slot, set_key, keys.check,
+                              lambda: observe(moving=True), show, log)
+    log('corridor_end', seconds=round(time.monotonic() - started, 3),
+        reason='floor' if candidate is not None else 'timeout')
+    phase = 'FLOOR' if candidate is not None else 'SEARCH'
+    previous = center(candidate) if candidate is not None else None
+    if candidate is not None:
+      log('floor_handoff', frame=seq, target=previous, box=candidate,
+          identification='route_floor', map_verified_near=False)
     seen = missing = centered = moves = corrections = recoveries = stagnant = 0
     gate_moves = 0
     best_distance = nav.distance(pos, marker)
