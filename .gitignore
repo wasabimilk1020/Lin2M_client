@@ -30,3 +30,14 @@ config_json/
 /yolo_navigation/runs/**/weights/last.pt
 /landmarks_*/
 /r06_star_training_100/
+
+# Dungeon-local YOLO training artifacts (old paths remain ignored for local backups).
+/dungeons/*/training/dataset/**/*.cache
+/dungeons/*/training/dataset/**/data_local*.yaml
+/dungeons/*/models/runs/**/*.jpg
+/dungeons/*/models/runs/**/*.png
+/dungeons/*/models/runs/**/weights/last.pt
+/dungeons/*/training/r19_training/
+/dungeons/*/training/r19_exit_training/
+/dungeons/*/training/landmarks_*/
+/dungeons/*/training/r06_star_*/

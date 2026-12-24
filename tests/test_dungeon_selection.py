@@ -11,8 +11,9 @@ stubs = {name: Mock() for name in ('cv2', 'pyautogui', 'serial_comm') if name no
 sys.modules.update(stubs)
 try:
   from waypoint_navigation import dungeon_paths as paths
-  from waypoint_navigation import waypoint_click_route as route
-  from yolo_navigation import r06_exit, route_landmarks
+  from waypoint_navigation import waypoint_click_route as dispatcher
+  from dungeons.dungeon_01.navigation import waypoint_click_route as route
+  from dungeons.dungeon_01.navigation import r06_exit, route_landmarks
 finally:
   for name in stubs:
     sys.modules.pop(name, None)
@@ -90,10 +91,53 @@ class DungeonSelectionTest(unittest.TestCase):
     with patch.object(route, 'load_live_data') as load:
       load.cache_clear = Mock()
       load.side_effect = RuntimeError('stop before movement')
+      route.select_dungeon('dungeon_02')
       with self.assertRaisesRegex(RuntimeError, 'stop before movement'):
-        route.live(goal='J01', dungeon_id='dungeon_02')
+        dispatcher.live(goal='J01')
       load.assert_called_once_with()
-      self.assertEqual(paths.DUNGEON_DIR.name, 'dungeon_02')
+      self.assertEqual(paths.DUNGEON_DIR.name, 'dungeon_01')
+
+  def test_missing_dungeon_code_never_runs_dungeon_01(self):
+    with patch.object(route, 'live') as run:
+      with self.assertRaisesRegex(FileNotFoundError, '던전 이동 코드 없음'):
+        dispatcher.live(dungeon_id='dungeon_02', goal='J01')
+      run.assert_not_called()
+    self.assertEqual(paths.DUNGEON_DIR.name, 'dungeon_01')
+
+  def test_future_dungeon_uses_its_own_entry_points(self):
+    module = Mock()
+    with patch.object(dispatcher, 'import_module', return_value=module) as importer:
+      self.assertIs(dispatcher.live(goal='J01', dungeon_id='dungeon_02'), module.live.return_value)
+      importer.assert_called_once_with('dungeons.dungeon_02.navigation.waypoint_click_route')
+      module.live.assert_called_once_with(show_overlay=True, use_candidates=True,
+                                         goal='J01', dungeon_id='dungeon_02')
+      dispatcher.initialize_navigation(device=1, dungeon_id='dungeon_02')
+      module.initialize_navigation.assert_called_once_with(device=1, dungeon_id='dungeon_02')
+
+  def test_dispatch_preserves_default_startup(self):
+    with patch.object(route, 'initialize_navigation') as initialize:
+      dispatcher.initialize_navigation()
+      initialize.assert_called_once_with(device=0, dungeon_id='dungeon_01')
+
+  def test_dungeon_01_route_rejects_other_dungeon(self):
+    with patch.object(route, 'load_live_data') as load:
+      with self.assertRaisesRegex(ValueError, '지원하지 않는 던전'):
+        route.live(dungeon_id='dungeon_02')
+      load.assert_not_called()
+
+  def test_new_dungeon_data_does_not_require_sift_or_replay(self):
+    base = paths.DUNGEONS_DIR / 'dungeon_04'
+    for folder in ('maps', 'models'):
+      (base / folder).mkdir(parents=True)
+    self.assertTrue(paths.select_dungeon('dungeon_04'))
+    self.assertEqual(paths.MAPS, base / 'maps')
+    self.assertEqual(paths.MODELS, base / 'models')
+
+  def test_invalid_dungeon_id_rejected_before_import(self):
+    with patch.object(dispatcher, 'import_module') as importer:
+      with self.assertRaises(ValueError):
+        dispatcher.live(dungeon_id='../dungeon_02')
+      importer.assert_not_called()
 
 
 if __name__ == '__main__':

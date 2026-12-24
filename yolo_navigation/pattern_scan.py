@@ -2,12 +2,7 @@
 import time
 from concurrent.futures import ThreadPoolExecutor, wait
 
-from .yolo_r01_j01 import (
-  MAX_SCAN_SECONDS, SCAN_INTERVAL, FLOOR_CENTER_SCANS, PLAYER_FOOT, center, choose_floor, project,
-)
-
-
-def drive_until_seen(seconds, slot, set_key, check, scan):
+def drive_until_seen(seconds, slot, set_key, check, scan, *, scan_interval, max_scan_seconds):
   with ThreadPoolExecutor(max_workers=1) as worker:
     start = next_scan = time.monotonic()
     end = start + seconds
@@ -31,8 +26,8 @@ def drive_until_seen(seconds, slot, set_key, check, scan):
           break
         if pending is None and now >= next_scan:
           pending = worker.submit(scan, key)
-          next_scan = now + SCAN_INTERVAL
-          scan_limit = now + MAX_SCAN_SECONDS
+          next_scan = now + scan_interval
+          scan_limit = now + max_scan_seconds
         delay = max(0., min(.03, end - now, boundary - now))
         if pending is None:
           time.sleep(min(delay, next_scan - now))
@@ -46,27 +41,7 @@ def drive_until_seen(seconds, slot, set_key, check, scan):
     return pending.result() if pending is not None else None
 
 
-def scan_corridor(seconds, slot, set_key, check, observe, show, log):
-  previous = None
-  seen = 0
-
-  def scan(key):
-    nonlocal previous, seen
-    frame, floors, elapsed = observe()
-    # Both corridors lead right. Exclude the marker underfoot at departure.
-    ahead = [b for b in floors if project(center(b))[1] > 0 and
-             (previous is not None or b[0] > PLAYER_FOOT[0])]
-    box = choose_floor(ahead, previous)
-    previous = center(box) if box is not None else None
-    seen = seen + 1 if box is not None else 0
-    show(frame, floors, box, 'CORRIDOR', key, elapsed)
-    log('corridor_scan', key=key, floors=len(floors), target=previous, seen=seen)
-    return box if seen >= FLOOR_CENTER_SCANS else None
-
-  return drive_until_seen(seconds, slot, set_key, check, scan)
-
-
-def replay_until_seen(replay, scan, check, stop):
+def replay_until_seen(replay, scan, check, stop, *, scan_interval):
   """Run the recorded schedule unchanged until a scan confirms the target."""
   class TargetSeen(Exception):
     pass
@@ -86,7 +61,7 @@ def replay_until_seen(replay, scan, check, stop):
       now = time.monotonic()
       if pending is None and now >= next_scan:
         pending = worker.submit(scan)
-        next_scan = now + SCAN_INTERVAL
+        next_scan = now + scan_interval
 
     try:
       late = replay(poll)

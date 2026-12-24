@@ -181,7 +181,12 @@ def load_data():
     raise ValueError('그리드 크기 불일치')
   nodes = {n: dict(v, segments={}) for n, v in data['nodes'].items()}
   nodes['R01']['start_cells'] = {tuple(p) for p in data['start_cells']}
-  nodes['R06']['exit_targets'] = data['r06_exit_targets']
+  # Legacy dungeon_01 map metadata; new maps can supply per-room exit targets.
+  exit_targets = dict(data.get('room_exit_targets', {}))
+  if 'r06_exit_targets' in data:
+    exit_targets['R06'] = data['r06_exit_targets']
+  for room, targets in exit_targets.items():
+    nodes[room]['exit_targets'] = targets
   graph = {n: {} for n in nodes}
   parents = set()
   for raw in data['segments']:
