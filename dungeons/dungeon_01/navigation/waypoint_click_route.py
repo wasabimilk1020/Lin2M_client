@@ -19,6 +19,8 @@ import pyautogui
 from . import r06_exit, r19_pillars, r19_exit
 from yolo_navigation.model_cache import load_model
 from .pattern_scan import replay_until_seen
+from yolo_navigation.pattern_scan import drive_until_seen
+from .yolo_r01_j01 import choose_floor, floor_command, FLOOR_CENTER_RATIO
 from yolo_navigation.scan_timing import predict, scan_times
 from waypoint_navigation import c01_route as recorder
 from . import junction_visual as floor
@@ -54,7 +56,7 @@ MAX_VISUAL_STEP_MS = 300
 MAX_AT_TARGET_SCANS = 3
 J01_FALLBACK_Y_MAX = 576
 MIN_INLIERS = 12
-FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
+FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R05', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
 DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}
 ROOM_ARRIVAL_RADIUS = 6
 MAX_ROOM_MAP_MOVES = 20
@@ -74,6 +76,13 @@ R06_CENTER_TOLERANCE = .10
 R06_CENTER_SCANS = 2
 R06_MAP_MISS_SCANS = 3
 R06_MAX_VISUAL_SCANS = 40
+# (YOLO scan delay, continuous W movement limit), in seconds.
+NORTH_FLOOR_ROUTES = {
+  ('J02', 'R05'): (6.0, 7.794),
+  ('R05', 'R06'): (8.0, 11.180),
+  ('J02', 'R06'): (18.0, 20.0),
+}
+YOLO_FLOOR_TARGETS = {'R05', 'R06'}
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
   (440,86),(855,86),(855,94),(1180,94),(1180,245),(880,245),
@@ -195,6 +204,9 @@ class Detector:
 
 
 def command(result):
+  if 'floor_box' in result:
+    key,ms,_,_ = floor_command(result['floor_box'],FLOOR_CENTER_RATIO)
+    return ((key,ms),'move') if key else (None,'centered')
   lateral,forward = result['lateral'],result['forward']
   tolerance = result.get('tolerance',TOLERANCE)
   if abs(lateral)<=tolerance and abs(forward)<=tolerance:
@@ -235,6 +247,23 @@ def load_candidate_detectors():
 
 
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None, timing=None):
+  if target == 'R05':
+    from .yolo_r01_j03 import FLOOR_PATH
+    net = load_model(FLOOR_PATH,0)
+    prediction = predict(net,timing,source=frame,imgsz=512,conf=.25,device=0,verbose=False)
+    rows = prediction.boxes.data.cpu().tolist()
+    if landmark_rows is not None:
+      landmark_rows.extend(rows)
+    box = choose_floor(rows)
+    if box is None:
+      return None,'yolo_floor'
+    x1,y1,x2,y2,score = box[:5]
+    _,_,forward,lateral = floor_command(box,FLOOR_CENTER_RATIO)
+    return {'ref':'floor_pattern','center':[(x1+x2)/2,(y1+y2)/2],
+            'confidence':score,'points':[],'width':x2-x1,'floor_box':box,
+            'forward':forward,'lateral':lateral,'tolerance':FLOOR_CENTER_RATIO,
+            'boxes':[{'rect':list(map(round,box[:4])),'label':f'R05 FLOOR {score:.2f}',
+                      'color':'#60cfff'}]},'yolo_floor'
   if target == 'R06':
     from . import route_landmarks as landmarks
     weights = landmarks.weight_path(r06=True)
@@ -369,9 +398,9 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
     check()
     map_approach()
 
-  if target == 'R06':
+  if target in YOLO_FLOOR_TARGETS:
     if set_visual_key is None or wait_visual_key is None:
-      raise ValueError('R06 연속 이동 콜백 필요')
+      raise ValueError(target+' 연속 이동 콜백 필요')
     missed_scans = 0
     try:
       while clock()<deadline:
@@ -380,7 +409,7 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
         result = observe(target)
         check()
         if clock()-cycle > r06_exit.MAX_SCAN_SECONDS:
-          raise RuntimeError('R06 문양 YOLO 스캔 지연')
+          raise RuntimeError(target+' 문양 YOLO 스캔 지연')
 
         if result is None:
           set_visual_key('')
@@ -402,15 +431,16 @@ def align_waypoint(target, observe, map_step, visual_move, click, wait, check, l
           set_visual_key('')
           centered_scans += 1
           if centered_scans >= R06_CENTER_SCANS:
-            log({'event':'waypoint_ready','target':target,'method':'yolo_star_center',
+            method = 'yolo_star_center' if target == 'R06' else 'yolo_floor_center'
+            log({'event':'waypoint_ready','target':target,'method':method,
                  'arrival_verified':True,'map_moves':map_moves,'visual_moves':visual_moves})
-            return 'yolo_star_center'
+            return method
           wait(r06_exit.SCAN_INTERVAL)
           continue
 
         centered_scans = 0
         if visual_moves >= R06_MAX_VISUAL_SCANS:
-          raise RuntimeError('R06 YOLO 문양 정렬 횟수 초과')
+          raise RuntimeError(target+' YOLO 문양 정렬 횟수 초과')
         key,_ = action
         set_visual_key(key)
         visual_moves += 1
@@ -509,18 +539,27 @@ def load_recordings(nodes, recorder, directory=None):
     directory = data_paths.RECORDINGS
   recordings = {}
   for path in sorted(directory.glob('*_route.json')):
+    if path.name in ('j02_r05_route.json','r05_r06_route.json'):
+      continue
     route = json.loads(path.read_text(encoding='utf-8'))
     segment = route.get('segment', '')
     parts = segment.split('_') if isinstance(segment,str) else []
     if len(parts)!=2 or path.name!=segment.lower()+'_route.json':
       raise ValueError('녹화 구간과 파일명 불일치: '+path.name)
     source,target = parts
+    if (source,target) in (('J02','R05'),('R05','R06')):
+      continue
     if source not in nodes or target not in nodes[source]['segments']:
       raise ValueError('지도에 없는 정방향 녹화: '+path.name)
     if any(route.get(k) is False for k in ('j01_confirmed','j02_confirmed')):
       raise ValueError('미확정 기존 녹화: '+path.name)
     events,duration = recorder.validate_route(route)
     recordings[(source,target)] = (path,events,duration)
+  # Keyboard routes remain available without the former replay files.
+  for source,target in (('J02','R05'),('R05','R06')):
+    _,seconds = NORTH_FLOOR_ROUTES[(source,target)]
+    if source in nodes and target in nodes[source]['segments']:
+      recordings[(source,target)] = (Path(f'{source}_{target}_keyboard'),[],round(seconds*1000))
   return recordings
 
 
@@ -587,8 +626,6 @@ def align_room(target, map_step, wait, check, log, clock=time.monotonic):
 
 
 def alignment_mode(target, kind, goal=None):
-  if target == 'R05' and goal is not None and target != goal:
-    return 'replay_only'
   if target in FLOOR_WAYPOINTS:
     return 'floor'
   if kind == 'room':
@@ -604,6 +641,20 @@ def yolo_prefix_length(routes):
       break
     count += 1
   return count
+
+
+def north_direct_routes(routes):
+  result = []
+  i = 0
+  while i < len(routes):
+    route = routes[i]
+    if tuple(route[:2]) == ('J02','R05') and i+1 < len(routes) and tuple(routes[i+1][:2]) == ('R05','R06'):
+      result.append(('J02','R06',[],round(NORTH_FLOOR_ROUTES[('J02','R06')][1]*1000)))
+      i += 2
+    else:
+      result.append(route)
+      i += 1
+  return result
 
 
 def run_sequence(routes, align, replay, start_aligned=False):
@@ -666,7 +717,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   route_path,routes,route_files = select_route(recordings,goal)
   yolo_count = yolo_prefix_length(routes)
   yolo_target = routes[yolo_count-1][1] if yolo_count else None
-  replay_routes = routes[yolo_count:]
+  replay_routes = north_direct_routes(routes[yolo_count:])
   route_label = ' -> '.join(route_path)
   print('선택 경로: '+route_label)
   nav.position.MAP_REGION = nav.MAP_REGION
@@ -689,6 +740,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         for x,y in nav.exit_acceptance(edge,None):
           allowed[y,x] = True
     map_areas[target] = allowed
+  if 'R06' in incoming_edges and 'R05' in map_areas:
+    # A failed direct run can end anywhere along the two valid corridors.
+    map_areas['R06'] |= map_areas['R05'] | nav.path_area(grid,incoming_edges['R06']['path'],5)
   for target,point in map_targets.items():
     x,y = nav.nearest_open(grid,point)
     if not map_areas[target][y,x]:
@@ -697,7 +751,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     raise ValueError('settings.py의 GAME_REGION 확인')
   detector = junction_detector = None
   candidate_detectors = {}
-  if replay_routes or not yolo_count:
+  if not yolo_count or any(tuple(route[:2]) not in NORTH_FLOOR_ROUTES for route in replay_routes):
     detector,junction_detector = load_live_detectors()
     candidate_detectors = load_candidate_detectors() if use_candidates else {}
   debug_run = new_debug_run()
@@ -732,7 +786,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
     return frame
 
-  def observe(target, during_replay=False):
+  def observe(target, during_keyboard=False):
     nonlocal seq
     started = time.monotonic()
     frame = capture_frame()
@@ -742,29 +796,29 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     result, source = detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows, timing)
     keys.check()
     seq += 1
-    boxes = [] if target == 'R06' else [click_area_box()]
+    boxes = [] if target in YOLO_FLOOR_TARGETS else [click_area_box()]
     finished = time.monotonic()
-    info = {'event':'replay_floor_scan' if during_replay else 'floor_scan',
+    info = {'event':'keyboard_floor_scan' if during_keyboard else 'floor_scan',
             'target':target,'frame':seq,'match':result is not None,
             'processing_ms':round((finished-started)*1000)}
     rejected_boxes = []
-    if source == 'yolo_star':
+    if source in ('yolo_star','yolo_floor'):
       info.update(reference_source=source, landmark_detections=landmark_rows,
                   **scan_times(started, captured, finished, timing))
     if result is not None:
       info.update({k:v for k,v in result.items() if k not in ('points','boxes')})
       x,y = map(int,np.rint(result['center']))
       info.update(reference_source=source,status=command(result)[1],
-                  click_allowed=target != 'R06' and screen_click(result['center'],GAME_REGION) is not None)
+                  click_allowed=target not in YOLO_FLOOR_TARGETS and screen_click(result['center'],GAME_REGION) is not None)
       boxes += result['boxes']+[{'rect':[x-5,y-5,x+5,y+5],
                                 'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
       detail = target+' | '+info['status'].upper()
-      if source == 'yolo_star':
+      if source in ('yolo_star','yolo_floor'):
         overlay.show('YOLO FLOOR',detail+' | WASD',boxes)
       else:
         overlay.show('SIFT FLOOR',detail+(' | CLICK OK' if info['click_allowed'] else ' | CLICK BLOCKED'),boxes)
-    elif source == 'yolo_star':
-      rejected_boxes = [{'rect':list(map(round,b[:4])), 'label':f'R06 HUB {b[4]:.2f}',
+    elif source in ('yolo_star','yolo_floor'):
+      rejected_boxes = [{'rect':list(map(round,b[:4])), 'label':f"{target} {'HUB' if target == 'R06' else 'FLOOR'} {b[4]:.2f}",
                          'color':'#ff9f43'} for b in landmark_rows]
       status = 'REJECTED' if landmark_rows else 'NOT FOUND'
       info['status'] = status.lower()
@@ -773,10 +827,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     else:
       overlay.show('SCAN',target+' floor not found',boxes)
     log(info)
-    if during_replay and result is None and seq % 5 != 1:
+    if during_keyboard and result is None and seq % 5 != 1:
       return result
     cv2.imwrite(str(run_dir/('%03d_raw.png'%seq)),frame)
-    marked = debug_image(frame,result,show_click_area=target != 'R06')
+    marked = debug_image(frame,result,show_click_area=target not in YOLO_FLOOR_TARGETS)
     for b in rejected_boxes:
       x1,y1,x2,y2 = b['rect']
       cv2.rectangle(marked,(x1,y1),(x2,y2),(67,159,255),2)
@@ -1104,6 +1158,37 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       r06_exit.traverse(target,timed_exit,observe_exit,lambda t: map_step('R06',t),
                         steer_exit,set_exit_key,wait_exit,keys.check,log=log)
       return
+    if (source,target) in NORTH_FLOOR_ROUTES:
+      if target == 'R05':
+        from .yolo_r01_j03 import FLOOR_PATH
+        load_model(FLOOR_PATH,0)
+      else:
+        from . import route_landmarks as landmarks
+        landmarks.model(0,r06=True)
+      scan_delay,seconds = NORTH_FLOOR_ROUTES[(source,target)]
+      last_map_position = None
+      since_map_ms = 0
+      seen = 0
+
+      def scan(_key):
+        nonlocal seen
+        result = observe(target,during_keyboard=True)
+        seen = seen + 1 if result is not None else 0
+        return result if seen >= R06_CENTER_SCANS else None
+
+      segment = source+' -> '+target
+      overlay.show('KEYBOARD',segment+' | W',[])
+      log({'event':'keyboard_start','segment':segment,'key':'w',
+           'scan_delay_s':scan_delay,'duration_s':seconds})
+      started = time.monotonic()
+      detected = drive_until_seen(
+        seconds,lambda elapsed: ('w',max(0.,seconds-elapsed)),
+        lambda key: set_exit_key(key,target),keys.check,scan,
+        scan_interval=r06_exit.SCAN_INTERVAL,max_scan_seconds=r06_exit.MAX_SCAN_SECONDS,
+        scan_delay=scan_delay)
+      log({'event':'keyboard_end','segment':segment,'reason':'yolo_floor' if detected else 'timeout',
+           'elapsed_ms':round((time.monotonic()-started)*1000)})
+      return
     pillar_model = pillar_pair = None
     if (source,target) == ('R18','R19') and dungeon_id == data_paths.DEFAULT_DUNGEON:
       weights = data_paths.MODELS/'r19_pillar.pt'
@@ -1138,27 +1223,6 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
            'reason':'r19_pillars' if detected else 'complete','elapsed_ms':elapsed_ms})
       if pillar_pair is None:
         wait(nav.MOVE_SETTLE)
-      return
-    if source == 'R05' and target == 'R06':
-      seen = 0
-
-      def scan():
-        nonlocal seen
-        result = observe(target,during_replay=True)
-        seen = seen + 1 if result is not None else 0
-        return result if seen >= R06_CENTER_SCANS else None
-
-      started = time.monotonic()
-      with recorder.timer_resolution():
-        late, detected = replay_until_seen(
-          lambda check: recorder.replay_events(events,duration,send_state,check),
-          scan,keys.check,lambda: send_state(0), scan_delay=6.0)
-      elapsed_ms = round((time.monotonic()-started)*1000)
-      if detected:
-        log({'event':'replay_floor_handoff','target':target,'elapsed_ms':elapsed_ms})
-      wait(nav.MOVE_SETTLE)
-      log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late,
-           'reason':'yolo_star' if detected else 'complete','elapsed_ms':elapsed_ms})
       return
     with recorder.timer_resolution():
       late = recorder.replay_events(events,duration,send_state,keys.check)
@@ -1217,7 +1281,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       keys.check()
       log({'event':'yolo_start','target':yolo_target})
       if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,
-                  r05_exit=bool(yolo_target == 'J02' and replay_routes and replay_routes[0][1] == 'R05'),
+                  r05_exit=bool(yolo_target == 'J02' and replay_routes and replay_routes[0][1] in ('R05','R06')),
                   keep_serial=True,debug_run=debug_run) is not True:
         raise RuntimeError(yolo_target+' YOLO 이동 실패')
       keys.check()
@@ -1259,4 +1323,5 @@ def main():
 
 if __name__=='__main__':
   raise SystemExit(0 if main() else 1)
+
 
