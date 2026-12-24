@@ -24,8 +24,9 @@ def scan_corridor(seconds, slot, set_key, check, observe, show, log, scan_delay=
     return box if seen >= FLOOR_CENTER_SCANS else None
 
   return drive_until_seen(seconds, slot, set_key, check, scan,
-                          scan_interval=SCAN_INTERVAL, max_scan_seconds=MAX_SCAN_SECONDS, scan_delay=0.0)
+                          scan_interval=SCAN_INTERVAL, max_scan_seconds=MAX_SCAN_SECONDS, scan_delay=scan_delay)
 
 
-def replay_until_seen(replay, scan, check, stop):
-  return replay_scan(replay, scan, check, stop, scan_interval=SCAN_INTERVAL)
+def replay_until_seen(replay, scan, check, stop, scan_delay=0.0):
+  return replay_scan(replay, scan, check, stop,
+                     scan_interval=SCAN_INTERVAL, scan_delay=scan_delay)
