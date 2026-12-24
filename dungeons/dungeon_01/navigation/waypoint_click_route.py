@@ -1121,7 +1121,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       with recorder.timer_resolution():
         late, detected = replay_until_seen(
           lambda check: recorder.replay_events(events,duration,send_state,check),
-          scan,keys.check,lambda: send_state(0))
+          scan,keys.check,lambda: send_state(0), scan_delay=6.0)
       elapsed_ms = round((time.monotonic()-started)*1000)
       if detected:
         log({'event':'replay_floor_handoff','target':target,'elapsed_ms':elapsed_ms})

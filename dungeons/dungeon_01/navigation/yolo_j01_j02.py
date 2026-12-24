@@ -241,7 +241,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     started = time.monotonic()
     log('corridor_start', pattern=CORRIDOR_PATTERN, seconds=CORRIDOR_SECONDS)
     candidate = scan_corridor(CORRIDOR_SECONDS, corridor_slot, set_key, keys.check,
-                              lambda: observe(moving=True), show, log)
+                              lambda: observe(moving=True), show, log, scan_delay=4.0)
     log('corridor_end', seconds=round(time.monotonic() - started, 3),
         reason='floor' if candidate is not None else 'timeout')
     phase = 'FLOOR' if candidate is not None else 'SEARCH'

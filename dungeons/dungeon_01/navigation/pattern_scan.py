@@ -6,7 +6,7 @@ from .yolo_r01_j01 import (
 )
 
 
-def scan_corridor(seconds, slot, set_key, check, observe, show, log):
+def scan_corridor(seconds, slot, set_key, check, observe, show, log, scan_delay=0.0):
   previous = None
   seen = 0
 
@@ -24,7 +24,7 @@ def scan_corridor(seconds, slot, set_key, check, observe, show, log):
     return box if seen >= FLOOR_CENTER_SCANS else None
 
   return drive_until_seen(seconds, slot, set_key, check, scan,
-                          scan_interval=SCAN_INTERVAL, max_scan_seconds=MAX_SCAN_SECONDS)
+                          scan_interval=SCAN_INTERVAL, max_scan_seconds=MAX_SCAN_SECONDS, scan_delay=0.0)
 
 
 def replay_until_seen(replay, scan, check, stop):
