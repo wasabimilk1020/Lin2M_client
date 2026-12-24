@@ -1052,7 +1052,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
           boxes = r19_exit.overlay_boxes(rows,stage,point,PLAYER_FOOT)
           overlay.show('R19 -> R21',
                        f'{stage} | {len(rows)} detected | {active_key} -> {key or "STOP"}',boxes)
-          if seq%5==1 or not rows or before!=stage or not key:
+          if point is not None or seq%5==1 or not rows or before!=stage or not key:
             cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit_raw.jpg'),frame)
             annotated = r19_exit.draw_debug(frame,rows,before,stage,point,
                                             active_key,key,PLAYER_FOOT)
@@ -1228,3 +1228,4 @@ def main():
 
 if __name__=='__main__':
   raise SystemExit(0 if main() else 1)
+
