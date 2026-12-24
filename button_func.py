@@ -129,6 +129,19 @@ def postBox(sio, data,btn_name, character_name, handle):
   return True, {"action": "sleep", "message": "message:None"}
 
 #---------던전---------#
+def dungeon_base_name(btn_name):
+  match = re.fullmatch(r"(격전의섬|파괴된성채|여명의사원)[0-9]+레벨", btn_name)
+  if match:
+    return match.group(1)
+
+  match = re.fullmatch(r"(크루마|안타라스|상아탑)[0-9]+층", btn_name)
+  if match:
+    name = match.group(1)
+    return "크루마탑" if name == "크루마" else name
+
+  return btn_name
+
+
 @trace_step
 def dungeon(sio, data, btn_name, character_name, handle):
   coord = data
@@ -149,7 +162,8 @@ def dungeon(sio, data, btn_name, character_name, handle):
     "오만1층": ("oman_dun.png", (319, 401, 362, 261), live, "dungeon_01")
   }
 
-  if btn_name not in dungeon_info and btn_name not in oman_info:
+  dungeon_name = dungeon_base_name(btn_name)
+  if dungeon_name not in dungeon_info and btn_name not in oman_info:
     return False, {"message": "잘못된 던전 이름"}
 
   success, _ = img_search_utils.searchImg(
@@ -158,8 +172,8 @@ def dungeon(sio, data, btn_name, character_name, handle):
     _region=(498, 710, 223, 226)
   )
 
-  if btn_name in dungeon_info:
-    img_name, charging_key = dungeon_info[btn_name]
+  if dungeon_name in dungeon_info:
+    img_name, charging_key = dungeon_info[dungeon_name]
 
     # 충전석 사용
     for i in range(charging):

@@ -228,7 +228,7 @@ def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{
 
   # 버튼에 해당하는 함수 가져오기
   print("버튼이름:", button_name)
-  btn_func = button_mapping[button_name]
+  btn_func = button_mapping[button_func.dungeon_base_name(button_name)]
   # mainLoop 호출을 큐에 추가
   task_queue.put((mainLoop, (sio, btn_func, func_data, id_handle, button_name)))
 
