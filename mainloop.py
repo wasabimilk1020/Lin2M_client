@@ -1,5 +1,6 @@
 import win32gui
 from screen_recorder import start_recording, stop_recording
+import img_search_utils
 import waking_from_sleep 
 from go_to_sleep import go_to_sleep_and_huntingChk
 import copy
@@ -131,6 +132,15 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         continue
 
       finally:
+        if result in (
+          "WINDOW_ACTIVATION_FAILED",
+          "WAKE_FAILED",
+          "ROUTINE_FAILED",
+          "SLEEP_FAILED",
+          "EXCEPTION"
+        ):
+          img_search_utils.capture_failure(character_name, run_id)
+
         stop_recording(recording, run_id, result)
 
         try:

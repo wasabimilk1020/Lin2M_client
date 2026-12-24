@@ -7,7 +7,8 @@ from pathlib import Path
 from threading import Lock, Timer
 
 
-OUTPUT = Path(__file__).resolve().parent / "logs" / "screenshots"
+OUTPUT = Path(__file__).resolve().parent / "logs" / "recordings"
+SCREENSHOTS = OUTPUT.parent / "screenshots"
 CAPTURE = [
   "-f", "gdigrab", "-framerate", "15",
   "-offset_x", "320", "-offset_y", "180",
@@ -216,13 +217,13 @@ def delete_screenshot_files():
   with _recording_lock:
     _reap_unfinished()
     protected = _active_paths | set(_unfinished_processes)
-    for folder in (OUTPUT, OUTPUT / "recording"):
+    for folder in (SCREENSHOTS, OUTPUT, OUTPUT / "recording", SCREENSHOTS / "recording"):
       if not folder.is_dir():
         continue
       for path in folder.iterdir():
         if not path.is_file() or path in protected:
           continue
-        if folder != OUTPUT and path.suffix.lower() != ".mp4":
+        if folder.name == "recording" and path.suffix.lower() != ".mp4":
           continue
         try:
           path.unlink(missing_ok=True)
