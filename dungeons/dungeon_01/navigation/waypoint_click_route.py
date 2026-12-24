@@ -818,8 +818,19 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       keys.check()
       return pos
 
+    def entry_candidate(pos):
+      cell = nav.to_grid(pos)
+      if cell in entry:
+        return True
+      # R07 map matching may land just inside a wall cell near the doorway.
+      # Accept only a small snap to the nearest open entry cell.
+      if (target,exit_target)==('R06','R07') and not nav.is_open(grid,cell):
+        snapped = nav.nearest_open(grid,pos)
+        return snapped in entry and nav.distance(nav.to_pixel(snapped),pos)<=4
+      return False
+
     def validate(pos):
-      if nav.to_grid(pos) in entry:
+      if entry_candidate(pos):
         return
       x,y = nav.nearest_open(grid,pos)
       if not allowed[y,x]:
@@ -839,7 +850,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     keys.check()
     start_cell = nav.nearest_open(grid,current)
     if exit_target:
-      if nav.to_grid(current) in entry:
+      if entry_candidate(current):
         log({'event':'torch_entry_arrival','target':exit_target,'position':current,
              'segment':nodes[target]['segments'][exit_target]['id'],'arrival_verified':True})
         return 'entry_arrived'
@@ -966,21 +977,41 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
               'color':'#ff9f43'} for b in rows]
     if pair:
       x,y = map(round,pair[:2])
-      label = 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
+      label = 'UPPER TORCH TARGET' if target=='R07' else 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
+      if target=='R07':
+        u,v = map(round,pair[3][0])
+        boxes.append({'rect':[u-9,v-9,u+9,v+9], 'label':'SELECTED UPPER TORCH', 'color':'#43bfff'})
+        limit = max(20,.15*pair[2])
+        right = np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS)
+        forward = np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)
+        area = [np.array(pair[:2])+limit*(a*right+b*forward)
+                for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        xs,ys = zip(*area)
+        boxes.append({'rect':[round(min(xs)),round(min(ys)),round(max(xs)),round(max(ys))],
+                      'label':'ARRIVAL AREA', 'color':'#43bfff'})
       boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':label, 'color':'#50e58a'})
     active_key = recorder.key_names(exit_mask)
     overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected | {active_key.upper()}', boxes)
     seq += 1
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
          'gate':pair[:3] if pair else None,'active_key':active_key,
-         'torch_centers':pair[3] if pair and len(pair) == 4 else None, **times})
-    if seq % 5 == 1 or not exit_mask:
+         'torch_centers':pair[3] if pair and len(pair) == 4 else None,
+         **({'alignment':'upper_torch','offset_y_ratio':r06_exit.R07_TORCH_Y_OFFSET}
+            if target=='R07' else {}), **times})
+    if (target=='R07' and pair) or seq % 5 == 1 or not exit_mask:
       cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
       for box in boxes:
         l,t,r,b = box['rect']
-        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH') else (67,159,255)
-        cv2.rectangle(frame,(l,t),(r,b),color,2)
+        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH','UPPER TORCH TARGET') else (255,191,67) if box['color']=='#43bfff' else (67,159,255)
+        if target=='R07' and box['label']=='ARRIVAL AREA':
+          cv2.polylines(frame,[np.rint(area).astype(np.int32)],True,color,2)
+        else:
+          cv2.rectangle(frame,(l,t),(r,b),color,2)
         cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
+      if target=='R07' and pair:
+        cv2.line(frame,(u,v),(x,y),(255,191,67),2)
+        cv2.circle(frame,PLAYER_FOOT,6,(255,255,255),2)
+        cv2.line(frame,PLAYER_FOOT,(x,y),(138,229,80),2)
       cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)
     return pair
 
