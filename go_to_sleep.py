@@ -21,9 +21,19 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
 
   log_event("sleep_verify", "END", "FOUND" if sleep_found else "NOT_FOUND", checks=i + 1)
 
-  # 기존 동작과 동일하게 sleepChk 미검출이어도 최종 사냥 상태 검사
   success, hunting_status = check_hunting.checkHunting()
+  if not success:
+    retry_found, _ = img_search_utils.searchImg(
+      'sleepChk.png', beforeDelay=1, afterDelay=0,
+      chkCnt=2, _region=(850, 455, 200, 200)
+    )
+
+    if retry_found:
+      sleep_found = True
+      success, hunting_status = check_hunting.checkHunting()
+
   log_event("hunting_verify", "END", "FOUND" if success else "NOT_FOUND", status=hunting_status)
+
   if not success:
     sio.emit("logEvent", [hunting_status, character_name, ERR_MSG])
     return False, hunting_status
