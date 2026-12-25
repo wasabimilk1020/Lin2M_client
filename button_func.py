@@ -356,13 +356,13 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     # 반대 상태인 경우 클릭
     img_search_utils.searchImg(
       click_img, beforeDelay=0.5, afterDelay=0,
-      _region=(1025,590,100,65)
+      chkCnt=3, _region=(1025,590,100,65)
     )
 
     # 최종 상태 확인
     success, _ = img_search_utils.searchImg(
       target_img, beforeDelay=1, afterDelay=0,
-      justChk=True, _region=(1025,590,100,65)
+      chkCnt=3, justChk=True, _region=(1025,590,100,65)
     )
 
     if not success:
@@ -379,13 +379,13 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     # 반대 상태인 경우 클릭
     img_search_utils.searchImg(
       click_img, beforeDelay=0.5, afterDelay=0,
-      _region=(1200,590,100,65)
+      chkCnt=3, _region=(1200,590,100,65)
     )
 
     # 최종 상태 확인
     success, _ = img_search_utils.searchImg(
       target_img, beforeDelay=1, afterDelay=0,
-      justChk=True, _region=(1200,590,100,65)
+      chkCnt=3, justChk=True, _region=(1200,590,100,65)
     )
 
     if not success:
@@ -410,12 +410,12 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
 
       img_search_utils.searchImg(
         click_img, beforeDelay=0.5, afterDelay=0,
-        _region=region
+        chkCnt=3, _region=region
       )
 
       success, _ = img_search_utils.searchImg(
         target_img, beforeDelay=1, afterDelay=0,
-        justChk=True, _region=region
+        chkCnt=3, justChk=True, _region=region
       )
 
       if not success:
