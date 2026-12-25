@@ -80,7 +80,7 @@ R06_MAX_VISUAL_SCANS = 40
 NORTH_FLOOR_ROUTES = {
   ('J02', 'R05'): (6.0, 7.794),
   ('R05', 'R06'): (8.0, 11.180),
-  ('J02', 'R06'): (18.0, 20.0),
+  ('J02', 'R06'): (17.0, 20.0),
 }
 YOLO_FLOOR_TARGETS = {'R05', 'R06'}
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
