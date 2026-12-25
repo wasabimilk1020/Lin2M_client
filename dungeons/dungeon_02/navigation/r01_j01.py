@@ -595,17 +595,49 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     if full_map is None:
       raise FileNotFoundError('merged_map.png')
     route = json.loads((DUNGEON/'maps'/'waypoint_map.json').read_text(encoding='utf-8'))
+    grid = np.load(DUNGEON/'maps'/'map_grid.npy')
+    size = route['cell_size_px']
+    segment = next(s for s in route['segments'] if s['from'] == 'R01' and s['to'] == 'J01')
+    exits = [tuple(c) for c in segment['exit']]
     nav_position.MAP_REGION = MAP_REGION
-    try:
-      with overlay.hidden():
-        position = nav_position.capture_position(full_map, str(run_dir/'map_j01.png'))
-    except ValueError as exc:
-      log('map_failed', error=str(exc))
-      return False
-    keys.check()
-    arrived = map_arrived(position,route)
-    log('map_arrival_candidate', target='J01', position=position, arrival_verified=arrived)
-    return arrived
+    for attempt in range(6):
+      set_key('')
+      keys.check()
+      try:
+        with overlay.hidden():
+          position = nav_position.capture_position(full_map, str(run_dir/f'map_j01_{attempt}.png'))
+      except ValueError as exc:
+        log('map_failed', error=str(exc))
+        return False
+      keys.check()
+      arrived = map_arrived(position,route)
+      log('map_arrival_candidate', target='J01', position=position, arrival_verified=arrived)
+      if arrived:
+        return True
+      if attempt == 5:
+        break
+      x,y = (int(p)//size for p in position)
+      # Only short, walkable cardinal moves near the exact exit cells.
+      distance = min(abs(x-ex)+abs(y-ey) for ex,ey in exits)
+      if distance > 5 or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]) or grid[y,x] != 0:
+        break
+      options = []
+      for key,dx,dy in (('s',0,1),('w',0,-1),('d',1,0),('a',-1,0)):
+        nx,ny = x+dx,y+dy
+        if not (0 <= ny < grid.shape[0] and 0 <= nx < grid.shape[1]) or grid[ny,nx] != 0:
+          continue
+        remaining = min(abs(nx-ex)+abs(ny-ey) for ex,ey in exits)
+        if remaining < distance:
+          options.append((remaining,key))
+      if not options:
+        break
+      _,key = min(options,key=lambda item:item[0])
+      log('map_assist', target='J01', attempt=attempt+1, position=position, key=key, seconds=.2)
+      hold(key,.2,'J01 map assist')
+      set_key('')
+      if align('junction_right',confirmations=2):
+        return True
+    return False
 
   try:
     route = ['R01','J01','R02','R03','R04']
