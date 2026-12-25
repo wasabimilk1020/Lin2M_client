@@ -164,8 +164,8 @@ def pillar_command(detections, previous_side=''):
   return key,side,((choices[side],py),key,(20.,30.))
 
 
-def map_arrived(position, route):
-  segment = next(s for s in route['segments'] if s['from'] == 'R01' and s['to'] == 'J01')
+def map_arrived(position, route, target='J01'):
+  segment = next(s for s in route['segments'] if s['to'] == target)
   x, y = position
   cell = [int(x)//route['cell_size_px'], int(y)//route['cell_size_px']]
   return segment['map_arrival'] == 'exact_exit_cells' and cell in segment['exit']
@@ -466,7 +466,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     run_dir.mkdir(parents=True,exist_ok=True)
     log('model',path=str(ext_path),classes=active_names)
 
-  def drive_to_landmark(stage, key, total, start_scan, continue_key='', avoid_obstacles=False):
+  def drive_to_landmark(stage, key, total, start_scan, continue_key='',
+                        avoid_obstacles=False, raise_on_failure=True):
     if not 0 <= start_scan <= total:
       raise ValueError(f'{stage}: 잘못된 이동/탐지 시간')
     log('landmark_drive_start',stage=stage,key=key,total_seconds=total,scan_after=start_scan)
@@ -542,7 +543,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
             set_key(continue_key)
             mark(stage,frame,boxes,goal,continue_key,timing)
             log('alignment_ready',stage=stage,method='yolo',target=goal[0])
-            return
+            return True
         elif alignment_deadline is None:
           if now >= deadline:
             set_key('')
@@ -557,7 +558,9 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         if misses >= MAX_LOST_SCANS:
           break
     set_key('')
-    raise RuntimeError(stage+' 문양 정렬 실패')
+    if raise_on_failure:
+      raise RuntimeError(stage+' 문양 정렬 실패')
+    return False
 
   def avoid_pillars(seconds):
     log('pillar_drive_start',seconds=seconds,key='s')
@@ -586,18 +589,18 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     set_key('')
     log('pillar_drive_end',arrival_verified=False,reason='pillar-only test; R04 arrival not checked')
 
-  def map_fallback():
+  def map_fallback(map_target, retry_yolo):
     from waypoint_navigation import waypoint_position as nav_position
     set_key('')
     keys.check()
-    overlay.show('MAP CHECK','J01 exact exit cells')
+    overlay.show('MAP CHECK',map_target+' exact exit cells')
     full_map = cv2.imread(str(DUNGEON/'maps'/'merged_map.png'))
     if full_map is None:
       raise FileNotFoundError('merged_map.png')
     route = json.loads((DUNGEON/'maps'/'waypoint_map.json').read_text(encoding='utf-8'))
     grid = np.load(DUNGEON/'maps'/'map_grid.npy')
     size = route['cell_size_px']
-    segment = next(s for s in route['segments'] if s['from'] == 'R01' and s['to'] == 'J01')
+    segment = next(s for s in route['segments'] if s['to'] == map_target)
     exits = [tuple(c) for c in segment['exit']]
     nav_position.MAP_REGION = MAP_REGION
     for attempt in range(6):
@@ -605,15 +608,15 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       keys.check()
       try:
         with overlay.hidden():
-          position = nav_position.capture_position(full_map, str(run_dir/f'map_j01_{attempt}.png'))
+          position = nav_position.capture_position(full_map, str(run_dir/f'map_{map_target.lower()}_{attempt}.png'))
       except ValueError as exc:
-        log('map_failed', error=str(exc))
+        log('map_failed', target=map_target, error=str(exc))
         return False
       keys.check()
-      arrived = map_arrived(position,route)
-      log('map_arrival_candidate', target='J01', position=position, arrival_verified=arrived)
+      arrived = map_arrived(position,route,map_target)
+      log('map_arrival_candidate', target=map_target, position=position, arrival_verified=arrived)
       if arrived:
-        return True
+        return 'map_exact_exit_cells'
       if attempt == 5:
         break
       x,y = (int(p)//size for p in position)
@@ -632,11 +635,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       if not options:
         break
       _,key = min(options,key=lambda item:item[0])
-      log('map_assist', target='J01', attempt=attempt+1, position=position, key=key, seconds=.2)
-      hold(key,.2,'J01 map assist')
+      log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=.2)
+      hold(key,.2,map_target+' map assist')
       set_key('')
-      if align('junction_right',confirmations=2):
-        return True
+      if retry_yolo():
+        return 'yolo'
     return False
 
   try:
@@ -660,10 +663,10 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       hold('s',S_TO_JUNCTION,'triangle -> J01')
       if align('junction_right',initial_key='s',confirmations=2):
         method = 'yolo'
-      elif map_fallback():
-        method = 'map_exact_exit_cells'
       else:
-        raise RuntimeError('J01 교차로 도착 판정 실패')
+        method = map_fallback('J01',lambda: align('junction_right',confirmations=2))
+        if not method:
+          raise RuntimeError('J01 교차로 도착 판정 실패')
       log('waypoint_ready',target='J01',method=method,arrival_verified=True)
       if target == 'J01':
         hold('d',D_AFTER_JUNCTION,'J01 -> east test')
@@ -671,9 +674,15 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         log('complete',target='J01',east_seconds=D_AFTER_JUNCTION)
         return True
       use_extension('j01_r02')
-      drive_to_landmark('diamond_ornament','d',D_TO_DIAMOND,DIAMOND_SCAN_AFTER,
-                        '' if target == 'R02' else 'd')
-      log('waypoint_ready',target='R02',method='yolo',arrival_verified=True,transit=target != 'R02')
+      if drive_to_landmark('diamond_ornament','d',D_TO_DIAMOND,DIAMOND_SCAN_AFTER,
+                           '' if target == 'R02' else 'd',raise_on_failure=False):
+        method = 'yolo'
+      else:
+        method = map_fallback('R02',lambda: drive_to_landmark(
+          'diamond_ornament','',BLIND_SCAN_SECONDS,0,raise_on_failure=False))
+        if not method:
+          raise RuntimeError('R02 문양 정렬 및 지도 보조 도착 판정 실패')
+      log('waypoint_ready',target='R02',method=method,arrival_verified=True,transit=target != 'R02')
       if target == 'R02':
         log('complete',target='R02',arrival_verified=True)
         return True

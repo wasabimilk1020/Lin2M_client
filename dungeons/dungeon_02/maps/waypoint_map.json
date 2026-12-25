@@ -25,12 +25,19 @@
     "R02": {
       "kind": "room",
       "pixel": [
+        628,
+        143
+      ]
+    },
+    "R03": {
+      "kind": "room",
+      "pixel": [
         710,
         253
       ],
       "arrival_radius_px": 9
     },
-    "R03": {
+    "R04": {
       "kind": "room",
       "pixel": [
         722,
@@ -443,8 +450,56 @@
           48
         ],
         [
+          208,
+          47
+        ],
+        [
+          209,
+          47
+        ]
+      ],
+      "exit_index": 61,
+      "exit": [
+        [
+          208,
+          47
+        ],
+        [
+          209,
+          47
+        ],
+        [
+          210,
+          47
+        ],
+        [
+          208,
+          48
+        ],
+        [
           209,
           48
+        ],
+        [
+          210,
+          48
+        ]
+      ],
+      "map_arrival": "exact_exit_cells"
+    },
+    {
+      "id": "C03",
+      "from": "R02",
+      "to": "R03",
+      "type": "local_connector",
+      "path": [
+        [
+          209,
+          47
+        ],
+        [
+          210,
+          47
         ],
         [
           210,
@@ -731,7 +786,7 @@
           84
         ]
       ],
-      "exit_index": 131,
+      "exit_index": 72,
       "exit": [
         [
           234,
@@ -817,9 +872,9 @@
       "map_arrival": "exact_exit_cells"
     },
     {
-      "id": "C03",
-      "from": "R02",
-      "to": "R03",
+      "id": "C04",
+      "from": "R03",
+      "to": "R04",
       "type": "local_connector",
       "path": [
         [
