@@ -1,10 +1,8 @@
-"""R19 to C25. Coordinates are for the 1280x720 game capture."""
+"""R19 exit rock/pillar alignment on a 1280x720 game capture."""
 from math import hypot
 import time
 
 ROCK_OFFSET = 1.0
-TORCH_OFFSET = 4.0
-TORCH_X_OFFSET = .35
 
 
 def rock_pillar(rocks, pillars):
@@ -19,20 +17,6 @@ def rock_pillar(rocks, pillars):
           matches.append(((x+u)/2,(y+v)/2+ROCK_OFFSET*span,
                           span,'rock_pillar',((x,y),(u,v))))
   return matches[0] if len(matches)==1 else None
-
-
-def upper_torch(rows):
-  candidates = []
-  for l,t,r,b,conf,cls in rows:
-    x,y = (l+r)/2,(t+b)/2
-    if int(cls)==2 and conf>=.4 and 400<=x<=1250 and 55<=y<=300:
-      if min(l,t,1280-r,720-b)>2 and b-t>=15:
-        candidates.append((x,y,b-t))
-  if len(candidates)!=1:
-    return None
-  x,y,h = candidates[0]
-  # Training frames show the upper flame roughly four box heights above the gate.
-  return (x+TORCH_X_OFFSET*h,y+TORCH_OFFSET*h,2*h,'upper_torch',((x,y),))
 
 
 def rock_limit(span):
@@ -52,25 +36,24 @@ def rock_direction(pair, foot, right, forward):
   return key + ('d' if lateral > limit else 'a' if lateral < -limit else '')
 
 
-def traverse(observe, steer, set_key, wait, check, entry, interval, log, debug=None, *, steer_rock):
+def traverse(observe, set_key, wait, check, interval, log, debug=None, *, steer_rock):
   stage = 'first_rock'
   started = changed = time.monotonic()
-  misses = centered = rock_misses = 0
+  rock_misses = 0
   try:
     while time.monotonic()-started < 16:
       check()
       cycle = time.monotonic()
       before = stage
-      if cycle-changed>5 and stage!='torches':
+      if cycle-changed>5:
         break
-      groups = [[],[],[]]
+      groups = [[],[]]
       rows = observe(stage)
       for l,t,r,b,conf,cls in rows:
         if conf >= .4 and 0 <= int(cls) < len(groups):
           groups[int(cls)].append(((l+r)/2,(t+b)/2))
-      rocks,pillars,_ = groups
+      rocks,pillars = groups
       gap = rock_pillar(rocks,pillars)
-      gate = upper_torch(rows)
       point = None
       if stage=='first_rock' and any(360<x<850 and 405<y<660 for x,y in rocks):
         stage = 'rocks'
@@ -86,41 +69,17 @@ def traverse(observe, steer, set_key, wait, check, entry, interval, log, debug=N
           key = steer_rock(gap)
           log({'event':'r19_rock_pillar_align','point':gap,'key':key or 'CENTERED'})
           if not key:
-            stage = 'torch_search'
+            stage = 'rock_centered'
             log({'event':'r19_passage','cue':'rock_pillar_centered','point':gap})
+            if debug:
+              debug(before,stage,point,key)
+            return
         else:
           rock_misses += 1
           if rock_misses>=3:
             if debug:
               debug(before,stage,None,key)
             raise RuntimeError('R21 돌무더기+돌기둥 정렬 중 미검출')
-      if stage=='torch_search':
-        key = 'd'
-        if gate and before=='torch_search':
-          stage = 'torches'
-      if stage=='torches':
-        point = gate
-        key = ''
-        if gate:
-          misses = 0
-          key = steer(gate[:3])
-          log({'event':'r19_upper_torch_align','point':gate,'key':key or 'CENTERED'})
-          centered = 0 if key else centered+1
-          if centered>=2:
-            if debug:
-              debug(before,stage,gate,key)
-            log({'event':'r19_entry','method':'upper_torch_center'})
-            return
-        else:
-          centered = 0
-          misses += 1
-          if misses>=3:
-            set_key('')
-            if debug:
-              debug(before,stage,None,key)
-            if entry()=='entry_arrived':
-              return
-            raise RuntimeError('R21 횃불 소실 후 C25 입구 밖')
       if stage!=before:
         changed = cycle
       if debug:
@@ -132,16 +91,16 @@ def traverse(observe, steer, set_key, wait, check, entry, interval, log, debug=N
     set_key('')
 
 
-OBJECT_NAMES = ('PURPLE ROCK','STONE PILLAR','TORCH')
-OBJECT_COLORS = ('#dc5adc','#ffaa1e','#ffdc3c')
+OBJECT_NAMES = ('PURPLE ROCK','STONE PILLAR')
+OBJECT_COLORS = ('#dc5adc','#ffaa1e')
 
 
 def center_label(point):
-  return 'UPPER TORCH TARGET' if point[3]=='upper_torch' else 'ROCK + PILLAR TARGET'
+  return 'ROCK + PILLAR TARGET'
 
 
 def target_limit(point):
-  return max(20,.15*point[2]) if point[3]=='upper_torch' else rock_limit(point[2])
+  return rock_limit(point[2])
 
 
 def target_polygon(point):
@@ -180,8 +139,8 @@ def draw_debug(frame, rows, before, stage, point, active_key, key, foot):
   import cv2
 
   image = frame.copy()
-  names = ('purple_rock','stone_pillar','torch')
-  colors = ((220,90,220),(30,180,255),(60,220,255))
+  names = ('purple_rock','stone_pillar')
+  colors = ((220,90,220),(30,180,255))
 
   def label(message, x, y, color):
     cv2.putText(image,message,(x,y),cv2.FONT_HERSHEY_SIMPLEX,.55,(0,0,0),3)
@@ -217,4 +176,5 @@ def draw_debug(frame, rows, before, stage, point, active_key, key, foot):
   label(f'Active: {active_key or "STOP"} | Next: {key or "STOP"} | Objects: {len(rows)}',
         12,46,(255,255,255))
   return image
+
 

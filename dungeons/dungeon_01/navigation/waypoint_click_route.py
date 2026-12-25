@@ -82,7 +82,8 @@ NORTH_FLOOR_ROUTES = {
   ('R05', 'R06'): (8.0, 11.180),
   ('J02', 'R06'): (17.0, 20.0),
 }
-YOLO_FLOOR_TARGETS = {'R05', 'R06'}
+YOLO_FLOOR_TARGETS = {'R05', 'R06', 'R21'}
+R21_CORRIDOR_SECONDS = 4.5
 # Approved screenshot (1282x729), normalized to the detector's 1280x720.
 CLICK_AREA = np.array([
   (440,86),(855,86),(855,94),(1180,94),(1180,245),(880,245),
@@ -238,7 +239,7 @@ def load_candidate_detectors():
   candidate_dir = data_paths.REFS / 'route_floor_refs'
   specs = json.loads((candidate_dir/'references.json').read_text(encoding='utf-8'))
   result = {}
-  for target in sorted({r['junction'] for r in specs} - {'R06'}):
+  for target in sorted({r['junction'] for r in specs} - {'R06', 'R21'}):
     refs = [(r['name'],r['center'],r['ellipse_center'],r['axes'],r['angle'])
             for r in specs if r['junction']==target]
     if refs:
@@ -247,7 +248,7 @@ def load_candidate_detectors():
 
 
 def detect_floor(target, frame, detector, junction_detector, candidate_detectors, landmark_rows=None, timing=None):
-  if target == 'R05':
+  if target in ('R05', 'R21'):
     from .yolo_r01_j03 import FLOOR_PATH
     net = load_model(FLOOR_PATH,0)
     prediction = predict(net,timing,source=frame,imgsz=512,conf=.25,device=0,verbose=False)
@@ -262,7 +263,7 @@ def detect_floor(target, frame, detector, junction_detector, candidate_detectors
     return {'ref':'floor_pattern','center':[(x1+x2)/2,(y1+y2)/2],
             'confidence':score,'points':[],'width':x2-x1,'floor_box':box,
             'forward':forward,'lateral':lateral,'tolerance':FLOOR_CENTER_RATIO,
-            'boxes':[{'rect':list(map(round,box[:4])),'label':f'R05 FLOOR {score:.2f}',
+            'boxes':[{'rect':list(map(round,box[:4])),'label':f'{target} FLOOR {score:.2f}',
                       'color':'#60cfff'}]},'yolo_floor'
   if target == 'R06':
     from . import route_landmarks as landmarks
@@ -283,7 +284,7 @@ def detect_floor(target, frame, detector, junction_detector, candidate_detectors
   if target in DEDICATED_FLOOR_WAYPOINTS:
     dedicated = candidate_detectors.get(target)
     result = dedicated.detect(frame) if dedicated is not None else None
-    if target in ('R18', 'R02', 'R07', 'R13', 'R21', 'R22') and result is not None and result['counts'] < 35:
+    if target in ('R18', 'R02', 'R07', 'R13', 'R22') and result is not None and result['counts'] < 35:
       result = None
     return result, 'dedicated'
   result = detector.detect(frame) if target == 'R01' else junction_detector.detect(frame)
@@ -961,10 +962,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
 
   def timed_exit(target, initial):
     nonlocal since_map_ms
-    events = [(0,8),(4500,0)] if target=='R21' else r06_exit.events_for(target, initial)
+    events = r06_exit.events_for(target, initial)
     duration = events[-1][0]
     stage = 'initial' if initial else 'corridor'
-    overlay.show(('R19 ' if target=='R21' else 'R06 ')+stage.upper(), f'{target} | {duration}ms', [])
+    overlay.show('R06 '+stage.upper(), f'{target} | {duration}ms', [])
     log({'event':'torch_'+stage,'target':target,'duration_ms':duration})
     keys.check()
     if initial and target in r06_exit.ROUTES:
@@ -990,7 +991,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   exit_mask = 0
   exit_last_send = exit_accounted_at = 0.
 
-  def set_exit_key(key, floor_target=None):
+  def set_exit_key(key, floor_target=None, *, event=None):
     nonlocal exit_mask, exit_last_send, exit_accounted_at, since_map_ms
     value = r06_exit.MASKS[key]
     now = time.monotonic()
@@ -1005,16 +1006,18 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         info = {'event':'torch_key','key':key or 'STOP','mask':value}
         if floor_target is not None:
           info.update(event='floor_key',target=floor_target)
+        if event is not None:
+          info['event'] = event
         log(info)
       exit_mask, exit_last_send = value, sent
       now = sent
     exit_accounted_at = now
 
-  def wait_exit(seconds,key,floor_target=None):
+  def wait_exit(seconds,key,floor_target=None, *, event=None):
     deadline = time.monotonic()+seconds
     while time.monotonic() < deadline:
       keys.check()
-      set_exit_key(key,floor_target)
+      set_exit_key(key,floor_target,event=event)
       time.sleep(min(.03,max(0.,deadline-time.monotonic())))
 
   def observe_exit(target):
@@ -1111,6 +1114,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       weights = data_paths.MODELS/'r19_exit.pt'
       if weights.is_file():
         model = load_model(weights,0)
+        from .yolo_r01_j03 import FLOOR_PATH
+        load_model(FLOOR_PATH,0)
         last_map_position = None
         since_map_ms = 0
 
@@ -1122,7 +1127,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
           frame = capture_frame()
           captured = time.monotonic()
           timing = {}
-          result = predict(model,timing,source=frame,imgsz=640,conf=.4,device=0,verbose=False)
+          result = predict(model,timing,source=frame,imgsz=640,conf=.4,classes=[0,1],device=0,verbose=False)
           rows = result.boxes.data.cpu().tolist()
           seq += 1
           active_key = recorder.key_names(exit_mask)
@@ -1144,12 +1149,25 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
             cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit.jpg'),annotated)
 
         overlay.show('R19 -> R21','YOLO',[])
-        r19_exit.traverse(observe_route,steer_exit,set_exit_key,wait_exit,keys.check,
-                          lambda: map_step('R19','R21'),r06_exit.SCAN_INTERVAL,log,
-                          debug=save_route_debug,
+        r19_exit.traverse(observe_route,
+                          lambda key: set_exit_key(key,target,event='r19_key'),
+                          lambda seconds,key: wait_exit(seconds,key,target,event='r19_key'),
+                          keys.check,r06_exit.SCAN_INTERVAL,log,debug=save_route_debug,
                           steer_rock=lambda pair: r19_exit.rock_direction(
                             pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS))
-        timed_exit('R21',False)
+        segment = source+' -> '+target
+        overlay.show('KEYBOARD',segment+' | D',[])
+        log({'event':'keyboard_start','segment':segment,'key':'d',
+             'scan_delay_s':R21_CORRIDOR_SECONDS,'duration_s':R21_CORRIDOR_SECONDS})
+        started = time.monotonic()
+        try:
+          keys.check()
+          set_exit_key('d',target)
+          wait_exit(R21_CORRIDOR_SECONDS,'d',target)
+        finally:
+          set_exit_key('',target)
+        log({'event':'keyboard_end','segment':segment,'reason':'floor_alignment',
+             'elapsed_ms':round((time.monotonic()-started)*1000)})
         return
       log({'event':'r19_exit_replay','reason':'model_missing'})
     if source == 'R06' and target in r06_exit.ROUTES:
@@ -1323,5 +1341,6 @@ def main():
 
 if __name__=='__main__':
   raise SystemExit(0 if main() else 1)
+
 
 
