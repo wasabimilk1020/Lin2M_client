@@ -24,7 +24,8 @@ CURVE_S_OFF = .6
 CURVE_S_ON = .4
 S_TO_CORNER = 8.0
 CORNER_SCAN_AFTER = 6.0
-A_AFTER_CORNER = 1.0
+R03_LEFT_OFFSET = 35.0
+R03_LEFT_TOLERANCE = 15.0
 S_TO_R04 = 15.0
 R04_SCAN_AFTER = 11.0
 LANDMARK_CENTER_RATIO = .30
@@ -105,7 +106,7 @@ def single_lane_target(detections):
 
 
 def landmark_command(stage, detections):
-  """Steer to a broad area INSIDE the visible landmark; no extrapolated hidden center."""
+  """Steer to the visible landmark, or beside it for R03."""
   cls = EXT_NAMES.index(stage)
   candidates = [b for b in detections if int(b[5]) == cls and b[4] >= CONFIDENCE]
   if len(candidates) != 1:
@@ -121,6 +122,9 @@ def landmark_command(stage, detections):
   ratio = .25 if stage == 'diamond_ornament' else LANDMARK_CENTER_RATIO
   tx = min(width*.33, max(22.,width*ratio))
   ty = min(height*.40, max(25.,height*ratio))
+  if stage == 'left_corner_triangle':
+    x = x1-R03_LEFT_OFFSET
+    tx = R03_LEFT_TOLERANCE
   horizontal = 'd' if px < x-tx else 'a' if px > x+tx else ''
   vertical = 's' if py < y-ty else 'w' if py > y+ty else ''
   key = {'dw':'wd','aw':'wa'}.get(horizontal+vertical,horizontal+vertical)
@@ -613,7 +617,6 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     with recorder.timer_resolution():
       if target == 'pillar_test':
         use_extension('r03_r04')
-        hold('a',A_AFTER_CORNER,'R03 -> south')
         avoid_pillars(south_seconds)
         log('complete',target='R04_approach_test',arrival_verified=False)
         return True
@@ -645,14 +648,12 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       use_extension('r02_r03')
       hold('d',D_AFTER_DIAMOND,'R02 -> curve')
       curve()
-      drive_to_landmark('left_corner_triangle','s',S_TO_CORNER,CORNER_SCAN_AFTER,
-                        '' if target == 'R03' else 'a')
+      drive_to_landmark('left_corner_triangle','s',S_TO_CORNER,CORNER_SCAN_AFTER)
       log('waypoint_ready',target='R03',method='yolo',arrival_verified=True)
       if target == 'R03':
         log('complete',target='R03',arrival_verified=True)
         return True
       use_extension('r03_r04')
-      hold('a',A_AFTER_CORNER,'R03 -> south')
       drive_to_landmark('large_ornament','s',S_TO_R04,R04_SCAN_AFTER,avoid_obstacles=True)
       log('waypoint_ready',target='R04',method='yolo',arrival_verified=True)
       log('complete',target='R04',arrival_verified=True)
