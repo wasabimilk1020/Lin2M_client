@@ -17,6 +17,9 @@ S_TO_JUNCTION = 3.0
 D_AFTER_JUNCTION = 5.0
 CONFIDENCE = .40
 LANE_EDGE_MARGIN = 20  # Pixels inside each stripe's inner edge.
+LANE_SINGLE_RATIO = .30
+LANE_PAIR_GRACE = .40
+LANE_SEARCH_SECONDS = 2.5
 TRIANGLE_CENTER_RATIO = .40
 JUNCTION_CENTER_RATIO = .10
 PLAYER_FOOT = (640, 415)
@@ -42,7 +45,7 @@ def target_command(stage, detections):
   candidates = [b for b in detections if int(b[5]) == cls and b[4] >= CONFIDENCE]
   px, py = PLAYER_FOOT
   if stage == 'lane_stripe':
-    # Both floor strips are needed, even if both are on one side of the player.
+    # Both floor strips are needed to confirm entry into the safe area.
     if len(candidates) != 2:
       return None
     left, right = sorted(candidates, key=lambda b: center(b)[0])
@@ -68,6 +71,20 @@ def target_command(stage, detections):
   tolerance = (max(60, height*TRIANGLE_CENTER_RATIO) if stage == 'triangle'
                else max(18, height*JUNCTION_CENTER_RATIO))
   return (x, y), 's' if y-py > tolerance else 'w' if py-y > tolerance else '', tolerance
+
+
+def single_lane_target(detections):
+  candidates = [b for b in detections if int(b[5]) == 0 and b[4] >= CONFIDENCE]
+  if len(candidates) != 1:
+    return None
+  box = candidates[0]
+  x, _ = center(box)
+  px, py = PLAYER_FOOT
+  tolerance = (box[2]-box[0])*LANE_SINGLE_RATIO
+  if tolerance <= 0:
+    return None
+  key = 'd' if x-px > tolerance else 'a' if px-x > tolerance else 's'
+  return (x, py), key, tolerance
 
 
 def map_arrived(position, route):
@@ -98,6 +115,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
   mask, last_send, serial_used, seq = 0, 0., False, 0
+  lane_search_seconds = 0.
 
   def log(event, **data):
     info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'),
@@ -141,7 +159,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     boxes = result.boxes.data.cpu().tolist()
     return frame, boxes, scan_times(started, captured, time.monotonic(), timing)
 
-  def scan(worker, active):
+  def scan(worker, active, move_deadline=None):
     future = worker.submit(observe)
     deadline = time.monotonic()+MAX_SCAN_SECONDS
     try:
@@ -149,7 +167,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
         keys.check()
         if time.monotonic() >= deadline:
           raise RuntimeError('이동 중 YOLO 스캔 지연')
-        set_key(active)
+        set_key(active if move_deadline is None or time.monotonic() < move_deadline else '')
         time.sleep(.015)
       keys.check()
       frame, boxes, timing = future.result()
@@ -160,7 +178,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
       set_key('')
       raise
 
-  def mark(stage, frame, boxes, target, active, timing):
+  def mark(stage, frame, boxes, target, active, timing, lane_mode=None):
     nonlocal seq
     seq += 1
     log('yolo_timing', frame=seq, mode=stage, **timing)
@@ -184,39 +202,113 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
         left_x = round(target[0][0]-tolerance)
         right_x = round(target[0][0]+tolerance)
         rect = [left_x, py-12, right_x, py+12]
-        cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), (0,255,0), 2)
-        cv2.putText(drawn, 'LANE SAFE', (left_x, py-16), cv2.FONT_HERSHEY_SIMPLEX,.6,(0,255,0),2)
-        marks.append({'rect':rect,'label':'LANE SAFE','color':'#00ff00'})
+        single = lane_mode in ('single_align', 'single_search', 'single_timeout')
+        label = 'LANE SINGLE' if single else 'LANE SAFE'
+        color = (0,165,255) if single else (0,255,0)
+        cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), color, 2)
+        cv2.putText(drawn, label, (left_x, py-16), cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
+        marks.append({'rect':rect,'label':label,'color':'#%02x%02x%02x'%color[::-1]})
       cv2.drawMarker(drawn,(x,y),(255,0,255),cv2.MARKER_CROSS,24,2)
       marks.append({'rect':[x-8,y-8,x+8,y+8],'label':'TARGET','color':'#ff00ff'})
-    overlay.show(stage, f'{active.upper() or "STOP"} | {timing["total_ms"]:.0f}ms', marks)
+    mode = f' | {lane_mode}' if lane_mode else ''
+    overlay.show(stage, f'{active.upper() or "STOP"} | {timing["total_ms"]:.0f}ms{mode}', marks)
     cv2.imwrite(str(run_dir/f'{seq:04d}_raw.jpg'),frame)
     cv2.imwrite(str(run_dir/f'{seq:04d}_overlay.jpg'),drawn)
     log('floor_scan', frame=seq, stage=stage, detections=boxes,
         target=target[0] if target else None, tolerance=target[2] if target else None,
         key=active or 'STOP', status='centered' if target and not target[1] else
-        'tracking' if target else 'not found')
+        'tracking' if target else 'not found', **({'lane_mode':lane_mode} if lane_mode else {}))
 
   def align(stage, initial_key='', confirmations=1, continue_key=None):
+    nonlocal lane_search_seconds
     start = next_scan = time.monotonic()
     active = initial_key
     set_key(active)
     seen = False
     misses = centered = 0
     completed = False
+    last_pair_at = None
+    pair_hold_until = None
+    single_started = None
+
+    def finish_single_search():
+      nonlocal single_started, lane_search_seconds
+      if single_started is not None:
+        elapsed = min(time.monotonic()-single_started, LANE_SEARCH_SECONDS-lane_search_seconds)
+        lane_search_seconds += max(0., elapsed)
+        single_started = None
+
     log('alignment_start', stage=stage)
     with ThreadPoolExecutor(max_workers=1) as worker:
       try:
         while time.monotonic()-start < ALIGN_SECONDS:
           keys.check()
+          now = time.monotonic()
+          move_deadline = pair_hold_until
+          if single_started is not None:
+            move_deadline = single_started+LANE_SEARCH_SECONDS-lane_search_seconds
+            if now >= move_deadline:
+              set_key('')
+              log('lane_search_timeout', seconds=LANE_SEARCH_SECONDS)
+              return False
+          elif pair_hold_until is not None and now >= pair_hold_until:
+            active = ''
+            move_deadline = pair_hold_until = None
           set_key(active)
           now = time.monotonic()
           if now < next_scan:
             time.sleep(min(.02,next_scan-now))
             continue
           next_scan = now+SCAN_INTERVAL
-          frame, boxes, timing = scan(worker,active)
+          frame, boxes, timing = scan(worker,active,move_deadline)
           target = target_command(stage,boxes)
+          if stage == 'lane_stripe':
+            now = time.monotonic()
+            if target:
+              finish_single_search()
+              last_pair_at = now
+              pair_hold_until = None
+            else:
+              centered = 0  # Never count a single stripe as a successful entry.
+              single = single_lane_target(boxes)
+              if single and last_pair_at is not None and now-last_pair_at < LANE_PAIR_GRACE:
+                # A temporary loss of one stripe must not reverse the last pair correction.
+                pair_hold_until = last_pair_at+LANE_PAIR_GRACE
+                set_key(active)
+                mark(stage,frame,boxes,None,active,timing,'pair_hold')
+                continue
+              pair_hold_until = None
+              if single_started is not None and now-single_started >= LANE_SEARCH_SECONDS-lane_search_seconds:
+                set_key('')
+                mark(stage,frame,boxes,single,'',timing,'single_timeout')
+                log('lane_search_timeout', seconds=LANE_SEARCH_SECONDS)
+                return False
+              if single:
+                seen = True
+                misses = 0
+                active = 's' if single_started is not None else single[1]
+                if active == 's' and single_started is None:
+                  if lane_search_seconds >= LANE_SEARCH_SECONDS:
+                    set_key('')
+                    log('lane_search_timeout', seconds=LANE_SEARCH_SECONDS)
+                    return False
+                  single_started = time.monotonic()
+                  log('lane_search_start', target=single[0],
+                      remaining_seconds=round(LANE_SEARCH_SECONDS-lane_search_seconds,3))
+                set_key(active)
+                mode = 'single_search' if active == 's' else 'single_align'
+                mark(stage,frame,boxes,single,active,timing,mode)
+                continue
+              if single_started is not None:
+                # Coast through brief occlusion while scanning; stop on sustained total loss.
+                misses += 1
+                if misses >= MAX_LOST_SCANS:
+                  set_key('')
+                  mark(stage,frame,boxes,None,'',timing,'single_lost')
+                  return False
+                set_key('s')
+                mark(stage,frame,boxes,None,'s',timing,'single_search')
+                continue
           if target:
             seen = True
             misses = 0
@@ -225,7 +317,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
             if centered >= confirmations:
               set_key(continue_key or '')
               mark(stage,frame,boxes,target,continue_key or '',timing)
-              log('alignment_ready', stage=stage, method='yolo', target=target[0])
+              log('alignment_ready', stage=stage, method='yolo', target=target[0],
+                  **({'lane_search_seconds':round(lane_search_seconds,3)} if stage == 'lane_stripe' else {}))
               completed = True
               return True
             set_key(active)
@@ -247,6 +340,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
               return False
         return False
       finally:
+        finish_single_search()
         if not completed or not continue_key:
           set_key('')
 
@@ -279,7 +373,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     with recorder.timer_resolution():
       if not align('lane_stripe',confirmations=2,continue_key='s'):
         raise RuntimeError('R01 세 줄 사이 진입 실패')
-      hold('s',S_TO_TRIANGLE,'R01 -> triangle')
+      hold('s',max(0., S_TO_TRIANGLE-lane_search_seconds),'R01 -> triangle')
       if not align('triangle',initial_key='s',continue_key='s'):
         raise RuntimeError('삼각형 문양 정렬 실패')
       hold('s',S_TO_JUNCTION,'triangle -> J01')
