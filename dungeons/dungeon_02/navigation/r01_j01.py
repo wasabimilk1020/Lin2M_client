@@ -12,7 +12,7 @@ ROOT = DUNGEON.parents[1]
 WEIGHTS = DUNGEON / 'models' / 'runs' / 'r01_j01' / 'weights' / 'best.pt'
 
 # Normal movement settings; all times in seconds, screen coordinates at 1280x720.
-S_TO_TRIANGLE = 3.0
+S_TO_TRIANGLE = 2.0
 S_TO_JUNCTION = 3.0
 D_AFTER_JUNCTION = 5.0
 CONFIDENCE = .40
