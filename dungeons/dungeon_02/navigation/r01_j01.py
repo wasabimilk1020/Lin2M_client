@@ -1,0 +1,311 @@
+"""Dungeon 02 first test route: lane -> triangle -> J01 -> east 5 seconds."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+import json
+from pathlib import Path
+import time
+import traceback
+
+DUNGEON = Path(__file__).resolve().parents[1]
+ROOT = DUNGEON.parents[1]
+WEIGHTS = DUNGEON / 'models' / 'runs' / 'r01_j01' / 'weights' / 'best.pt'
+
+# Normal movement settings; all times in seconds, screen coordinates at 1280x720.
+S_TO_TRIANGLE = 3.0
+S_TO_JUNCTION = 3.0
+D_AFTER_JUNCTION = 5.0
+CONFIDENCE = .40
+LANE_CENTER_RATIO = .06
+TRIANGLE_CENTER_RATIO = .40
+JUNCTION_CENTER_RATIO = .10
+PLAYER_FOOT = (640, 415)
+SCAN_INTERVAL = .20
+MAX_SCAN_SECONDS = 1.5
+BLIND_SCAN_SECONDS = 2.0
+ALIGN_SECONDS = 8.0
+MAX_LOST_SCANS = 3
+HEARTBEAT = .4
+IMGSZ = 512
+NAMES = ('lane_stripe', 'triangle', 'junction_right')
+MASKS = {'': 0, 'w': 1, 'a': 2, 's': 4, 'd': 8}
+COLORS = ((255, 221, 22), (83, 231, 255), (211, 115, 247))
+
+
+def center(box):
+  return ((box[0]+box[2])/2, (box[1]+box[3])/2)
+
+
+def target_command(stage, detections):
+  """Return target, direction, and tolerance; None means no valid target."""
+  cls = NAMES.index(stage)
+  candidates = [b for b in detections if int(b[5]) == cls and b[4] >= CONFIDENCE]
+  px, py = PLAYER_FOOT
+  if stage == 'lane_stripe':
+    # Both floor strips are needed, even if both are on one side of the player.
+    if len(candidates) != 2:
+      return None
+    left, right = sorted(map(center, candidates))
+    span = right[0]-left[0]
+    if not 200 <= span <= 850 or abs(right[1]-left[1]) > 55:
+      return None
+    x = (right[0]+left[0])/2
+    tolerance = max(20, span*LANE_CENTER_RATIO)
+    return (x, py), 'd' if x-px > tolerance else 'a' if px-x > tolerance else '', tolerance
+
+  if stage == 'junction_right':
+    candidates = [b for b in candidates if center(b)[0] > px+25 and b[3]-b[1] >= 150]
+  if len(candidates) != 1:
+    return None
+  box = candidates[0]
+  x, y = center(box)
+  height = box[3]-box[1]
+  # Preserve the lane's lateral alignment. Triangle is only a timing reference;
+  # J01 is a true turn point and needs a much tighter north/south tolerance.
+  tolerance = (max(60, height*TRIANGLE_CENTER_RATIO) if stage == 'triangle'
+               else max(18, height*JUNCTION_CENTER_RATIO))
+  return (x, y), 's' if y-py > tolerance else 'w' if py-y > tolerance else '', tolerance
+
+
+def map_arrived(position, route):
+  segment = next(s for s in route['segments'] if s['from'] == 'R01' and s['to'] == 'J01')
+  x, y = position
+  cell = [int(x)//route['cell_size_px'], int(y)//route['cell_size_px']]
+  return segment['map_arrival'] == 'exact_exit_cells' and cell in segment['exit']
+
+
+def run(device=0, weights=None, auto_start=False, show_overlay=True):
+  import cv2
+  import numpy as np
+  import pyautogui
+  from serial_comm import send_and_wait, close_serial
+  from waypoint_navigation import c01_route as recorder
+  from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.settings import GAME_REGION, MAP_REGION
+  from yolo_navigation.model_cache import load_model
+  from yolo_navigation.scan_timing import predict, scan_times
+
+  model_path = Path(weights) if weights else WEIGHTS
+  model = load_model(model_path, device)
+  if tuple(model.names[i] for i in range(len(model.names))) != NAMES:
+    raise ValueError(f'잘못된 YOLO 클래스: {model.names}')
+  debug_run = ROOT / 'debug' / DUNGEON.name / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  run_dir = debug_run / 'r01_j01'
+  run_dir.mkdir(parents=True)
+  keys = recorder.WindowsKeys()
+  overlay = Overlay(GAME_REGION, enabled=show_overlay)
+  mask, last_send, serial_used, seq = 0, 0., False, 0
+
+  def log(event, **data):
+    info = dict(event=event, time=datetime.now().isoformat(timespec='milliseconds'),
+                dungeon_id=DUNGEON.name, debug_segment=run_dir.name, **data)
+    print(info, flush=True)
+    with (debug_run/'result.jsonl').open('a', encoding='utf-8') as f:
+      f.write(json.dumps(info, ensure_ascii=False)+'\n')
+
+  def set_key(key='', force=False):
+    nonlocal mask, last_send, serial_used
+    value = MASKS[key]
+    if force or value != mask or (value and time.monotonic()-last_send >= HEARTBEAT):
+      serial_used = True
+      send_and_wait(f'16!{value}', timeout=.75)
+      if value != mask:
+        log('key', key=key or 'STOP', mask=value)
+      mask, last_send = value, time.monotonic()
+
+  def hold(key, seconds, stage):
+    log('timed_move', stage=stage, key=key, seconds=seconds)
+    overlay.show(stage, f'{key.upper()} {seconds:.1f}s')
+    keys.check()
+    set_key(key)
+    end = time.monotonic()+seconds
+    while time.monotonic() < end:
+      keys.check()
+      set_key(key)
+      time.sleep(max(0., min(.025, end-time.monotonic())))
+    # No stop at the transition into scanning; caller changes the key if needed.
+
+  def observe():
+    started = time.monotonic()
+    with overlay.hidden():
+      image = pyautogui.screenshot(region=GAME_REGION)
+    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
+                       interpolation=cv2.INTER_AREA)
+    captured = time.monotonic()
+    timing = {}
+    result = predict(model, timing, source=frame, imgsz=IMGSZ, conf=CONFIDENCE,
+                     device=device, verbose=False)
+    boxes = result.boxes.data.cpu().tolist()
+    return frame, boxes, scan_times(started, captured, time.monotonic(), timing)
+
+  def scan(worker, active):
+    future = worker.submit(observe)
+    deadline = time.monotonic()+MAX_SCAN_SECONDS
+    try:
+      while not future.done():
+        keys.check()
+        if time.monotonic() >= deadline:
+          raise RuntimeError('이동 중 YOLO 스캔 지연')
+        set_key(active)
+        time.sleep(.015)
+      keys.check()
+      frame, boxes, timing = future.result()
+      if timing['total_ms'] > MAX_SCAN_SECONDS*1000:
+        raise RuntimeError(f"YOLO 스캔 지연: {timing['total_ms']/1000:.2f}s")
+      return frame, boxes, timing
+    except BaseException:
+      set_key('')
+      raise
+
+  def mark(stage, frame, boxes, target, active, timing):
+    nonlocal seq
+    seq += 1
+    log('yolo_timing', frame=seq, mode=stage, **timing)
+    marks = []
+    drawn = frame.copy()
+    for box in boxes:
+      cls = int(box[5])
+      rect = list(map(round, box[:4]))
+      label = f'{NAMES[cls]} {box[4]:.0%}'
+      color = COLORS[cls]
+      marks.append({'rect':rect,'label':label,'color':'#%02x%02x%02x'%color[::-1]})
+      cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), color, 2)
+      cv2.putText(drawn,label,(rect[0],max(20,rect[1]-5)),cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
+    px,py = PLAYER_FOOT
+    cv2.drawMarker(drawn,(px,py),(255,255,255),cv2.MARKER_CROSS,24,2)
+    marks.append({'rect':[px-8,py-8,px+8,py+8],'label':'PLAYER','color':'#ffffff'})
+    if target:
+      x,y = map(round,target[0])
+      cv2.drawMarker(drawn,(x,y),(255,0,255),cv2.MARKER_CROSS,24,2)
+      marks.append({'rect':[x-8,y-8,x+8,y+8],'label':'TARGET','color':'#ff00ff'})
+    overlay.show(stage, f'{active.upper() or "STOP"} | {timing["total_ms"]:.0f}ms', marks)
+    cv2.imwrite(str(run_dir/f'{seq:04d}_raw.jpg'),frame)
+    cv2.imwrite(str(run_dir/f'{seq:04d}_overlay.jpg'),drawn)
+    log('floor_scan', frame=seq, stage=stage, detections=boxes,
+        target=target[0] if target else None, tolerance=target[2] if target else None,
+        key=active or 'STOP', status='centered' if target and not target[1] else
+        'tracking' if target else 'not found')
+
+  def align(stage, initial_key='', confirmations=1, continue_key=None):
+    start = next_scan = time.monotonic()
+    active = initial_key
+    set_key(active)
+    seen = False
+    misses = centered = 0
+    completed = False
+    log('alignment_start', stage=stage)
+    with ThreadPoolExecutor(max_workers=1) as worker:
+      try:
+        while time.monotonic()-start < ALIGN_SECONDS:
+          keys.check()
+          set_key(active)
+          now = time.monotonic()
+          if now < next_scan:
+            time.sleep(min(.02,next_scan-now))
+            continue
+          next_scan = now+SCAN_INTERVAL
+          frame, boxes, timing = scan(worker,active)
+          target = target_command(stage,boxes)
+          if target:
+            seen = True
+            misses = 0
+            active = target[1]
+            centered = centered+1 if not active else 0
+            if centered >= confirmations:
+              set_key(continue_key or '')
+              mark(stage,frame,boxes,target,continue_key or '',timing)
+              log('alignment_ready', stage=stage, method='yolo', target=target[0])
+              completed = True
+              return True
+            set_key(active)
+            mark(stage,frame,boxes,target,active,timing)
+          else:
+            centered = 0
+            misses += 1
+            # Do not chase a lost or unconfirmed target indefinitely.
+            if seen or stage == 'lane_stripe':
+              active = ''
+            if not seen and time.monotonic()-start >= BLIND_SCAN_SECONDS:
+              active = ''
+              set_key(active)
+              mark(stage,frame,boxes,None,active,timing)
+              return False
+            set_key(active)
+            mark(stage,frame,boxes,None,active,timing)
+            if seen and misses >= MAX_LOST_SCANS:
+              return False
+        return False
+      finally:
+        if not completed or not continue_key:
+          set_key('')
+
+  def map_fallback():
+    from waypoint_navigation import waypoint_position as nav_position
+    set_key('')
+    keys.check()
+    overlay.show('MAP CHECK','J01 exact exit cells')
+    full_map = cv2.imread(str(DUNGEON/'maps'/'merged_map.png'))
+    if full_map is None:
+      raise FileNotFoundError('merged_map.png')
+    route = json.loads((DUNGEON/'maps'/'waypoint_map.json').read_text(encoding='utf-8'))
+    nav_position.MAP_REGION = MAP_REGION
+    try:
+      with overlay.hidden():
+        position = nav_position.capture_position(full_map, str(run_dir/'map_j01.png'))
+    except ValueError as exc:
+      log('map_failed', error=str(exc))
+      return False
+    keys.check()
+    arrived = map_arrived(position,route)
+    log('map_arrival_candidate', target='J01', position=position, arrival_verified=arrived)
+    return arrived
+
+  try:
+    log('start', route=['R01','J01'], model=str(model_path))
+    if not auto_start:
+      print('R01에서 게임 창을 활성화하고 F8을 누르세요. F12로 취소합니다.')
+      recorder.wait_for_start(keys)
+    with recorder.timer_resolution():
+      if not align('lane_stripe',confirmations=2):
+        raise RuntimeError('R01 세 줄 중앙 정렬 실패')
+      hold('s',S_TO_TRIANGLE,'R01 -> triangle')
+      if not align('triangle',initial_key='s',continue_key='s'):
+        raise RuntimeError('삼각형 문양 정렬 실패')
+      hold('s',S_TO_JUNCTION,'triangle -> J01')
+      if align('junction_right',initial_key='s',confirmations=2):
+        method = 'yolo'
+      elif map_fallback():
+        method = 'map_exact_exit_cells'
+      else:
+        raise RuntimeError('J01 교차로 도착 판정 실패')
+      log('waypoint_ready',target='J01',method=method,arrival_verified=True)
+      hold('d',D_AFTER_JUNCTION,'J01 -> east test')
+      set_key('')
+      log('complete',target='J01',east_seconds=D_AFTER_JUNCTION)
+      return True
+  except Exception as exc:
+    log('stopped',error=str(exc),traceback=traceback.format_exc())
+    return False
+  finally:
+    try:
+      if serial_used:
+        set_key('',force=True)
+    finally:
+      try:
+        overlay.close()
+      finally:
+        if serial_used:
+          close_serial()
+
+
+def main():
+  parser = argparse.ArgumentParser(description=__doc__)
+  parser.add_argument('--device',default='0')
+  parser.add_argument('--weights')
+  parser.add_argument('--no-overlay',action='store_true')
+  args = parser.parse_args()
+  return run(device=args.device,weights=args.weights,show_overlay=not args.no_overlay)
+
+
+if __name__ == '__main__':
+  raise SystemExit(0 if main() else 1)
