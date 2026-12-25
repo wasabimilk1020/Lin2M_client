@@ -1,4 +1,4 @@
-"""Dungeon 02 first test route: lane -> triangle -> J01 -> east 5 seconds."""
+"""Dungeon 02 YOLO test route: R01 -> J01 -> R02, with optional south obstacle avoidance."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -10,11 +10,25 @@ import traceback
 DUNGEON = Path(__file__).resolve().parents[1]
 ROOT = DUNGEON.parents[1]
 WEIGHTS = DUNGEON / 'models' / 'runs' / 'r01_j01' / 'weights' / 'best.pt'
+EXT_WEIGHTS = DUNGEON / 'models' / 'runs' / 'j01_r03' / 'weights' / 'best.pt'
 
 # Normal movement settings; all times in seconds, screen coordinates at 1280x720.
 S_TO_TRIANGLE = 2.0
 S_TO_JUNCTION = 3.0
-D_AFTER_JUNCTION = 5.0
+D_AFTER_JUNCTION = 5.0  # Legacy J01-only test.
+D_TO_DIAMOND = 25.0
+DIAMOND_SCAN_AFTER = 15.0
+D_AFTER_DIAMOND = 4.0
+CURVE_D_SECONDS = 3.0
+CURVE_DS_SECONDS = 2.0
+S_TO_CORNER = 8.0
+CORNER_SCAN_AFTER = 6.0
+A_AFTER_CORNER = 1.0
+S_TO_R02 = 15.0
+R02_SCAN_AFTER = 11.0
+LANDMARK_CENTER_RATIO = .30
+PILLAR_CLEARANCE = 35
+PILLAR_LOOKAHEAD = 230
 CONFIDENCE = .40
 LANE_EDGE_MARGIN = 20  # Pixels inside each stripe's inner edge.
 LANE_SINGLE_RATIO = .30
@@ -31,7 +45,9 @@ MAX_LOST_SCANS = 3
 HEARTBEAT = .4
 IMGSZ = 512
 NAMES = ('lane_stripe', 'triangle', 'junction_right')
-MASKS = {'': 0, 'w': 1, 'a': 2, 's': 4, 'd': 8}
+EXT_NAMES = ('diamond_ornament','left_corner_triangle','large_ornament','pillar_body','pillar_base')
+EXT_COLORS = ((75,202,255),(255,233,76),(255,128,204),(89,121,255),(130,239,116))
+MASKS = {'': 0, 'w': 1, 'a': 2, 's': 4, 'd': 8, 'wa': 3, 'as': 6, 'wd': 9, 'ds': 12}
 COLORS = ((255, 221, 22), (83, 231, 255), (211, 115, 247))
 
 
@@ -87,6 +103,62 @@ def single_lane_target(detections):
   return (x, py), key, tolerance
 
 
+def landmark_command(stage, detections):
+  """Steer to a broad area INSIDE the visible landmark; no extrapolated hidden center."""
+  cls = EXT_NAMES.index(stage)
+  candidates = [b for b in detections if int(b[5]) == cls and b[4] >= CONFIDENCE]
+  if len(candidates) != 1:
+    return None
+  x1,y1,x2,y2 = candidates[0][:4]
+  width,height = x2-x1,y2-y1
+  if width < 24 or height < 24:
+    return None
+  px,py = PLAYER_FOOT
+  # R02 is a large room floor: aim at the visible near edge, not its hidden center.
+  x = x1+width*(.35 if stage == 'large_ornament' else .5)
+  y = y1+height*.5
+  ratio = .25 if stage == 'diamond_ornament' else LANDMARK_CENTER_RATIO
+  tx = min(width*.33, max(22.,width*ratio))
+  ty = min(height*.40, max(25.,height*ratio))
+  horizontal = 'd' if px < x-tx else 'a' if px > x+tx else ''
+  vertical = 's' if py < y-ty else 'w' if py > y+ty else ''
+  key = {'dw':'wd','aw':'wa'}.get(horizontal+vertical,horizontal+vertical)
+  return (x,y),key,(tx,ty)
+
+
+def pillar_command(detections, previous_side=''):
+  """South by default, avoid the projected pillar footprint with a stable side choice."""
+  px,py = PLAYER_FOOT
+  bases = [b for b in detections if int(b[5]) == 4 and b[4] >= CONFIDENCE]
+  bodies = [b for b in detections if int(b[5]) == 3 and b[4] >= CONFIDENCE]
+  ahead = [b for b in bases if b[3] >= py-45 and b[1] <= py+PILLAR_LOOKAHEAD]
+  # When a base is cropped by the bottom/UI, use the visible shaft conservatively.
+  for body in bodies:
+    if body[3] < py-15:
+      continue
+    if not any(min(body[2],b[2]) > max(body[0],b[0]) for b in bases):
+      ahead.append(body)
+  threats = [b for b in ahead if b[0]-PILLAR_CLEARANCE <= px <= b[2]+PILLAR_CLEARANCE]
+  if not threats:
+    return 's','',None
+  left = min(b[0] for b in threats)-PILLAR_CLEARANCE
+  right = max(b[2] for b in threats)+PILLAR_CLEARANCE
+  # Extend the proposed bypass past any neighbouring pillar on the same side.
+  for _ in ahead:
+    for b in ahead:
+      if b[0]-PILLAR_CLEARANCE <= left <= b[2]+PILLAR_CLEARANCE:
+        left = min(left,b[0]-PILLAR_CLEARANCE-1)
+      if b[0]-PILLAR_CLEARANCE <= right <= b[2]+PILLAR_CLEARANCE:
+        right = max(right,b[2]+PILLAR_CLEARANCE+1)
+  choices = {side:x for side,x in (('a',left),('d',right)) if 60 <= x <= 1220}
+  if not choices:
+    return '','',None
+  side = previous_side if previous_side in choices else min(choices,key=lambda k:abs(choices[k]-px))
+  close = any(b[1] <= py+75 for b in threats)
+  key = side if close else ('as' if side == 'a' else 'ds')
+  return key,side,((choices[side],py),key,(20.,30.))
+
+
 def map_arrived(position, route):
   segment = next(s for s in route['segments'] if s['from'] == 'R01' and s['to'] == 'J01')
   x, y = position
@@ -94,7 +166,8 @@ def map_arrived(position, route):
   return segment['map_arrival'] == 'exact_exit_cells' and cell in segment['exit']
 
 
-def run(device=0, weights=None, auto_start=False, show_overlay=True):
+def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R02',
+        extension_weights=None, south_seconds=0.):
   import cv2
   import numpy as np
   import pyautogui
@@ -105,12 +178,26 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
   from yolo_navigation.model_cache import load_model
   from yolo_navigation.scan_timing import predict, scan_times
 
+  if target not in ('J01','R02','pillar_test') or south_seconds < 0:
+    raise ValueError('잘못된 테스트 목표 또는 남쪽 이동 시간')
+  if target == 'pillar_test' and south_seconds <= 0:
+    raise ValueError('pillar_test는 --south-seconds가 필요합니다.')
   model_path = Path(weights) if weights else WEIGHTS
-  model = load_model(model_path, device)
-  if tuple(model.names[i] for i in range(len(model.names))) != NAMES:
-    raise ValueError(f'잘못된 YOLO 클래스: {model.names}')
+  ext_path = Path(extension_weights) if extension_weights else EXT_WEIGHTS
+  model = ext_model = None
+  active_names,active_colors = NAMES,COLORS
+  if target != 'pillar_test':
+    model = load_model(model_path, device)
+    if tuple(model.names[i] for i in range(len(model.names))) != NAMES:
+      raise ValueError(f'잘못된 YOLO 클래스: {model.names}')
+  if target != 'J01':
+    if not ext_path.is_file():
+      raise FileNotFoundError(f'새 문양 학습 후 모델을 준비하세요: {ext_path}')
+    ext_model = load_model(ext_path, device)
+    if tuple(ext_model.names[i] for i in range(len(ext_model.names))) != EXT_NAMES:
+      raise ValueError(f'잘못된 추가 YOLO 클래스: {ext_model.names}')
   debug_run = ROOT / 'debug' / DUNGEON.name / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-  run_dir = debug_run / 'r01_j01'
+  run_dir = debug_run / ('r02_r03' if target == 'pillar_test' else 'r01_j01')
   run_dir.mkdir(parents=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
@@ -187,8 +274,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     for box in boxes:
       cls = int(box[5])
       rect = list(map(round, box[:4]))
-      label = f'{NAMES[cls]} {box[4]:.0%}'
-      color = COLORS[cls]
+      label = f'{active_names[cls]} {box[4]:.0%}'
+      color = active_colors[cls]
       marks.append({'rect':rect,'label':label,'color':'#%02x%02x%02x'%color[::-1]})
       cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), color, 2)
       cv2.putText(drawn,label,(rect[0],max(20,rect[1]-5)),cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
@@ -208,6 +295,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
         cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), color, 2)
         cv2.putText(drawn, label, (left_x, py-16), cv2.FONT_HERSHEY_SIMPLEX,.6,color,2)
         marks.append({'rect':rect,'label':label,'color':'#%02x%02x%02x'%color[::-1]})
+      if isinstance(target[2],tuple):
+        tx,ty = target[2]
+        rect = [round(x-tx),round(y-ty),round(x+tx),round(y+ty)]
+        cv2.rectangle(drawn,tuple(rect[:2]),tuple(rect[2:]),(0,255,0),2)
+        marks.append({'rect':rect,'label':'TARGET AREA','color':'#00ff00'})
       cv2.drawMarker(drawn,(x,y),(255,0,255),cv2.MARKER_CROSS,24,2)
       marks.append({'rect':[x-8,y-8,x+8,y+8],'label':'TARGET','color':'#ff00ff'})
     mode = f' | {lane_mode}' if lane_mode else ''
@@ -216,7 +308,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     cv2.imwrite(str(run_dir/f'{seq:04d}_overlay.jpg'),drawn)
     log('floor_scan', frame=seq, stage=stage, detections=boxes,
         target=target[0] if target else None, tolerance=target[2] if target else None,
-        key=active or 'STOP', status='centered' if target and not target[1] else
+        key=active or 'STOP', status=('avoiding' if target else 'clear' if active else 'blocked')
+        if stage == 'pillar_avoidance' else 'centered' if target and not target[1] else
         'tracking' if target else 'not found', **({'lane_mode':lane_mode} if lane_mode else {}))
 
   def align(stage, initial_key='', confirmations=1, continue_key=None):
@@ -344,6 +437,96 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
         if not completed or not continue_key:
           set_key('')
 
+  def use_extension(segment):
+    nonlocal model,active_names,active_colors,run_dir
+    model,active_names,active_colors = ext_model,EXT_NAMES,EXT_COLORS
+    run_dir = debug_run/segment
+    run_dir.mkdir(parents=True,exist_ok=True)
+    log('model',path=str(ext_path),classes=active_names)
+
+  def drive_to_landmark(stage, key, total, start_scan, continue_key=''):
+    if not 0 <= start_scan <= total:
+      raise ValueError(f'{stage}: 잘못된 이동/탐지 시간')
+    log('landmark_drive_start',stage=stage,key=key,total_seconds=total,scan_after=start_scan)
+    hold(key,start_scan,stage+' initial')
+    deadline = time.monotonic()+total-start_scan
+    alignment_deadline = None
+    active = key
+    misses = 0
+    next_scan = time.monotonic()
+    # Keep the blind motion continuous, but never drive beyond its time limit.
+    with ThreadPoolExecutor(max_workers=1) as worker:
+      while True:
+        keys.check()
+        now = time.monotonic()
+        if alignment_deadline is not None and now >= alignment_deadline:
+          break
+        if alignment_deadline is None and now >= deadline:
+          active = ''
+        set_key(active)
+        if now < next_scan:
+          time.sleep(min(.02,next_scan-now))
+          continue
+        next_scan = now+SCAN_INTERVAL
+        motion_end = deadline if alignment_deadline is None else alignment_deadline
+        frame,boxes,timing = scan(worker,active,motion_end)
+        now = time.monotonic()
+        goal = landmark_command(stage,boxes)
+        if goal:
+          if alignment_deadline is None:
+            alignment_deadline = now+ALIGN_SECONDS
+            log('landmark_detected',stage=stage,target=goal[0])
+          misses = 0
+          active = goal[1]
+          if not active:
+            set_key(continue_key)
+            mark(stage,frame,boxes,goal,continue_key,timing)
+            log('alignment_ready',stage=stage,method='yolo',target=goal[0])
+            return
+        elif alignment_deadline is None:
+          if now >= deadline:
+            set_key('')
+            mark(stage,frame,boxes,None,'',timing)
+            break
+          active = key
+        else:
+          active = ''
+          misses += 1
+        set_key(active)
+        mark(stage,frame,boxes,goal,active,timing)
+        if misses >= MAX_LOST_SCANS:
+          break
+    set_key('')
+    raise RuntimeError(stage+' 문양 정렬 실패')
+
+  def avoid_pillars(seconds):
+    use_extension('r02_r03')
+    log('pillar_drive_start',seconds=seconds,key='s')
+    # Inspect the first frame before moving; afterward steer continuously.
+    end = time.monotonic()+seconds
+    next_scan = time.monotonic()
+    side = active = ''
+    with ThreadPoolExecutor(max_workers=1) as worker:
+      while time.monotonic() < end:
+        keys.check()
+        now = time.monotonic()
+        set_key(active)
+        if now < next_scan:
+          time.sleep(min(.02,next_scan-now,end-now))
+          continue
+        next_scan = now+SCAN_INTERVAL
+        frame,boxes,timing = scan(worker,active,end)
+        if time.monotonic() >= end:
+          break
+        active,side,goal = pillar_command(boxes,side)
+        set_key(active)
+        mark('pillar_avoidance',frame,boxes,goal,active,timing)
+        log('pillar_steer',key=active or 'STOP',side=side,goal=goal[0] if goal else None)
+        if not active:
+          raise RuntimeError('기둥 회피 방향 확보 실패')
+    set_key('')
+    log('pillar_drive_end',arrival_verified=False,reason='R03 arrival landmark not configured')
+
   def map_fallback():
     from waypoint_navigation import waypoint_position as nav_position
     set_key('')
@@ -366,11 +549,18 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     return arrived
 
   try:
-    log('start', route=['R01','J01'], model=str(model_path))
+    route = ['R02','R03'] if target == 'pillar_test' else ['R01','J01']+(['R02'] if target == 'R02' else [])
+    if target == 'R02' and south_seconds:
+      route.append('R03')
+    log('start',route=route,model=str(ext_path if target == 'pillar_test' else model_path))
     if not auto_start:
-      print('R01에서 게임 창을 활성화하고 F8을 누르세요. F12로 취소합니다.')
+      print(('R02' if target == 'pillar_test' else 'R01')+'에서 게임 창을 활성화하고 F8을 누르세요. F12로 취소합니다.')
       recorder.wait_for_start(keys)
     with recorder.timer_resolution():
+      if target == 'pillar_test':
+        avoid_pillars(south_seconds)
+        log('complete',target='R03_approach_test',arrival_verified=False)
+        return True
       if not align('lane_stripe',confirmations=2,continue_key='s'):
         raise RuntimeError('R01 세 줄 사이 진입 실패')
       hold('s',max(0., S_TO_TRIANGLE-lane_search_seconds),'R01 -> triangle')
@@ -384,9 +574,26 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
       else:
         raise RuntimeError('J01 교차로 도착 판정 실패')
       log('waypoint_ready',target='J01',method=method,arrival_verified=True)
-      hold('d',D_AFTER_JUNCTION,'J01 -> east test')
-      set_key('')
-      log('complete',target='J01',east_seconds=D_AFTER_JUNCTION)
+      if target == 'J01':
+        hold('d',D_AFTER_JUNCTION,'J01 -> east test')
+        set_key('')
+        log('complete',target='J01',east_seconds=D_AFTER_JUNCTION)
+        return True
+      use_extension('j01_r02')
+      drive_to_landmark('diamond_ornament','d',D_TO_DIAMOND,DIAMOND_SCAN_AFTER,'d')
+      hold('d',D_AFTER_DIAMOND,'diamond -> curve')
+      hold('d',CURVE_D_SECONDS,'curve d')
+      hold('ds',CURVE_DS_SECONDS,'curve ds')
+      drive_to_landmark('left_corner_triangle','s',S_TO_CORNER,CORNER_SCAN_AFTER,'a')
+      log('room_reference_ready',reference='R01 corner',method='yolo',arrival_verified=True)
+      hold('a',A_AFTER_CORNER,'corner -> south')
+      drive_to_landmark('large_ornament','s',S_TO_R02,R02_SCAN_AFTER)
+      log('waypoint_ready',target='R02',method='yolo',arrival_verified=True)
+      if south_seconds:
+        avoid_pillars(south_seconds)
+        log('complete',target='R03_approach_test',arrival_verified=False)
+      else:
+        log('complete',target='R02',arrival_verified=True)
       return True
   except Exception as exc:
     log('stopped',error=str(exc),traceback=traceback.format_exc())
@@ -408,9 +615,16 @@ def main():
   parser.add_argument('--device',default='0')
   parser.add_argument('--weights')
   parser.add_argument('--no-overlay',action='store_true')
+  parser.add_argument('--target',choices=('J01','R02','pillar_test'),default='R02')
+  parser.add_argument('--extension-weights')
+  parser.add_argument('--south-seconds',type=float,default=0.,
+                      help='R02 이후 남쪽 기둥 회피 테스트 시간 (R03 도착 판정 아님)')
   args = parser.parse_args()
-  return run(device=args.device,weights=args.weights,show_overlay=not args.no_overlay)
+  return run(device=args.device,weights=args.weights,show_overlay=not args.no_overlay,
+             target=args.target,extension_weights=args.extension_weights,south_seconds=args.south_seconds)
 
 
 if __name__ == '__main__':
   raise SystemExit(0 if main() else 1)
+
+
