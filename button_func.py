@@ -391,12 +391,37 @@ def switch_get_item(sio, data, btn_name, character_name, handle):
     if not success:
       return False, {"message": f"{btn_name} 실패"}
 
-  elif btn_name=="희귀":
-    success, _ = img_search_utils.searchImg('blueItem.png', beforeDelay=1, afterDelay=1, _region=(1190,400,200,150))
-    if not success:
-      return False, {"message": "희귀 클릭 실패"}
-    
-    img_search_utils.caputure_image(name, 1280, 450, sio) #name, x, y, sio
+  elif btn_name in ("희귀분해ON", "희귀분해OFF"):
+    mask = data[4] if btn_name == "희귀분해ON" else 0
+
+    regions = {
+      1: (1375, 465, 100, 65),
+      2: (1375, 520, 100, 65),
+      4: (1375, 590, 100, 65),
+    }
+
+    for bit, region in regions.items():
+      if mask & bit:
+        click_img = 'green_item_off.png'
+        target_img = 'green_item_on.png'
+      else:
+        click_img = 'green_item_on.png'
+        target_img = 'green_item_off.png'
+
+      img_search_utils.searchImg(
+        click_img, beforeDelay=0.5, afterDelay=0,
+        _region=region
+      )
+
+      success, _ = img_search_utils.searchImg(
+        target_img, beforeDelay=1, afterDelay=0,
+        justChk=True, _region=region
+      )
+
+      if not success:
+        return False, {
+          "message": f"{btn_name} 조건 {bit.bit_length()} 실패"
+        }
 
   escKey()  #나가기
   time.sleep(1)
