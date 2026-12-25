@@ -689,14 +689,28 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       use_extension('r02_r03')
       hold('d',D_AFTER_DIAMOND,'R02 -> curve')
       curve()
-      drive_to_landmark('left_corner_triangle','s',S_TO_CORNER,CORNER_SCAN_AFTER)
-      log('waypoint_ready',target='R03',method='yolo',arrival_verified=True)
+      if drive_to_landmark('left_corner_triangle','s',S_TO_CORNER,CORNER_SCAN_AFTER,
+                           raise_on_failure=False):
+        method = 'yolo'
+      else:
+        method = map_fallback('R03',lambda: drive_to_landmark(
+          'left_corner_triangle','',BLIND_SCAN_SECONDS,0,raise_on_failure=False))
+        if not method:
+          raise RuntimeError('R03 문양 정렬 및 지도 보조 도착 판정 실패')
+      log('waypoint_ready',target='R03',method=method,arrival_verified=True)
       if target == 'R03':
         log('complete',target='R03',arrival_verified=True)
         return True
       use_extension('r03_r04')
-      drive_to_landmark('large_ornament','s',S_TO_R04,R04_SCAN_AFTER,avoid_obstacles=True)
-      log('waypoint_ready',target='R04',method='yolo',arrival_verified=True)
+      if drive_to_landmark('large_ornament','s',S_TO_R04,R04_SCAN_AFTER,
+                           avoid_obstacles=True,raise_on_failure=False):
+        method = 'yolo'
+      else:
+        method = map_fallback('R04',lambda: drive_to_landmark(
+          'large_ornament','',BLIND_SCAN_SECONDS,0,avoid_obstacles=True,raise_on_failure=False))
+        if not method:
+          raise RuntimeError('R04 문양 정렬 및 지도 보조 도착 판정 실패')
+      log('waypoint_ready',target='R04',method=method,arrival_verified=True)
       log('complete',target='R04',arrival_verified=True)
       return True
   except Exception as exc:
