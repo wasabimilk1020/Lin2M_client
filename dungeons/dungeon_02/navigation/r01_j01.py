@@ -24,8 +24,9 @@ CURVE_S_OFF = .6
 CURVE_S_ON = .4
 S_TO_CORNER = 8.0
 CORNER_SCAN_AFTER = 6.0
-R03_LEFT_OFFSET = 35.0
-R03_LEFT_TOLERANCE = 15.0
+R03_RIGHT_OFFSET = 35.0
+R03_RIGHT_TOLERANCE = 15.0
+R03_A_AFTER_ALIGN = 2.0
 S_TO_R04 = 15.0
 R04_SCAN_AFTER = 11.0
 LANDMARK_CENTER_RATIO = .30
@@ -123,8 +124,8 @@ def landmark_command(stage, detections):
   tx = min(width*.33, max(22.,width*ratio))
   ty = min(height*.40, max(25.,height*ratio))
   if stage == 'left_corner_triangle':
-    x = x1-R03_LEFT_OFFSET
-    tx = R03_LEFT_TOLERANCE
+    x = x2+R03_RIGHT_OFFSET
+    tx = R03_RIGHT_TOLERANCE
   horizontal = 'd' if px < x-tx else 'a' if px > x+tx else ''
   vertical = 's' if py < y-ty else 'w' if py > y+ty else ''
   key = {'dw':'wd','aw':'wa'}.get(horizontal+vertical,horizontal+vertical)
@@ -697,6 +698,10 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
           'left_corner_triangle','',BLIND_SCAN_SECONDS,0,raise_on_failure=False))
         if not method:
           raise RuntimeError('R03 문양 정렬 및 지도 보조 도착 판정 실패')
+      # Map arrival already uses the left-side destination; do not move twice.
+      if method == 'yolo':
+        hold('a',R03_A_AFTER_ALIGN,'R03 left move after right alignment')
+        set_key('')
       log('waypoint_ready',target='R03',method=method,arrival_verified=True)
       if target == 'R03':
         log('complete',target='R03',arrival_verified=True)
