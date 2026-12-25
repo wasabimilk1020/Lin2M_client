@@ -1,0 +1,9 @@
+path: .
+train: images/train
+val: images/val
+names:
+  0: diamond_ornament
+  1: left_corner_triangle
+  2: large_ornament
+  3: pillar_body
+  4: pillar_base
