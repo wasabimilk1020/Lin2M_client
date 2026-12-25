@@ -16,7 +16,7 @@ S_TO_TRIANGLE = 3.0
 S_TO_JUNCTION = 3.0
 D_AFTER_JUNCTION = 5.0
 CONFIDENCE = .40
-LANE_CENTER_RATIO = .06
+LANE_EDGE_MARGIN = 20  # Pixels inside each stripe's inner edge.
 TRIANGLE_CENTER_RATIO = .40
 JUNCTION_CENTER_RATIO = .10
 PLAYER_FOOT = (640, 415)
@@ -45,13 +45,16 @@ def target_command(stage, detections):
     # Both floor strips are needed, even if both are on one side of the player.
     if len(candidates) != 2:
       return None
-    left, right = sorted(map(center, candidates))
-    span = right[0]-left[0]
-    if not 200 <= span <= 850 or abs(right[1]-left[1]) > 55:
+    left, right = sorted(candidates, key=lambda b: center(b)[0])
+    span = center(right)[0]-center(left)[0]
+    # The stripes can be detected at different heights. Use their inner edges.
+    safe_left = left[2]+LANE_EDGE_MARGIN
+    safe_right = right[0]-LANE_EDGE_MARGIN
+    if not 200 <= span <= 850 or safe_left >= safe_right:
       return None
-    x = (right[0]+left[0])/2
-    tolerance = max(20, span*LANE_CENTER_RATIO)
-    return (x, py), 'd' if x-px > tolerance else 'a' if px-x > tolerance else '', tolerance
+    x = (safe_left+safe_right)/2
+    tolerance = (safe_right-safe_left)/2
+    return (x, py), 'd' if px < safe_left else 'a' if px > safe_right else '', tolerance
 
   if stage == 'junction_right':
     candidates = [b for b in candidates if center(b)[0] > px+25 and b[3]-b[1] >= 150]
@@ -176,6 +179,14 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
     marks.append({'rect':[px-8,py-8,px+8,py+8],'label':'PLAYER','color':'#ffffff'})
     if target:
       x,y = map(round,target[0])
+      if stage == 'lane_stripe':
+        tolerance = target[2]
+        left_x = round(target[0][0]-tolerance)
+        right_x = round(target[0][0]+tolerance)
+        rect = [left_x, py-12, right_x, py+12]
+        cv2.rectangle(drawn, tuple(rect[:2]), tuple(rect[2:]), (0,255,0), 2)
+        cv2.putText(drawn, 'LANE SAFE', (left_x, py-16), cv2.FONT_HERSHEY_SIMPLEX,.6,(0,255,0),2)
+        marks.append({'rect':rect,'label':'LANE SAFE','color':'#00ff00'})
       cv2.drawMarker(drawn,(x,y),(255,0,255),cv2.MARKER_CROSS,24,2)
       marks.append({'rect':[x-8,y-8,x+8,y+8],'label':'TARGET','color':'#ff00ff'})
     overlay.show(stage, f'{active.upper() or "STOP"} | {timing["total_ms"]:.0f}ms', marks)
@@ -266,8 +277,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True):
       print('R01에서 게임 창을 활성화하고 F8을 누르세요. F12로 취소합니다.')
       recorder.wait_for_start(keys)
     with recorder.timer_resolution():
-      if not align('lane_stripe',confirmations=2):
-        raise RuntimeError('R01 세 줄 중앙 정렬 실패')
+      if not align('lane_stripe',confirmations=2,continue_key='s'):
+        raise RuntimeError('R01 세 줄 사이 진입 실패')
       hold('s',S_TO_TRIANGLE,'R01 -> triangle')
       if not align('triangle',initial_key='s',continue_key='s'):
         raise RuntimeError('삼각형 문양 정렬 실패')
