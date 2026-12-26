@@ -51,7 +51,7 @@ def stop_attack():
     )
 
     if success and i < 2:
-      schedule, _ = img_search_utils.img_matchTemplate(
+      schedule, data = img_search_utils.img_matchTemplate(
         ["schedule.png"],
         1239, 428, 243, 237,
         confidence=0.8,
@@ -60,8 +60,8 @@ def stop_attack():
       )
 
       if schedule:
-        # 스케줄 중지 동작
-        pass
+        _, _, (sx, sy) = data
+        randClick(sx, sy, 43, 37, 0)
       else:
         keyboard('f')
 
