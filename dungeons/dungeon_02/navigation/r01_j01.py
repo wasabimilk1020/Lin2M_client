@@ -653,8 +653,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       if not options:
         break
       _,key = min(options,key=lambda item:item[0])
-      log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=.2)
-      hold(key,.2,map_target+' map assist')
+      log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=1)
+      hold(key,1,map_target+' map assist')
       set_key('')
       if retry_yolo():
         return 'yolo'
