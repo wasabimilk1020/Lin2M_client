@@ -864,6 +864,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       goal = map_targets[target]
       allowed = map_areas[target]
     entry = nodes[target]['segments'][exit_target]['entry'] if exit_target else ()
+    if target=='R06' and exit_target:
+      allowed = allowed.copy()
+      for x,y in entry:
+        allowed[y,x] = True
     overlay.show('MAP CHECK',target,[click_area_box()])
 
     def capture(fm, filename):
@@ -911,21 +915,16 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         return 'entry_arrived'
       if target=='R19':
         return 'outside'
-      bounds = nodes['R06']['exit_targets'][exit_target]['approach_bounds']
-      left, top, right, bottom = bounds
-      goals = set()
-      for y,x in zip(*np.nonzero(allowed)):
-        px,py = nav.to_pixel((x,y))
-        if left <= px <= right and top <= py <= bottom:
-          goals.add((int(x),int(y)))
       log({'event':'torch_map','target':exit_target,'position':current,
-           'bounds':bounds,'in_zone':start_cell in goals})
-      if start_cell in goals:
-        return False
-      path = nav.grid_search(grid,clearance,start_cell,goals,allowed)
-      if not path or len(path)<2:
-        raise RuntimeError(exit_target+' 횃불 입구 보조 경로 없음')
-      key,ms,_ = nav.next_command(path,current,nav.INITIAL_SPEED)
+           'entry_cells':sorted(entry),'arrival_verified':False})
+      if start_cell in entry:
+        # A position snapped from a wall cell is not necessarily an arrival.
+        key,ms,_,_ = nav.local_command(grid,clearance,current,entry,allowed,{},set())
+      else:
+        path = nav.grid_search(grid,clearance,start_cell,entry,allowed)
+        if not path or len(path)<2:
+          raise RuntimeError(exit_target+' 횃불 입구 보조 경로 없음')
+        key,ms,_ = nav.next_command(path,current,nav.INITIAL_SPEED)
       move(exit_target,key,min(MAX_MAP_STEP_MS,ms),False)
       return True
     goal_cell = nav.nearest_open(grid,goal)

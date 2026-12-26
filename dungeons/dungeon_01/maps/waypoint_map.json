@@ -12498,31 +12498,13 @@
   ],
   "r06_exit_targets": {
     "R12": {
-      "segment": "C09",
-      "approach_bounds": [
-        343,
-        381,
-        355,
-        402
-      ]
+      "segment": "C09"
     },
     "R18": {
-      "segment": "C10",
-      "approach_bounds": [
-        367,
-        353,
-        397,
-        365
-      ]
+      "segment": "C10"
     },
     "R07": {
-      "segment": "C08",
-      "approach_bounds": [
-        432,
-        390,
-        444,
-        417
-      ]
+      "segment": "C08"
     }
   }
 }

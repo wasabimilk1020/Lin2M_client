@@ -128,7 +128,6 @@ def correction(pair, foot, right, forward):
 
 def traverse(target, timed, observe, approach, steer, set_key, wait, check,
              clock=time.monotonic, log=None):
-  in_zone = False
   entry_arrived = False
   misses = moves = map_moves = single_moves = centered = 0
   previous = None
@@ -158,7 +157,6 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
         if key:
           single_moves += 1
           misses = 0
-          in_zone = False
           drive(key, cycle)
           continue
         pair = None
@@ -169,13 +167,12 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
         centered = 0
         misses += 1
         if misses >= 3:
-          if in_zone or map_moves >= 8:
+          if map_moves >= 8:
             raise RuntimeError(target+(' 입구 위쪽 횃불 미검출' if target=='R07' else ' 입구 횃불 쌍 미검출'))
           outcome = approach(target)
           if outcome == 'entry_arrived':
             entry_arrived = True
             break
-          in_zone = not outcome
           map_moves += 1
           misses = 0
         else:
@@ -199,7 +196,6 @@ def traverse(target, timed, observe, approach, steer, set_key, wait, check,
         if moves >= 40:
           break
         moves += 1
-        in_zone = False
         drive(key, cycle)
       else:
         drive('')

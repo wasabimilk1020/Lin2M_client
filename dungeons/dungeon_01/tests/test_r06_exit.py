@@ -84,6 +84,17 @@ class R07TraverseTests(unittest.TestCase):
     self.assertEqual(observe.call_count,3)
     approach.assert_called_once_with('R07')
 
+  def test_map_movement_continues_until_entry_arrival(self):
+    for target in ('R07','R12','R18'):
+      with self.subTest(target=target):
+        timed = Mock(side_effect=['d',None])
+        observe = Mock(return_value=None)
+        approach = Mock(side_effect=[True,True,'entry_arrived'])
+        r06_exit.traverse(target,timed,observe,approach,Mock(),Mock(),Mock(),Mock(),clock=lambda: 0.)
+        self.assertEqual(approach.call_args_list,[call(target)]*3)
+        self.assertEqual(observe.call_count,9)
+        self.assertEqual(timed.call_args_list,[call(target,True),call(target,False)])
+
 
 if __name__ == '__main__':
   unittest.main()
