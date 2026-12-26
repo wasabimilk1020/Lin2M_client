@@ -11,6 +11,7 @@ import win32con
 from log_context import trace_step, log_event
 from waypoint_navigation.waypoint_click_route import live
 import random
+from datetime import datetime
 
 def start_attack():
   x, y, width, height = (1340, 530, 40, 35)
@@ -1134,6 +1135,18 @@ def unparty(sio, data,btn_name, character_name, handle):
 def party_dungeon(sio, data, btn_name, character_name, handle):
   coord = data
   charging = data[4]
+
+  weekday_dungeon = {
+    0: "카이트해적",    # 월요일
+    1: "네뷸라이트",    # 화요일
+    2: "회색제단",     # 수요일
+    3: "최후정원",     # 목요일
+    4: "케트라",        # 금요일
+    5: "봉인사원",      # 토요일
+    6: "봉인사원"       # 일요일
+  }
+
+  btn_name = weekday_dungeon[datetime.now().weekday()]
 
   dungeon_info = {
     "봉인사원": "sealing_temple.png",
