@@ -13,8 +13,8 @@ WEIGHTS = DUNGEON / 'models' / 'runs' / 'r01_j01' / 'weights' / 'best.pt'
 EXT_WEIGHTS = DUNGEON / 'models' / 'runs' / 'j01_r03' / 'weights' / 'best.pt'
 
 # Normal movement settings; all times in seconds, screen coordinates at 1280x720.
-S_TO_TRIANGLE = 2.0
-S_TO_JUNCTION = 3.0
+S_TO_JUNCTION = 10.0
+JUNCTION_SCAN_AFTER = 5.5
 D_AFTER_JUNCTION = 5.0  # Legacy J01-only test.
 D_TO_DIAMOND = 25.0
 DIAMOND_SCAN_AFTER = 15.0
@@ -241,6 +241,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       set_key(key)
       time.sleep(max(0., min(.025, end-time.monotonic())))
     # No stop at the transition into scanning; caller changes the key if needed.
+    return end
 
   def curve():
     if CURVE_SECONDS <= 0 or CURVE_S_OFF <= 0 or CURVE_S_ON <= 0:
@@ -336,9 +337,13 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         if stage == 'pillar_avoidance' else 'centered' if target and not target[1] else
         'tracking' if target else 'not found', **({'lane_mode':lane_mode} if lane_mode else {}))
 
-  def align(stage, initial_key='', confirmations=1, continue_key=None):
+  def align(stage, initial_key='', confirmations=1, continue_key=None, approach_deadline=None):
     nonlocal lane_search_seconds
     start = next_scan = time.monotonic()
+    end = start+ALIGN_SECONDS if approach_deadline is None else approach_deadline
+    if start >= end:
+      set_key('')
+      return False
     active = initial_key
     set_key(active)
     seen = False
@@ -358,10 +363,12 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     log('alignment_start', stage=stage)
     with ThreadPoolExecutor(max_workers=1) as worker:
       try:
-        while time.monotonic()-start < ALIGN_SECONDS:
+        while time.monotonic() < end:
           keys.check()
           now = time.monotonic()
-          move_deadline = pair_hold_until
+          if now >= end:
+            break
+          move_deadline = pair_hold_until if approach_deadline is None else approach_deadline
           if single_started is not None:
             move_deadline = single_started+LANE_SEARCH_SECONDS-lane_search_seconds
             if now >= move_deadline:
@@ -373,11 +380,17 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
             move_deadline = pair_hold_until = None
           set_key(active)
           now = time.monotonic()
+          if approach_deadline is not None and now >= end:
+            break
           if now < next_scan:
-            time.sleep(min(.02,next_scan-now))
+            time.sleep(max(0.,min(.02,next_scan-now,end-now)))
             continue
           next_scan = now+SCAN_INTERVAL
           frame, boxes, timing = scan(worker,active,move_deadline)
+          if approach_deadline is not None and time.monotonic() >= end:
+            set_key('')
+            log('alignment_timeout',stage=stage,reason='approach_deadline')
+            return False
           target = target_command(stage,boxes)
           if stage == 'lane_stripe':
             now = time.monotonic()
@@ -446,15 +459,17 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
             # Do not chase a lost or unconfirmed target indefinitely.
             if seen or stage == 'lane_stripe':
               active = ''
-            if not seen and time.monotonic()-start >= BLIND_SCAN_SECONDS:
+            if approach_deadline is None and not seen and time.monotonic()-start >= BLIND_SCAN_SECONDS:
               active = ''
               set_key(active)
               mark(stage,frame,boxes,None,active,timing)
               return False
             set_key(active)
             mark(stage,frame,boxes,None,active,timing)
-            if seen and misses >= MAX_LOST_SCANS:
+            if approach_deadline is None and seen and misses >= MAX_LOST_SCANS:
               return False
+        if approach_deadline is not None:
+          log('alignment_timeout',stage=stage,reason='approach_deadline')
         return False
       finally:
         finish_single_search()
@@ -622,9 +637,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       if attempt == 5:
         break
       x,y = (int(p)//size for p in position)
-      # Only short, walkable cardinal moves near the exact exit cells.
+      # Keep the original distance limit unless a room-specific assist row allows it.
       distance = min(abs(x-ex)+abs(y-ey) for ex,ey in exits)
-      if distance > 5 or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]) or grid[y,x] != 0:
+      extended = any(row == y and left <= x <= right
+                     for row,left,right in segment.get('map_assist_rows', []))
+      if (distance > 5 and not extended) or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]) or grid[y,x] != 0:
         break
       options = []
       for key,dx,dy in (('s',0,1),('w',0,-1),('d',1,0),('a',-1,0)):
@@ -657,13 +674,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         avoid_pillars(south_seconds)
         log('complete',target='R04_approach_test',arrival_verified=False)
         return True
-      if not align('lane_stripe',confirmations=2,continue_key='s'):
+      if not align('lane_stripe',confirmations=2):
         raise RuntimeError('R01 세 줄 사이 진입 실패')
-      hold('s',max(0., S_TO_TRIANGLE-lane_search_seconds),'R01 -> triangle')
-      if not align('triangle',initial_key='s',continue_key='s'):
-        raise RuntimeError('삼각형 문양 정렬 실패')
-      hold('s',S_TO_JUNCTION,'triangle -> J01')
-      if align('junction_right',initial_key='s',confirmations=2):
+      scan_at = hold('s',JUNCTION_SCAN_AFTER,'R01 -> J01')
+      junction_deadline = scan_at+S_TO_JUNCTION-JUNCTION_SCAN_AFTER
+      if align('junction_right',initial_key='s',confirmations=2,approach_deadline=junction_deadline):
         method = 'yolo'
       else:
         method = map_fallback('J01',lambda: align('junction_right',confirmations=2))
