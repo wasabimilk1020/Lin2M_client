@@ -47,14 +47,11 @@ import serial_comm
 # ===== 함수 호출 코드 (기준값 예시: 110) =====
 # check_brightness((1339, 527, 43, 41), threshold=110)
 
-# x, y, width, height = (1340, 530, 40, 35)
-# green_ranges = [((40, 70, 75), (85, 255, 255))]
-# gray_ranges = [((0, 0, 70), (179, 30, 200))]
+x, y, width, height = (1340, 530, 40, 35)
+green_ranges = [((40, 70, 75), (85, 255, 255))]
+gray_ranges = [((0, 0, 70), (179, 65, 200))]
 
-# success, data = img_search_utils.check_hsv_pixels(
-#   x, y, width, height, gray_ranges, min_pixels=80
-# )
-# print(success, data)
-time.sleep(2)
-import button_func
-button_func.stop_attack()
+success, data = img_search_utils.check_hsv_pixels(
+  x, y, width, height, gray_ranges, min_pixels=1
+)
+print(success, data)

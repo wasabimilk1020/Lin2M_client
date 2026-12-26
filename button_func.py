@@ -15,7 +15,7 @@ import random
 def start_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
-  gray_ranges = [((0, 0, 70), (179, 30, 200))]
+  gray_ranges = [((0, 0, 70), (179, 65, 200))]
 
   for i in range(3):
     success, _ = img_search_utils.check_hsv_pixels(
@@ -37,7 +37,7 @@ def start_attack():
 def stop_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
-  gray_ranges = [((0, 0, 70), (179, 30, 200))]
+  gray_ranges = [((0, 0, 70), (179, 65, 200))]
 
   for i in range(3):
     success, _ = img_search_utils.check_hsv_pixels(
@@ -61,7 +61,7 @@ def stop_attack():
 
       if schedule:
         _, _, (sx, sy) = data
-        randClick(sx, sy, 43, 37, 0)
+        randClick(sx, sy, 43, 37, 0.5)
       else:
         keyboard('f')
 
