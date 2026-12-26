@@ -49,8 +49,21 @@ def stop_attack():
     success, _ = img_search_utils.check_hsv_pixels(
       x, y, width, height, green_ranges, min_pixels=80
     )
+
     if success and i < 2:
-      keyboard('f')
+      schedule, _ = img_search_utils.img_matchTemplate(
+        ["schedule.png"],
+        1239, 428, 243, 237,
+        confidence=0.8,
+        chk_cnt=1,
+        gray=True
+      )
+
+      if schedule:
+        # 스케줄 중지 동작
+        pass
+      else:
+        keyboard('f')
 
     time.sleep(1)
 
