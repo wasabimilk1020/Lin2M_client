@@ -25,7 +25,7 @@ CURVE_S_ON = .4
 S_TO_CORNER = 8.0
 CORNER_SCAN_AFTER = 6.0
 R03_RIGHT_OFFSET = 35.0
-R03_RIGHT_TOLERANCE = 15.0
+R03_RIGHT_TOLERANCE = 25.0
 R03_A_AFTER_ALIGN = 1.0
 S_TO_R04 = 15.0
 R04_SCAN_AFTER = 11.0
@@ -122,7 +122,8 @@ def landmark_command(stage, detections):
   y = y1+height*.5
   ratio = .25 if stage == 'diamond_ornament' else LANDMARK_CENTER_RATIO
   tx = min(width*.33, max(22.,width*ratio))
-  ty = min(height*.40, max(25.,height*ratio))
+  # ty = min(height*.40, max(25.,height*ratio))
+  ty = height * .50
   if stage == 'left_corner_triangle':
     x = x2+R03_RIGHT_OFFSET
     tx = R03_RIGHT_TOLERANCE
