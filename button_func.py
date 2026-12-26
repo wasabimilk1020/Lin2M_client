@@ -10,6 +10,7 @@ import win32gui
 import win32con
 from log_context import trace_step, log_event
 from waypoint_navigation.waypoint_click_route import live
+import random
 
 def start_attack():
   x, y, width, height = (1340, 530, 40, 35)
@@ -230,7 +231,32 @@ def dungeon(sio, data, btn_name, character_name, handle):
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
 
-    keyboard('6') #순간이동
+    if btn_name == "상아탑3층":
+      # 캐릭터 시야각 조정
+      dragValues = {'fromStartX':940, 'toStartX':970,
+                    'fromStartY':550, 'toStartY':570,
+                    'fromEndX':940, 'toEndX':970,
+                    'fromEndY':940, 'toEndY':970}
+      serial_comm.mouseDrag(dragValues)
+      time.sleep(1)
+
+      randMove(870,545,50,50,0)
+      amount = random_position(20, 20)
+      mouseWheel(-amount)
+
+      keyboard('r') #스캔 전환
+
+      room = random.choice(["R03", "R04"])
+
+      success = live(show_overlay=True, goal=room, dungeon_id="dungeon_02")
+      if not success:
+        return False, {"message": f"{room} 이동 실패"}
+
+      success, message = start_attack()
+      if not success:
+        return False, {"message": message}
+    else:
+      keyboard('6') #순간이동
 
   elif btn_name in oman_info:
     img_name, region, move_func, dungeon_id = oman_info[btn_name]
