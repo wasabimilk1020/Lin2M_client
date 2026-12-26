@@ -232,6 +232,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
       return False, {"message": f"{btn_name} 이동 실패"}
 
     if btn_name == "상아탑3층":
+      keyboard("f") #공격 중지
       # 캐릭터 시야각 조정
       dragValues = {'fromStartX':940, 'toStartX':970,
                     'fromStartY':550, 'toStartY':570,
