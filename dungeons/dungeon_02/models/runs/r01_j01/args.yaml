@@ -1,6 +1,6 @@
 task: detect
 mode: train
-model: yolo26n.pt
+model: dungeons/dungeon_02/models/runs/r01_j01/weights/best_before_overshoot.pt
 data: C:\Users\eunsu\Documents\Lineage2M_client\dungeons\dungeon_02\training\dataset\r01_j01_dataset\data_local.yaml
 epochs: 100
 time: null
