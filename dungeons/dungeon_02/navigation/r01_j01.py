@@ -122,8 +122,7 @@ def landmark_command(stage, detections):
   y = y1+height*.5
   ratio = .25 if stage == 'diamond_ornament' else LANDMARK_CENTER_RATIO
   tx = min(width*.33, max(22.,width*ratio))
-  # ty = min(height*.40, max(25.,height*ratio))
-  ty = height * .50
+  ty = min(height*.40, max(25.,height*.35))
   if stage == 'left_corner_triangle':
     x = x2+R03_RIGHT_OFFSET
     tx = R03_RIGHT_TOLERANCE
