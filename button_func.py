@@ -17,11 +17,7 @@ def start_attack():
   green_ranges = [((40, 70, 75), (85, 255, 255))]
   gray_ranges = [((0, 0, 70), (179, 30, 200))]
 
-  keyboard('f')
-
   for i in range(3):
-    time.sleep(1)
-
     success, _ = img_search_utils.check_hsv_pixels(
       x, y, width, height, green_ranges, min_pixels=80
     )
@@ -34,8 +30,31 @@ def start_attack():
     if success and i < 2:
       keyboard('f')
 
+    time.sleep(1)
+
   return False, "공격 활성화 실패"
 
+def stop_attack():
+  x, y, width, height = (1340, 530, 40, 35)
+  green_ranges = [((40, 70, 75), (85, 255, 255))]
+  gray_ranges = [((0, 0, 70), (179, 30, 200))]
+
+  for i in range(3):
+    success, _ = img_search_utils.check_hsv_pixels(
+      x, y, width, height, gray_ranges, min_pixels=80
+    )
+    if success:
+      return True, "공격 비활성화 성공"
+
+    success, _ = img_search_utils.check_hsv_pixels(
+      x, y, width, height, green_ranges, min_pixels=80
+    )
+    if success and i < 2:
+      keyboard('f')
+
+    time.sleep(1)
+
+  return False, "공격 비활성화 실패"
 
 #data=[1142, 375, 10, 10, 0.0]=[x,y,xRange,yRange,delay]
 @trace_step
@@ -173,9 +192,14 @@ def dungeon(sio, data, btn_name, character_name, handle):
     _region=(498, 710, 223, 226)
   )
 
+  #던전 이동 전 사냥 중지
+  success, message = stop_attack()
+  if not success:
+    return False, {"message": message}
+
   if dungeon_name in dungeon_info:
     img_name, charging_key = dungeon_info[dungeon_name]
-
+      
     # 충전석 사용
     for i in range(charging):
       keyboard(charging_key)
@@ -232,7 +256,6 @@ def dungeon(sio, data, btn_name, character_name, handle):
       return False, {"message": f"{btn_name} 이동 실패"}
 
     if btn_name == "상아탑3층":
-      keyboard("f") #공격 중지
       # 캐릭터 시야각 조정
       dragValues = {'fromStartX':940, 'toStartX':970,
                     'fromStartY':550, 'toStartY':570,
@@ -252,10 +275,6 @@ def dungeon(sio, data, btn_name, character_name, handle):
       success = live(show_overlay=True, goal=room, dungeon_id="dungeon_02")
       if not success:
         return False, {"message": f"{room} 이동 실패"}
-
-      success, message = start_attack()
-      if not success:
-        return False, {"message": message}
     else:
       keyboard('6') #순간이동
 
@@ -318,15 +337,17 @@ def dungeon(sio, data, btn_name, character_name, handle):
     success = move_func(show_overlay=True, goal=room, dungeon_id=dungeon_id) #오만 이동 루틴
     if not success:
       return False, {"message": f"{room} 이동 실패"}
-    
-    success, message = start_attack()
-    if not success:
-      return False, {"message": message}
 
   #순간 이동 완료 체크
   success, _ = img_search_utils.searchImg('chk.png', beforeDelay=1, afterDelay=0, justChk=True, chkCnt=10, _region=(498, 710, 223, 226))
   if not success:
     return False, {"message": f"{btn_name} 순간이동 실패"}
+
+  # 던전 이동 완료 후 사냥 시작
+  success, message = start_attack()
+  if not success:
+    return False, {"message": message}
+  
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
 
   return True, {"action": "sleep", "message": "message:None"}
