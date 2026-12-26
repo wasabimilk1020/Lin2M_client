@@ -67,6 +67,7 @@ class DungeonSelectionTest(unittest.TestCase):
     self.assertEqual(route.load_candidate_detectors()['J01'].args[1], paths.REFS / 'route_floor_refs')
     self.assertEqual(route_landmarks.model(0, True).path, paths.MODELS / 'r06_star_wide.pt')
     self.assertEqual(r06_exit.weight_path('R07'), paths.MODELS / 'r06_torch_r07.pt')
+    self.assertEqual(r06_exit.altar_weight_path(), paths.MODELS / 'r07_altar.pt')
     return data
 
   def test_switch_and_return(self):

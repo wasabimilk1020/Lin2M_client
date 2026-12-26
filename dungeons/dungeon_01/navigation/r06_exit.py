@@ -13,6 +13,7 @@ from .yolo_r01_j01 import MASKS, SCAN_INTERVAL, MAX_SCAN_SECONDS
 
 WEIGHTS = MODELS / 'r06_torch.pt'
 R07_WEIGHTS = MODELS / 'r06_torch_r07.pt'
+R07_ALTAR_WEIGHTS = MODELS / 'r07_altar.pt'
 R07_TORCH_Y_OFFSET = 4.5
 R07_TORCH_X_OFFSET = .2
 R07_TORCH_SPAN = 5.0
@@ -44,6 +45,10 @@ def weight_path(target=None):
   return data_paths.MODELS / (R07_WEIGHTS if target == 'R07' else WEIGHTS).name
 
 
+def altar_weight_path():
+  return data_paths.MODELS / R07_ALTAR_WEIGHTS.name
+
+
 def detect(frame, device=0, target=None, timing=None):
   started = time.monotonic()
   model = load_model(weight_path(target), device)
@@ -66,26 +71,65 @@ def upper_torch_target(rows, with_centers=False):
   return (*goal,((x,y),)) if with_centers else goal
 
 
-def r07_gate(rows, with_centers=False):
+def r07_torch_candidates(rows):
   candidates = []
   for l,t,r,b,conf,*_ in rows:
     x,y = (l+r)/2,(t+b)/2
-    if conf>=.35 and 430<=x<=1250:
-      if b-t>=15:
-        candidates.append((x,y))
+    if conf>=.35 and 430<=x<=1250 and b-t>=15:
+      candidates.append((x,y,b-t))
+  return candidates
+
+
+def detect_altar(frame, rows, target=None, device=0, timing=None):
+  if target != 'R07' or len(r07_torch_candidates(rows)) != 1:
+    return None
+  started = time.monotonic()
+  model = load_model(altar_weight_path(), device)
+  result = predict(model, timing, started=started, source=frame, imgsz=640, conf=.35, device=device, verbose=False)
+  return result.boxes.data.cpu().tolist()
+
+
+def r07_altar_match(torch, altar_rows):
+  x,y,h = torch
+  matches = []
+  for row in altar_rows:
+    l,t,r,b,conf,*_ = row
+    if conf < .35:
+      continue
+    # Measure the gap to the visible altar box, including clipped altars.
+    gap = hypot(max(l-x,0,x-r),max(t-y,0,y-b))
+    if gap <= R07_TORCH_SPAN*h and y != (t+b)/2:
+      matches.append((gap,-conf,row))
+  # An altar on the opposite end of the doorway must not identify the torch.
+  return min(matches,key=lambda match: match[:2])[2] if matches else None
+
+
+def r07_gate(rows, with_centers=False, *, altar_rows=(), info=None):
+  candidates = r07_torch_candidates(rows)
   if len(candidates)==1:
-    return upper_torch_target(rows,with_centers)
+    x,y,h = candidates[0]
+    altar = r07_altar_match(candidates[0],altar_rows)
+    if altar is None:
+      if info is not None:
+        info['single_torch_source'] = 'legacy'
+      return upper_torch_target(rows,with_centers)
+    # A flame below its altar is the upper torch; above it is the lower torch.
+    direction = 1 if y > (altar[1]+altar[3])/2 else -1
+    if info is not None:
+      info.update(single_torch_source='altar', matched_altar=altar)
+    goal = (x+direction*R07_TORCH_X_OFFSET*h,y+direction*R07_TORCH_Y_OFFSET*h,R07_TORCH_SPAN*h)
+    return (*goal,((x,y),)) if with_centers else goal
   if len(candidates)!=2:
     return None
-  (x,y),(u,v) = sorted(candidates,key=lambda point: point[1])
+  (x,y,_),(u,v,_) = sorted(candidates,key=lambda point: point[1])
   span = hypot(u-x,v-y)
   goal = ((x+u)/2,(y+v)/2,span)
   return (*goal,((x,y),(u,v))) if with_centers else goal
 
 
-def gate(target, rows, with_centers=False):
+def gate(target, rows, with_centers=False, *, altar_rows=(), info=None):
   if target == 'R07':
-    return r07_gate(rows,with_centers)
+    return r07_gate(rows,with_centers,altar_rows=altar_rows,info=info)
   centers = []
   for l,t,r,b,*_ in rows:
     if min(l,t,1280-r,720-b) > 2:

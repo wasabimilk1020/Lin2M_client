@@ -704,6 +704,7 @@ def initialize_navigation(device=0, dungeon_id=data_paths.DEFAULT_DUNGEON):
   preload_models(device)
   r06_exit.load_model(r06_exit.weight_path(), device)
   r06_exit.load_model(r06_exit.weight_path('R07'), device)
+  r06_exit.load_model(r06_exit.altar_weight_path(), device)
   load_live_data()
   load_live_detectors()
   load_candidate_detectors()
@@ -1027,21 +1028,33 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     timing = {}
     rows = r06_exit.detect(frame,target=target,timing=timing)
     keys.check()
-    pair = r06_exit.gate(target,rows,with_centers=target == 'R07')
+    altar_rows = r06_exit.detect_altar(frame,rows,target=target,timing=timing) if target=='R07' else None
+    if altar_rows is not None:
+      keys.check()
+    info = {}
+    pair = r06_exit.gate(target,rows,with_centers=target == 'R07',
+                         altar_rows=altar_rows or (),info=info)
     times = scan_times(started, captured, time.monotonic(), timing)
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'TORCH {b[4]:.2f}',
               'color':'#ff9f43'} for b in rows]
+    for b in altar_rows or ():
+      selected = b == info.get('matched_altar')
+      boxes.append({'rect':list(map(round,b[:4])),
+                    'label':f'{"SELECTED " if selected else ""}ALTAR {b[4]:.2f}',
+                    'color':'#c67aff'})
     alignment = 'none'
     if pair:
       x,y = map(round,pair[:2])
       label = 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
       if target=='R07':
-        alignment = 'torch_pair' if len(pair[3])==2 else 'upper_torch'
-        label = 'TORCH PAIR TARGET' if alignment=='torch_pair' else 'UPPER TORCH TARGET'
+        alignment = ('torch_pair' if len(pair[3])==2 else
+                     'upper_torch' if pair[1] > pair[3][0][1] else 'lower_torch')
+        label = {'torch_pair':'TORCH PAIR TARGET','upper_torch':'UPPER TORCH TARGET',
+                 'lower_torch':'LOWER TORCH TARGET'}[alignment]
         for i,point in enumerate(pair[3]):
           u,v = map(round,point)
           boxes.append({'rect':[u-9,v-9,u+9,v+9],
-                        'label':'SELECTED UPPER TORCH' if i==0 else 'SELECTED LOWER TORCH',
+                        'label':'SELECTED UPPER TORCH' if i==0 and alignment!='lower_torch' else 'SELECTED LOWER TORCH',
                         'color':'#43bfff'})
         limit = max(20,.15*pair[2])
         right = np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS)
@@ -1058,13 +1071,14 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
          'gate':pair[:3] if pair else None,'active_key':active_key,
          'torch_centers':pair[3] if pair and len(pair) == 4 else None,
-         **({'alignment':alignment} if target=='R07' else {}),
-         **({'offset_y_ratio':r06_exit.R07_TORCH_Y_OFFSET} if alignment=='upper_torch' else {}), **times})
+         **({'alignment':alignment,'altar_detections':altar_rows,**info} if target=='R07' else {}),
+         **({'offset_y_ratio':r06_exit.R07_TORCH_Y_OFFSET * (1 if alignment=='upper_torch' else -1)}
+            if alignment in ('upper_torch','lower_torch') else {}), **times})
     if (target=='R07' and pair) or seq % 5 == 1 or not exit_mask:
       cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
       for box in boxes:
         l,t,r,b = box['rect']
-        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH','UPPER TORCH TARGET','TORCH PAIR TARGET') else (255,191,67) if box['color']=='#43bfff' else (67,159,255)
+        color = (138,229,80) if box['label'] in ('GATE','SINGLE TORCH','UPPER TORCH TARGET','LOWER TORCH TARGET','TORCH PAIR TARGET') else (255,191,67) if box['color']=='#43bfff' else (255,122,198) if box['color']=='#c67aff' else (67,159,255)
         if target=='R07' and box['label']=='ARRIVAL AREA':
           cv2.polylines(frame,[np.rint(area).astype(np.int32)],True,color,2)
         else:
