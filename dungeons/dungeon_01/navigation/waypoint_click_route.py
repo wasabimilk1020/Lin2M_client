@@ -1032,12 +1032,18 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     times = scan_times(started, captured, time.monotonic(), timing)
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'TORCH {b[4]:.2f}',
               'color':'#ff9f43'} for b in rows]
+    alignment = 'none'
     if pair:
       x,y = map(round,pair[:2])
-      label = 'UPPER TORCH TARGET' if target=='R07' else 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
+      label = 'SINGLE TORCH' if pair[2] == 0 else 'GATE'
       if target=='R07':
-        u,v = map(round,pair[3][0])
-        boxes.append({'rect':[u-9,v-9,u+9,v+9], 'label':'SELECTED UPPER TORCH', 'color':'#43bfff'})
+        alignment = 'torch_pair' if len(pair[3])==2 else 'upper_torch'
+        label = 'TORCH PAIR TARGET' if alignment=='torch_pair' else 'UPPER TORCH TARGET'
+        for i,point in enumerate(pair[3]):
+          u,v = map(round,point)
+          boxes.append({'rect':[u-9,v-9,u+9,v+9],
+                        'label':'SELECTED UPPER TORCH' if i==0 else 'SELECTED LOWER TORCH',
+                        'color':'#43bfff'})
         limit = max(20,.15*pair[2])
         right = np.array(RIGHT_AXIS)/np.linalg.norm(RIGHT_AXIS)
         forward = np.array(FORWARD_AXIS)/np.linalg.norm(FORWARD_AXIS)
@@ -1053,20 +1059,21 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
          'gate':pair[:3] if pair else None,'active_key':active_key,
          'torch_centers':pair[3] if pair and len(pair) == 4 else None,
-         **({'alignment':'upper_torch','offset_y_ratio':r06_exit.R07_TORCH_Y_OFFSET}
-            if target=='R07' else {}), **times})
+         **({'alignment':alignment} if target=='R07' else {}),
+         **({'offset_y_ratio':r06_exit.R07_TORCH_Y_OFFSET} if alignment=='upper_torch' else {}), **times})
     if (target=='R07' and pair) or seq % 5 == 1 or not exit_mask:
       cv2.imwrite(str(run_dir/f'{seq:03d}_raw.png'),frame)
       for box in boxes:
         l,t,r,b = box['rect']
-        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH','UPPER TORCH TARGET') else (255,191,67) if box['color']=='#43bfff' else (67,159,255)
+        color = (138,229,80) if box['label'] in ('GATE', 'SINGLE TORCH','UPPER TORCH TARGET','TORCH PAIR TARGET') else (255,191,67) if box['color']=='#43bfff' else (67,159,255)
         if target=='R07' and box['label']=='ARRIVAL AREA':
           cv2.polylines(frame,[np.rint(area).astype(np.int32)],True,color,2)
         else:
           cv2.rectangle(frame,(l,t),(r,b),color,2)
         cv2.putText(frame,box['label'],(l,max(15,t-5)),cv2.FONT_HERSHEY_SIMPLEX,.5,color,1)
       if target=='R07' and pair:
-        cv2.line(frame,(u,v),(x,y),(255,191,67),2)
+        for point in pair[3]:
+          cv2.line(frame,tuple(map(round,point)),(x,y),(255,191,67),2)
         cv2.circle(frame,PLAYER_FOOT,6,(255,255,255),2)
         cv2.line(frame,PLAYER_FOOT,(x,y),(138,229,80),2)
       cv2.imwrite(str(run_dir/f'{seq:03d}_match.jpg'),frame)

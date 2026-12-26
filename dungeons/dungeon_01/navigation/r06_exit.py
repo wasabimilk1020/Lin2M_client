@@ -66,9 +66,28 @@ def upper_torch_target(rows, with_centers=False):
   return (*goal,((x,y),)) if with_centers else goal
 
 
+def r07_gate(rows, with_centers=False):
+  candidates = []
+  for l,t,r,b,conf,*_ in rows:
+    x,y = (l+r)/2,(t+b)/2
+    if conf>=.35 and 430<=x<=1250:
+      if min(l,t,1280-r,720-b)>2 and b-t>=15:
+        candidates.append((x,y))
+  if len(candidates)==1:
+    return upper_torch_target(rows,with_centers)
+  if len(candidates)!=2:
+    return None
+  (x,y),(u,v) = sorted(candidates,key=lambda point: point[1])
+  span = hypot(u-x,v-y)
+  if not 115<=span<=360 or v-y<=abs(u-x):
+    return None
+  goal = ((x+u)/2,(y+v)/2,span)
+  return (*goal,((x,y),(u,v))) if with_centers else goal
+
+
 def gate(target, rows, with_centers=False):
   if target == 'R07':
-    return upper_torch_target(rows,with_centers)
+    return r07_gate(rows,with_centers)
   centers = []
   for l,t,r,b,*_ in rows:
     if min(l,t,1280-r,720-b) > 2:
