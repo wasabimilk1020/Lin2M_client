@@ -27,11 +27,18 @@ class R07GateTests(unittest.TestCase):
                      r06_exit.upper_torch_target(rows,True))
     self.assertIsNone(r06_exit.gate('R07',[torch(640,505)]))
 
-  def test_missing_ambiguous_and_unrelated_torches(self):
+  def test_missing_and_ambiguous_torches(self):
     self.assertIsNone(r06_exit.gate('R07',[]))
     self.assertIsNone(r06_exit.gate('R07',[torch(640,200),torch(640,400),torch(640,600)]))
-    self.assertIsNone(r06_exit.gate('R07',[torch(640,200),torch(840,210)]))
-    self.assertIsNone(r06_exit.gate('R07',[torch(640,200),torch(640,240)]))
+
+  def test_pair_has_no_distance_or_vertical_layout_limit(self):
+    for upper,lower,center in (
+        ((640,200),(840,210),(740.,205.)),
+        ((640,200),(640,240),(640.,220.)),
+        ((640,120),(640,600),(640.,360.))):
+      with self.subTest(upper=upper,lower=lower):
+        result = r06_exit.gate('R07',[torch(*upper),torch(*lower)])
+        self.assertEqual(result[:2],center)
 
   def test_other_exit_selection_unchanged(self):
     rows = [torch(640,200),torch(840,210)]

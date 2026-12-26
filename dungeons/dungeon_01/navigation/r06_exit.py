@@ -79,8 +79,6 @@ def r07_gate(rows, with_centers=False):
     return None
   (x,y),(u,v) = sorted(candidates,key=lambda point: point[1])
   span = hypot(u-x,v-y)
-  if not 115<=span<=360 or v-y<=abs(u-x):
-    return None
   goal = ((x+u)/2,(y+v)/2,span)
   return (*goal,((x,y),(u,v))) if with_centers else goal
 
