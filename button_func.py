@@ -15,42 +15,34 @@ import random
 def start_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
-  gray_ranges = [((0, 0, 70), (179, 65, 200))]
 
-  for i in range(3):
+  for i in range(5):
     success, _ = img_search_utils.check_hsv_pixels(
       x, y, width, height, green_ranges, min_pixels=80
     )
+
     if success:
       return True, "공격 활성화 성공"
 
-    success, _ = img_search_utils.check_hsv_pixels(
-      x, y, width, height, gray_ranges, min_pixels=80
-    )
-    if success and i < 2:
+    if i < 4:
       keyboard('f')
-
-    time.sleep(1)
+      time.sleep(1)
 
   return False, "공격 활성화 실패"
 
 def stop_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
-  gray_ranges = [((0, 0, 70), (179, 65, 200))]
 
-  for i in range(3):
-    success, _ = img_search_utils.check_hsv_pixels(
-      x, y, width, height, gray_ranges, min_pixels=80
-    )
-    if success:
-      return True, "공격 비활성화 성공"
-
+  for i in range(5):
     success, _ = img_search_utils.check_hsv_pixels(
       x, y, width, height, green_ranges, min_pixels=80
     )
 
-    if success and i < 2:
+    if not success:
+      return True, "공격 비활성화 성공"
+
+    if i < 4:
       schedule, data = img_search_utils.img_matchTemplate(
         ["schedule.png"],
         1239, 428, 243, 237,
@@ -61,11 +53,11 @@ def stop_attack():
 
       if schedule:
         _, _, (sx, sy) = data
-        randClick(sx, sy, 43, 37, 0.5)
+        randClick(sx, sy, 43, 37, 0)
       else:
         keyboard('f')
 
-    time.sleep(1)
+      time.sleep(1)
 
   return False, "공격 비활성화 실패"
 
