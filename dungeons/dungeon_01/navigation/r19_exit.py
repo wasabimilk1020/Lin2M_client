@@ -3,6 +3,7 @@ from math import hypot
 import time
 
 ROCK_OFFSET = 1.0
+INITIAL_S_SECONDS = 1.2
 
 
 def rock_pillar(rocks, pillars):
@@ -37,10 +38,17 @@ def rock_direction(pair, foot, right, forward):
 
 
 def traverse(observe, set_key, wait, check, interval, log, debug=None, *, steer_rock):
-  stage = 'first_rock'
-  started = changed = time.monotonic()
+  stage = 'rocks'
+  started = time.monotonic()
   rock_misses = 0
   try:
+    check()
+    log({'event':'r19_passage','cue':'initial_s_timed','duration_ms':round(INITIAL_S_SECONDS*1000)})
+    set_key('s')
+    wait(INITIAL_S_SECONDS,'s')
+    check()
+    set_key('sd')
+    changed = time.monotonic()
     while time.monotonic()-started < 16:
       check()
       cycle = time.monotonic()
@@ -55,9 +63,7 @@ def traverse(observe, set_key, wait, check, interval, log, debug=None, *, steer_
       rocks,pillars = groups
       gap = rock_pillar(rocks,pillars)
       point = None
-      if stage=='first_rock' and any(360<x<850 and 405<y<660 for x,y in rocks):
-        stage = 'rocks'
-      key = 's' if stage=='first_rock' else 'sd'
+      key = 'sd'
       if before=='rocks' and gap:
         stage = 'rock_align'
         log({'event':'r19_passage','cue':'rock_pillar','point':gap})
