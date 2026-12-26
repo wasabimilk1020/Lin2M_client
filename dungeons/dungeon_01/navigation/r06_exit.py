@@ -71,7 +71,7 @@ def r07_gate(rows, with_centers=False):
   for l,t,r,b,conf,*_ in rows:
     x,y = (l+r)/2,(t+b)/2
     if conf>=.35 and 430<=x<=1250:
-      if min(l,t,1280-r,720-b)>2 and b-t>=15:
+      if b-t>=15:
         candidates.append((x,y))
   if len(candidates)==1:
     return upper_torch_target(rows,with_centers)
