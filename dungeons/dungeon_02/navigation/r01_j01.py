@@ -746,10 +746,9 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
           'left_corner_triangle','',BLIND_SCAN_SECONDS,0,raise_on_failure=False))
         if not method:
           raise RuntimeError('R03 문양 정렬 및 지도 보조 도착 판정 실패')
-      # Map arrival already uses the left-side destination; do not move twice.
-      if method == 'yolo':
-        hold('a',R03_A_AFTER_ALIGN,'R03 left move after right alignment')
-        set_key('')
+      
+      hold('a',R03_A_AFTER_ALIGN,'R03 left move after right alignment')
+      set_key('')
       log('waypoint_ready',target='R03',method=method,arrival_verified=True)
       if target == 'R03':
         log('complete',target='R03',arrival_verified=True)
