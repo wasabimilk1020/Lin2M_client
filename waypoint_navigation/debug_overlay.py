@@ -129,6 +129,41 @@ class Overlay:
             pass
 
 
+def test_capture_affinity(hwnd):
+  # Called only by the standalone test, in the process that owns the window.
+  from ctypes import wintypes
+  try:
+    build = sys.getwindowsversion().build
+    print(f'CAPTURE_DIAG: Windows build={build}', flush=True)
+    if build < 19041:
+      print('CAPTURE_DIAG: WDA_EXCLUDEFROMCAPTURE unsupported on this build', flush=True)
+      return False
+    user32 = ctypes.WinDLL('user32', use_last_error=True)
+    set_affinity = user32.SetWindowDisplayAffinity
+    set_affinity.argtypes = (wintypes.HWND, wintypes.DWORD)
+    set_affinity.restype = wintypes.BOOL
+    get_affinity = user32.GetWindowDisplayAffinity
+    get_affinity.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
+    get_affinity.restype = wintypes.BOOL
+    ctypes.set_last_error(0)
+    if not set_affinity(hwnd, 0x00000011):
+      error = ctypes.get_last_error()
+      print(f'CAPTURE_DIAG: SetWindowDisplayAffinity failed: WinError={error}', flush=True)
+      return False
+    print('CAPTURE_DIAG: SetWindowDisplayAffinity succeeded', flush=True)
+    affinity = wintypes.DWORD()
+    ctypes.set_last_error(0)
+    if not get_affinity(hwnd, ctypes.byref(affinity)):
+      error = ctypes.get_last_error()
+      print(f'CAPTURE_DIAG: GetWindowDisplayAffinity failed: WinError={error}', flush=True)
+      return False
+    print(f'CAPTURE_DIAG: Affinity=0x{affinity.value:08x}', flush=True)
+    return affinity.value == 0x00000011
+  except Exception as exc:
+    print(f'CAPTURE_DIAG: Affinity test failed: {type(exc).__name__}: {exc}', flush=True)
+    return False
+
+
 def run_window(region):
   # Tk is bundled with standard Windows CPython; not needed by recognition.
   import tkinter as tk
@@ -240,6 +275,10 @@ def run_window(region):
           if not user32.IsWindowVisible(hwnd):
             raise RuntimeError('Test overlay is not visible')
           print('TEST_SHOWN', flush=True)
+        elif data['op'] == 'test_affinity':
+          success = test_capture_affinity(hwnd)
+          print(f'CAPTURE_DIAG: Window visible={bool(user32.IsWindowVisible(hwnd))}', flush=True)
+          print('TEST_AFFINITY_SET' if success else 'TEST_AFFINITY_FAILED', flush=True)
       root.after(10,poll)
     except Exception as exc:
       print('ERROR: {}'.format(exc), flush=True)
@@ -279,6 +318,17 @@ def run_capture_test(region, output):
     layered = ImageGrab.grab(bbox=(x,y,x+w,y+h), include_layered_windows=True)
     layered.save(output/'overlay_capture_layered.png')
     print(f'CAPTURE_DIAG: Layered capture: {output/"overlay_capture_layered.png"}', flush=True)
+
+    overlay._send({'op':'test_affinity'})
+    reply = overlay.responses.get(timeout=5)
+    if reply not in ('TEST_AFFINITY_SET', 'TEST_AFFINITY_FAILED'):
+      raise RuntimeError('캡처 제외 API 응답 실패: ' + reply)
+    print(f'CAPTURE_DIAG: Affinity verified={reply == "TEST_AFFINITY_SET"}', flush=True)
+    time.sleep(.5)
+    pyautogui.screenshot(region=region).save(output/'overlay_capture_affinity.png')
+    print(f'CAPTURE_DIAG: After API attempt: {output/"overlay_capture_affinity.png"}', flush=True)
+    ImageGrab.grab(bbox=(x,y,x+w,y+h), include_layered_windows=True).save(output/'overlay_capture_affinity_layered.png')
+    print(f'CAPTURE_DIAG: After API attempt (layered): {output/"overlay_capture_affinity_layered.png"}', flush=True)
     with overlay.hidden():
       pyautogui.screenshot(region=region).save(output/'overlay_capture_hidden.png')
     print(f'CAPTURE_DIAG: Hidden reference: {output/"overlay_capture_hidden.png"}', flush=True)
