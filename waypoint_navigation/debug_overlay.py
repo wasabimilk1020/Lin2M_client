@@ -38,6 +38,7 @@ def landmark_boxes(matrix, rects, counts, kind):
 class Overlay:
   def __init__(self, region, enabled=True):
     self.proc = None
+    self.capture_excluded = False
     self.responses = queue.Queue()
     self.state = {'mode':'READY', 'detail':'', 'boxes':[]}
     if not enabled:
@@ -53,8 +54,10 @@ class Overlay:
                                    env=dict(os.environ, PYTHONIOENCODING='utf-8'))
       threading.Thread(target=self._read, args=(self.proc,), daemon=True).start()
       reply = self.responses.get(timeout=5)
-      if reply != 'READY':
+      if reply not in ('READY', 'READY_EXCLUDED'):
         raise RuntimeError('오버레이 시작 실패: ' + reply)
+      self.capture_excluded = reply == 'READY_EXCLUDED'
+      print('오버레이 캡처 제외:', '활성화' if self.capture_excluded else '미지원 (기존 숨김 방식)')
       self.show('READY', 'Activate game window')
     except Exception as exc:
       self._disable(exc)
@@ -84,6 +87,9 @@ class Overlay:
 
   @contextmanager
   def hidden(self):
+    if self.capture_excluded:
+      yield
+      return
     if self.proc is not None:
       try:
         self._send({'op':'hide'})
@@ -122,6 +128,60 @@ class Overlay:
             stream.close()
           except OSError:
             pass
+
+
+def enable_capture_exclusion(user32, hwnd, root, canvas, region):
+  # WDA_EXCLUDEFROMCAPTURE is supported from Windows 10 version 2004.
+  if sys.getwindowsversion().build < 19041:
+    return False
+  from ctypes import wintypes
+  try:
+    set_affinity = user32.SetWindowDisplayAffinity
+    set_affinity.argtypes = (wintypes.HWND, wintypes.DWORD)
+    set_affinity.restype = wintypes.BOOL
+    get_affinity = user32.GetWindowDisplayAffinity
+    get_affinity.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
+    get_affinity.restype = wintypes.BOOL
+  except AttributeError:
+    return False
+
+  excluded = False
+  marker = None
+  try:
+    import pyautogui
+    x, y, w, h = region
+    cx, cy = w//2, h//2
+    color = (243, 17, 219)
+    marker = canvas.create_rectangle(cx-8,cy-8,cx+8,cy+8,fill='#f311db',outline='')
+    root.update_idletasks()
+
+    def sample():
+      ctypes.windll.dwmapi.DwmFlush()
+      time.sleep(.035)
+      image = pyautogui.screenshot(region=(x+cx-4,y+cy-4,8,8)).convert('RGB')
+      return set(image.getdata())
+
+    user32.ShowWindow(hwnd, 4)
+    # Check the actual capture path before and after exclusion.
+    if sample() != {color}:
+      return False
+    affinity = wintypes.DWORD()
+    if not set_affinity(hwnd, 0x00000011):
+      return False
+    if not get_affinity(hwnd, ctypes.byref(affinity)) or affinity.value != 0x00000011:
+      return False
+    pixels = sample()
+    excluded = color not in pixels and pixels != {(0,0,0)}
+    return excluded
+  except Exception:
+    return False
+  finally:
+    user32.ShowWindow(hwnd, 0)
+    if not excluded:
+      set_affinity(hwnd, 0)
+    if marker is not None:
+      canvas.delete(marker)
+      root.update_idletasks()
 
 
 def run_window(region):
@@ -172,6 +232,7 @@ def run_window(region):
   if not user32.SetWindowPos(hwnd, ctypes.c_void_p(-1), x,y,w,h, 0x0010 | 0x0020):
     raise RuntimeError('Cannot position overlay')
   user32.ShowWindow(hwnd, 0)
+  capture_excluded = enable_capture_exclusion(user32, hwnd, root, canvas, (x,y,w,h))
   sx, sy = w/1280.0, h/720.0
   inbox = queue.Queue()
 
@@ -235,7 +296,7 @@ def run_window(region):
       root.destroy()
 
   threading.Thread(target=reader, daemon=True).start()
-  print('READY', flush=True)
+  print('READY_EXCLUDED' if capture_excluded else 'READY', flush=True)
   root.after(10,poll)
   root.mainloop()
 
