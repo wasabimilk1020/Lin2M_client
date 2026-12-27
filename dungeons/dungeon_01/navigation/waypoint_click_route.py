@@ -1097,6 +1097,11 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     return cmd[0] if cmd else ''
 
   pillar_model = pillar_pair = None
+  r19_exit_offset = (r19_pillars.EXIT_OFFSET_Y
+                     if dungeon_id == data_paths.DEFAULT_DUNGEON
+                     and any(tuple(route[:2]) == ('R19','R21') for route in replay_routes)
+                     and (data_paths.MODELS/'r19_exit.pt').is_file() else 0.)
+  r19_departure_aligned = False
 
   def observe_pillars(previous=None):
     nonlocal seq
@@ -1106,16 +1111,16 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     timing = {}
     result = predict(pillar_model,timing,source=frame,imgsz=640,conf=.4,device=0,verbose=False)
     rows = result.boxes.data.cpu().tolist()
-    pair = r19_pillars.choose(rows,previous)
+    pair = r19_pillars.choose(rows,previous,offset_y=r19_exit_offset)
     seq += 1
     log({'event':'r19_scan','target':'R19','seq':seq,'detections':rows,'pair':pair,
-         'active_key':recorder.key_names(exit_mask),
+         'offset_y':r19_exit_offset,'active_key':recorder.key_names(exit_mask),
          **scan_times(started,captured,time.monotonic(),timing)})
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'STONE PILLAR {b[4]:.0%}',
               'color':'#ffaa1e'} for b in rows]
     if pair:
       x,y = map(round,pair[:2])
-      boxes.append({'rect':[x-8,y-8,x+8,y+8], 'label':'PILLAR CENTER', 'color':'#50e58a'})
+      boxes.append({'rect':[x-8,y-8,x+8,y+8], 'label':'PILLAR TARGET' if r19_exit_offset else 'PILLAR CENTER', 'color':'#50e58a'})
     overlay.show('YOLO R19 PILLARS', f'{len(rows)} detected | {recorder.key_names(exit_mask)}', boxes)
     if seq%5 == 1 or pair is None:
       for l,t,r,b,*_ in rows:
@@ -1174,7 +1179,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
                           lambda seconds,key: wait_exit(seconds,key,target,event='r19_key'),
                           keys.check,r06_exit.SCAN_INTERVAL,log,debug=save_route_debug,
                           steer_rock=lambda pair: r19_exit.rock_direction(
-                            pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS))
+                            pair,PLAYER_FOOT,RIGHT_AXIS,FORWARD_AXIS),
+                          initial_s_seconds=0. if r19_departure_aligned else r19_exit.MAP_FALLBACK_S_SECONDS)
         segment = source+' -> '+target
         overlay.show('KEYBOARD',segment+' | D',[])
         log({'event':'keyboard_start','segment':segment,'key':'d',
@@ -1269,7 +1275,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     log({'event':'replay_end','segment':segment,'max_schedule_late_ms':late})
 
   def align(target,initial_map):
-    nonlocal last_map_position, since_map_ms, run_dir
+    nonlocal last_map_position, since_map_ms, run_dir, r19_departure_aligned
     if run_dir==debug_run:
       run_dir = debug_run / target.lower()
       run_dir.mkdir(exist_ok=True)
@@ -1277,6 +1283,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     since_map_ms = 0
     log({'event':'alignment_start','target':target,'initial_map':initial_map})
     mode = alignment_mode(target,nodes[target]['kind'],route_path[-1])
+    if target == 'R19':
+      r19_departure_aligned = False
     if target == 'R19' and pillar_model is not None:
       centered = r19_pillars.align(
         observe_pillars,pillar_pair,
@@ -1284,8 +1292,9 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         lambda key: set_exit_key(key,target),
         lambda seconds,key: wait_exit(seconds,key,target),keys.check)
       if centered:
+        r19_departure_aligned = bool(r19_exit_offset)
         log({'event':'waypoint_ready','target':target,'method':'yolo_r19_pillars',
-             'arrival_verified':True})
+             'arrival_verified':True,'offset_y':r19_exit_offset})
         return 'yolo_r19_pillars'
       log({'event':'r19_map_fallback','reason':'pair_lost_or_scan_limit'})
       wait(nav.MOVE_SETTLE)

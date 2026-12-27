@@ -8,9 +8,10 @@ INTERVAL = .2
 MAX_SCANS = 40
 MAX_MISSES = 3
 TOLERANCE = .10
+EXIT_OFFSET_Y = 100.
 
 
-def choose(rows, previous=None):
+def choose(rows, previous=None, *, offset_y=0.):
   candidates = []
   for l,t,r,b,conf,cls in rows:
     if cls != 0 or conf < .4 or min(l,t,1280-r,720-b) <= 2:
@@ -27,7 +28,7 @@ def choose(rows, previous=None):
       continue
     if not (2.8 <= 2*span/(w+a) <= 5.2 and .7 <= h/b <= 1.43):
       continue
-    pair = ((x+u)/2,(y+v)/2,span)
+    pair = ((x+u)/2,(y+v)/2+offset_y,span)
     if previous is not None and not consistent(previous,pair):
       continue
     pairs.append(pair)

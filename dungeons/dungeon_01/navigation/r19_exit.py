@@ -3,7 +3,7 @@ from math import hypot
 import time
 
 ROCK_OFFSET = 1.0
-INITIAL_S_SECONDS = 1.2
+MAP_FALLBACK_S_SECONDS = 1.2
 
 
 def rock_pillar(rocks, pillars):
@@ -12,11 +12,10 @@ def rock_pillar(rocks, pillars):
   for x,y in rocks:
     for u,v in pillars:
       dx = u-x
-      if 420 <= x <= 1100 and 40 <= y <= 340 and 40 <= v <= 340:
-        if 100 <= dx <= 400 and abs(y-v) <= .45*dx:
-          span = hypot(dx,y-v)
-          matches.append(((x+u)/2,(y+v)/2+ROCK_OFFSET*span,
-                          span,'rock_pillar',((x,y),(u,v))))
+      if 100 <= dx <= 400 and abs(y-v) <= .45*dx:
+        span = hypot(dx,y-v)
+        matches.append(((x+u)/2,(y+v)/2+ROCK_OFFSET*span,
+                        span,'rock_pillar',((x,y),(u,v))))
   return matches[0] if len(matches)==1 else None
 
 
@@ -37,16 +36,20 @@ def rock_direction(pair, foot, right, forward):
   return key + ('d' if lateral > limit else 'a' if lateral < -limit else '')
 
 
-def traverse(observe, set_key, wait, check, interval, log, debug=None, *, steer_rock):
+def traverse(observe, set_key, wait, check, interval, log, debug=None, *, steer_rock,
+             initial_s_seconds=0.):
   stage = 'rocks'
   started = time.monotonic()
   rock_misses = 0
   try:
     check()
-    log({'event':'r19_passage','cue':'initial_s_timed','duration_ms':round(INITIAL_S_SECONDS*1000)})
-    set_key('s')
-    wait(INITIAL_S_SECONDS,'s')
-    check()
+    if initial_s_seconds:
+      log({'event':'r19_passage','cue':'initial_s_timed','duration_ms':round(initial_s_seconds*1000)})
+      set_key('s')
+      wait(initial_s_seconds,'s')
+      check()
+    else:
+      log({'event':'r19_passage','cue':'initial_sd_aligned'})
     set_key('sd')
     changed = time.monotonic()
     while time.monotonic()-started < 16:
