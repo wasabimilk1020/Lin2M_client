@@ -36,8 +36,9 @@ def landmark_boxes(matrix, rects, counts, kind):
 
 
 class Overlay:
-  def __init__(self, region, enabled=True):
+  def __init__(self, region, enabled=True, *, capture_test=False):
     self.proc = None
+    self.capture_excluded = False
     self.responses = queue.Queue()
     self.state = {'mode':'READY', 'detail':'', 'boxes':[]}
     if not enabled:
@@ -55,8 +56,22 @@ class Overlay:
       reply = self.responses.get(timeout=5)
       if reply != 'READY':
         raise RuntimeError('오버레이 시작 실패: ' + reply)
-      print('오버레이 캡처: 기존 숨김 방식')
       self.show('READY', 'Activate game window')
+      if self.proc is None:
+        return
+      if capture_test:
+        print('오버레이 캡처: 기존 숨김 방식')
+        return
+      # One-time setup before navigation; the child owns and renders the window.
+      self._send({'op':'test_affinity'})
+      reply = self.responses.get(timeout=5)
+      if reply == 'TEST_AFFINITY_SET':
+        self.capture_excluded = True
+        print('오버레이 캡처 제외: 활성화')
+      elif reply == 'TEST_AFFINITY_FAILED':
+        print('오버레이 캡처 제외: 미지원 (기존 숨김 방식)')
+      else:
+        raise RuntimeError('오버레이 캡처 제외 응답 실패: ' + reply)
     except Exception as exc:
       self._disable(exc)
 
@@ -89,6 +104,9 @@ class Overlay:
 
   @contextmanager
   def hidden(self):
+    if self.capture_excluded:
+      yield
+      return
     if self.proc is not None:
       try:
         self._send({'op':'hide'})
@@ -122,6 +140,7 @@ class Overlay:
       # Preserve the process handle if termination could not be confirmed.
       if proc.poll() is not None:
         self.proc = None
+        self.capture_excluded = False
         for stream in (proc.stdin, proc.stdout):
           try:
             stream.close()
@@ -130,8 +149,10 @@ class Overlay:
 
 
 def test_capture_affinity(hwnd):
-  # Called only by the standalone test, in the process that owns the window.
+  # Called once at startup or by the standalone test, in the owning process.
   from ctypes import wintypes
+  configured = False
+  verified = False
   try:
     build = sys.getwindowsversion().build
     print(f'CAPTURE_DIAG: Windows build={build}', flush=True)
@@ -150,6 +171,7 @@ def test_capture_affinity(hwnd):
       error = ctypes.get_last_error()
       print(f'CAPTURE_DIAG: SetWindowDisplayAffinity failed: WinError={error}', flush=True)
       return False
+    configured = True
     print('CAPTURE_DIAG: SetWindowDisplayAffinity succeeded', flush=True)
     affinity = wintypes.DWORD()
     ctypes.set_last_error(0)
@@ -158,10 +180,19 @@ def test_capture_affinity(hwnd):
       print(f'CAPTURE_DIAG: GetWindowDisplayAffinity failed: WinError={error}', flush=True)
       return False
     print(f'CAPTURE_DIAG: Affinity=0x{affinity.value:08x}', flush=True)
-    return affinity.value == 0x00000011
+    verified = affinity.value == 0x00000011
+    return verified
   except Exception as exc:
     print(f'CAPTURE_DIAG: Affinity test failed: {type(exc).__name__}: {exc}', flush=True)
     return False
+  finally:
+    if configured and not verified:
+      try:
+        ctypes.set_last_error(0)
+        if not set_affinity(hwnd, 0):
+          print(f'CAPTURE_DIAG: Affinity reset failed: WinError={ctypes.get_last_error()}', flush=True)
+      except Exception as exc:
+        print(f'CAPTURE_DIAG: Affinity reset failed: {type(exc).__name__}: {exc}', flush=True)
 
 
 def run_window(region):
@@ -298,7 +329,7 @@ def run_capture_test(region, output):
   output.mkdir(parents=True, exist_ok=True)
   print('CAPTURE_DIAG: 3초 안에 게임 창을 활성화하세요.', flush=True)
   time.sleep(3)
-  overlay = Overlay(region)
+  overlay = Overlay(region, capture_test=True)
   try:
     if overlay.proc is None:
       raise RuntimeError('테스트 오버레이 시작 실패')
