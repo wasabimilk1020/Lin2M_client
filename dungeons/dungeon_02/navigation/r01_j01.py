@@ -619,7 +619,18 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     segment = next(s for s in route['segments'] if s['to'] == map_target)
     exits = [tuple(c) for c in segment['exit']]
     nav_position.MAP_REGION = MAP_REGION
-    for attempt in range(6):
+    max_moves = 10 if map_target == 'R02' else 5
+    if map_target == 'R02':
+      from waypoint_navigation import waypoint_navigation as nav
+      rows, cols = np.indices(grid.shape)
+      allowed = np.zeros(grid.shape, dtype=bool)
+      for ex,ey in exits:
+        allowed |= abs(cols-ex)+abs(rows-ey) <= 5
+      for row,left,right in segment.get('map_assist_rows', []):
+        allowed[row,left:right+1] = True
+      allowed &= grid == 0
+      clearance = cv2.distanceTransform((grid == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    for attempt in range(max_moves+1):
       set_key('')
       keys.check()
       try:
@@ -633,7 +644,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       log('map_arrival_candidate', target=map_target, position=position, arrival_verified=arrived)
       if arrived:
         return 'map_exact_exit_cells'
-      if attempt == 5:
+      if attempt == max_moves:
         break
       x,y = (int(p)//size for p in position)
       # Keep the original distance limit unless a room-specific assist row allows it.
@@ -642,17 +653,24 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
                      for row,left,right in segment.get('map_assist_rows', []))
       if (distance > 5 and not extended) or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]) or grid[y,x] != 0:
         break
-      options = []
-      for key,dx,dy in (('s',0,1),('w',0,-1),('d',1,0),('a',-1,0)):
-        nx,ny = x+dx,y+dy
-        if not (0 <= ny < grid.shape[0] and 0 <= nx < grid.shape[1]) or grid[ny,nx] != 0:
-          continue
-        remaining = min(abs(nx-ex)+abs(ny-ey) for ex,ey in exits)
-        if remaining < distance:
-          options.append((remaining,key))
-      if not options:
-        break
-      _,key = min(options,key=lambda item:item[0])
+      if map_target == 'R02':
+        path = nav.grid_search(grid, clearance, (x,y), exits, allowed=allowed)
+        if not path or len(path) < 2:
+          break
+        nx,ny = path[1]
+        key = nav.DIRECTIONS[(nx-x,ny-y)]
+      else:
+        options = []
+        for key,dx,dy in (('s',0,1),('w',0,-1),('d',1,0),('a',-1,0)):
+          nx,ny = x+dx,y+dy
+          if not (0 <= ny < grid.shape[0] and 0 <= nx < grid.shape[1]) or grid[ny,nx] != 0:
+            continue
+          remaining = min(abs(nx-ex)+abs(ny-ey) for ex,ey in exits)
+          if remaining < distance:
+            options.append((remaining,key))
+        if not options:
+          break
+        _,key = min(options,key=lambda item:item[0])
       log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=1)
       hold(key,1,map_target+' map assist')
       set_key('')
