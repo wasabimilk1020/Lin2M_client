@@ -36,7 +36,7 @@ def choose(rows, previous=None, *, offset_y=0.):
 
 
 def consistent(a,b):
-  return hypot(a[0]-b[0],a[1]-b[1]) <= 155 and abs(a[2]-b[2]) <= 110
+  return abs(a[2]-b[2]) <= 110
 
 
 def direction(pair, foot, right, forward):
