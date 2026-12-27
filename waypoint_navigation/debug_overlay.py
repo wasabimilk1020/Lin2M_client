@@ -65,7 +65,11 @@ class Overlay:
   def _read(self, proc):
     try:
       for line in proc.stdout:
-        self.responses.put(line.strip())
+        message = line.strip()
+        if message.startswith('CAPTURE_DIAG:'):
+          print(message, flush=True)
+        else:
+          self.responses.put(message)
     finally:
       self.responses.put('EOF')
 
@@ -133,7 +137,7 @@ class Overlay:
 def enable_capture_exclusion(user32, hwnd, root, canvas, region):
   # WDA_EXCLUDEFROMCAPTURE is supported from Windows 10 version 2004.
   def diagnostic(message):
-    print('CAPTURE_DIAG: '+message, file=sys.stderr, flush=True)
+    print('CAPTURE_DIAG: '+message, flush=True)
 
   build = sys.getwindowsversion().build
   diagnostic(f'Windows build={build}')
