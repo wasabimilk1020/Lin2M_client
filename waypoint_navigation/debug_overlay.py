@@ -177,7 +177,20 @@ def enable_capture_exclusion(user32, hwnd, root, canvas, region):
     before = sample()
     diagnostic(f'Before exclusion: marker={color in before}, colors={len(before)}, sample={sorted(before)[:5]}')
     if before != {color}:
-      diagnostic('Initial marker verification failed')
+      # Confirm the marker is actually rendered using a layered-window capture.
+      from PIL import ImageGrab
+      layered = ImageGrab.grab(bbox=(x+cx-4,y+cy-4,x+cx+4,y+cy+4),
+                               include_layered_windows=True).convert('RGB')
+      visible = set(layered.getdata()) == {color}
+      diagnostic(f'Layered capture marker visible={visible}')
+      if visible and color not in before:
+        output = Path(__file__).resolve().parent.parent / 'debug' / 'overlay_capture_test.png'
+        output.parent.mkdir(parents=True, exist_ok=True)
+        pyautogui.screenshot(region=region).save(output)
+        diagnostic(f'Raw capture with overlay visible: {output}')
+        diagnostic('Default screenshot omits the layered overlay; keeping existing hide mode until raw image is checked')
+      else:
+        diagnostic('Initial marker verification inconclusive')
       return False
     affinity = wintypes.DWORD()
     if not set_affinity(hwnd, 0x00000011):
