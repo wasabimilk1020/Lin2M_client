@@ -132,7 +132,13 @@ class Overlay:
 
 def enable_capture_exclusion(user32, hwnd, root, canvas, region):
   # WDA_EXCLUDEFROMCAPTURE is supported from Windows 10 version 2004.
-  if sys.getwindowsversion().build < 19041:
+  def diagnostic(message):
+    print('CAPTURE_DIAG: '+message, file=sys.stderr, flush=True)
+
+  build = sys.getwindowsversion().build
+  diagnostic(f'Windows build={build}')
+  if build < 19041:
+    diagnostic('Unsupported Windows build')
     return False
   from ctypes import wintypes
   try:
@@ -142,7 +148,8 @@ def enable_capture_exclusion(user32, hwnd, root, canvas, region):
     get_affinity = user32.GetWindowDisplayAffinity
     get_affinity.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
     get_affinity.restype = wintypes.BOOL
-  except AttributeError:
+  except AttributeError as exc:
+    diagnostic(f'API unavailable: {exc}')
     return False
 
   excluded = False
@@ -163,17 +170,28 @@ def enable_capture_exclusion(user32, hwnd, root, canvas, region):
 
     user32.ShowWindow(hwnd, 4)
     # Check the actual capture path before and after exclusion.
-    if sample() != {color}:
+    before = sample()
+    diagnostic(f'Before exclusion: marker={color in before}, colors={len(before)}, sample={sorted(before)[:5]}')
+    if before != {color}:
+      diagnostic('Initial marker verification failed')
       return False
     affinity = wintypes.DWORD()
     if not set_affinity(hwnd, 0x00000011):
+      diagnostic(f'SetWindowDisplayAffinity failed: WinError={ctypes.windll.kernel32.GetLastError()}')
       return False
-    if not get_affinity(hwnd, ctypes.byref(affinity)) or affinity.value != 0x00000011:
+    diagnostic('SetWindowDisplayAffinity succeeded')
+    if not get_affinity(hwnd, ctypes.byref(affinity)):
+      diagnostic(f'GetWindowDisplayAffinity failed: WinError={ctypes.windll.kernel32.GetLastError()}')
+      return False
+    diagnostic(f'Affinity=0x{affinity.value:08x}')
+    if affinity.value != 0x00000011:
       return False
     pixels = sample()
     excluded = color not in pixels and pixels != {(0,0,0)}
+    diagnostic(f'After exclusion: marker={color in pixels}, colors={len(pixels)}, sample={sorted(pixels)[:5]}, excluded={excluded}')
     return excluded
-  except Exception:
+  except Exception as exc:
+    diagnostic(f'Exception: {type(exc).__name__}: {exc}')
     return False
   finally:
     user32.ShowWindow(hwnd, 0)
