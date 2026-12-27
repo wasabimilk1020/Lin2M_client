@@ -671,8 +671,9 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         if not options:
           break
         _,key = min(options,key=lambda item:item[0])
-      log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=1)
-      hold(key,1,map_target+' map assist')
+      move_seconds = 0.3 if map_target == 'R03' else 1.0
+      log('map_assist', target=map_target, attempt=attempt+1, position=position, key=key, seconds=move_seconds)
+      hold(key,move_seconds,map_target+' map assist')
       set_key('')
       if retry_yolo():
         return 'yolo'
