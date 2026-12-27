@@ -27,6 +27,7 @@ _NO_HUNTING_RECOVERY = (
   button_func.party_dungeon,
   button_func.guild_house,
   button_func.raid,
+  button_func.move_window,
 )
 
 # 프로그램 실행 중 캐릭터별 작업 ID (재시작하면 1부터 시작)
