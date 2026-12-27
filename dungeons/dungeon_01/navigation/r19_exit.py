@@ -20,7 +20,7 @@ def rock_pillar(rocks, pillars):
 
 
 def rock_limit(span):
-  return min(65,max(35,.25*span))
+  return min(90,max(35,.35*span))
 
 
 def rock_direction(pair, foot, right, forward):
