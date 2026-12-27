@@ -38,7 +38,6 @@ def landmark_boxes(matrix, rects, counts, kind):
 class Overlay:
   def __init__(self, region, enabled=True):
     self.proc = None
-    self.capture_excluded = False
     self.responses = queue.Queue()
     self.state = {'mode':'READY', 'detail':'', 'boxes':[]}
     if not enabled:
@@ -54,10 +53,9 @@ class Overlay:
                                    env=dict(os.environ, PYTHONIOENCODING='utf-8'))
       threading.Thread(target=self._read, args=(self.proc,), daemon=True).start()
       reply = self.responses.get(timeout=5)
-      if reply not in ('READY', 'READY_EXCLUDED'):
+      if reply != 'READY':
         raise RuntimeError('오버레이 시작 실패: ' + reply)
-      self.capture_excluded = reply == 'READY_EXCLUDED'
-      print('오버레이 캡처 제외:', '활성화' if self.capture_excluded else '미지원 (기존 숨김 방식)')
+      print('오버레이 캡처: 기존 숨김 방식')
       self.show('READY', 'Activate game window')
     except Exception as exc:
       self._disable(exc)
@@ -78,7 +76,7 @@ class Overlay:
     self.proc.stdin.flush()
 
   def _disable(self, exc):
-    print('오버레이 비활성화:', exc)
+    print('오버레이 비활성화:', type(exc).__name__, str(exc))
     self.close()
 
   def show(self, mode, detail='', boxes=None):
@@ -91,9 +89,6 @@ class Overlay:
 
   @contextmanager
   def hidden(self):
-    if self.capture_excluded:
-      yield
-      return
     if self.proc is not None:
       try:
         self._send({'op':'hide'})
@@ -182,7 +177,6 @@ def run_window(region):
   if not user32.SetWindowPos(hwnd, ctypes.c_void_p(-1), x,y,w,h, 0x0010 | 0x0020):
     raise RuntimeError('Cannot position overlay')
   user32.ShowWindow(hwnd, 0)
-  capture_test_done = False
   sx, sy = w/1280.0, h/720.0
   inbox = queue.Queue()
 
@@ -194,7 +188,6 @@ def run_window(region):
       inbox.put({'op':'quit'})
 
   def render(data):
-    nonlocal capture_test_done
     canvas.delete('all')
     title = '{}  |  {}'.format(data['mode'], data['detail']).rstrip(' |')
     # Small HUD in the top center; does not intercept clicks.
@@ -218,19 +211,6 @@ def run_window(region):
       canvas.tag_lower(bg,tag)
     root.update_idletasks()
     user32.ShowWindow(hwnd, 4)  # SW_SHOWNOACTIVATE
-    if not capture_test_done and data['mode'] != 'READY' and data['boxes']:
-      capture_test_done = True
-      try:
-        import pyautogui
-        ctypes.windll.dwmapi.DwmFlush()
-        time.sleep(.1)
-        output = Path(__file__).resolve().parent.parent / 'debug' / 'overlay_capture_test.png'
-        output.parent.mkdir(parents=True, exist_ok=True)
-        pyautogui.screenshot(region=(x,y,w,h)).save(output)
-        print(f'CAPTURE_DIAG: Raw capture with live overlay: {output}', flush=True)
-        print(f'CAPTURE_DIAG: mode={data["mode"]}, boxes={len(data["boxes"])}, visible={bool(user32.IsWindowVisible(hwnd))}', flush=True)
-      except Exception as exc:
-        print(f'CAPTURE_DIAG: Live capture failed: {type(exc).__name__}: {exc}', flush=True)
 
   def poll():
     try:
@@ -254,6 +234,12 @@ def run_window(region):
           print('HIDDEN', flush=True)
         elif data['op'] == 'show':
           render(data)
+        elif data['op'] == 'show_test':
+          render(data)
+          root.update_idletasks()
+          if not user32.IsWindowVisible(hwnd):
+            raise RuntimeError('Test overlay is not visible')
+          print('TEST_SHOWN', flush=True)
       root.after(10,poll)
     except Exception as exc:
       print('ERROR: {}'.format(exc), flush=True)
@@ -265,9 +251,48 @@ def run_window(region):
   root.mainloop()
 
 
+def run_capture_test(region, output):
+  # Run separately from navigation; never capture or save inside the overlay poll loop.
+  import pyautogui
+  from PIL import ImageGrab
+
+  output.mkdir(parents=True, exist_ok=True)
+  print('CAPTURE_DIAG: 3초 안에 게임 창을 활성화하세요.', flush=True)
+  time.sleep(3)
+  overlay = Overlay(region)
+  try:
+    if overlay.proc is None:
+      raise RuntimeError('테스트 오버레이 시작 실패')
+    overlay._send({
+      'op':'show_test', 'mode':'CAPTURE TEST', 'detail':'Visible overlay',
+      'boxes':[{'rect':[180,160,460,360], 'label':'TEST BOX', 'color':'#f311db'}]
+    })
+    reply = overlay.responses.get(timeout=5)
+    if reply != 'TEST_SHOWN':
+      raise RuntimeError('테스트 오버레이 표시 실패: ' + reply)
+    # The child keeps servicing Tk events while the parent waits and captures.
+    time.sleep(.5)
+    x,y,w,h = region
+    raw = pyautogui.screenshot(region=region)
+    raw.save(output/'overlay_capture_test.png')
+    print(f'CAPTURE_DIAG: Default capture: {output/"overlay_capture_test.png"}', flush=True)
+    layered = ImageGrab.grab(bbox=(x,y,x+w,y+h), include_layered_windows=True)
+    layered.save(output/'overlay_capture_layered.png')
+    print(f'CAPTURE_DIAG: Layered capture: {output/"overlay_capture_layered.png"}', flush=True)
+    with overlay.hidden():
+      pyautogui.screenshot(region=region).save(output/'overlay_capture_hidden.png')
+    print(f'CAPTURE_DIAG: Hidden reference: {output/"overlay_capture_hidden.png"}', flush=True)
+  finally:
+    overlay.close()
+
+
 if __name__ == '__main__':
   try:
-    run_window(json.loads(sys.argv[1]))
+    if sys.argv[1] == '--capture-test':
+      from waypoint_navigation.settings import GAME_REGION
+      run_capture_test(GAME_REGION, Path(__file__).resolve().parent.parent/'debug')
+    else:
+      run_window(json.loads(sys.argv[1]))
   except Exception as exc:
     print('ERROR: {}'.format(exc), flush=True)
     sys.exit(1)
