@@ -627,6 +627,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       for row,left,right in segment.get('map_assist_rows', []):
         allowed[row,left:right+1] = True
       allowed &= grid == 0
+      assist_grid = np.where(allowed, 0, 1)
       clearance = cv2.distanceTransform((grid == 0).astype(np.uint8), cv2.DIST_L2, 5)
     for attempt in range(max_moves+1):
       set_key('')
@@ -649,15 +650,25 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       distance = min(abs(x-ex)+abs(y-ey) for ex,ey in exits)
       extended = any(row == y and left <= x <= right
                      for row,left,right in segment.get('map_assist_rows', []))
-      if (distance > 5 and not extended) or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]) or grid[y,x] != 0:
+      if (distance > 5 and not extended) or not (0 <= y < grid.shape[0] and 0 <= x < grid.shape[1]):
         break
       if map_target == 'R02':
+        if grid[y,x] != 0:
+          try:
+            x,y = nav.nearest_open(assist_grid, position)
+          except RuntimeError as exc:
+            log('map_assist_failed', target=map_target, position=position, reason=str(exc))
+            break
+          log('map_assist_snap', target=map_target, position=position, cell=(x,y))
         path = nav.grid_search(grid, clearance, (x,y), exits, allowed=allowed)
         if not path or len(path) < 2:
+          log('map_assist_failed', target=map_target, position=position, reason='no movement path')
           break
         nx,ny = path[1]
         key = nav.DIRECTIONS[(nx-x,ny-y)]
       else:
+        if grid[y,x] != 0:
+          break
         options = []
         for key,dx,dy in (('s',0,1),('w',0,-1),('d',1,0),('a',-1,0)):
           nx,ny = x+dx,y+dy
