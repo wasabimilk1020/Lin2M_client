@@ -59,6 +59,7 @@ MIN_INLIERS = 12
 FLOOR_WAYPOINTS = {'R01', 'J01', 'J02', 'J03', 'J06', 'R05', 'R06', 'R12', 'R13', 'R18', 'R02', 'R07', 'R21', 'R22'}
 DEDICATED_FLOOR_WAYPOINTS = {'R06', 'R12', 'R18', 'R02', 'R07', 'R13', 'R21', 'R22'}
 ROOM_ARRIVAL_RADIUS = 6
+R14_ARRIVAL_RADIUS = 40
 MAX_ROOM_MAP_MOVES = 20
 MAX_ROOM_SECONDS = 240
 # 지도상 방 외곽에 맞춘 보조 이동 범위 (left, top, right, bottom).
@@ -330,6 +331,9 @@ def room_map_area(grid, target, goal):
 
 def map_arrival_candidate(nav, junction, grid, nodes, edge, current):
   target = edge['target']
+  if target == 'R14':
+    return (nav.is_open(grid,nav.to_grid(current))
+            and nav.distance(current,nodes[target]['pixel']) <= R14_ARRIVAL_RADIUS)
   if nodes[target]['kind'] == 'room' and target in DEDICATED_FLOOR_WAYPOINTS:
     return nav.distance(current,nodes[target]['pixel']) <= ROOM_ARRIVAL_RADIUS
   if target == 'J01':
@@ -740,6 +744,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       allowed = nav.path_area(grid,edge['path'],5)
       if nodes[target]['kind']=='room':
         for x,y in nav.exit_acceptance(edge,None):
+          allowed[y,x] = True
+    if target == 'R14':
+      for y,x in np.argwhere(grid == 0):
+        if nav.distance(nav.to_pixel((x,y)),nodes[target]['pixel']) <= R14_ARRIVAL_RADIUS+3:
           allowed[y,x] = True
     map_areas[target] = allowed
   if 'R06' in incoming_edges and 'R05' in map_areas:
