@@ -1,4 +1,5 @@
 import win32gui
+import button_func
 from screen_recorder import start_recording, stop_recording
 import img_search_utils
 import waking_from_sleep 
@@ -14,6 +15,19 @@ import time
 
 ERR_MSG = 0
 STATUS_MSG = 1
+
+# 자체 이동/사냥 또는 초기화를 수행하는 루틴은 사냥 복구 생략
+_NO_HUNTING_RECOVERY = (
+  button_func.normalHunting,
+  button_func.dungeon,
+  button_func.go_home,
+  button_func.reset,
+  button_func.event_store,
+  button_func.unparty,
+  button_func.party_dungeon,
+  button_func.guild_house,
+  button_func.raid,
+)
 
 # 프로그램 실행 중 캐릭터별 작업 ID (재시작하면 1부터 시작)
 _run_counter = count(1)
@@ -61,7 +75,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         # 절전 해제 및 상태 복구
         if btn_name not in ("status_check_button", "임시"):
           success, message = waking_from_sleep.wake_and_recover(
-            2, restart_hunting=(btn_name not in ("사냥","귀환", "오만1층","상아탑3층","파티해제","초기화","이벤트상점","여왕개미","크루마","수스켑터","드래곤"))
+            2, restart_hunting=(btn_func not in _NO_HUNTING_RECOVERY)
           )
 
           if not success:
