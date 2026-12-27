@@ -134,91 +134,6 @@ class Overlay:
             pass
 
 
-def enable_capture_exclusion(user32, hwnd, root, canvas, region):
-  # WDA_EXCLUDEFROMCAPTURE is supported from Windows 10 version 2004.
-  def diagnostic(message):
-    print('CAPTURE_DIAG: '+message, flush=True)
-
-  build = sys.getwindowsversion().build
-  diagnostic(f'Windows build={build}')
-  if build < 19041:
-    diagnostic('Unsupported Windows build')
-    return False
-  from ctypes import wintypes
-  try:
-    set_affinity = user32.SetWindowDisplayAffinity
-    set_affinity.argtypes = (wintypes.HWND, wintypes.DWORD)
-    set_affinity.restype = wintypes.BOOL
-    get_affinity = user32.GetWindowDisplayAffinity
-    get_affinity.argtypes = (wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
-    get_affinity.restype = wintypes.BOOL
-  except AttributeError as exc:
-    diagnostic(f'API unavailable: {exc}')
-    return False
-
-  excluded = False
-  marker = None
-  try:
-    import pyautogui
-    x, y, w, h = region
-    cx, cy = w//2, h//2
-    color = (243, 17, 219)
-    marker = canvas.create_rectangle(cx-8,cy-8,cx+8,cy+8,fill='#f311db',outline='')
-    root.update_idletasks()
-
-    def sample():
-      ctypes.windll.dwmapi.DwmFlush()
-      time.sleep(.035)
-      image = pyautogui.screenshot(region=(x+cx-4,y+cy-4,8,8)).convert('RGB')
-      return set(image.getdata())
-
-    user32.ShowWindow(hwnd, 4)
-    # Check the actual capture path before and after exclusion.
-    before = sample()
-    diagnostic(f'Before exclusion: marker={color in before}, colors={len(before)}, sample={sorted(before)[:5]}')
-    if before != {color}:
-      # Confirm the marker is actually rendered using a layered-window capture.
-      from PIL import ImageGrab
-      layered = ImageGrab.grab(bbox=(x+cx-4,y+cy-4,x+cx+4,y+cy+4),
-                               include_layered_windows=True).convert('RGB')
-      visible = set(layered.getdata()) == {color}
-      diagnostic(f'Layered capture marker visible={visible}')
-      if visible and color not in before:
-        output = Path(__file__).resolve().parent.parent / 'debug' / 'overlay_capture_test.png'
-        output.parent.mkdir(parents=True, exist_ok=True)
-        pyautogui.screenshot(region=region).save(output)
-        diagnostic(f'Raw capture with overlay visible: {output}')
-        diagnostic('Default screenshot omits the layered overlay; keeping existing hide mode until raw image is checked')
-      else:
-        diagnostic('Initial marker verification inconclusive')
-      return False
-    affinity = wintypes.DWORD()
-    if not set_affinity(hwnd, 0x00000011):
-      diagnostic(f'SetWindowDisplayAffinity failed: WinError={ctypes.windll.kernel32.GetLastError()}')
-      return False
-    diagnostic('SetWindowDisplayAffinity succeeded')
-    if not get_affinity(hwnd, ctypes.byref(affinity)):
-      diagnostic(f'GetWindowDisplayAffinity failed: WinError={ctypes.windll.kernel32.GetLastError()}')
-      return False
-    diagnostic(f'Affinity=0x{affinity.value:08x}')
-    if affinity.value != 0x00000011:
-      return False
-    pixels = sample()
-    excluded = color not in pixels and pixels != {(0,0,0)}
-    diagnostic(f'After exclusion: marker={color in pixels}, colors={len(pixels)}, sample={sorted(pixels)[:5]}, excluded={excluded}')
-    return excluded
-  except Exception as exc:
-    diagnostic(f'Exception: {type(exc).__name__}: {exc}')
-    return False
-  finally:
-    user32.ShowWindow(hwnd, 0)
-    if not excluded:
-      set_affinity(hwnd, 0)
-    if marker is not None:
-      canvas.delete(marker)
-      root.update_idletasks()
-
-
 def run_window(region):
   # Tk is bundled with standard Windows CPython; not needed by recognition.
   import tkinter as tk
@@ -267,7 +182,7 @@ def run_window(region):
   if not user32.SetWindowPos(hwnd, ctypes.c_void_p(-1), x,y,w,h, 0x0010 | 0x0020):
     raise RuntimeError('Cannot position overlay')
   user32.ShowWindow(hwnd, 0)
-  capture_excluded = enable_capture_exclusion(user32, hwnd, root, canvas, (x,y,w,h))
+  capture_test_done = False
   sx, sy = w/1280.0, h/720.0
   inbox = queue.Queue()
 
@@ -279,6 +194,7 @@ def run_window(region):
       inbox.put({'op':'quit'})
 
   def render(data):
+    nonlocal capture_test_done
     canvas.delete('all')
     title = '{}  |  {}'.format(data['mode'], data['detail']).rstrip(' |')
     # Small HUD in the top center; does not intercept clicks.
@@ -302,6 +218,19 @@ def run_window(region):
       canvas.tag_lower(bg,tag)
     root.update_idletasks()
     user32.ShowWindow(hwnd, 4)  # SW_SHOWNOACTIVATE
+    if not capture_test_done and data['mode'] != 'READY' and data['boxes']:
+      capture_test_done = True
+      try:
+        import pyautogui
+        ctypes.windll.dwmapi.DwmFlush()
+        time.sleep(.1)
+        output = Path(__file__).resolve().parent.parent / 'debug' / 'overlay_capture_test.png'
+        output.parent.mkdir(parents=True, exist_ok=True)
+        pyautogui.screenshot(region=(x,y,w,h)).save(output)
+        print(f'CAPTURE_DIAG: Raw capture with live overlay: {output}', flush=True)
+        print(f'CAPTURE_DIAG: mode={data["mode"]}, boxes={len(data["boxes"])}, visible={bool(user32.IsWindowVisible(hwnd))}', flush=True)
+      except Exception as exc:
+        print(f'CAPTURE_DIAG: Live capture failed: {type(exc).__name__}: {exc}', flush=True)
 
   def poll():
     try:
@@ -331,7 +260,7 @@ def run_window(region):
       root.destroy()
 
   threading.Thread(target=reader, daemon=True).start()
-  print('READY_EXCLUDED' if capture_excluded else 'READY', flush=True)
+  print('READY', flush=True)
   root.after(10,poll)
   root.mainloop()
 
