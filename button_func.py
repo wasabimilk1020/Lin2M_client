@@ -278,7 +278,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
 
       room = random.choice(["R03", "R04"])
 
-      success = live(show_overlay=True, goal=room, dungeon_id="dungeon_02")
+      success = live(show_overlay=True, goal=room, dungeon_id="dungeon_02", hwnd=handle)
       if not success:
         return False, {"message": f"{room} 이동 실패"}
     else:
@@ -340,7 +340,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     if not success:
       return False, {"message": f"{btn_name} 이동 실패"}
     
-    success = move_func(show_overlay=True, goal=room, dungeon_id=dungeon_id) #오만 이동 루틴
+    success = move_func(show_overlay=True, goal=room, dungeon_id=dungeon_id, hwnd=handle) #오만 이동 루틴
     if not success:
       return False, {"message": f"{room} 이동 실패"}
 

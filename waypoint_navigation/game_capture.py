@@ -1,0 +1,168 @@
+# -*- coding: utf-8 -*-
+"""One window-only capture session per live route; legacy screen capture fallback."""
+import ctypes
+import queue
+import threading
+import time
+
+
+def window_bounds(hwnd, win32gui):
+  from ctypes import wintypes
+
+  left, top, right, bottom = win32gui.GetClientRect(hwnd)
+  client = (*win32gui.ClientToScreen(hwnd, (left, top)),
+            *win32gui.ClientToScreen(hwnd, (right, bottom)))
+  bounds = [('client', client)]
+  rect = wintypes.RECT()
+  get_attribute = ctypes.windll.dwmapi.DwmGetWindowAttribute
+  get_attribute.argtypes = (wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD)
+  get_attribute.restype = ctypes.c_long
+  if get_attribute(hwnd, 9, ctypes.byref(rect), ctypes.sizeof(rect)) == 0:
+    bounds.insert(0, ('dwm', (rect.left, rect.top, rect.right, rect.bottom)))
+  bounds.append(('window', win32gui.GetWindowRect(hwnd)))
+  return bounds
+
+
+def region_slice(shape, bounds, region):
+  height, width = shape[:2]
+  x, y, w, h = region
+  for name, (left, top, right, bottom) in bounds:
+    if (right-left, bottom-top) != (width, height):
+      continue
+    if left <= x and top <= y and x+w <= right and y+h <= bottom:
+      return name, (slice(y-top, y-top+h), slice(x-left, x-left+w))
+  return None, None
+
+
+def pillow_frame(region, overlay):
+  import cv2
+  import numpy as np
+  import pyautogui
+
+  with overlay.hidden():
+    image = pyautogui.screenshot(region=region)
+  return cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
+                    interpolation=cv2.INTER_AREA)
+
+
+class YoloCapture:
+  def __init__(self, region, hwnd=None):
+    self.region = tuple(region)
+    self.hwnd = hwnd
+    self.started = False
+    self.backend = 'pillow'
+    self.control = None
+    self.capture = None
+    self.requested = threading.Event()
+    self.closed = threading.Event()
+    self.frames = queue.Queue(maxsize=1)
+    self.lock = threading.Lock()
+    self.info = {}
+
+  def _fresh_frame(self, timeout):
+    if self.closed.is_set():
+      raise RuntimeError('WGC 캡처 세션 종료')
+    self.requested.set()
+    try:
+      frame = self.frames.get(timeout=timeout)
+    except queue.Empty as exc:
+      raise RuntimeError(f'WGC 새 프레임 대기 시간 초과: {timeout:.2f}s') from exc
+    finally:
+      self.requested.clear()
+    if isinstance(frame, Exception):
+      raise frame
+    return frame
+
+  def _check_window(self):
+    if (not self.win32gui.IsWindow(self.hwnd) or self.win32gui.IsIconic(self.hwnd)
+        or self.win32gui.GetForegroundWindow() != self.hwnd):
+      raise RuntimeError('YOLO 캡처 대상 게임 창이 비활성화됨')
+    if self.win32gui.GetWindowRect(self.hwnd) != self.window_rect:
+      raise RuntimeError('YOLO 캡처 대상 게임 창 위치 또는 크기 변경')
+
+  def start(self):
+    if self.started:
+      return self.info
+    self.started = True
+    began = time.perf_counter()
+
+    # A supplied handle must still be the active game window; never steer another window.
+    import win32gui
+    self.win32gui = win32gui
+    self.hwnd = int(self.hwnd if self.hwnd is not None else win32gui.GetForegroundWindow())
+    if not self.hwnd or not win32gui.IsWindow(self.hwnd):
+      raise RuntimeError('YOLO 캡처 대상 게임 창 없음')
+    self.window_rect = win32gui.GetWindowRect(self.hwnd)
+    self._check_window()
+
+    try:
+      from windows_capture import WindowsCapture
+      self.bounds = window_bounds(self.hwnd, win32gui)
+      self.capture = capture = WindowsCapture(window_hwnd=self.hwnd, cursor_capture=False)
+
+      @capture.event
+      def on_frame_arrived(frame, capture_control):
+        if not self.requested.is_set():
+          return
+        self.requested.clear()
+        try:
+          self.frames.put_nowait(frame.frame_buffer[:,:,:3].copy())
+        except Exception as exc:
+          self.frames.put_nowait(exc)
+          capture_control.stop()
+
+      @capture.event
+      def on_closed():
+        self.closed.set()
+
+      self.control = capture.start_free_threaded()
+      # Warm up before movement. Some drivers report a different first frame size.
+      self._fresh_frame(3.)
+      frame = self._fresh_frame(.75)
+      self.shape = frame.shape
+      name, self.crop = region_slice(frame.shape, self.bounds, self.region)
+      if self.crop is None:
+        raise RuntimeError(f'WGC GAME_REGION 불일치: {frame.shape}, {self.bounds}')
+      if not frame[self.crop].any():
+        raise RuntimeError('WGC 첫 게임 프레임이 검은 화면')
+      self.backend = 'wgc'
+      self.info = dict(backend=self.backend, hwnd=self.hwnd, crop=name,
+                       shape=list(frame[self.crop].shape),
+                       startup_ms=round((time.perf_counter()-began)*1000,1))
+    except Exception as exc:
+      self.close()
+      self.info = dict(backend='pillow', hwnd=self.hwnd, reason=str(exc),
+                       startup_ms=round((time.perf_counter()-began)*1000,1))
+
+    self._check_window()
+    return self.info
+
+  def grab(self, overlay):
+    # Preview callers that have not started a session retain the original capture.
+    if self.started:
+      self._check_window()
+    if self.backend != 'wgc':
+      return pillow_frame(self.region, overlay)
+
+    # A worker may scan while the route thread controls movement. Never reuse old frames.
+    with self.lock:
+      frame = self._fresh_frame(.75)
+      self._check_window()
+      if frame.shape != self.shape:
+        raise RuntimeError(f'WGC 프레임 크기 변경: {self.shape} -> {frame.shape}')
+      frame = frame[self.crop]
+      if frame.shape[:2] == (720,1280):
+        return frame.copy() if not frame.flags.c_contiguous else frame
+      import cv2
+      return cv2.resize(frame, (1280,720), interpolation=cv2.INTER_AREA)
+
+  def close(self):
+    self.requested.clear()
+    control = self.control
+    self.control = None
+    self.backend = 'pillow'
+    try:
+      if control is not None:
+        control.stop()
+    finally:
+      self.capture = None

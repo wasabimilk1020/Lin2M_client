@@ -1,0 +1,188 @@
+import sys
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import numpy as np
+
+from waypoint_navigation import game_capture as capture
+from waypoint_navigation import waypoint_click_route as dispatcher
+from dungeons.dungeon_01.navigation import yolo_r01_j03
+from dungeons.dungeon_02.navigation import waypoint_click_route as dungeon02
+
+
+class FakeCapture:
+  instances = []
+
+  def __init__(self, **kwargs):
+    self.kwargs = kwargs
+    self.handlers = {}
+    self.stopped = threading.Event()
+    self.shape = (720,1280,4)
+    self.instances.append(self)
+
+  def event(self, handler):
+    self.handlers[handler.__name__] = handler
+    return handler
+
+  def start_free_threaded(self):
+    def produce():
+      seq = 0
+      while not self.stopped.wait(.01):
+        seq += 1
+        frame = np.full(self.shape, seq % 250 + 1, dtype=np.uint8)
+        self.handlers['on_frame_arrived'](SimpleNamespace(frame_buffer=frame), self)
+    self.thread = threading.Thread(target=produce, daemon=True)
+    self.thread.start()
+    return self
+
+  def stop(self):
+    self.stopped.set()
+    if threading.current_thread() != self.thread:
+      self.thread.join(timeout=1)
+
+
+class CaptureTest(unittest.TestCase):
+  def setUp(self):
+    FakeCapture.instances.clear()
+    self.region = (320,180,1280,720)
+    self.rect = (320,180,1600,900)
+    self.win = Mock()
+    self.win.IsWindow.return_value = True
+    self.win.IsIconic.return_value = False
+    self.win.GetForegroundWindow.return_value = 123
+    self.win.GetWindowRect.return_value = self.rect
+    self.enterContext(patch.dict(sys.modules, {
+      'win32gui': self.win,
+      'windows_capture': SimpleNamespace(WindowsCapture=FakeCapture)
+    }))
+    self.enterContext(patch.object(capture, 'window_bounds', return_value=[('dwm', self.rect)]))
+    self.legacy = self.enterContext(patch.object(capture, 'pillow_frame', return_value='legacy'))
+    self.overlay = Mock()
+    self.session = capture.YoloCapture(self.region, hwnd=123)
+    self.addCleanup(self.session.close)
+
+  def test_one_session_fresh_frames_from_multiple_threads(self):
+    self.assertEqual(self.session.start()['backend'], 'wgc')
+    self.assertEqual(self.session.start()['backend'], 'wgc')
+    frame1 = self.session.grab(self.overlay)
+    with ThreadPoolExecutor(max_workers=1) as worker:
+      frame2 = worker.submit(self.session.grab, self.overlay).result(timeout=2)
+    self.assertEqual(frame1.shape, (720,1280,3))
+    self.assertTrue(frame1.flags.c_contiguous)
+    self.assertNotEqual(frame1[0,0,0], frame2[0,0,0])
+    self.assertEqual(len(FakeCapture.instances), 1)
+    self.assertEqual(FakeCapture.instances[0].kwargs['window_hwnd'], 123)
+    self.legacy.assert_not_called()
+    self.overlay.hidden.assert_not_called()
+    self.session.close()
+    self.assertTrue(FakeCapture.instances[0].stopped.is_set())
+
+  def test_startup_failure_falls_back_once(self):
+    with patch.dict(sys.modules, {'windows_capture':None}):
+      self.assertEqual(self.session.start()['backend'], 'pillow')
+    self.assertEqual(self.session.grab(self.overlay), 'legacy')
+    self.legacy.assert_called_once_with(self.region, self.overlay)
+    self.assertEqual(self.session.start()['backend'], 'pillow')
+    self.assertFalse(FakeCapture.instances)
+
+  def test_incompatible_dimensions_close_session_and_fallback(self):
+    with patch.object(capture, 'region_slice', return_value=(None,None)):
+      self.assertEqual(self.session.start()['backend'], 'pillow')
+    self.assertTrue(FakeCapture.instances[0].stopped.is_set())
+    self.assertEqual(self.session.grab(self.overlay),'legacy')
+
+  def test_wrong_window_never_captures(self):
+    self.win.GetForegroundWindow.return_value = 456
+    with self.assertRaisesRegex(RuntimeError,'비활성화'):
+      self.session.start()
+    self.assertFalse(FakeCapture.instances)
+    self.legacy.assert_not_called()
+
+  def test_focus_loss_aborts_instead_of_capturing_another_window(self):
+    self.session.start()
+    self.win.GetForegroundWindow.return_value = 456
+    with self.assertRaisesRegex(RuntimeError,'비활성화'):
+      self.session.grab(self.overlay)
+    self.legacy.assert_not_called()
+
+  def test_window_size_change_aborts(self):
+    self.session.start()
+    self.win.GetWindowRect.return_value = (0,0,1280,720)
+    with self.assertRaisesRegex(RuntimeError,'위치 또는 크기'):
+      self.session.grab(self.overlay)
+
+  def test_frame_timeout_does_not_return_a_stale_frame(self):
+    self.session.start()
+    FakeCapture.instances[0].stop()
+    with self.assertRaisesRegex(RuntimeError,'시간 초과'):
+      self.session.grab(self.overlay)
+    self.legacy.assert_not_called()
+
+  def test_preview_retains_legacy_capture(self):
+    self.assertEqual(self.session.grab(self.overlay),'legacy')
+    self.legacy.assert_called_once_with(self.region,self.overlay)
+    self.assertFalse(FakeCapture.instances)
+
+  def test_crop_is_relative_to_window_not_desktop(self):
+    name, region = capture.region_slice((740,1300,3), [('dwm',(310,170,1610,910))],self.region)
+    self.assertEqual(name,'dwm')
+    self.assertEqual(region,(slice(10,730),slice(10,1290)))
+
+
+class RouteCaptureTest(unittest.TestCase):
+  def test_dispatcher_passes_explicit_handle(self):
+    module = Mock()
+    with patch.object(dispatcher, 'navigation_module', return_value=module):
+      dispatcher.live(goal='R04', dungeon_id='dungeon_02', hwnd=123)
+    module.live.assert_called_once_with(show_overlay=True,use_candidates=True,
+                                      goal='R04',dungeon_id='dungeon_02',hwnd=123)
+
+  def test_dungeon02_forwards_handle(self):
+    with patch.object(dungeon02.r01_j01,'run') as run:
+      dungeon02.live(goal='R03',hwnd=123)
+    run.assert_called_once_with(auto_start=True,show_overlay=True,target='R03',hwnd=123)
+
+  def run_prefix(self, shared=None, fail=False):
+    with TemporaryDirectory() as tmp:
+      model = Path(tmp)/'best.pt'
+      model.touch()
+      session = shared or Mock()
+      serial = Mock()
+      with patch.dict(sys.modules,{'serial_comm':serial}), \
+           patch.object(yolo_r01_j03,'FLOOR_PATH',model), \
+           patch.object(yolo_r01_j03,'J02_FLOOR_PATH',Path(tmp)/'absent.pt'), \
+           patch('yolo_navigation.model_cache.load_model',return_value=Mock()), \
+           patch('waypoint_navigation.game_capture.YoloCapture',return_value=session) as create, \
+           patch.object(yolo_r01_j03.yolo_r01_j01,'run',return_value=True) as first, \
+           patch.object(yolo_r01_j03.yolo_j01_j02,'run',return_value=not fail) as second, \
+           patch.object(yolo_r01_j03.yolo_j02_j03,'run',return_value=True) as third:
+        result = yolo_r01_j03.run(debug_run=Path(tmp),capture_session=shared)
+        self.assertEqual(result,not fail)
+        for stage in (first,second) if fail else (first,second,third):
+          self.assertIs(stage.call_args.kwargs['capture_session'],session)
+        if fail:
+          third.assert_not_called()
+        if shared is None:
+          create.assert_called_once()
+          session.close.assert_called_once()
+        else:
+          create.assert_not_called()
+          session.close.assert_not_called()
+
+  def test_prefix_passes_same_session_to_all_stages(self):
+    self.run_prefix()
+
+  def test_prefix_cleans_own_session_on_failure(self):
+    self.run_prefix(fail=True)
+
+  def test_prefix_does_not_close_parent_session(self):
+    self.run_prefix(shared=Mock(),fail=True)
+
+
+if __name__ == '__main__':
+  unittest.main()

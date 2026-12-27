@@ -21,9 +21,10 @@ def initialize_navigation(device=0, dungeon_id=data_paths.DEFAULT_DUNGEON):
   return navigation_module(dungeon_id).initialize_navigation(device=device, dungeon_id=dungeon_id)
 
 
-def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON):
+def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON, hwnd=None):
+  options = {} if hwnd is None else {'hwnd': hwnd}
   return navigation_module(dungeon_id).live(show_overlay=show_overlay, use_candidates=use_candidates,
-                                           goal=goal, dungeon_id=dungeon_id)
+                                           goal=goal, dungeon_id=dungeon_id, **options)
 
 
 def main():

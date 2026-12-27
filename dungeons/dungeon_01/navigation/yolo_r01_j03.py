@@ -26,9 +26,12 @@ def preload_models(device=0):
     raise ValueError("장애물 모델은 segmentation 모델이어야 합니다.")
 
 
-def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False, r05_exit=False, debug_run=None):
+def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_serial=False, r05_exit=False, debug_run=None,
+        capture_session=None):
   from yolo_navigation.model_cache import load_model
   from serial_comm import close_serial
+  from waypoint_navigation.game_capture import YoloCapture
+  from waypoint_navigation.settings import GAME_REGION
 
   stage_count = {'J01': 1, 'J02': 2, 'J03': 3}.get(stop_at)
   if stage_count is None:
@@ -47,6 +50,9 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
     ('J01 -> J02', yolo_j01_j02.run, {'auto_start': True, 'r05_exit': r05_exit and stop_at == 'J02'}),
     ('J02 -> J03', yolo_j02_j03.run, {'auto_start': True}),
   )
+  own_capture = capture_session is None
+  if own_capture:
+    capture_session = YoloCapture(GAME_REGION)
   try:
     for route, stage, options in stages[:stage_count]:
       print(f'[ROUTE] START {route}', flush=True)
@@ -55,15 +61,19 @@ def run(device=0, stop_at='J03', auto_start=False, show_overlay=True, keep_seria
         stage_floor = (J02_FLOOR_PATH, load_model(J02_FLOOR_PATH, device))
         print(f'[ROUTE] FLOOR MODEL {J02_FLOOR_PATH}', flush=True)
       if stage(device=device, shared_floor=stage_floor, keep_serial=True,
-               show_overlay=show_overlay, debug_run=debug_run, **options) is not True:
+               show_overlay=show_overlay, debug_run=debug_run, capture_session=capture_session, **options) is not True:
         print(f'[ROUTE] STOP {route}', flush=True)
         return False
       print(f'[ROUTE] COMPLETE {route}', flush=True)
     print(f'[ROUTE] COMPLETE R01 -> {stop_at}', flush=True)
     return True
   finally:
-    if not keep_serial:
-      close_serial()
+    try:
+      if not keep_serial:
+        close_serial()
+    finally:
+      if own_capture:
+        capture_session.close()
 
 def main():
   parser = argparse.ArgumentParser(description='R01 -> J01 -> J02 -> J03 통합 이동')

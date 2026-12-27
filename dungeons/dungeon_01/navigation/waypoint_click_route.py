@@ -14,7 +14,6 @@ from ..paths import DUNGEON_DIR, ROOT
 
 import cv2
 import numpy as np
-import pyautogui
 
 from . import r06_exit, r19_pillars, r19_exit
 from yolo_navigation.model_cache import load_model
@@ -28,6 +27,7 @@ from . import junction_arrival as junction
 from waypoint_navigation import waypoint_navigation as nav
 from waypoint_navigation.settings import GAME_REGION
 from waypoint_navigation.debug_overlay import Overlay
+from waypoint_navigation.game_capture import YoloCapture, pillow_frame
 
 from serial_comm import (
   keyboard,
@@ -714,7 +714,7 @@ def initialize_navigation(device=0, dungeon_id=data_paths.DEFAULT_DUNGEON):
   load_candidate_detectors()
 
 
-def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON):
+def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON, hwnd=None):
   if dungeon_id != DUNGEON_DIR.name:
     raise ValueError(f'지원하지 않는 던전: {dungeon_id}')
   select_dungeon(dungeon_id)
@@ -767,6 +767,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
   debug_run = new_debug_run()
   run_dir = debug_run
   overlay = Overlay(GAME_REGION,enabled=show_overlay and not yolo_count)
+  capture_session = YoloCapture(GAME_REGION, hwnd=hwnd)
   keys = None
   serial_used = False
   seq = 0
@@ -789,17 +790,14 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         return
       time.sleep(min(.05,remaining))
 
-  def capture_frame():
+  def capture_frame(yolo=True):
     keys.check()
-    with overlay.hidden():
-      image = pyautogui.screenshot(region=GAME_REGION)
-    frame = cv2.resize(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR),(1280,720),interpolation=cv2.INTER_AREA)
-    return frame
+    return capture_session.grab(overlay) if yolo else pillow_frame(GAME_REGION, overlay)
 
   def observe(target, during_keyboard=False):
     nonlocal seq
     started = time.monotonic()
-    frame = capture_frame()
+    frame = capture_frame(yolo=target in YOLO_FLOOR_TARGETS)
     captured = time.monotonic()
     landmark_rows = []
     timing = {}
@@ -1326,10 +1324,12 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
          'yolo_target':yolo_target,'replay_route_files':route_files[yolo_count:],
          'click_wait_seconds':CLICK_WAIT_SECONDS})
     print('R01 시작 방, 북쪽 고정, 자동 사냥/탑승 해제, 지도 닫기. 5초 내 게임 창 활성화. F12 중단.')
-    # time.sleep(5)
+    if hwnd is None:
+      time.sleep(5)
     keys = recorder.WindowsKeys()
     keys.check()
     send_state(0)
+    log({'event':'capture_backend', **capture_session.start()})
     if yolo_count:
       from .yolo_r01_j03 import run as run_yolo
       # Use the same final zoom as the original replay after R01 alignment.
@@ -1337,7 +1337,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
       log({'event':'yolo_start','target':yolo_target})
       if run_yolo(stop_at=yolo_target,auto_start=True,show_overlay=show_overlay,
                   r05_exit=bool(yolo_target == 'J02' and replay_routes and replay_routes[0][1] in ('R05','R06')),
-                  keep_serial=True,debug_run=debug_run) is not True:
+                  keep_serial=True,debug_run=debug_run,capture_session=capture_session) is not True:
         raise RuntimeError(yolo_target+' YOLO 이동 실패')
       keys.check()
       log({'event':'yolo_complete','target':yolo_target})
@@ -1362,7 +1362,10 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
         # finally:
         #   close_serial()
     finally:
-      overlay.close()
+      try:
+        overlay.close()
+      finally:
+        capture_session.close()
       print('진단 파일:',debug_run)
 
 

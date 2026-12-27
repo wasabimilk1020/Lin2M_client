@@ -33,16 +33,15 @@ def corridor_slot(elapsed):
 
 
 def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=None,
-        keep_serial=False, show_overlay=True, debug_run=None):
+        keep_serial=False, show_overlay=True, debug_run=None, capture_session=None):
   import cv2
-  import numpy as np
-  import pyautogui
   from yolo_navigation.model_cache import load_model
   from yolo_navigation.scan_timing import predict, scan_times
   from waypoint_navigation import c01_route as recorder
   from . import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
   from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.game_capture import YoloCapture
   from waypoint_navigation.settings import GAME_REGION, MAP_REGION
   from .yolo_live_test import MODEL_PATH
   from .yolo_pillar_live_test import suppress_duplicates
@@ -72,6 +71,9 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
   run_dir.mkdir(exist_ok=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
+  own_capture = capture_session is None
+  if own_capture:
+    capture_session = YoloCapture(GAME_REGION)
   mask, last_send, serial_used = 0, 0., False
   seq = 0
 
@@ -138,10 +140,7 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     nonlocal seq
     keys.check()
     began = time.monotonic()
-    with overlay.hidden():
-      image = pyautogui.screenshot(region=GAME_REGION)
-    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
-                       interpolation=cv2.INTER_AREA)
+    frame = capture_session.grab(overlay)
     captured = time.monotonic()
     timing = {}
     result = predict(model, timing, source=frame, imgsz=512, conf=.25, device=device, verbose=False)
@@ -195,6 +194,8 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
       print('게임 창 활성화 후 F8 시작, F12 중단.')
       overlay.show('READY', 'J02 -> J03 | F8 start | F12 stop')
       recorder.wait_for_start(keys)
+    if not capture_session.started:
+      log('capture_backend', **capture_session.start())
     set_key('', force=True)
     pos = start_marker
     log('start_assumed', position=pos, source='start_marker', map_verified=False)
@@ -303,7 +304,11 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
           if not keep_serial:
             close_serial()
     finally:
-      overlay.close()
+      try:
+        overlay.close()
+      finally:
+        if own_capture:
+          capture_session.close()
       print('진단 파일:', run_dir)
 
 

@@ -295,16 +295,15 @@ def box_mark(point, label, color):
 
 
 def run(preview=False, device=0, shared_floor=None, keep_serial=False,
-        auto_start=False, show_overlay=True, debug_run=None):
+        auto_start=False, show_overlay=True, debug_run=None, capture_session=None):
   import cv2
-  import numpy as np
-  import pyautogui
   from yolo_navigation.model_cache import load_model
   from yolo_navigation.scan_timing import predict, scan_times
   from waypoint_navigation import c01_route as recorder
   from . import junction_arrival as junction
   from waypoint_navigation import waypoint_navigation as nav
   from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.game_capture import YoloCapture
   from waypoint_navigation.settings import GAME_REGION, MAP_REGION
   from .yolo_pillar_live_test import MODEL_PATH as PILLAR_PATH, suppress_duplicates
   from .yolo_corridor_v5_live_test import MODEL_PATH as STAIR_PATH
@@ -344,6 +343,9 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
   run_dir.mkdir(exist_ok=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
+  own_capture = capture_session is None
+  if own_capture:
+    capture_session = YoloCapture(GAME_REGION)
   mask, last_send, serial_used = 0, 0., False
   seq = 0
   obstacle_mask, obstacle_boxes = None, []
@@ -403,10 +405,7 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
     nonlocal seq, obstacle_mask, obstacle_boxes
     keys.check()
     started = time.monotonic()
-    with overlay.hidden():
-      image = pyautogui.screenshot(region=GAME_REGION)
-    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
-                       interpolation=cv2.INTER_AREA)
+    frame = capture_session.grab(overlay)
     captured = time.monotonic()
     timing = {}
     stairs, pillars = (detect(stair_model, frame, timing), detect(pillar_model, frame, timing)) if mode == "approach" else ([], [])
@@ -479,6 +478,8 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
         print('게임 창 활성화 후 F8 시작, F12 중단. 다른 시리얼 사용 프로그램은 종료하세요.')
         overlay.show('READY', 'R01 room | F8 start | F12 stop')
         recorder.wait_for_start(keys)
+      if not capture_session.started:
+        log('capture_backend', **capture_session.start())
       set_key('', force=True)
       pos, index, offset = map_position()
       validate_start(nav, grid, pos, nodes['R01']['start_cells'])
@@ -885,7 +886,11 @@ def run(preview=False, device=0, shared_floor=None, keep_serial=False,
           if not keep_serial:
             close_serial()
     finally:
-      overlay.close()
+      try:
+        overlay.close()
+      finally:
+        if own_capture:
+          capture_session.close()
       print('진단 파일:', run_dir)
 
 

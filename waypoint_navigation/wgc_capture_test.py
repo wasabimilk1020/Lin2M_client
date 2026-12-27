@@ -11,37 +11,10 @@ from datetime import datetime
 from pathlib import Path
 
 from waypoint_navigation.debug_overlay import Overlay
+from waypoint_navigation.game_capture import window_bounds, region_slice
 from waypoint_navigation.settings import GAME_REGION
 
 MARKER = '#f311db'
-
-
-def window_bounds(hwnd, win32gui):
-  from ctypes import wintypes
-
-  left, top, right, bottom = win32gui.GetClientRect(hwnd)
-  client = (*win32gui.ClientToScreen(hwnd, (left, top)),
-            *win32gui.ClientToScreen(hwnd, (right, bottom)))
-  bounds = [('client', client)]
-  rect = wintypes.RECT()
-  get_attribute = ctypes.windll.dwmapi.DwmGetWindowAttribute
-  get_attribute.argtypes = (wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD)
-  get_attribute.restype = ctypes.c_long
-  if get_attribute(hwnd, 9, ctypes.byref(rect), ctypes.sizeof(rect)) == 0:
-    bounds.insert(0, ('dwm', (rect.left, rect.top, rect.right, rect.bottom)))
-  bounds.append(('window', win32gui.GetWindowRect(hwnd)))
-  return bounds
-
-
-def region_slice(shape, bounds, region):
-  height, width = shape[:2]
-  x, y, w, h = region
-  for name, (left, top, right, bottom) in bounds:
-    if (right-left, bottom-top) != (width, height):
-      continue
-    if left <= x and top <= y and x+w <= right and y+h <= bottom:
-      return name, (slice(y-top, y-top+h), slice(x-left, x-left+w))
-  return None, None
 
 
 def print_timing(label, timings):

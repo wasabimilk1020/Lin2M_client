@@ -173,13 +173,13 @@ def map_arrived(position, route, target='J01'):
 
 
 def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04',
-        extension_weights=None, south_seconds=0.):
+        extension_weights=None, south_seconds=0., hwnd=None):
   import cv2
   import numpy as np
-  import pyautogui
   from serial_comm import send_and_wait, close_serial
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation.debug_overlay import Overlay
+  from waypoint_navigation.game_capture import YoloCapture
   from waypoint_navigation.settings import GAME_REGION, MAP_REGION
   from yolo_navigation.model_cache import load_model
   from yolo_navigation.scan_timing import predict, scan_times
@@ -209,6 +209,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
   run_dir.mkdir(parents=True)
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
+  capture_session = YoloCapture(GAME_REGION, hwnd=hwnd)
   mask, last_send, serial_used, seq = 0, 0., False, 0
   lane_search_seconds = 0.
 
@@ -259,10 +260,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
 
   def observe():
     started = time.monotonic()
-    with overlay.hidden():
-      image = pyautogui.screenshot(region=GAME_REGION)
-    frame = cv2.resize(cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), (1280, 720),
-                       interpolation=cv2.INTER_AREA)
+    frame = capture_session.grab(overlay)
     captured = time.monotonic()
     timing = {}
     result = predict(model, timing, source=frame, imgsz=IMGSZ, conf=CONFIDENCE,
@@ -686,6 +684,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     if not auto_start:
       print(('R03' if target == 'pillar_test' else 'R01')+'에서 게임 창을 활성화하고 F8을 누르세요. F12로 취소합니다.')
       recorder.wait_for_start(keys)
+    elif hwnd is None:
+      print('5초 안에 게임 창을 활성화하세요. F12 중단.')
+      time.sleep(5)
+      keys.check()
+    log('capture_backend', **capture_session.start())
     with recorder.timer_resolution():
       if target == 'pillar_test':
         use_extension('r03_r04')
@@ -763,8 +766,11 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       try:
         overlay.close()
       finally:
-        if serial_used:
-          close_serial()
+        try:
+          capture_session.close()
+        finally:
+          if serial_used:
+            close_serial()
 
 
 def main():
