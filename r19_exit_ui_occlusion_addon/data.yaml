@@ -1,0 +1,4 @@
+train: images/train
+val: images/val
+test: images/test
+names: [purple_rock, stone_pillar, torch]
