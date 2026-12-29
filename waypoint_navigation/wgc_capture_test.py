@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 from waypoint_navigation.debug_overlay import Overlay
-from waypoint_navigation.game_capture import window_bounds, region_slice
+from waypoint_navigation.game_capture import window_bounds, region_geometry, region_frame
 from waypoint_navigation.settings import GAME_REGION
 
 MARKER = '#f311db'
@@ -77,8 +77,8 @@ def capture_wgc(hwnd, bounds, region, samples, output):
       raise RuntimeError('WGC 새 프레임 대기 시간 초과 (3초)') from exc
     if isinstance(frame, Exception):
       raise frame
-    name, crop = region_slice(frame.shape, bounds, region)
-    image = frame[crop].copy() if crop is not None else frame
+    name, crop, padding = region_geometry(frame.shape, bounds, region)
+    image = region_frame(frame,crop,padding) if crop is not None else frame
     elapsed = (time.perf_counter()-start)*1000
     return frame, image, name, elapsed
 
@@ -134,8 +134,8 @@ def run_test(samples):
   bounds = window_bounds(hwnd, win32gui)
   print(f'WGC_DIAG: HWND={hwnd:#x}, title={win32gui.GetWindowText(hwnd)!r}', flush=True)
   print(f'WGC_DIAG: GAME_REGION={GAME_REGION}, bounds={bounds}', flush=True)
-  x, y, w, h = GAME_REGION
-  if not any(l <= x and t <= y and x+w <= r and y+h <= b for _, (l,t,r,b) in bounds):
+  if not any(region_geometry((b-t,r-l,3), [(name,(l,t,r,b))], GAME_REGION)[1] is not None
+             for name, (l,t,r,b) in bounds):
     raise RuntimeError('활성 창이 GAME_REGION을 포함하지 않습니다. 게임 창과 해상도를 확인하세요.')
 
   output = Path(__file__).resolve().parent.parent/'debug'/('wgc_test_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))

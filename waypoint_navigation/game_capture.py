@@ -6,6 +6,10 @@ import threading
 import time
 
 
+POSITION_TOLERANCE = 2
+SIZE_TOLERANCE = 3
+
+
 def window_bounds(hwnd, win32gui):
   from ctypes import wintypes
 
@@ -32,6 +36,36 @@ def region_slice(shape, bounds, region):
     if left <= x and top <= y and x+w <= right and y+h <= bottom:
       return name, (slice(y-top, y-top+h), slice(x-left, x-left+w))
   return None, None
+
+
+def region_geometry(shape, bounds, region):
+  name, crop = region_slice(shape, bounds, region)
+  if crop is not None:
+    return name, crop, (0, 0, 0, 0)
+
+  height, width = shape[:2]
+  x, y, w, h = region
+  for name, (left, top, right, bottom) in bounds:
+    if (right-left, bottom-top) != (width, height):
+      continue
+    if (abs(left-x) > POSITION_TOLERANCE or abs(top-y) > POSITION_TOLERANCE
+        or abs(width-w) > SIZE_TOLERANCE or abs(height-h) > SIZE_TOLERANCE):
+      continue
+    crop = (slice(max(0,y-top), min(height,y+h-top)),
+            slice(max(0,x-left), min(width,x+w-left)))
+    padding = (max(0,left-x), max(0,top-y),
+               max(0,x+w-right), max(0,y+h-bottom))
+    return name, crop, padding
+  return None, None, None
+
+
+def region_frame(frame, crop, padding):
+  frame = frame[crop]
+  if any(padding):
+    import numpy as np
+    left, top, right, bottom = padding
+    frame = np.pad(frame, ((top,bottom),(left,right),(0,0)), mode='edge')
+  return frame if frame.flags.c_contiguous else frame.copy()
 
 
 def pillow_frame(region, overlay):
@@ -120,14 +154,16 @@ class YoloCapture:
       self._fresh_frame(3.)
       frame = self._fresh_frame(.75)
       self.shape = frame.shape
-      name, self.crop = region_slice(frame.shape, self.bounds, self.region)
+      name, self.crop, self.padding = region_geometry(frame.shape, self.bounds, self.region)
       if self.crop is None:
         raise RuntimeError(f'WGC GAME_REGION 불일치: {frame.shape}, {self.bounds}')
       if not frame[self.crop].any():
         raise RuntimeError('WGC 첫 게임 프레임이 검은 화면')
       self.backend = 'wgc'
       self.info = dict(backend=self.backend, hwnd=self.hwnd, crop=name,
-                       shape=list(frame[self.crop].shape),
+                       shape=list(region_frame(frame,self.crop,self.padding).shape),
+                       frame_shape=list(frame.shape), bounds=self.bounds,
+                       padding=list(self.padding),
                        startup_ms=round((time.perf_counter()-began)*1000,1))
     except Exception as exc:
       self.close()
@@ -150,9 +186,9 @@ class YoloCapture:
       self._check_window()
       if frame.shape != self.shape:
         raise RuntimeError(f'WGC 프레임 크기 변경: {self.shape} -> {frame.shape}')
-      frame = frame[self.crop]
+      frame = region_frame(frame,self.crop,self.padding)
       if frame.shape[:2] == (720,1280):
-        return frame.copy() if not frame.flags.c_contiguous else frame
+        return frame
       import cv2
       return cv2.resize(frame, (1280,720), interpolation=cv2.INTER_AREA)
 

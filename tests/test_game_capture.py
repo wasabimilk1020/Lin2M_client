@@ -17,12 +17,12 @@ from dungeons.dungeon_02.navigation import waypoint_click_route as dungeon02
 
 class FakeCapture:
   instances = []
+  shape = (720,1280,4)
 
   def __init__(self, **kwargs):
     self.kwargs = kwargs
     self.handlers = {}
     self.stopped = threading.Event()
-    self.shape = (720,1280,4)
     self.instances.append(self)
 
   def event(self, handler):
@@ -91,10 +91,58 @@ class CaptureTest(unittest.TestCase):
     self.assertFalse(FakeCapture.instances)
 
   def test_incompatible_dimensions_close_session_and_fallback(self):
-    with patch.object(capture, 'region_slice', return_value=(None,None)):
+    with patch.object(FakeCapture, 'shape', (716,1280,4)), \
+         patch.object(capture, 'window_bounds', return_value=[('dwm',(320,180,1600,896))]):
       self.assertEqual(self.session.start()['backend'], 'pillow')
     self.assertTrue(FakeCapture.instances[0].stopped.is_set())
     self.assertEqual(self.session.grab(self.overlay),'legacy')
+
+  def test_reported_one_pixel_short_window_preserves_wgc(self):
+    bounds = [('dwm',(320,180,1599,899))]
+    with patch.object(FakeCapture, 'shape', (719,1279,4)), \
+         patch.object(capture, 'window_bounds', return_value=bounds):
+      info = self.session.start()
+      self.assertEqual(info['backend'], 'wgc')
+      self.assertEqual(info['frame_shape'], [719,1279,3])
+      self.assertEqual(info['shape'], [720,1280,3])
+      self.assertEqual(info['bounds'], bounds)
+      self.assertEqual(info['padding'], [0,0,1,1])
+      self.assertEqual(self.session.grab(self.overlay).shape, (720,1280,3))
+      self.legacy.assert_not_called()
+      self.overlay.hidden.assert_not_called()
+
+  def test_tolerance_preserves_desktop_pixel_coordinates(self):
+    x, y, w, h = self.region
+    for dx in (-2,0,2):
+      for dy in (-2,0,2):
+        for dw in (-3,0,3):
+          for dh in (-3,0,3):
+            with self.subTest(dx=dx,dy=dy,dw=dw,dh=dh):
+              bounds = [('dwm',(x+dx,y+dy,x+dx+w+dw,y+dy+h+dh))]
+              shape = (h+dh,w+dw,3)
+              name, crop, padding = capture.region_geometry(shape,bounds,self.region)
+              self.assertEqual(name,'dwm')
+              frame = np.zeros(shape,dtype=np.uint8)
+              frame[100-dy,200-dx] = (10,20,30)
+              result = capture.region_frame(frame,crop,padding)
+              self.assertEqual(result.shape,(h,w,3))
+              self.assertTrue(result.flags.c_contiguous)
+              np.testing.assert_array_equal(result[100,200],(10,20,30))
+
+  def test_rejects_out_of_tolerance_incomplete_regions(self):
+    x, y, w, h = self.region
+    for dx,dy,dw,dh in ((3,0,0,0),(-3,0,0,0),(0,3,0,0),(0,-3,0,0),
+                        (0,0,-4,0),(0,0,0,-4),(1,0,4,0),(0,1,0,4)):
+      with self.subTest(dx=dx,dy=dy,dw=dw,dh=dh):
+        bounds = [('dwm',(x+dx,y+dy,x+dx+w+dw,y+dy+h+dh))]
+        self.assertEqual(capture.region_geometry((h+dh,w+dw,3),bounds,self.region),
+                         (None,None,None))
+
+  def test_existing_full_region_crop_unchanged(self):
+    bounds = [('dwm',(310,170,1610,910))]
+    name, crop, padding = capture.region_geometry((740,1300,3),bounds,self.region)
+    self.assertEqual((name,crop,padding),
+                     ('dwm',(slice(10,730),slice(10,1290)),(0,0,0,0)))
 
   def test_wrong_window_never_captures(self):
     self.win.GetForegroundWindow.return_value = 456
