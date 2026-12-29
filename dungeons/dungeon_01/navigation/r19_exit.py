@@ -12,7 +12,7 @@ def rock_pillar(rocks, pillars):
   for x,y in rocks:
     for u,v in pillars:
       dx = u-x
-      if 100 <= dx <= 400 and abs(y-v) <= .45*dx:
+      if 100 <= dx <= 300 and abs(y-v) <= .45*dx:
         span = hypot(dx,y-v)
         matches.append(((x+u)/2,(y+v)/2+ROCK_OFFSET*span,
                         span,'rock_pillar',((x,y),(u,v))))
