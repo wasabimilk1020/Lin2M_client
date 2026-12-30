@@ -5,6 +5,8 @@ import queue
 import threading
 import time
 
+from waypoint_navigation.capture_memory import memory_snapshot
+
 
 POSITION_TOLERANCE = 2
 SIZE_TOLERANCE = 3
@@ -118,8 +120,6 @@ class YoloCapture:
     if self.started:
       return self.info
     self.started = True
-    began = time.perf_counter()
-
     # A supplied handle must still be the active game window; never steer another window.
     import win32gui
     self.win32gui = win32gui
@@ -129,6 +129,8 @@ class YoloCapture:
     self.window_rect = win32gui.GetWindowRect(self.hwnd)
     self._check_window()
 
+    memory_before = memory_snapshot()
+    began = time.perf_counter()
     try:
       from windows_capture import WindowsCapture
       self.bounds = window_bounds(self.hwnd, win32gui)
@@ -166,10 +168,18 @@ class YoloCapture:
                        padding=list(self.padding),
                        startup_ms=round((time.perf_counter()-began)*1000,1))
     except Exception as exc:
+      failed_at = time.perf_counter()
+      # Sample before releasing a partially initialized capture session.
+      memory_after = memory_snapshot()
+      cleanup_started = time.perf_counter()
       self.close()
+      elapsed = failed_at-began + time.perf_counter()-cleanup_started
       self.info = dict(backend='pillow', hwnd=self.hwnd, reason=str(exc),
-                       startup_ms=round((time.perf_counter()-began)*1000,1))
+                       startup_ms=round(elapsed*1000,1))
+    else:
+      memory_after = memory_snapshot()
 
+    self.info.update(memory_before=memory_before, memory_after=memory_after)
     self._check_window()
     return self.info
 

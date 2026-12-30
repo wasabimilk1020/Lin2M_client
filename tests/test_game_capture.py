@@ -62,6 +62,7 @@ class CaptureTest(unittest.TestCase):
     }))
     self.enterContext(patch.object(capture, 'window_bounds', return_value=[('dwm', self.rect)]))
     self.legacy = self.enterContext(patch.object(capture, 'pillow_frame', return_value='legacy'))
+    self.memory = self.enterContext(patch.object(capture, 'memory_snapshot', return_value={}))
     self.overlay = Mock()
     self.session = capture.YoloCapture(self.region, hwnd=123)
     self.addCleanup(self.session.close)
@@ -81,6 +82,31 @@ class CaptureTest(unittest.TestCase):
     self.overlay.hidden.assert_not_called()
     self.session.close()
     self.assertTrue(FakeCapture.instances[0].stopped.is_set())
+
+  def test_memory_sampled_once_before_and_after_startup(self):
+    before, after = {'system':{'ram_used_mib':100}}, {'system':{'ram_used_mib':200}}
+    self.memory.side_effect = [before,after]
+    info = self.session.start()
+    self.assertEqual(info['backend'],'wgc')
+    self.assertEqual(info['memory_before'],before)
+    self.assertEqual(info['memory_after'],after)
+    self.session.grab(self.overlay)
+    self.assertEqual(self.session.start(),info)
+    self.assertEqual(self.memory.call_count,2)
+
+  def test_directx_failure_logs_memory_without_changing_fallback(self):
+    before = {'system':{'ram_available_mib':100}}
+    after = {'errors':{'windows_gpu':'counter unavailable'}}
+    self.memory.side_effect = [before,after]
+    with patch.object(FakeCapture, 'start_free_threaded',
+                      side_effect=RuntimeError('DirectX error 0x8007000E')):
+      info = self.session.start()
+    self.assertEqual(info['backend'],'pillow')
+    self.assertIn('0x8007000E',info['reason'])
+    self.assertEqual(info['memory_before'],before)
+    self.assertEqual(info['memory_after'],after)
+    self.assertEqual(self.session.grab(self.overlay),'legacy')
+    self.assertEqual(self.memory.call_count,2)
 
   def test_startup_failure_falls_back_once(self):
     with patch.dict(sys.modules, {'windows_capture':None}):
