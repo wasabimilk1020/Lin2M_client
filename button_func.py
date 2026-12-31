@@ -1752,7 +1752,7 @@ def guild_ink(sio, data,btn_name, character_name, handle):
     randMove(385,335,50,50,1)
     amount=random_position(9,3)
     mouseWheel(-amount)
-    success, _ = img_search_utils.searchImg('guild_ink.png',beforeDelay=1, afterDelay=5, _region=(340,245,200,300))
+    success, _ = img_search_utils.searchImg('guild_ink_store.png',beforeDelay=1, afterDelay=5, _region=(340,245,200,300))
     if not success:
       return False, {"message": "혈맹상인 실패"} 
 
