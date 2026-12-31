@@ -1730,3 +1730,52 @@ def scan_attack(sio, data, btn_name, character_name, handle):
 
   return True, {"action": "sleep", "message": "스캔공격 완료"}
 
+@trace_step
+def guild_ink(sio, data,btn_name, character_name, handle):
+  coord=data
+  cnt=data[4]
+  name=character_name
+
+  keyboard('7') #귀환
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=5, afterDelay=0.5,
+    justChk=True, chkCnt=10,
+    _region=(498, 710, 223, 226)
+  )
+
+  randMove(385,335,50,50,1)
+  amount=random_position(9,3)
+  mouseWheel(-amount)
+
+  success, _ = img_search_utils.searchImg('guild_ink_store.png',beforeDelay=1, afterDelay=5, _region=(340,245,200,300))
+  if not success: 
+    randMove(385,335,50,50,1)
+    amount=random_position(9,3)
+    mouseWheel(-amount)
+    success, _ = img_search_utils.searchImg('guild_ink.png',beforeDelay=1, afterDelay=5, _region=(340,245,200,300))
+    if not success:
+      return False, {"message": "혈맹상인 실패"} 
+
+  success, _ = img_search_utils.searchImg('guild_others.png',beforeDelay=0, afterDelay=0.5, chkCnt=15, _region=(487, 203, 239, 226))
+  if not success:
+    return False, {"message": "기타 클릭 실패"} 
+  randClick(385,825,10,10,1)  #목록 변경
+
+  success, _ = img_search_utils.searchImg('guild_ink.png',beforeDelay=0, afterDelay=0.5, _region=(360, 350, 300, 450))
+  if not success:
+    pass
+  randClick(740,825,10,10,1)  #+10
+  randClick(1450,825,50,10,1) #구매결정
+  img_search_utils.searchImg(
+        'confirm.png', beforeDelay=0, afterDelay=1,
+        chkCnt=2, _region=(920, 580, 300, 200)
+      )
+  escKey()
+  time.sleep(0.5)
+  for i in range(2):
+    randMove(385,335,50,50,1)
+    amount=random_position(9,3)
+    mouseWheel(amount)
+
+  result=normalHunting(sio, data, btn_name, character_name, handle)
+  return result
