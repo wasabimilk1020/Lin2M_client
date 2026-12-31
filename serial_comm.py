@@ -48,6 +48,10 @@ def close_serial():
 
     return True, "시리얼 연결 종료 완료"
 
+  except Exception as exc:
+    log_event("serial.close", "END", "ERROR", logging.ERROR,
+              error_type=type(exc).__name__, error=str(exc))
+    raise
   finally:
     ser = None
 
@@ -85,6 +89,7 @@ def send_and_wait(cmd, timeout=3.0):
     try:
       close_serial()
     except Exception:
+      # close_serial already records the cleanup error.
       pass
     raise
 

@@ -13,6 +13,7 @@ from waypoint_navigation.waypoint_click_route import live
 import random
 from datetime import datetime
 
+@trace_step
 def start_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
@@ -22,6 +23,8 @@ def start_attack():
       x, y, width, height, green_ranges, min_pixels=80
     )
 
+    log_event("start_attack", "STATE", "ACTIVE" if success else "INACTIVE",
+              attempt=i+1, max_attempts=5)
     if success:
       return True, "공격 활성화 성공"
 
@@ -31,6 +34,7 @@ def start_attack():
 
   return False, "공격 활성화 실패"
 
+@trace_step
 def stop_attack():
   x, y, width, height = (1340, 530, 40, 35)
   green_ranges = [((40, 70, 75), (85, 255, 255))]
@@ -40,6 +44,8 @@ def stop_attack():
       x, y, width, height, green_ranges, min_pixels=80
     )
 
+    log_event("stop_attack", "STATE", "ACTIVE" if success else "INACTIVE",
+              attempt=i+1, max_attempts=5)
     if not success:
       return True, "공격 비활성화 성공"
 
@@ -52,6 +58,8 @@ def stop_attack():
         gray=True
       )
 
+      log_event("stop_attack", "METHOD", "SCHEDULE" if schedule else "AUTO_HUNTING",
+                attempt=i+1)
       if schedule:
         _, _, (sx, sy) = data
         randClick(sx, sy, 43, 37, 0)
@@ -189,6 +197,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
   }
 
   dungeon_name = dungeon_base_name(btn_name)
+  log_event("dungeon", "CONFIG", dungeon_name=dungeon_name, charging=charging)
   if dungeon_name not in dungeon_info and btn_name not in oman_info:
     return False, {"message": "잘못된 던전 이름"}
 
@@ -277,6 +286,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
       keyboard('r') #스캔 전환
 
       room = random.choice(["R03", "R04"])
+      log_event("dungeon", "DESTINATION_SELECTED", dungeon_id="dungeon_02", goal=room)
 
       success = live(show_overlay=True, goal=room, dungeon_id="dungeon_02", hwnd=handle)
       if not success:

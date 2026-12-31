@@ -4,6 +4,7 @@ from datetime import datetime
 import shutil
 import time
 from pathlib import Path
+from log_context import log_event
 
 ROOT = Path(__file__).resolve().parent
 RETENTION_SECONDS = 48 * 60 * 60
@@ -96,4 +97,4 @@ def cleanup_debug_folders():
   except OSError:
     logging.exception("던전 디버그 폴더 확인 실패")
 
-  logging.info("event=DEBUG_CLEANUP deleted=%s", deleted)
+  log_event("debug_cleanup", "END", deleted=deleted)

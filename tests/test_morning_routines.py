@@ -76,6 +76,7 @@ class MorningRoutineTest(unittest.TestCase):
     sleep = Mock(return_value=(True, "사냥 중"))
     start_recording = Mock(side_effect=[object(), object(), object()])
     stop_recording = Mock()
+    log_events = Mock()
     main = load_functions("mainloop.py", ("mainLoop",), {
       "win32gui": SimpleNamespace(IsWindow=lambda handle: True),
       "img_search_utils": self.images,
@@ -84,6 +85,8 @@ class MorningRoutineTest(unittest.TestCase):
       "copy": copy,
       "logging": logging,
       "_run_counter": count(1),
+      "log_event": log_events,
+      "_NO_HUNTING_RECOVERY": (),
       "set_context": Mock(),
       "clear_context": Mock(),
       "random": random,
@@ -91,7 +94,7 @@ class MorningRoutineTest(unittest.TestCase):
       "start_recording": start_recording,
       "stop_recording": stop_recording,
       "get_account": SimpleNamespace(minimize_other_windows=Mock(), getWindow=Mock(return_value=(True, ""))),
-      "time": Mock(),
+      "time": SimpleNamespace(sleep=Mock(), perf_counter=lambda: 1.),
       "ERR_MSG": 0,
       "STATUS_MSG": 1,
     })["mainLoop"]
@@ -103,6 +106,10 @@ class MorningRoutineTest(unittest.TestCase):
     self.assertEqual([(r["button_name"], r["result"]) for r in results],
                      [("데일리", "SUCCESS"), ("혈맹", "ROUTINE_FAILED"), ("상점", "SUCCESS")])
     self.assertEqual(results[1]["message"], "출석 실패")
+    ends = [c for c in log_events.call_args_list if c.args[:2] == ("mainLoop", "RUN_END")]
+    self.assertEqual([c.args[2] for c in ends], ["SUCCESS", "ROUTINE_FAILED", "SUCCESS"])
+    self.assertEqual(ends[1].kwargs["phase"], "routine")
+    self.assertEqual(ends[1].kwargs["message"], "출석 실패")
     self.assertEqual(sleep.call_count, 2)
     self.assertEqual(start_recording.call_count, 3)
     self.assertEqual([c.args[2] for c in stop_recording.call_args_list],

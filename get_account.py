@@ -6,7 +6,7 @@ from serial_comm import *
 import img_search_utils
 import re
 import win32con
-from log_context import log_event
+from log_context import log_event, trace_step
 
 # 현재 실행중인 윈도우 핸들 목록 가져오기
 def get_lin2m_hwnd_list():
@@ -27,6 +27,7 @@ def get_lin2m_hwnd_list():
       lin2m_handle_list.append(hwnd)
   return lin2m_handle_list
 
+@trace_step
 def get_account_list(sio):
   account_dict={} #{"아이디":handle value}
   lin_handles = get_lin2m_hwnd_list()
@@ -42,12 +43,15 @@ def get_account_list(sio):
   # 가나다 순으로 정렬
   sorted_dict = dict(sorted(account_dict.items(), key=lambda x: x[0]))
 
+  log_event("get_account_list", "DISCOVERED", count=len(sorted_dict), handles=list(sorted_dict.values()))
   return sorted_dict
 
+@trace_step
 def minimize_other_windows():
   game_handles = set(get_lin2m_hwnd_list())
 
   if not game_handles:
+    log_event("minimize_other_windows", "DECISION", "SKIPPED", reason="no_game_windows")
     return
 
   hwnd_list = []
@@ -80,13 +84,15 @@ def minimize_other_windows():
 
   win32gui.EnumWindows(callback, hwnd_list)
 
+  log_event("minimize_other_windows", "CANDIDATES", count=len(hwnd_list))
   for hwnd in hwnd_list:
     if win32gui.IsWindow(hwnd):
       print(hwnd, win32gui.GetWindowText(hwnd), win32gui.GetClassName(hwnd))
       win32gui.ShowWindow(hwnd, win32con.SW_MINIMIZE)
 
+@trace_step
 def getWindow(handle):
-  log_event("getWindow", "START", handle=handle)
+  log_event("getWindow", "TARGET", handle=handle)
 
   try:
     # 최소화된 창이면 복원
@@ -101,11 +107,14 @@ def getWindow(handle):
     )
 
     try:
-      for _ in range(3):
+      for attempt in range(3):
         win32gui.SetWindowPos(handle, None, 0, 180, 0, 0, flags)
         time.sleep(0.5)
 
-        if win32gui.GetWindowRect(handle)[:2] == (0, 180):
+        rect = win32gui.GetWindowRect(handle)
+        log_event("getWindow", "POSITION_CHECK", "MATCH" if rect[:2] == (0, 180) else "NO_MATCH",
+                  attempt=attempt+1, rect=rect, expected=(0, 180))
+        if rect[:2] == (0, 180):
           break
       else:
         return False, "윈도우 이동 실패"
@@ -118,6 +127,8 @@ def getWindow(handle):
         clicked_handle != handle and
         not win32gui.IsChild(handle, clicked_handle)
       ):
+        log_event("getWindow", "CLICK_TARGET", "MISMATCH", handle=handle,
+                  clicked_handle=clicked_handle, point=(x, y))
         print("대상 창:", handle, win32gui.GetWindowRect(handle))
         print("클릭 좌표:", x, y)
 
@@ -140,6 +151,8 @@ def getWindow(handle):
         win32gui.SetWindowPos(handle, None, 320, 180, 0, 0, flags)
         time.sleep(0.3)
         rect = win32gui.GetWindowRect(handle)
+        log_event("getWindow", "RESTORE_CHECK", "MATCH" if rect[:2] == (320, 180) else "NO_MATCH",
+                  attempt=attempt+1, rect=rect, expected=(320, 180))
         if rect[:2] == (320, 180):
           print("복원 성공:", handle, rect)
           break
@@ -149,11 +162,12 @@ def getWindow(handle):
         raise RuntimeError(f"윈도우 위치 복원 실패: {handle}, {rect}")
 
     # 활성화 여부 확인
-    if win32gui.GetForegroundWindow() != handle:
-      log_event("getWindow", "END", "ACTIVATION_FAILED", handle=handle)
+    foreground = win32gui.GetForegroundWindow()
+    if foreground != handle:
+      log_event("getWindow", "ACTIVATION_CHECK", "FAILED", handle=handle, foreground=foreground)
       return False, "윈도우 활성화 실패"
 
-    log_event("getWindow", "END", "SUCCESS", handle=handle)
+    log_event("getWindow", "ACTIVATION_CHECK", "SUCCESS", handle=handle, foreground=foreground)
     return True, "성공"
 
   except Exception as e:

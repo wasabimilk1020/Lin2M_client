@@ -176,6 +176,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         extension_weights=None, south_seconds=0., hwnd=None):
   import cv2
   import numpy as np
+  from log_context import log_event
   from serial_comm import send_and_wait, close_serial
   from waypoint_navigation import c01_route as recorder
   from waypoint_navigation.debug_overlay import Overlay
@@ -207,6 +208,8 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
   debug_run = ROOT / 'debug' / DUNGEON.name / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
   run_dir = debug_run / ('r03_r04' if target == 'pillar_test' else 'r01_j01')
   run_dir.mkdir(parents=True)
+  log_event('navigation', 'DEBUG_CREATED', dungeon_id=DUNGEON.name, goal=target,
+            path=str(debug_run), result_file=str(debug_run/'result.jsonl'))
   keys = recorder.WindowsKeys()
   overlay = Overlay(GAME_REGION, enabled=show_overlay)
   capture_session = YoloCapture(GAME_REGION, hwnd=hwnd)
@@ -219,6 +222,18 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
     print(info, flush=True)
     with (debug_run/'result.jsonl').open('a', encoding='utf-8') as f:
       f.write(json.dumps(info, ensure_ascii=False)+'\n')
+    if event == 'capture_backend':
+      log_event('navigation', 'CAPTURE_BACKEND', data.get('backend'), dungeon_id=DUNGEON.name,
+                reason=data.get('reason'), attempt_count=data.get('attempt_count'),
+                startup_ms=data.get('startup_ms'), result_file=str(debug_run/'result.jsonl'))
+    if event == 'waypoint_ready':
+      log_event('navigation', 'WAYPOINT_READY', dungeon_id=DUNGEON.name, target=data.get('target'),
+                method=data.get('method'), arrival_verified=data.get('arrival_verified'))
+    if event in ('stopped','complete'):
+      log_event('navigation', 'ROUTE_END', event, dungeon_id=DUNGEON.name, goal=target,
+                error=data.get('error'), arrival_verified=data.get('arrival_verified'),
+                result_file=str(debug_run/'result.jsonl'))
+
 
   def set_key(key='', force=False):
     nonlocal mask, last_send, serial_used

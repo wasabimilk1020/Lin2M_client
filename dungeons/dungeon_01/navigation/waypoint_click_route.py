@@ -2,6 +2,7 @@
 """Recorded waypoint routes from R01, with SIFT click alignment at junctions."""
 import argparse
 from debug_cleanup import new_debug_run
+from log_context import log_event
 import json
 import time
 import traceback
@@ -765,6 +766,8 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     detector,junction_detector = load_live_detectors()
     candidate_detectors = load_candidate_detectors() if use_candidates else {}
   debug_run = new_debug_run()
+  log_event('navigation', 'DEBUG_CREATED', dungeon_id=dungeon_id, goal=route_path[-1],
+            route=route_path, path=str(debug_run), result_file=str(debug_run/'result.jsonl'))
   run_dir = debug_run
   overlay = Overlay(GAME_REGION,enabled=show_overlay and not yolo_count)
   capture_session = YoloCapture(GAME_REGION, hwnd=hwnd)
@@ -780,6 +783,18 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     print(info)
     with (debug_run/'result.jsonl').open('a',encoding='utf-8') as f:
       f.write(json.dumps(info,ensure_ascii=False)+'\n')
+    if info.get('event') == 'capture_backend':
+      log_event('navigation', 'CAPTURE_BACKEND', info.get('backend'), dungeon_id=dungeon_id,
+                reason=info.get('reason'), attempt_count=info.get('attempt_count'),
+                startup_ms=info.get('startup_ms'), result_file=str(debug_run/'result.jsonl'))
+    if info.get('event') == 'waypoint_ready':
+      log_event('navigation', 'WAYPOINT_READY', dungeon_id=dungeon_id, target=info.get('target'),
+                method=info.get('method'), arrival_verified=info.get('arrival_verified'))
+    if info.get('result') in ('stopped','route_complete'):
+      log_event('navigation', 'ROUTE_END', info['result'], dungeon_id=dungeon_id,
+                goal=route_path[-1], error=info.get('error'), note=info.get('note'),
+                result_file=str(debug_run/'result.jsonl'))
+
 
   def wait(seconds):
     deadline = time.monotonic()+seconds

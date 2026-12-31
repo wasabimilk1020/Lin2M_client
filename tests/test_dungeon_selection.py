@@ -99,7 +99,9 @@ class DungeonSelectionTest(unittest.TestCase):
       self.assertEqual(paths.DUNGEON_DIR.name, 'dungeon_01')
 
   def test_missing_dungeon_code_never_runs_dungeon_01(self):
-    with patch.object(route, 'live') as run:
+    missing = ModuleNotFoundError(name='dungeons.dungeon_02.navigation.waypoint_click_route')
+    with patch.object(route, 'live') as run, \
+         patch.object(dispatcher, 'import_module', side_effect=missing):
       with self.assertRaisesRegex(FileNotFoundError, '던전 이동 코드 없음'):
         dispatcher.live(dungeon_id='dungeon_02', goal='J01')
       run.assert_not_called()

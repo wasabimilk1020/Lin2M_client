@@ -17,7 +17,7 @@ from PIL import ImageGrab,ImageEnhance,Image,ImageOps,ImageFilter
 import cv2
 import numpy as np 
 import logging
-from log_context import log_event
+from log_context import log_event, trace_step
 from typing import Tuple, Optional
 import pywintypes
 
@@ -29,7 +29,10 @@ def searchImg(imgTitle, beforeDelay, afterDelay, justChk=False, coord=None, chkC
   loopCnt = 0
   # auto_move_chk는 상위 대기 루프에서 횟수와 최종 결과를 요약 기록
   level = logging.DEBUG if imgTitle == "auto_move_chk.png" else logging.INFO
-  log_event("searchImg", "START", level=level, image=imgTitle, max_checks=chkCnt, click=bool(coord) or not justChk)
+  started = time.perf_counter()
+  log_event("searchImg", "START", level=level, image=imgTitle, max_checks=chkCnt,
+            region=_region, confidence=accuracy, click=bool(coord) or not justChk,
+            click_region=coord, before_delay=beforeDelay, after_delay=afterDelay)
 
   while loopCnt < chkCnt:
     loopCnt += 1
@@ -51,8 +54,9 @@ def searchImg(imgTitle, beforeDelay, afterDelay, justChk=False, coord=None, chkC
 
       time.sleep(afterDelay)
       log_event("searchImg", "END", "FOUND", level=level,
-                image=imgTitle, checks=loopCnt,
-                click=bool(coord) or not justChk)
+                image=imgTitle, checks=loopCnt, match_box=tuple(result),
+                click=bool(coord) or not justChk,
+                elapsed_ms=round((time.perf_counter()-started)*1000, 1))
 
       return True, result
 
@@ -62,15 +66,19 @@ def searchImg(imgTitle, beforeDelay, afterDelay, justChk=False, coord=None, chkC
       continue
 
     except Exception as e:
-      log_event("searchImg", "END", "ERROR", logging.ERROR, image=imgTitle, checks=loopCnt, error=repr(e))
+      log_event("searchImg", "END", "ERROR", logging.ERROR, image=imgTitle, checks=loopCnt,
+                error=str(e), error_type=type(e).__name__,
+                elapsed_ms=round((time.perf_counter()-started)*1000, 1))
       raise RuntimeError(f"이미지 검색 오류 ({imgTitle}): {e}") from e
 
-  log_event("searchImg", "END", "NOT_FOUND", level=level, image=imgTitle, checks=loopCnt)
+  log_event("searchImg", "END", "NOT_FOUND", level=level, image=imgTitle, checks=loopCnt,
+            elapsed_ms=round((time.perf_counter()-started)*1000, 1))
   return False, None
   
 
+@trace_step
 def caputure_image(name,x,y,sio):
-  log_event("capture_image", "START", character=name, region=(x, y, 50, 30))
+  log_event("capture_image", "CONFIG", character=name, region=(x, y, 50, 30))
   full_path=utils.file_path(f"{name}.png","image_files","capture_img")  #file, folder, sub_folder
 
   time.sleep(0.2)
@@ -82,7 +90,7 @@ def caputure_image(name,x,y,sio):
   nowDatetime=now.strftime('%H:%M')
   data=[name, nowDatetime, captureImg] 
   sio.emit("captured_image",data)
-  log_event("capture_image", "END", "SENT", character=name)
+  log_event("capture_image", "UPLOAD", "SENT", character=name, path=full_path)
 
 def capture_failure(name, run_id):
   try:
@@ -104,10 +112,8 @@ def capture_failure(name, run_id):
     return True, full_path
 
   except Exception as e:
-    logging.exception(
-      "run=%s char=%s step=capture_failure event=EXCEPTION",
-      run_id, name
-    )
+    log_event("capture_failure", "END", "ERROR", logging.ERROR, run_id=run_id,
+              character_name=name, error_type=type(e).__name__, error=str(e), exc_info=True)
     return False, str(e)
 
 # def getWindow(handle):
@@ -167,11 +173,12 @@ def capture_text_from_region(x, y, width, height, _config, binary_val):
     log_event("capture_text_from_region", "END", "NOT_FOUND")
     return False, "문자 인식 실패"
 
-  log_event("capture_text_from_region", "END", "FOUND", length=len(text))
+  log_event("capture_text_from_region", "END", "FOUND", length=len(text), text=text)
   return True, text
 
+@trace_step
 def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리 (옵션으로 전처리 어느 단계까지 할수 있는지도 정하게하자)
-  log_event("preprocess_image", "START", image=temp_imgTitle)
+  log_event("preprocess_image", "CONFIG", image=temp_imgTitle)
   input_path=utils.file_path(f"{temp_imgTitle}","image_files")  #file, folder, sub_folder
   # 이미지 로드
   template_image = cv2.imread(input_path)
@@ -195,11 +202,14 @@ def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리 (옵션�
   # cv2.imwrite(output_path, sharpened)
   cv2.imwrite(output_path, contrast)
 
-  log_event("preprocess_image", "END", "COMPLETED", path=output_path)
+  log_event("preprocess_image", "OUTPUT", "COMPLETED", path=output_path)
 
 def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_cnt=5, gray=False, find_all=False):
   level = logging.DEBUG if temp_img_list == ["hunting.png"] else logging.INFO
-  log_event("img_matchTemplate", "START", level=level, templates=len(temp_img_list), max_checks=chk_cnt, find_all=find_all)
+  log_event("img_matchTemplate", "START", level=level, templates=list(temp_img_list),
+            region=(x, y, width, height), confidence=confidence,
+            max_checks=chk_cnt, gray=gray, find_all=find_all)
+  best_scores = {}
 
   bbox = (x, y, x + width, y + height)
 
@@ -235,9 +245,13 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
           cv2.IMREAD_GRAYSCALE
         )
       except Exception as e:
+        log_event("img_matchTemplate", "END", "ERROR", logging.ERROR, image=title,
+                  checks=cnt+1, error_type=type(e).__name__, error=str(e))
         raise RuntimeError(f"템플릿 파일 읽기 오류 ({template_path}): {e}") from e
 
       if template_img is None:
+        log_event("img_matchTemplate", "END", "ERROR", logging.ERROR, image=title,
+                  checks=cnt+1, reason="template_decode_failed")
         raise ValueError(f"템플릿 이미지 디코딩 실패: {template_path}")
 
       try:
@@ -245,9 +259,13 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
           processed_img, template_img, cv2.TM_CCOEFF_NORMED
         )
       except Exception as e:
+        log_event("img_matchTemplate", "END", "ERROR", logging.ERROR, image=title,
+                  checks=cnt+1, error_type=type(e).__name__, error=str(e))
         raise RuntimeError(f"템플릿매칭 오류 발생: {e}") from e
 
       _, max_val, _, max_loc = cv2.minMaxLoc(result)
+      score = round(float(max_val), 3)
+      best_scores[title] = max(score, best_scores.get(title, score))
       # 전체 화면 기준 좌상단 좌표
       abs_loc = (x + max_loc[0], y + max_loc[1])
       print(f"image={title} check={cnt+1} max_val={max_val:.3f} confidence={confidence}")
@@ -261,7 +279,7 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
           log_event(
             "img_matchTemplate", "END", "FOUND",
             level=level, image=title,
-            score=round(float(max_val), 3), checks=cnt + 1
+            score=score, checks=cnt + 1, location=abs_loc, best_scores=best_scores
           )
           return True, (title, max_val, abs_loc)
 
@@ -273,7 +291,7 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
       log_event(
         "img_matchTemplate", "END", "FOUND",
         level=level, checks=cnt + 1,
-        found=found, not_found=not_found
+        found=found, not_found=not_found, best_scores=best_scores
       )
 
       return True, {
@@ -290,7 +308,7 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
     log_event(
       "img_matchTemplate", "END", "NOT_FOUND",
       level=level, checks=chk_cnt,
-      found=[], not_found=temp_img_list
+      found=[], not_found=temp_img_list, best_scores=best_scores
     )
 
     return False, {
@@ -298,62 +316,68 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
       "not_found": list(temp_img_list)
     }
 
-  log_event("img_matchTemplate", "END", "NOT_FOUND", level=level, checks=chk_cnt)
+  log_event("img_matchTemplate", "END", "NOT_FOUND", level=level, checks=chk_cnt, best_scores=best_scores)
   return False, None
 
+@trace_step
 def find_hsv_center(x, y, width, height, lower, upper, min_area=300):
-    log_event("find_hsv_center", "START", region=(x, y, width, height), lower=lower, upper=upper)
+  log_event("find_hsv_center", "CONFIG", region=(x, y, width, height), lower=lower, upper=upper, min_area=min_area)
 
-    # 1. 캡처
-    img = ImageGrab.grab(bbox=(x, y, x+width, y+height))
-    img = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+  # 1. 캡처
+  img = ImageGrab.grab(bbox=(x, y, x+width, y+height))
+  img = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
 
-    # 2. HSV 변환
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+  # 2. HSV 변환
+  hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 
-    # 3. 전달받은 HSV 범위 적용
-    lower = np.array(lower, dtype=np.uint8)
-    upper = np.array(upper, dtype=np.uint8)
+  # 3. 전달받은 HSV 범위 적용
+  lower = np.array(lower, dtype=np.uint8)
+  upper = np.array(upper, dtype=np.uint8)
 
-    mask = cv2.inRange(hsv, lower, upper)
+  mask = cv2.inRange(hsv, lower, upper)
 
-    # 4. 노이즈 제거
-    kernel = np.ones((3, 3), np.uint8)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+  # 4. 노이즈 제거
+  kernel = np.ones((3, 3), np.uint8)
+  mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
 
-    # 5. 컨투어
-    contours, _ = cv2.findContours(
-        mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-    )
+  # 5. 컨투어
+  contours, _ = cv2.findContours(
+      mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+  )
 
-    if not contours:
-      log_event("find_hsv_center", "END", "NOT_FOUND")
-      return False, None
+  if not contours:
+    log_event("find_hsv_center", "MEASURED", "NOT_FOUND", reason="no_contours")
+    return False, None
 
-    # 6. 가장 큰 색상 영역
-    cnt = max(contours, key=cv2.contourArea)
+  # 6. 가장 큰 색상 영역
+  cnt = max(contours, key=cv2.contourArea)
 
-    if cv2.contourArea(cnt) < min_area:
-      log_event("find_hsv_center", "END", "NOT_FOUND")
-      return False, None
+  area = cv2.contourArea(cnt)
+  if area < min_area:
+    log_event("find_hsv_center", "MEASURED", "NOT_FOUND", reason="below_min_area", area=area)
+    return False, None
 
-    # 7. 중심 좌표
-    M = cv2.moments(cnt)
-    if M["m00"] == 0:
-      log_event("find_hsv_center", "END", "NOT_FOUND")
-      return False, None
+  # 7. 중심 좌표
+  M = cv2.moments(cnt)
+  if M["m00"] == 0:
+    log_event("find_hsv_center", "MEASURED", "NOT_FOUND", reason="zero_moment")
+    return False, None
 
-    cx = int(M["m10"] / M["m00"]) + x
-    cy = int(M["m01"] / M["m00"]) + y
+  cx = int(M["m10"] / M["m00"]) + x
+  cy = int(M["m01"] / M["m00"]) + y
 
-    log_event("find_hsv_center", "END", "FOUND", x=cx, y=cy)
-    return True, (cx, cy)
+  log_event("find_hsv_center", "MEASURED", "FOUND", x=cx, y=cy, area=area)
+  return True, (cx, cy)
 
+@trace_step
 def check_brightness(region, threshold=110, justChk=False):
+  log_event("check_brightness", "CONFIG", region=region, threshold=threshold, click=not justChk)
   img = pyautogui.screenshot(region=region)
   gray = np.array(img.convert("L"))
   brightness = float(gray.mean())
 
+  log_event("check_brightness", "MEASURED", "MATCH" if brightness >= threshold else "NO_MATCH",
+            brightness=round(brightness, 2), threshold=threshold, region=region)
   if brightness >= threshold:
     if not justChk:
       randClick(*region, 0.5)
@@ -361,7 +385,10 @@ def check_brightness(region, threshold=110, justChk=False):
 
   return False, None
 
+@trace_step
 def check_hsv_pixels(x, y, width, height, ranges, min_pixels=30):
+  log_event("check_hsv_pixels", "CONFIG", region=(x, y, width, height),
+            ranges=ranges, min_pixels=min_pixels)
   img = ImageGrab.grab(bbox=(x, y, x+width, y+height))
   hsv = cv2.cvtColor(np.array(img.convert("RGB")), cv2.COLOR_RGB2HSV)
 
@@ -372,6 +399,8 @@ def check_hsv_pixels(x, y, width, height, ranges, min_pixels=30):
 
   count = cv2.countNonZero(mask)
 
+  log_event("check_hsv_pixels", "MEASURED", "MATCH" if count >= min_pixels else "NO_MATCH",
+            count=count, min_pixels=min_pixels, region=(x, y, width, height))
   if count >= min_pixels:
     return True, count
 

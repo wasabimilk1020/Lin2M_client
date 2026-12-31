@@ -7,7 +7,7 @@ from go_to_sleep import go_to_sleep_and_huntingChk
 import copy
 import logging
 from itertools import count
-from log_context import set_context, clear_context
+from log_context import set_context, clear_context, log_event
 import random
 import serial_comm
 import get_account
@@ -36,6 +36,10 @@ _run_counter = count(1)
 def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
   rooms = ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23']
 
+  log_event("mainLoop", "BATCH_START", button_name=btn_name,
+            func=btn_func.__name__, character_count=len(id_handle))
+  stage = "batch_prepare"
+  batch_result = "COMPLETED"
   try:
     get_account.minimize_other_windows()
     time.sleep(0.5)
@@ -44,16 +48,16 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
       run_id = next(_run_counter)
       set_context(run_id, character_name, handle, btn_name)
 
-      logging.info(
-        "run=%s char=%s handle=%s routine=%s event=START",
-        run_id, character_name, handle, btn_name
-      )
+      started = time.perf_counter()
+      log_event("mainLoop", "RUN_START", handle=handle, func=btn_func.__name__,
+                data=func_data)
 
       recording = None
       result = "UNKNOWN"
       history_message = ""
 
       try:
+        stage = "window_validation"
         if not win32gui.IsWindow(handle):
           result = "INVALID_WINDOW"
           history_message = "윈도우 없음"
@@ -64,6 +68,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         sio.emit("logEvent", [f"{btn_name} 시작", character_name, STATUS_MSG])
 
         # 윈도우 앞으로 가져오기
+        stage = "window_activation"
         success, message = get_account.getWindow(handle)
         if not success:
           result = "WINDOW_ACTIVATION_FAILED"
@@ -71,12 +76,16 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           sio.emit("logEvent", [message, character_name, ERR_MSG])
           continue
 
+        stage = "recording_start"
         recording = start_recording(character_name, run_id)
 
         # 절전 해제 및 상태 복구
+        stage = "wake_recovery"
         if btn_name not in ("status_check_button", "임시"):
+          restart_hunting = btn_func not in _NO_HUNTING_RECOVERY
+          log_event("mainLoop", "WAKE_POLICY", restart_hunting=restart_hunting)
           success, message = waking_from_sleep.wake_and_recover(
-            2, restart_hunting=(btn_func not in _NO_HUNTING_RECOVERY)
+            2, restart_hunting=restart_hunting
           )
 
           if not success:
@@ -85,7 +94,11 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
             sio.emit("logEvent", [message, character_name, ERR_MSG])
             continue
 
+        else:
+          log_event("mainLoop", "WAKE_POLICY", "SKIPPED", reason="routine_handles_wake")
+
         # 버튼 루틴 실행
+        stage = "data_validation"
         if len(func_data) != 5:
           result = "INVALID_DATA"
           history_message = "데이터 인덱스 에러"
@@ -101,7 +114,9 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           room = random.choice(rooms)
           rooms.remove(room)
           func_data_copy.append(room)
+          log_event("mainLoop", "DESTINATION_SELECTED", goal=room)
 
+        stage = "routine"
         success, data = btn_func(
           sio, func_data_copy, btn_name, character_name, handle
         )
@@ -114,10 +129,12 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           continue
 
         # 절전 모드 및 성공 이후의 처리
+        stage = "post_action"
         action = data["action"]
         message = data["message"]
 
         if action == "sleep":
+          stage = "sleep_verify"
           sleep_success, sleep_message = go_to_sleep_and_huntingChk(
             btn_name, character_name, sio
           )
@@ -139,37 +156,53 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
       except Exception as e:
         result = "EXCEPTION"
         history_message = str(e)
-        logging.exception(
-          "run=%s char=%s routine=%s event=ERROR",
-          run_id, character_name, btn_name
-        )
+        log_event("mainLoop", "ERROR", "EXCEPTION", logging.ERROR, phase=stage,
+                  error=str(e), error_type=type(e).__name__, exc_info=True)
         sio.emit("logEvent", [f"루틴 실행 오류: {e}", character_name, ERR_MSG])
         continue
 
       finally:
-        if result in (
-          "WINDOW_ACTIVATION_FAILED",
-          "WAKE_FAILED",
-          "ROUTINE_FAILED",
-          "SLEEP_FAILED",
-          "EXCEPTION"
-        ):
-          img_search_utils.capture_failure(character_name, run_id)
-
-        stop_recording(recording, run_id, result)
-
         try:
-          sio.emit("execution_result", {
-            "button_name": btn_name,
-            "character_name": str(character_name),
-            "result": result,
-            "message": history_message
-          })
-        except Exception:
-          logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
+          if result in (
+            "WINDOW_ACTIVATION_FAILED",
+            "WAKE_FAILED",
+            "ROUTINE_FAILED",
+            "SLEEP_FAILED",
+            "EXCEPTION"
+          ):
+            img_search_utils.capture_failure(character_name, run_id)
 
-        logging.info("run=%s event=END result=%s", run_id, result)
-        clear_context()
+          stop_recording(recording, run_id, result)
 
+          try:
+            sio.emit("execution_result", {
+              "button_name": btn_name,
+              "character_name": str(character_name),
+              "result": result,
+              "message": history_message
+            })
+          except Exception as exc:
+            log_event("mainLoop", "HISTORY_SEND", "FAILED", logging.ERROR,
+                      error_type=type(exc).__name__, error=str(exc), exc_info=True)
+          else:
+            log_event("mainLoop", "HISTORY_SEND", "SENT")
+
+          log_event("mainLoop", "RUN_END", result, phase=stage, message=history_message,
+                    elapsed_ms=round((time.perf_counter()-started)*1000, 1))
+        except Exception as exc:
+          log_event("mainLoop", "RUN_END", "EXCEPTION", logging.ERROR, phase="cleanup",
+                    routine_result=result, error_type=type(exc).__name__, error=str(exc),
+                    elapsed_ms=round((time.perf_counter()-started)*1000, 1), exc_info=True)
+          raise
+        finally:
+          clear_context()
+
+  except Exception as exc:
+    batch_result = "EXCEPTION"
+    log_event("mainLoop", "BATCH_ERROR", "EXCEPTION", logging.ERROR,
+              phase=stage, button_name=btn_name, error_type=type(exc).__name__,
+              error=str(exc), exc_info=True)
+    raise
   finally:
     sio.emit("task_finished", btn_name)
+    log_event("mainLoop", "BATCH_END", batch_result, button_name=btn_name)

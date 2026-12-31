@@ -2,6 +2,7 @@
 """Select the requested dungeon's navigation, preserving the public entry points."""
 import argparse
 from importlib import import_module
+from log_context import trace_step, log_event
 
 from . import dungeon_paths as data_paths
 
@@ -21,7 +22,9 @@ def initialize_navigation(device=0, dungeon_id=data_paths.DEFAULT_DUNGEON):
   return navigation_module(dungeon_id).initialize_navigation(device=device, dungeon_id=dungeon_id)
 
 
+@trace_step
 def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_paths.DEFAULT_DUNGEON, hwnd=None):
+  log_event('navigation', 'TARGET', dungeon_id=dungeon_id, goal=goal, hwnd=hwnd)
   options = {} if hwnd is None else {'hwnd': hwnd}
   return navigation_module(dungeon_id).live(show_overlay=show_overlay, use_candidates=use_candidates,
                                            goal=goal, dungeon_id=dungeon_id, **options)

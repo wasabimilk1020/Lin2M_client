@@ -21,5 +21,5 @@ def checkHunting():
     if i < 5:
       time.sleep(0.3)
 
-  log_event("checkHunting", "STATE", "NOT_FOUND", checks=5)
+  log_event("checkHunting", "STATE", "NOT_FOUND", checks=6)
   return False, "사냥 멈춰있음"

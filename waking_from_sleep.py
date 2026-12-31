@@ -6,6 +6,7 @@ import check_hunting
 
 @trace_step
 def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
+  log_event("wake_and_recover", "POLICY", restart_hunting=restart_hunting, hunting_found=hunting_found)
   death_found = False
   wake_required = True
 
@@ -13,6 +14,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
   if hunting_found is None:
     hunting_found, _ = check_hunting.checkHunting()
 
+  log_event("wake_and_recover", "HUNTING_STATE", "ACTIVE" if hunting_found is True else "NOT_ACTIVE")
   if hunting_found is not True:
     # 사망 상태 확인
     death_found, _ = img_search_utils.img_matchTemplate(
@@ -21,6 +23,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
       chk_cnt=2, gray=True
     )
 
+    log_event("wake_and_recover", "DEATH_STATE", "FOUND" if death_found else "NOT_FOUND")
     # 사망 미검출 시 절전 상태 확인
     if not death_found:
       success, _ = img_search_utils.searchImg(
@@ -40,6 +43,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
         death_found = True
         wake_required = False
 
+  log_event("wake_and_recover", "WAKE_DECISION", "REQUIRED" if wake_required else "SKIPPED", death_found=death_found)
   if wake_required:
 
     # 절전 모드 해제
@@ -59,6 +63,9 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
         return False, "페널티 체크 루틴 실패"
 
   # 사망 복구 및 휴식 상태 공통 처리 루틴
+  log_event("wake_and_recover", "RECOVERY_DECISION",
+            "REQUIRED" if restart_hunting and (death_found or hunting_found is False) else "SKIPPED",
+            death_found=death_found, hunting_found=hunting_found, restart_hunting=restart_hunting)
   if restart_hunting and (death_found or hunting_found is False):
     success, _ = img_search_utils.searchImg(
       'portion.png', beforeDelay=0, afterDelay=7,
@@ -155,6 +162,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
 
   return True, "절전해제 완료"
 
+@trace_step
 def recover_death_penalty():
   death_penalty_found, _ = img_search_utils.searchImg(
     'death_penalty_chk.png', beforeDelay=0, afterDelay=1,
@@ -168,6 +176,7 @@ def recover_death_penalty():
     )
 
   if not death_penalty_found:
+    log_event("recover_death_penalty", "STATE", "NOT_FOUND")
     return False, False
 
   success, _ = img_search_utils.searchImg(
@@ -179,4 +188,6 @@ def recover_death_penalty():
   log_event("recovery_check", "END",
             "FOUND" if success else "NOT_FOUND", image="chk.png")
 
+  log_event("recover_death_penalty", "STATE", "RECOVERED" if success else "FAILED",
+            death_penalty_found=death_penalty_found)
   return success, death_penalty_found

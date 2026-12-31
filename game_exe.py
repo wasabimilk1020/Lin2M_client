@@ -3,10 +3,12 @@ import win32com.client
 import img_search_utils
 import time
 import serial_comm
+from log_context import trace_step, log_event
 
 shell = win32com.client.Dispatch("WScript.Shell")
 
 
+@trace_step
 def getWindow(handle):
   try:
     if not win32gui.IsWindow(handle):
@@ -27,8 +29,10 @@ def getWindow(handle):
     raise RuntimeError(f"윈도우 오류: {e}") from e
 
 
+@trace_step
 def start_game():
   handle = win32gui.FindWindow(None, "PURPLE")
+  log_event("start_game", "LAUNCHER_WINDOW", handle=handle)
 
   success, message = getWindow(handle)
   if not success:

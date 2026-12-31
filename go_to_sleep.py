@@ -28,6 +28,7 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
       chkCnt=2, _region=(850, 455, 200, 200)
     )
 
+    log_event("sleep_verify", "RETRY", "FOUND" if retry_found else "NOT_FOUND")
     if retry_found:
       sleep_found = True
       success, hunting_status = check_hunting.checkHunting()

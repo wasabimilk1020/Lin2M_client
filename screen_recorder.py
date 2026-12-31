@@ -5,6 +5,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 from threading import Lock, Timer
+from log_context import log_event
 
 
 OUTPUT = Path(__file__).resolve().parent / "logs" / "recordings"
@@ -30,25 +31,25 @@ def _watchdog(process, run_id, path):
   # FFmpeg의 자체 시간 제한과 별도로, 비정상적으로 살아 있는 녹화도 종료 시도한다.
   try:
     if process.poll() is None:
-      logging.warning("run=%s 녹화 시간 제한 초과 pid=%s path=%s",
-                      run_id, process.pid, path)
+      log_event("recording", "WATCHDOG", "TIME_LIMIT", logging.WARNING,
+                run_id=run_id, pid=process.pid, path=str(path))
       process.kill()
       process.wait(timeout=KILL_TIMEOUT)
-  except Exception:
-    logging.exception("run=%s 녹화 제한 강제 종료 실패 pid=%s",
-                      run_id, process.pid)
+  except Exception as exc:
+    log_event("recording", "WATCHDOG", "FAILED", logging.ERROR, run_id=run_id,
+              pid=process.pid, error_type=type(exc).__name__, error=str(exc), exc_info=True)
 
 
 def _finish_file(path, run_id, result, ffmpeg_exe, incomplete):
   # 호출자는 _recording_lock을 보유해야 하며 녹화 프로세스가 종료된 후 호출한다.
   if not path.exists() or path.stat().st_size < 1024:
     path.unlink(missing_ok=True)
-    logging.error("run=%s 녹화 파일 없음 또는 크기 부족", run_id)
+    log_event("recording", "END", "FILE_MISSING_OR_EMPTY", logging.ERROR, run_id=run_id, path=str(path))
     return
 
   if result in ("SUCCESS", "SKIPPED"):
     path.unlink()
-    logging.info("run=%s step=recording event=END result=DELETED", run_id)
+    log_event("recording", "END", "DELETED", run_id=run_id, path=str(path), routine_result=result)
     return
 
   # 녹화 중에는 강제 종료에도 일부 영상이 남는 fragmented MP4를 사용한다.
@@ -96,20 +97,21 @@ def _finish_file(path, run_id, result, ffmpeg_exe, incomplete):
   else:
     path.rename(saved)
 
-  logging.info("run=%s step=recording event=END result=%s remuxed=%s path=%s",
-               run_id, "PARTIAL_SAVED" if incomplete else "SAVED", remuxed, saved)
+  log_event("recording", "END", "PARTIAL_SAVED" if incomplete else "SAVED",
+            run_id=run_id, remuxed=remuxed, path=str(saved), routine_result=result)
 
 
 def _reap_unfinished():
   # 호출자는 _recording_lock을 보유해야 한다.
   for path, (process, run_id, result, ffmpeg_exe) in list(_unfinished_processes.items()):
     if process.poll() is not None:
-      logging.info("run=%s step=recording event=PROCESS_EXIT pid=%s path=%s",
-                   run_id, process.pid, path)
+      log_event("recording", "PROCESS_EXIT", run_id=run_id, pid=process.pid, path=str(path))
       try:
         _finish_file(path, run_id, result, ffmpeg_exe, incomplete=True)
-      except Exception:
-        logging.exception("run=%s 지연 종료 녹화 파일 처리 실패 path=%s", run_id, path)
+      except Exception as exc:
+        log_event("recording", "PROCESS_EXIT", "FILE_FINALIZE_FAILED", logging.ERROR,
+                  run_id=run_id, path=str(path), error_type=type(exc).__name__,
+                  error=str(exc), exc_info=True)
         continue
       del _unfinished_processes[path]
 
@@ -121,7 +123,8 @@ def start_recording(character_name, run_id):
     with _recording_lock:
       _reap_unfinished()
       if _active_paths or any(p.poll() is None for p, *_ in _unfinished_processes.values()):
-        logging.warning("run=%s 이전 녹화가 아직 종료되지 않아 녹화 생략", run_id)
+        log_event("recording", "START", "SKIPPED", logging.WARNING, run_id=run_id,
+                  reason="previous_recording_active")
         return None
 
       folder = OUTPUT / "recording"
@@ -157,16 +160,18 @@ def start_recording(character_name, run_id):
         logging.exception("run=%s 녹화 감시 타이머 시작 실패 pid=%s", run_id, process.pid)
       _active_paths.add(path)
 
-    logging.info("run=%s step=recording event=START pid=%s limit_seconds=%s limit_bytes=%s",
-                 run_id, process.pid, MAX_RECORDING_SECONDS, MAX_RECORDING_BYTES)
+    log_event("recording", "START", "PROCESS_STARTED", run_id=run_id, pid=process.pid,
+              path=str(path), limit_seconds=MAX_RECORDING_SECONDS, limit_bytes=MAX_RECORDING_BYTES)
     return process, path, errors, ffmpeg_exe, watchdog
-  except Exception:
-    logging.exception("run=%s 녹화 시작 실패", run_id)
+  except Exception as exc:
+    log_event("recording", "START", "FAILED", logging.ERROR, run_id=run_id,
+              error_type=type(exc).__name__, error=str(exc), exc_info=True)
     return None
 
 
 def stop_recording(recording, run_id, result):
   if recording is None:
+    log_event("recording", "END", "SKIPPED", run_id=run_id, reason="no_recording")
     return
 
   process, path, errors, ffmpeg_exe, watchdog = recording
@@ -214,6 +219,8 @@ def stop_recording(recording, run_id, result):
 
 
 def delete_screenshot_files():
+  deleted = 0
+  failed = 0
   with _recording_lock:
     _reap_unfinished()
     protected = _active_paths | set(_unfinished_processes)
@@ -227,7 +234,10 @@ def delete_screenshot_files():
           continue
         try:
           path.unlink(missing_ok=True)
+          deleted += 1
         except OSError:
+          failed += 1
           # 다른 프로세스에서 사용 중인 파일 등은 보존하고 나머지는 삭제한다.
           logging.warning("녹화 파일 삭제 실패 path=%s", path, exc_info=True)
-
+  log_event("recording_cleanup", "END", "PARTIAL" if failed else "COMPLETED",
+            deleted=deleted, failed=failed)

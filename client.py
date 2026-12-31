@@ -1,9 +1,40 @@
+import os
+import sys
+import threading
+import logging
+from log_context import configure_logging, log_event, trace_step, set_client_id
+
+configure_logging(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"))
+log_event("client", "START")
+
+_original_excepthook = sys.excepthook
+_original_thread_excepthook = threading.excepthook
+
+
+def log_uncaught_exception(exc_type, exc_value, traceback):
+  if not issubclass(exc_type, (SystemExit, KeyboardInterrupt)):
+    log_event("client", "UNCAUGHT_EXCEPTION", "EXCEPTION", logging.ERROR,
+              error_type=exc_type.__name__, error=str(exc_value),
+              exc_info=(exc_type, exc_value, traceback))
+  _original_excepthook(exc_type, exc_value, traceback)
+
+
+def log_uncaught_thread_exception(args):
+  if not issubclass(args.exc_type, (SystemExit, KeyboardInterrupt)):
+    log_event("client", "UNCAUGHT_THREAD_EXCEPTION", "EXCEPTION", logging.ERROR,
+              thread=args.thread.name if args.thread else None,
+              error_type=args.exc_type.__name__, error=str(args.exc_value),
+              exc_info=(args.exc_type, args.exc_value, args.exc_traceback))
+  _original_thread_excepthook(args)
+
+
+sys.excepthook = log_uncaught_exception
+threading.excepthook = log_uncaught_thread_exception
+
 from cProfile import run
 from serial import win32
-import os
 import socketio
 import datetime
-import threading
 import time
 from mainloop import mainLoop
 from screen_recorder import delete_screenshot_files
@@ -15,9 +46,6 @@ import base64
 import get_account
 import serial_comm
 import json
-import logging
-from logging.handlers import TimedRotatingFileHandler
-import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "computer_restart"))
 import computer_restart
 import game_exe
@@ -25,22 +53,6 @@ import img_search_utils
 import utils
 import re
 import code_update
-
-# 로컬 상세 로그 파일 추가 (서버 알림과 별도)
-log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
-os.makedirs(log_dir, exist_ok=True)
-file_handler = TimedRotatingFileHandler(
-  os.path.join(log_dir, "client.log"),
-  when="midnight",
-  interval=1,
-  backupCount=7,
-  encoding="utf-8"
-)
-file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
-logger.addHandler(file_handler)
-logging.info("event=CLIENT_START")
 
 character_list={}
   
@@ -51,6 +63,7 @@ task_queue = queue.Queue()
 def process_tasks():
   last_cleanup_date = None
   while True:
+    func_name = routine = None
     try:
       today = datetime.date.today()
       if today != last_cleanup_date:
@@ -64,13 +77,20 @@ def process_tasks():
       print("클라이언트 메인루프 시작")
       # 작업 실행
       func, args = task
-      logging.info("step=task_queue event=START func=%s pending=%s", func.__name__, task_queue.qsize())
+      routine = args[-1] if func is mainLoop else None
+      func_name = func.__name__
+      log_event("task_queue", "START", func=func_name,
+                button_name=routine, pending=task_queue.qsize())
+      started = time.perf_counter()
       func(*args)
-      logging.info("step=task_queue event=END result=COMPLETED func=%s", func.__name__)
+      log_event("task_queue", "END", "COMPLETED", func=func_name,
+                button_name=routine, elapsed_ms=round((time.perf_counter()-started)*1000, 1))
     except queue.Empty:
       continue  # 작업이 없으면 다시 대기
     except Exception as e:
-      logging.exception("step=task_queue event=ERROR")
+      log_event("task_queue", "END", "EXCEPTION", logging.ERROR,
+                func=func_name, button_name=routine, error=str(e),
+                error_type=type(e).__name__, exc_info=True)
       print(f"Error processing task: {e}")
     
 # 작업 처리 스레드 시작
@@ -85,6 +105,7 @@ def connect():
   global last_pong_time
   global character_list
 
+  log_event("socket", "CONNECTED", "SUCCESS")
   print('connection established')
   last_pong_time = time.time()
 
@@ -99,6 +120,7 @@ def disconnect():
   global last_pong_time
 
   last_pong_time = None
+  log_event("socket", "DISCONNECTED")
 
   if serial_comm.ser is not None and serial_comm.ser.is_open:
     try:
@@ -107,6 +129,7 @@ def disconnect():
       logging.error(f"시리얼 연결 종료 실패: {e}")
 
 @sio.event
+@trace_step
 def reqAccount(data):
   global character_list   
   try:
@@ -128,7 +151,9 @@ def reqAccount(data):
   if success:
     character_list = result
     sio.emit("revAccount", character_list)
+    log_event("reqAccount", "RESULT", "SUCCESS", count=len(character_list))
   else:
+    log_event("reqAccount", "RESULT", "FAILED", reason=str(result))
     print(result)
 
 #이렇게 일일이 버튼을 맵핑시켜주는게 아니라 버튼 생성하면 저절로 처리되도록 만들고 싶은데...
@@ -203,6 +228,7 @@ button_mapping={
 }
 
 @sio.event
+@trace_step
 def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{"아이디1":핸들 값1,"아이디2":핸들 값2}}
   #global 변수 character_list
 
@@ -210,11 +236,14 @@ def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{
   button_name = next((key for key in data if key != "character_list"), None)
 
   if button_name is None:
+    log_event("button_schedule", "REJECTED", "INVALID_DATA", logging.WARNING, reason="missing_button_name")
     print("버튼 이름 없음")
     return
   
   func_data = data[button_name]
   if len(func_data) != 5:
+    log_event("button_schedule", "REJECTED", "INVALID_DATA", logging.WARNING,
+              button_name=button_name, reason="invalid_data_length", length=len(func_data))
     print("데이터 개수 오류")
     return
   
@@ -227,11 +256,20 @@ def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{
 
   # 버튼에 해당하는 함수 가져오기
   print("버튼이름:", button_name)
-  btn_func = button_mapping[button_func.dungeon_base_name(button_name)]
+  try:
+    btn_func = button_mapping[button_func.dungeon_base_name(button_name)]
+  except KeyError:
+    log_event("button_schedule", "REJECTED", "UNKNOWN_BUTTON", logging.ERROR,
+              button_name=button_name)
+    raise
   # mainLoop 호출을 큐에 추가
+  log_event("button_schedule", "ENQUEUE", "ACCEPTED", button_name=button_name,
+            func=btn_func.__name__, targets=[str(name) for name, _ in id_handle],
+            all_characters=selected == {}, data=func_data)
   task_queue.put((mainLoop, (sio, btn_func, func_data, id_handle, button_name)))
 
 @sio.event
+@trace_step
 def recvImage(data):
   img=data[0]
   hash_value=data[1]
@@ -248,22 +286,28 @@ def recvImage(data):
       f.write(image_data)
     for name in character_list.keys():
       sio.emit("logEvent",["이미지 저장", name, 1]) 
+    log_event("recvImage", "VERIFY", "SAVED", file_name=file_name)
   else:
+    log_event("recvImage", "VERIFY", "HASH_MISMATCH", logging.WARNING, file_name=file_name)
     print("데이터가 손상되었거나 무결성 검증 실패!")
 
 @sio.event
+@trace_step
 def reboot_computer(data):  #data={'days': 'WED', 'time': '07:00'}
   computer_restart.run_bat_as_admin(data)
 
 @sio.event
+@trace_step
 def game_start(data):
   game_exe.start_game()
 
 @sio.event
+@trace_step
 def update_code(data):
   code_update.run_git_update()
 
 @sio.event
+@trace_step
 def delete_screenshots(data):
   delete_screenshot_files()
 
@@ -272,20 +316,30 @@ cfg=utils.load_json("client_config.json","config_json")
 
 server_url = cfg["server_url"]
 computer_id = cfg["computer_id"]
+set_client_id(computer_id)
+log_event("client", "CONFIG_READY")
 
 # 서버 명령을 받기 전에 이동 모델과 참조 데이터를 준비한다.
+log_event("navigation_init", "START")
 print("이동 시스템 초기화 시작", flush=True)
 nav_started = time.perf_counter()
 try:
   from waypoint_navigation.waypoint_click_route import initialize_navigation
   initialize_navigation()
-  logging.info("event=NAVIGATION_READY elapsed=%.2fs", time.perf_counter() - nav_started)
+  log_event("navigation_init", "END", "READY", elapsed_ms=round((time.perf_counter()-nav_started)*1000, 1))
   print(f"이동 시스템 초기화 완료: {time.perf_counter() - nav_started:.2f}초", flush=True)
 except Exception as exc:
-  logging.exception("event=NAVIGATION_INIT_FAILED")
+  log_event("navigation_init", "END", "FAILED", logging.ERROR,
+            error_type=type(exc).__name__, error=str(exc), exc_info=True)
   print(f"이동 시스템 초기화 실패: {exc}", flush=True)
 
-sio.connect(f"{server_url}?computer_id={computer_id}", wait_timeout=10)
+log_event("socket", "CONNECT_START", computer_id=computer_id)
+try:
+  sio.connect(f"{server_url}?computer_id={computer_id}", wait_timeout=10)
+except Exception as exc:
+  log_event("socket", "CONNECT_END", "FAILED", logging.ERROR,
+            error_type=type(exc).__name__, error=str(exc), exc_info=True)
+  raise
 
 sio.wait()
 
