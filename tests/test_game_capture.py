@@ -63,6 +63,7 @@ class CaptureTest(unittest.TestCase):
     self.enterContext(patch.object(capture, 'window_bounds', return_value=[('dwm', self.rect)]))
     self.legacy = self.enterContext(patch.object(capture, 'pillow_frame', return_value='legacy'))
     self.memory = self.enterContext(patch.object(capture, 'memory_snapshot', return_value={}))
+    self.sleep = self.enterContext(patch.object(capture.time, 'sleep'))
     self.overlay = Mock()
     self.session = capture.YoloCapture(self.region, hwnd=123)
     self.addCleanup(self.session.close)
@@ -93,11 +94,13 @@ class CaptureTest(unittest.TestCase):
     self.session.grab(self.overlay)
     self.assertEqual(self.session.start(),info)
     self.assertEqual(self.memory.call_count,2)
+    self.assertEqual(info['attempt_count'],1)
+    self.sleep.assert_not_called()
 
   def test_directx_failure_logs_memory_without_changing_fallback(self):
     before = {'system':{'ram_available_mib':100}}
     after = {'errors':{'windows_gpu':'counter unavailable'}}
-    self.memory.side_effect = [before,after]
+    self.memory.side_effect = [before,after,before,after]
     with patch.object(FakeCapture, 'start_free_threaded',
                       side_effect=RuntimeError('DirectX error 0x8007000E')):
       info = self.session.start()
@@ -106,7 +109,48 @@ class CaptureTest(unittest.TestCase):
     self.assertEqual(info['memory_before'],before)
     self.assertEqual(info['memory_after'],after)
     self.assertEqual(self.session.grab(self.overlay),'legacy')
-    self.assertEqual(self.memory.call_count,2)
+    self.assertEqual(self.memory.call_count,4)
+    self.assertEqual(info['attempt_count'],2)
+    self.assertEqual(len(FakeCapture.instances),2)
+    self.assertEqual([a['attempt'] for a in info['wgc_attempts']],[1,2])
+    for attempt in info['wgc_attempts']:
+      self.assertIn('0x8007000E',attempt['reason'])
+      self.assertEqual(attempt['memory_before'],before)
+      self.assertEqual(attempt['memory_after'],after)
+    self.sleep.assert_called_once_with(1.)
+
+  def test_retry_recovers_with_new_session_after_cleanup(self):
+    original_start = FakeCapture.start_free_threaded
+
+    def start(instance):
+      if len(FakeCapture.instances) == 1:
+        instance.shape = (716,1280,4)
+      else:
+        self.assertTrue(FakeCapture.instances[0].stopped.is_set())
+      return original_start(instance)
+
+    with patch.object(FakeCapture,'start_free_threaded',start):
+      info = self.session.start()
+    self.assertEqual(info['backend'],'wgc')
+    self.assertEqual(info['attempt_count'],2)
+    self.assertIn('GAME_REGION',info['wgc_attempts'][0]['reason'])
+    self.assertEqual(info['wgc_attempts'][1]['backend'],'wgc')
+    self.sleep.assert_called_once_with(1.)
+    # A late close notification from the failed session must not affect the new one.
+    FakeCapture.instances[0].handlers['on_closed']()
+    self.assertEqual(self.session.grab(self.overlay).shape,(720,1280,3))
+    self.legacy.assert_not_called()
+    self.assertEqual(self.session.start(),info)
+    self.assertEqual(len(FakeCapture.instances),2)
+
+  def test_focus_loss_during_retry_wait_aborts(self):
+    self.sleep.side_effect = lambda _: setattr(self.win.GetForegroundWindow,'return_value',456)
+    with patch.object(FakeCapture,'start_free_threaded',side_effect=RuntimeError('DirectX error')):
+      with self.assertRaisesRegex(RuntimeError,'비활성화'):
+        self.session.start()
+    self.assertEqual(len(FakeCapture.instances),1)
+    self.legacy.assert_not_called()
+    self.sleep.assert_called_once_with(1.)
 
   def test_startup_failure_falls_back_once(self):
     with patch.dict(sys.modules, {'windows_capture':None}):
@@ -115,12 +159,15 @@ class CaptureTest(unittest.TestCase):
     self.legacy.assert_called_once_with(self.region, self.overlay)
     self.assertEqual(self.session.start()['backend'], 'pillow')
     self.assertFalse(FakeCapture.instances)
+    self.sleep.assert_called_once_with(1.)
 
   def test_incompatible_dimensions_close_session_and_fallback(self):
     with patch.object(FakeCapture, 'shape', (716,1280,4)), \
          patch.object(capture, 'window_bounds', return_value=[('dwm',(320,180,1600,896))]):
       self.assertEqual(self.session.start()['backend'], 'pillow')
-    self.assertTrue(FakeCapture.instances[0].stopped.is_set())
+    self.assertEqual(len(FakeCapture.instances),2)
+    self.assertTrue(all(instance.stopped.is_set() for instance in FakeCapture.instances))
+    self.sleep.assert_called_once_with(1.)
     self.assertEqual(self.session.grab(self.overlay),'legacy')
 
   def test_reported_one_pixel_short_window_preserves_wgc(self):
@@ -196,6 +243,8 @@ class CaptureTest(unittest.TestCase):
     with self.assertRaisesRegex(RuntimeError,'시간 초과'):
       self.session.grab(self.overlay)
     self.legacy.assert_not_called()
+    self.sleep.assert_not_called()
+    self.assertEqual(len(FakeCapture.instances),1)
 
   def test_preview_retains_legacy_capture(self):
     self.assertEqual(self.session.grab(self.overlay),'legacy')

@@ -129,27 +129,49 @@ class YoloCapture:
     self.window_rect = win32gui.GetWindowRect(self.hwnd)
     self._check_window()
 
+    attempts = []
+    retry_ms = 0.
+    for attempt in range(1, 3):
+      self._check_window()
+      info = self._start_wgc()
+      attempts.append(dict(info, attempt=attempt))
+      if info['backend'] == 'wgc' or attempt == 2:
+        break
+      began = time.perf_counter()
+      time.sleep(1.)
+      retry_ms = (time.perf_counter()-began)*1000
+
+    self.info = dict(info, attempt_count=len(attempts), wgc_attempts=attempts)
+    self.info['startup_ms'] = round(sum(item['startup_ms'] for item in attempts)+retry_ms,1)
+    self._check_window()
+    return self.info
+
+  def _start_wgc(self):
+    # Keep callbacks and queued frames isolated from any previous failed session.
+    self.requested = requested = threading.Event()
+    self.closed = closed = threading.Event()
+    self.frames = frames = queue.Queue(maxsize=1)
     memory_before = memory_snapshot()
     began = time.perf_counter()
     try:
       from windows_capture import WindowsCapture
-      self.bounds = window_bounds(self.hwnd, win32gui)
+      self.bounds = window_bounds(self.hwnd, self.win32gui)
       self.capture = capture = WindowsCapture(window_hwnd=self.hwnd, cursor_capture=False)
 
       @capture.event
       def on_frame_arrived(frame, capture_control):
-        if not self.requested.is_set():
+        if not requested.is_set():
           return
-        self.requested.clear()
+        requested.clear()
         try:
-          self.frames.put_nowait(frame.frame_buffer[:,:,:3].copy())
+          frames.put_nowait(frame.frame_buffer[:,:,:3].copy())
         except Exception as exc:
-          self.frames.put_nowait(exc)
+          frames.put_nowait(exc)
           capture_control.stop()
 
       @capture.event
       def on_closed():
-        self.closed.set()
+        closed.set()
 
       self.control = capture.start_free_threaded()
       # Warm up before movement. Some drivers report a different first frame size.
@@ -162,11 +184,11 @@ class YoloCapture:
       if not frame[self.crop].any():
         raise RuntimeError('WGC 첫 게임 프레임이 검은 화면')
       self.backend = 'wgc'
-      self.info = dict(backend=self.backend, hwnd=self.hwnd, crop=name,
-                       shape=list(region_frame(frame,self.crop,self.padding).shape),
-                       frame_shape=list(frame.shape), bounds=self.bounds,
-                       padding=list(self.padding),
-                       startup_ms=round((time.perf_counter()-began)*1000,1))
+      info = dict(backend=self.backend, hwnd=self.hwnd, crop=name,
+                  shape=list(region_frame(frame,self.crop,self.padding).shape),
+                  frame_shape=list(frame.shape), bounds=self.bounds,
+                  padding=list(self.padding),
+                  startup_ms=round((time.perf_counter()-began)*1000,1))
     except Exception as exc:
       failed_at = time.perf_counter()
       # Sample before releasing a partially initialized capture session.
@@ -174,14 +196,13 @@ class YoloCapture:
       cleanup_started = time.perf_counter()
       self.close()
       elapsed = failed_at-began + time.perf_counter()-cleanup_started
-      self.info = dict(backend='pillow', hwnd=self.hwnd, reason=str(exc),
-                       startup_ms=round(elapsed*1000,1))
+      info = dict(backend='pillow', hwnd=self.hwnd, reason=str(exc),
+                  startup_ms=round(elapsed*1000,1))
     else:
       memory_after = memory_snapshot()
 
-    self.info.update(memory_before=memory_before, memory_after=memory_after)
-    self._check_window()
-    return self.info
+    info.update(memory_before=memory_before, memory_after=memory_after)
+    return info
 
   def grab(self, overlay):
     # Preview callers that have not started a session retain the original capture.
