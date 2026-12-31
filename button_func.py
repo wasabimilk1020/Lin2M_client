@@ -552,7 +552,7 @@ def set_decomposeBook(sio, data, btn_name, character_name, handle):
 
   randClick(1395,730,10,10,0.5) #분해 목록 확인
 
-  return True, {"message": f"{btn_name} 설정 완료"}
+  return True, {"action": "sleep", "message": "message:None"}
 
 @trace_step
 def decomposeBook(sio, data,btn_name, character_name,handle):
