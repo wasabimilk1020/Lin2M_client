@@ -1763,7 +1763,7 @@ def guild_ink(sio, data,btn_name, character_name, handle):
 
   success, _ = img_search_utils.searchImg('guild_ink.png',beforeDelay=0, afterDelay=0.5, _region=(360, 350, 300, 450))
   if not success:
-    pass
+    return False, {"message": "잉크 클릭 실패"} 
   randClick(740,825,10,10,1)  #+10
   randClick(1450,825,50,10,1) #구매결정
   img_search_utils.searchImg(
