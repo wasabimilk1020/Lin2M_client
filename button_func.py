@@ -358,18 +358,16 @@ def dungeon(sio, data, btn_name, character_name, handle):
 
   return True, {"action": "sleep", "message": "message:None"}
 
-
-#---------아이템 변경---------#
 @trace_step
-def switch_get_item(sio, data, btn_name, character_name, handle):
+def set_decomposeItem(sio, data, btn_name, character_name, handle):
   coord=data
   delay=data[4]
   name=character_name
   success, _ = img_search_utils.searchImg(
-      'chk.png', beforeDelay=0, afterDelay=3,
-      justChk=True, chkCnt=10,
-      _region=(498, 710, 223, 226)
-    )
+    'chk.png', beforeDelay=0, afterDelay=3,
+    justChk=True, chkCnt=10,
+    _region=(498, 710, 223, 226)
+  )
   
   keyboard("x") #환경설정
   success, _ = img_search_utils.searchImg('setting_get_btn.png', beforeDelay=1, afterDelay=1, _region=(355,370,200,200))
@@ -507,11 +505,54 @@ def decomposeItem(sio, data,btn_name, character_name, handle):
   return True, {"action": "sleep", "message": "message:None"}
 
 @trace_step
+def set_decomposeBook(sio, data, btn_name, character_name, handle):
+  success, _ = img_search_utils.searchImg(
+    'chk.png', beforeDelay=0, afterDelay=3,
+    justChk=True, chkCnt=10,
+    _region=(498, 710, 223, 226)
+  )
+
+  if not success:
+    return False, {"message": "chk.png 확인 실패"}
+
+  mask = data[4]
+
+  regions = {
+    1: (1250, 355, 65, 50),
+    2: (1390, 355, 65, 50),
+    4: (1250, 405, 65, 50),
+  }
+
+  for bit, region in regions.items():
+    if mask & bit:
+      click_img = 'decomposeBook_off.png'
+      target_img = 'decomposeBook_on.png'
+    else:
+      click_img = 'decomposeBook_on.png'
+      target_img = 'decomposeBook_off.png'
+
+    img_search_utils.searchImg(
+      click_img, beforeDelay=0.5, afterDelay=0,
+      chkCnt=3, _region=region
+    )
+
+    success, _ = img_search_utils.searchImg(
+      target_img, beforeDelay=1, afterDelay=0,
+      chkCnt=3, justChk=True, _region=region
+    )
+
+    if not success:
+      return False, {
+        "message": f"{btn_name} 조건 {bit.bit_length()} 실패"
+      }
+
+  return True, {"message": f"{btn_name} 설정 완료"}
+
+@trace_step
 def decomposeBook(sio, data,btn_name, character_name,handle):
   coord=data
   delay=data[4]
   name=character_name
-
   success, _ = img_search_utils.searchImg(
     'chk.png', beforeDelay=0, afterDelay=3,
     justChk=True, chkCnt=10,
