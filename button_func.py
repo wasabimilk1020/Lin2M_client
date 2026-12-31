@@ -129,11 +129,12 @@ def normalHunting(sio, data,btn_name, character_name, handle):
 
   #정비 할게 있는것과 없는 것 구분할 수 있으면 portion을 하고 안하고 결정 할 수 있을텐데..대부분 "아아템삭제" 후 하기 때문에 괜찮긴 한데....
   success, _ = img_search_utils.check_brightness((1370, 825, 91, 22), threshold=110)  #스케쥴 시작 클릭
-  if success: #성공 시 마을 체크
-    # randClick(1370, 825, 90, 20, 0.5)  #스케쥴 시작 클릭
-    village_found, _ = img_search_utils.searchImg('portion.png',beforeDelay=0, afterDelay=0, chkCnt=30, justChk=True, _region=(340,245,200,300))
-    # if not village_found:
-    #   return False, {"message": "마을 도착 실패"}
+  if success: #성공 시 절전모드 키 입력 받을 수 있는 상태 체크
+    img_search_utils.searchImg(
+      'chk.png', beforeDelay=0, afterDelay=0,
+      chkCnt=30, justChk=True,
+      _region=(498, 710, 223, 226)
+    )
   else:
     #여기에 실패 시 어떤 복구 루틴을 넣을까...
     return False, {"message": "스케쥴 시작 실패"}

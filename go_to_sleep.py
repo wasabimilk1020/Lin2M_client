@@ -13,27 +13,59 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
   for i in range(4):
     serial_comm.keyboard('g')
     sleep_found, _ = img_search_utils.searchImg(
-      'sleepChk.png', beforeDelay=1, afterDelay=0, #chkCnt=2,
-      _region=(850, 455, 200, 200)
-    )
-    if sleep_found:
-      break
-
-  log_event("sleep_verify", "END", "FOUND" if sleep_found else "NOT_FOUND", checks=i + 1)
-
-  success, hunting_status = check_hunting.checkHunting()
-  if not success:
-    retry_found, _ = img_search_utils.searchImg(
-      'sleepChk.png', beforeDelay=1, afterDelay=0,
+      'sleepChk.png', beforeDelay=0.5, afterDelay=0,
       chkCnt=2, _region=(850, 455, 200, 200)
     )
 
-    log_event("sleep_verify", "RETRY", "FOUND" if retry_found else "NOT_FOUND")
-    if retry_found:
-      sleep_found = True
-      success, hunting_status = check_hunting.checkHunting()
+    if sleep_found:
+      break
 
-  log_event("hunting_verify", "END", "FOUND" if success else "NOT_FOUND", status=hunting_status)
+    for j in range(30):
+      hp_found, _ = img_search_utils.check_hsv_pixels(
+        355, 192, 40, 15,
+        ranges=[((4, 200, 130), (10, 255, 200))]
+      )
+
+      if hp_found:
+        break
+
+      time.sleep(0.5)
+
+    log_event(
+      "sleep_verify", "HP_CHECK",
+      "FOUND" if hp_found else "NOT_FOUND",
+      checks=j + 1
+    )
+
+    if not hp_found:
+      break
+
+    sleep_found, _ = img_search_utils.searchImg(
+      'sleepChk.png', beforeDelay=0.5, afterDelay=0,
+      _region=(850, 455, 200, 200)
+    )
+
+    log_event(
+      "sleep_verify", "RETRY",
+      "FOUND" if sleep_found else "NOT_FOUND"
+    )
+
+    if sleep_found:
+      break
+
+  log_event(
+    "sleep_verify", "END",
+    "FOUND" if sleep_found else "NOT_FOUND",
+    checks=i + 1
+  )
+
+  success, hunting_status = check_hunting.checkHunting()
+
+  log_event(
+    "hunting_verify", "END",
+    "FOUND" if success else "NOT_FOUND",
+    status=hunting_status
+  )
 
   if not success:
     sio.emit("logEvent", [hunting_status, character_name, ERR_MSG])
