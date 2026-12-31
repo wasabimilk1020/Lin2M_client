@@ -515,6 +515,10 @@ def set_decomposeBook(sio, data, btn_name, character_name, handle):
   if not success:
     return False, {"message": "chk.png 확인 실패"}
 
+  keyboard("9") #분해
+  time.sleep(1)
+  randClick(1480,735,5,5,0.5) #분해 목록
+ 
   mask = data[4]
 
   regions = {
@@ -545,6 +549,8 @@ def set_decomposeBook(sio, data, btn_name, character_name, handle):
       return False, {
         "message": f"{btn_name} 조건 {bit.bit_length()} 실패"
       }
+
+  randClick(1395,730,10,10,0.5) #분해 목록 확인
 
   return True, {"message": f"{btn_name} 설정 완료"}
 
