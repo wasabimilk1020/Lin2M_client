@@ -55,3 +55,7 @@ success, data = img_search_utils.check_hsv_pixels(
   x, y, width, height, gray_ranges, min_pixels=1
 )
 print(success, data)
+
+
+# full_inven.png= _region=(1175, 628, 455, 264)
+# world_schedule_chk.png= _region=(1177, 648, 404, 222)
