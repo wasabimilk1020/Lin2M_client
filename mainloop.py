@@ -39,6 +39,10 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
   if failure.get("message") != "스케쥴 시작 실패":
     return False, failure
 
+  img_search_utils.searchImg(
+    "schedule_failure_msg.png", beforeDelay=0, afterDelay=1,
+    _region=(1178, 723, 224, 224)
+  )
   for image, region, reason in (
     ("full_inven.png", (1175, 628, 455, 264), "INVENTORY_FULL"),
     ("world_schedule_chk.png", (1177, 648, 404, 222), "WORLD_DUNGEON"),
