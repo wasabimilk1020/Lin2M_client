@@ -49,19 +49,21 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
     "schedule_failure_msg.png", beforeDelay=0, afterDelay=1,
     _region=(1178, 723, 224, 224)
   )
-  for image, region, reason in (
-    ("full_inven.png", (1175, 628, 455, 264), "INVENTORY_FULL"),
-    ("world_schedule_chk.png", (1177, 648, 404, 222), "WORLD_DUNGEON"),
-  ):
-    found, _ = img_search_utils.searchImg(
-      image, beforeDelay=0, afterDelay=0, chkCnt=2,
-      justChk=True, _region=region
-    )
-    if found:
-      break
-  else:
+  match_list = ["full_inven.png", "world_schedule_chk.png"]
+  reasons = {
+    "full_inven.png": "INVENTORY_FULL",
+    "world_schedule_chk.png": "WORLD_DUNGEON",
+  }
+
+  found, match_data = img_search_utils.img_matchTemplate(
+    match_list, 1240, 655, 400, 200,
+    chk_cnt=2, gray=True, find_all=False
+  )
+  if not found:
     log_event("schedule_recovery", "END", "UNRECOGNIZED")
     return False, failure
+
+  reason = reasons[match_data[0]]
 
   log_event("schedule_recovery", "START", reason=reason)
   img_search_utils.capture_failure(character_name, run_id)
