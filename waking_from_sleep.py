@@ -153,7 +153,7 @@ def wake_and_recover(sleep_time, hunting_found=None, restart_hunting=True):
     time.sleep(3)
 
     if not success:
-      return False, "스케쥴 시작 실패"
+      return False, {"message": "스케쥴 시작 실패", "retry": True}
 
     if death_found:
       return True, "사망 복구 및 스케쥴 재시작 완료"
