@@ -89,6 +89,17 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
       sio, recovery_data, dungeon_name, character_name, handle
     )
   else:
+    success, data = button_func.decomposeItem(
+      sio, recovery_data, "아이템분해", character_name, handle
+    )
+    log_event("schedule_recovery", "DECOMPOSE", "SUCCESS" if success else "FAILED",
+              reason=reason)
+    if not success:
+      return False, data
+
+    serial_comm.escKey()
+    time.sleep(0.5)
+
     success, data = button_func.normalHunting(
       sio, recovery_data, "사냥", character_name, handle
     )
