@@ -82,7 +82,7 @@ def statusChk(sio, data, btn_name, character_name, handle):
   success, message = wake_and_recover(2, hunting_found=False)
 
   if not success:
-    return False, {"message": message}
+    return False, message if isinstance(message, dict) else {"message": message}
 
   return True, {"action": "sleep", "message": message}
 
@@ -137,7 +137,7 @@ def normalHunting(sio, data,btn_name, character_name, handle):
     )
   else:
     #여기에 실패 시 어떤 복구 루틴을 넣을까...
-    return False, {"message": "스케쥴 시작 실패"}
+    return False, {"message": "스케쥴 시작 실패", "retry": True}
     
   img_search_utils.caputure_image(name, 387, 258, sio) #name, x, y, sio
   
