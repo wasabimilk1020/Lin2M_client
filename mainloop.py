@@ -90,8 +90,8 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
 
           if not success:
             result = "WAKE_FAILED"
-            history_message = str(message)
-            sio.emit("logEvent", [message, character_name, ERR_MSG])
+            history_message = str(message["message"] if isinstance(message, dict) else message)
+            sio.emit("logEvent", [history_message, character_name, ERR_MSG])
             continue
 
         else:
