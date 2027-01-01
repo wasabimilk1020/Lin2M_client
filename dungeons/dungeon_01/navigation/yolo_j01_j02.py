@@ -177,15 +177,16 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
     timing = {}
     rows = landmarks.boxes(frame, 0, device, timing=timing)
     x = landmarks.gate_x(rows)
+    finished = time.monotonic()
     log('yolo_timing', frame=seq, mode='gate', frame_reused=True,
-        **scan_times(began, began, time.monotonic(), timing))
-    return rows, x
+        **scan_times(began, began, finished, timing))
+    return rows, x, finished - began
 
-  def show_gate(frame, rows, x, status, key=''):
+  def show_gate(frame, rows, x, status, elapsed, key=''):
     boxes = [{'rect': list(map(round, b[:4])), 'label': f'BRAZIER {b[4]:.0%}',
               'color': '#ff9f43'} for b in rows]
     dx = None if x is None else x - PLAYER_FOOT[0]
-    detail = f'{status} | {len(rows)} detected | {key.upper() or "STOP"}'
+    detail = f'{status} | {key.upper() or "STOP"} | {elapsed*1000:.0f}ms'
     if dx is not None:
       y = sum((b[1] + b[3]) / 2 for b in rows) / len(rows)
       boxes.append(box_mark((x, y), 'GATE CENTER', '#ff80d0'))
@@ -271,9 +272,9 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
           if r05_exit and gate_moves <= 6:
             from . import route_landmarks as landmarks
             if landmarks.weight_path().is_file():
-              rows, x = observe_gate(frame, landmarks)
+              rows, x, gate_elapsed = observe_gate(frame, landmarks)
               show_gate(frame, rows, x, 'CANDIDATE' if x is not None else
-                        'REJECTED' if rows else 'NOT FOUND')
+                        'REJECTED' if rows else 'NOT FOUND', elapsed + gate_elapsed)
               if x is not None:
                 wait(SCAN_INTERVAL)
                 fresh, candidates, fresh_elapsed = observe()
@@ -282,27 +283,28 @@ def run(preview=False, device=0, weights=None, auto_start=False, shared_floor=No
                   show(fresh, candidates, fresh_floor, 'FLOOR REDETECTED', '', fresh_elapsed)
                   missing = 0
                   continue
-                rows, confirmed = observe_gate(fresh, landmarks)
+                rows, confirmed, gate_elapsed = observe_gate(fresh, landmarks)
+                gate_total = fresh_elapsed + gate_elapsed
                 keys.check()
                 if confirmed is not None and abs(confirmed-x) <= 35:
                   dx = confirmed - PLAYER_FOOT[0]
                   if abs(dx) <= 40:
-                    show_gate(fresh, rows, confirmed, 'ARRIVED')
+                    show_gate(fresh, rows, confirmed, 'ARRIVED', gate_total)
                     log('arrived', target='J02', method='gate_aligned', x=confirmed)
                     return True
                   if gate_moves < 6:
                     gate_moves += 1
                     key = 'd' if dx > 0 else 'a'
-                    show_gate(fresh, rows, confirmed, 'ALIGN', key)
+                    show_gate(fresh, rows, confirmed, 'ALIGN', gate_total, key)
                     log('gate_align', key=key, dx=dx, attempt=gate_moves)
                     wait(.12, key)
                     set_key('')
                     wait(.20)
                     continue
-                  show_gate(fresh, rows, confirmed, 'ALIGN LIMIT')
+                  show_gate(fresh, rows, confirmed, 'ALIGN LIMIT', gate_total)
                 else:
                   show_gate(fresh, rows, confirmed, 'UNSTABLE' if confirmed is not None else
-                            'REJECTED' if rows else 'NOT FOUND')
+                            'REJECTED' if rows else 'NOT FOUND', gate_total)
           if phase == 'FLOOR':
             recoveries += 1
             log('floor_recovery', count=recoveries, frame=seq)

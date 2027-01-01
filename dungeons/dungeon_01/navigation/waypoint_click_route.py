@@ -837,7 +837,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
                                 'label':'CENTER ({},{})'.format(x,y),'color':'#ffcf48'}]
       detail = target+' | '+info['status'].upper()
       if source in ('yolo_star','yolo_floor'):
-        overlay.show('YOLO FLOOR',detail+' | WASD',boxes)
+        overlay.show('YOLO FLOOR',f'{detail} | WASD | {info["total_ms"]:.0f}ms',boxes)
       else:
         overlay.show('SIFT FLOOR',detail+(' | CLICK OK' if info['click_allowed'] else ' | CLICK BLOCKED'),boxes)
     elif source in ('yolo_star','yolo_floor'):
@@ -845,7 +845,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
                          'color':'#ff9f43'} for b in landmark_rows]
       status = 'REJECTED' if landmark_rows else 'NOT FOUND'
       info['status'] = status.lower()
-      overlay.show('YOLO FLOOR', f'{target} | {status} | {len(landmark_rows)} detected',
+      overlay.show('YOLO FLOOR', f'{target} | {status} | {info["total_ms"]:.0f}ms',
                    boxes + rejected_boxes)
     else:
       overlay.show('SCAN',target+' floor not found',boxes)
@@ -1087,7 +1087,7 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
                       'label':'ARRIVAL AREA', 'color':'#43bfff'})
       boxes.append({'rect':[x-6,y-6,x+6,y+6], 'label':label, 'color':'#50e58a'})
     active_key = recorder.key_names(exit_mask)
-    overlay.show('YOLO TORCH', f'{target} | {len(rows)} detected | {active_key.upper()}', boxes)
+    overlay.show('YOLO TORCH', f'{target} | {active_key.upper() or "STOP"} | {times["total_ms"]:.0f}ms', boxes)
     seq += 1
     log({'event':'torch_scan','target':target,'seq':seq,'detections':rows,
          'gate':pair[:3] if pair else None,'active_key':active_key,
@@ -1134,15 +1134,15 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
     rows = result.boxes.data.cpu().tolist()
     pair = r19_pillars.choose(rows,previous,offset_y=r19_exit_offset)
     seq += 1
+    times = scan_times(started,captured,time.monotonic(),timing)
     log({'event':'r19_scan','target':'R19','seq':seq,'detections':rows,'pair':pair,
-         'offset_y':r19_exit_offset,'active_key':recorder.key_names(exit_mask),
-         **scan_times(started,captured,time.monotonic(),timing)})
+         'offset_y':r19_exit_offset,'active_key':recorder.key_names(exit_mask), **times})
     boxes = [{'rect':list(map(round,b[:4])), 'label':f'STONE PILLAR {b[4]:.0%}',
               'color':'#ffaa1e'} for b in rows]
     if pair:
       x,y = map(round,pair[:2])
       boxes.append({'rect':[x-8,y-8,x+8,y+8], 'label':'PILLAR TARGET' if r19_exit_offset else 'PILLAR CENTER', 'color':'#50e58a'})
-    overlay.show('YOLO R19 PILLARS', f'{len(rows)} detected | {recorder.key_names(exit_mask)}', boxes)
+    overlay.show('YOLO R19 PILLARS', f'{recorder.key_names(exit_mask).upper() or "STOP"} | {times["total_ms"]:.0f}ms', boxes)
     if seq%5 == 1 or pair is None:
       for l,t,r,b,*_ in rows:
         cv2.rectangle(frame,(round(l),round(t)),(round(r),round(b)),(0,180,255),2)
@@ -1177,17 +1177,17 @@ def live(show_overlay=True, use_candidates=True, goal=None, dungeon_id=data_path
           rows = result.boxes.data.cpu().tolist()
           seq += 1
           active_key = recorder.key_names(exit_mask)
+          times = scan_times(started,captured,time.monotonic(),timing)
           log({'event':'r19_exit_scan','stage':stage,'seq':seq,'detections':rows,
-               'active_key':active_key,
-               **scan_times(started,captured,time.monotonic(),timing)})
-          debug_frame = (frame, rows, active_key)
+               'active_key':active_key, **times})
+          debug_frame = (frame, rows, active_key, times['total_ms'])
           return rows
 
         def save_route_debug(before, stage, point, key):
-          frame, rows, active_key = debug_frame
+          frame, rows, active_key, total_ms = debug_frame
           boxes = r19_exit.overlay_boxes(rows,stage,point,PLAYER_FOOT)
           overlay.show('R19 -> R21',
-                       f'{stage} | {len(rows)} detected | {active_key} -> {key or "STOP"}',boxes)
+                       f'{stage} | {active_key} -> {key or "STOP"} | {total_ms:.0f}ms',boxes)
           if point is not None or seq%5==1 or not rows or before!=stage or not key:
             cv2.imwrite(str(run_dir/f'{seq:03d}_r19_exit_raw.jpg'),frame)
             annotated = r19_exit.draw_debug(frame,rows,before,stage,point,
