@@ -33,6 +33,62 @@ _NO_HUNTING_RECOVERY = (
 # 프로그램 실행 중 캐릭터별 작업 ID (재시작하면 1부터 시작)
 _run_counter = count(1)
 
+def recover_schedule_failure(sio, failure, character_name, handle, run_id):
+  if not isinstance(failure, dict) or failure.get("retry") is not True:
+    return False, failure
+  if failure.get("message") != "스케쥴 시작 실패":
+    return False, failure
+
+  for image, region, reason in (
+    ("full_inven.png", (1175, 628, 455, 264), "INVENTORY_FULL"),
+    ("world_schedule_chk.png", (1177, 648, 404, 222), "WORLD_DUNGEON"),
+  ):
+    found, _ = img_search_utils.searchImg(
+      image, beforeDelay=0, afterDelay=0, chkCnt=2,
+      justChk=True, _region=region
+    )
+    if found:
+      break
+  else:
+    log_event("schedule_recovery", "END", "UNRECOGNIZED")
+    return False, failure
+
+  log_event("schedule_recovery", "START", reason=reason)
+  img_search_utils.capture_failure(character_name, run_id)
+  recovery_data = [0, 0, 0, 0, 0]
+
+  success, data = button_func.reset(
+    sio, recovery_data, "초기화", character_name, handle
+  )
+  log_event("schedule_recovery", "RESET", "SUCCESS" if success else "FAILED",
+            reason=reason)
+  if not success:
+    return False, data
+
+  if reason == "WORLD_DUNGEON":
+    log_event("schedule_recovery", "END", "RESET_ONLY", reason=reason)
+    return False, failure
+
+  success, data = button_func.decomposeItem(
+    sio, recovery_data, "아이템분해", character_name, handle
+  )
+  log_event("schedule_recovery", "DECOMPOSE", "SUCCESS" if success else "FAILED",
+            reason=reason)
+  if not success:
+    return False, data
+
+  serial_comm.escKey()
+  time.sleep(0.5)
+
+  # 동상/귀환 등 이미 수행한 동작 없이 스케쥴만 재시작
+  success, data = button_func.normalHunting(
+    sio, recovery_data, "사냥", character_name, handle
+  )
+  log_event("schedule_recovery", "END", "SUCCESS" if success else "FAILED",
+            reason=reason, attempts=1)
+  return success, data
+
+
 def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
   rooms = ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23']
 
@@ -89,6 +145,11 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           )
 
           if not success:
+            success, message = recover_schedule_failure(
+              sio, message, character_name, handle, run_id
+            )
+
+          if not success:
             result = "WAKE_FAILED"
             history_message = str(message["message"] if isinstance(message, dict) else message)
             sio.emit("logEvent", [history_message, character_name, ERR_MSG])
@@ -122,6 +183,11 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         )
 
         # 루틴 실패
+        if not success:
+          success, data = recover_schedule_failure(
+            sio, data, character_name, handle, run_id
+          )
+
         if not success:
           result = "ROUTINE_FAILED"
           history_message = str(data["message"])
