@@ -33,6 +33,12 @@ _NO_HUNTING_RECOVERY = (
 # 프로그램 실행 중 캐릭터별 작업 ID (재시작하면 1부터 시작)
 _run_counter = count(1)
 
+_WORLD_RECOVERY_DUNGEON = "오만1층"
+_OMAN_ROOMS = {
+  "오만1층": ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23'],
+}
+
+
 def recover_schedule_failure(sio, failure, character_name, handle, run_id):
   if not isinstance(failure, dict) or failure.get("retry") is not True:
     return False, failure
@@ -70,31 +76,29 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
     return False, data
 
   if reason == "WORLD_DUNGEON":
-    log_event("schedule_recovery", "END", "RESET_ONLY", reason=reason)
-    return False, failure
+    dungeon_name = _WORLD_RECOVERY_DUNGEON
+    rooms = _OMAN_ROOMS.get(dungeon_name)
+    if not rooms:
+      return False, {"message": f"{dungeon_name} 복구 목적지 없음"}
 
-  success, data = button_func.decomposeItem(
-    sio, recovery_data, "아이템분해", character_name, handle
-  )
-  log_event("schedule_recovery", "DECOMPOSE", "SUCCESS" if success else "FAILED",
-            reason=reason)
-  if not success:
-    return False, data
-
-  serial_comm.escKey()
-  time.sleep(0.5)
-
-  # 동상/귀환 등 이미 수행한 동작 없이 스케쥴만 재시작
-  success, data = button_func.normalHunting(
-    sio, recovery_data, "사냥", character_name, handle
-  )
+    room = random.choice(rooms)
+    recovery_data.append(room)
+    log_event("schedule_recovery", "DESTINATION_SELECTED",
+              dungeon_name=dungeon_name, goal=room)
+    success, data = button_func.dungeon(
+      sio, recovery_data, dungeon_name, character_name, handle
+    )
+  else:
+    success, data = button_func.normalHunting(
+      sio, recovery_data, "사냥", character_name, handle
+    )
   log_event("schedule_recovery", "END", "SUCCESS" if success else "FAILED",
             reason=reason, attempts=1)
   return success, data
 
 
 def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
-  rooms = ['R02', 'R03', 'R04', 'R05', 'R06', 'R07','R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23']
+  rooms = list(_OMAN_ROOMS.get(btn_name, []))
 
   log_event("mainLoop", "BATCH_START", button_name=btn_name,
             func=btn_func.__name__, character_count=len(id_handle))
@@ -172,7 +176,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
 
         func_data_copy = copy.deepcopy(func_data)
 
-        if btn_name == "오만1층":
+        if btn_name in _OMAN_ROOMS:
           if not rooms:
             raise RuntimeError("남은 목적지 없음")
 
