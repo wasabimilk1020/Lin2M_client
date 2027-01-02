@@ -1852,15 +1852,56 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   if not success:
     return False, {"message": "던전메뉴 진입 실패"}
 
-  #1차 화면 캡쳐
-  for i in range(2):
-    randMove(770,640,50,50,0.5)
-    amount=random_position(8,3)
-    mouseWheel(-amount)
-  #스크롤 2번하고 2차 캡쳐
-  for i in range(2):
-    randMove(770,640,50,50,0.5)
-    amount=random_position(8,3)
-    mouseWheel(-amount)
-  #스크롤 2번하고 3차 캡쳐
-  
+  import os
+  import cv2
+  import numpy as np
+  from PIL import ImageGrab
+  import utils
+
+  x, y, width, height = (350, 320, 565, 490)
+  timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+  folder = utils.file_path(timestamp, "logs", "dungeon_time")
+  os.makedirs(folder, exist_ok=True)
+
+  frames = []
+  try:
+    for index in range(3):
+      if index:
+        for i in range(2):
+          randMove(770,640,50,50,0.5)
+          amount=random_position(8,3)
+          mouseWheel(-amount)
+        time.sleep(0.5)
+
+      image = ImageGrab.grab((x, y, x+width, y+height))
+      image.save(os.path.join(folder, f"capture_{index+1}.png"))
+      frames.append(np.asarray(image.convert("RGB")))
+
+    merged = frames[0]
+    for index in range(1, len(frames)):
+      previous = frames[index-1]
+      current = frames[index]
+      # Compare the left-side artwork, excluding changing time text.
+      left = cv2.cvtColor(previous[:, 8:width//2], cv2.COLOR_RGB2GRAY)
+      right = cv2.cvtColor(current[:, 8:width//2], cv2.COLOR_RGB2GRAY)
+      strip = right[12:72]
+      scores = cv2.matchTemplate(left[12:], strip, cv2.TM_CCOEFF_NORMED)
+      _, score, _, location = cv2.minMaxLoc(scores)
+      shift = location[1]
+      overlap = height-shift
+      log_event("dungeon_time_chk", "MERGE", "MATCHED" if score >= 0.85 else "FAILED",
+                capture=index+1, overlap=overlap, confidence=round(score, 3))
+      if score < 0.85:
+        return False, {"message": "던전 시간 이미지 병합 실패"}
+
+      if shift:
+        merged = np.concatenate((merged, current[overlap:]), axis=0)
+
+    from PIL import Image
+    path = os.path.join(folder, "merged.png")
+    Image.fromarray(merged).save(path)
+    log_event("dungeon_time_chk", "MERGE", "SAVED", path=path)
+    return True, {"action": "sleep", "message": "던전 시간 캡처 완료"}
+  finally:
+    escKey()
+    time.sleep(0.5)
