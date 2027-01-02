@@ -1837,3 +1837,30 @@ def guild_ink(sio, data,btn_name, character_name, handle):
 
   result=normalHunting(sio, data, btn_name, character_name, handle)
   return result
+
+@trace_step
+def dungeon_time_chk(sio, data,btn_name, character_name, handle):
+  coord = data
+  charging = data[4]
+  name = character_name
+
+  keyboard("`") #던전
+  success, _ = img_search_utils.searchImg(
+    'dugeon_chk.png', beforeDelay=1, afterDelay=0,
+    chkCnt=2, justChk=True, _region=(1349, 95, 264, 242)
+  )
+  if not success:
+    return False, {"message": "던전메뉴 진입 실패"}
+
+  #1차 화면 캡쳐
+  for i in range(2):
+    randMove(770,640,50,50,0.5)
+    amount=random_position(8,3)
+    mouseWheel(-amount)
+  #스크롤 2번하고 2차 캡쳐
+  for i in range(2):
+    randMove(770,640,50,50,0.5)
+    amount=random_position(8,3)
+    mouseWheel(-amount)
+  #스크롤 2번하고 3차 캡쳐
+  

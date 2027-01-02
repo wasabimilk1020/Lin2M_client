@@ -223,6 +223,7 @@ button_mapping={
   "스캔OFF":button_func.scan,
   "스캔공격":button_func.scan_attack,
   "혈맹잉크":button_func.guild_ink,
+  "던전시간":button_func.dungeon_time_chk,
 
 
 }
