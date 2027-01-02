@@ -17,7 +17,8 @@ S_TO_JUNCTION = 10.0
 JUNCTION_SCAN_AFTER = 5.5
 D_AFTER_JUNCTION = 5.0  # Legacy J01-only test.
 D_TO_DIAMOND = 35.0
-DIAMOND_SCAN_AFTER = 6.0
+FIRST_DIAMOND_SCAN_AFTER = 3.0
+DIAMOND_SCAN_AFTER = 7.5
 DIAMOND_BYPASS_CLEARANCE = 35.0
 D_AFTER_DIAMOND = 4.0
 CURVE_SECONDS = 5.0
@@ -785,6 +786,7 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         return True
       use_extension('j01_r02')
       diamond_deadline = time.monotonic()+D_TO_DIAMOND
+      hold('d',FIRST_DIAMOND_SCAN_AFTER,'J01 -> first diamond initial')
       bypassed = bypass_first_diamond(diamond_deadline)
       remaining = diamond_deadline-time.monotonic()
       if bypassed and remaining >= DIAMOND_SCAN_AFTER and drive_to_landmark(
