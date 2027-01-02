@@ -1863,9 +1863,9 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   folder = utils.file_path(timestamp, "logs", "dungeon_time")
   os.makedirs(folder, exist_ok=True)
 
-  frames = []
-  try:
-    for index in range(3):
+  def capture_and_merge(category, count):
+    frames = []
+    for index in range(count):
       if index:
         for i in range(2):
           randMove(770,640,50,50,0.5)
@@ -1874,7 +1874,7 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
         time.sleep(0.5)
 
       image = ImageGrab.grab((x, y, x+width, y+height))
-      image.save(os.path.join(folder, f"capture_{index+1}.png"))
+      image.save(os.path.join(folder, f"{category}_capture_{index+1}.png"))
       frames.append(np.asarray(image.convert("RGB")))
 
     merged = frames[0]
@@ -1890,24 +1890,36 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
       shift = location[1]
       overlap = height-shift
       log_event("dungeon_time_chk", "MERGE", "MATCHED" if score >= 0.85 else "FAILED",
-                capture=index+1, overlap=overlap, confidence=round(score, 3))
+                category=category, capture=index+1, overlap=overlap, confidence=round(score, 3))
       if score < 0.85:
-        return False, {"message": "던전 시간 이미지 병합 실패"}
+        return False, {"message": f"{category} 던전 시간 이미지 병합 실패"}
 
       if shift:
         merged = np.concatenate((merged, current[overlap:]), axis=0)
 
     from PIL import Image
-    path = os.path.join(folder, "merged.png")
+    path = os.path.join(folder, f"{category}_merged.png")
     Image.fromarray(merged).save(path)
-    log_event("dungeon_time_chk", "MERGE", "SAVED", path=path)
+    log_event("dungeon_time_chk", "MERGE", "SAVED", category=category, path=path)
+    return True, {}
+
+  try:
+    success, result = capture_and_merge("normal", 3)
+    if not success:
+      return False, result
+
+    success, _ = img_search_utils.searchImg(
+      'world_dun_btn.png', beforeDelay=1, afterDelay=1,
+      _region=(466, 171, 238, 225)
+    )
+    if not success:
+      return False, {"message": "월드 클릭 실패"}
+
+    success, result = capture_and_merge("world", 2)
+    if not success:
+      return False, result
+
     return True, {"action": "sleep", "message": "던전 시간 캡처 완료"}
   finally:
     escKey()
     time.sleep(0.5)
-
-# 월드 던전 클릭
-# success, _ = img_search_utils.searchImg('world_dun_btn.png',beforeDelay=1, afterDelay=1, _region=(466, 171, 238, 225))
-#     if not success:
-#       return False, {"message": "월드 클릭 실패"}
-# 이 후 휠 스크롤을 2번씩 2차까지만 캡쳐하면되고 똑같이 병합하면됨
