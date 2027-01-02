@@ -1838,6 +1838,27 @@ def guild_ink(sio, data,btn_name, character_name, handle):
   result=normalHunting(sio, data, btn_name, character_name, handle)
   return result
 
+def split_dungeon_time_cards(image, category, folder):
+  import base64
+  from pathlib import Path
+
+  # 카드 높이 144px + 구분선 간격을 포함한 실제 행 간격.
+  pitch = 151.5
+  count = round(image.height / pitch)
+  if not 1 <= count <= 20 or abs(image.height - count*pitch) > 8:
+    raise ValueError(f"{category} 던전 카드 높이 불일치: {image.height}")
+
+  boundaries = [0] + [round(i*pitch - 3) for i in range(1, count)] + [image.height]
+  cards = []
+  for index, (top, bottom) in enumerate(zip(boundaries, boundaries[1:]), 1):
+    path = Path(folder) / f"{category}_{index:02d}.jpg"
+    image.crop((0, top, image.width, bottom)).save(path, quality=93, subsampling=0)
+    cards.append(base64.b64encode(path.read_bytes()).decode("ascii"))
+  log_event("dungeon_time_chk", "SPLIT", "SUCCESS", category=category,
+            count=count, height=image.height, boundaries=boundaries)
+  return cards
+
+
 @trace_step
 def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   coord = data
@@ -1859,7 +1880,8 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   import utils
 
   x, y, width, height = (350, 320, 565, 485)
-  timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+  captured_at = datetime.now()
+  timestamp = captured_at.strftime("%Y%m%d_%H%M%S_%f")
   folder = utils.file_path(timestamp, "logs", "dungeon_time")
   os.makedirs(folder, exist_ok=True)
 
@@ -1898,14 +1920,20 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
 
     from PIL import Image
     path = os.path.join(folder, f"{category}_merged.png")
-    Image.fromarray(merged).save(path)
+    image = Image.fromarray(merged)
+    image.save(path)
     log_event("dungeon_time_chk", "MERGE", "SAVED", category=category, path=path)
-    return True, {}
+    try:
+      cards = split_dungeon_time_cards(image, category, folder)
+    except ValueError as exc:
+      log_event("dungeon_time_chk", "SPLIT", "FAILED", category=category, error=str(exc))
+      return False, {"message": str(exc)}
+    return True, cards
 
   try:
-    success, result = capture_and_merge("normal", 5)
+    success, normal = capture_and_merge("normal", 5)
     if not success:
-      return False, result
+      return False, normal
 
     success, _ = img_search_utils.searchImg(
       'world_dun_btn.png', beforeDelay=1, afterDelay=1,
@@ -1914,11 +1942,31 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
     if not success:
       return False, {"message": "월드 클릭 실패"}
 
-    success, result = capture_and_merge("world", 2)
+    success, world = capture_and_merge("world", 2)
     if not success:
-      return False, result
+      return False, world
 
-    return True, {"action": "sleep", "message": "던전 시간 캡처 완료"}
+    size = sum(len(card) for card in normal + world)
+    if size > 900000:
+      log_event("dungeon_time_chk", "UPLOAD", "FAILED", reason="PAYLOAD_TOO_LARGE", bytes=size)
+      return False, {"message": "던전 시간 이미지 전송 용량 초과"}
+
+    payload = {"name": name, "captured_at": captured_at.isoformat(timespec="seconds"),
+               "normal": normal, "world": world}
+    log_event("dungeon_time_chk", "UPLOAD", "START", normal=len(normal), world=len(world), bytes=size)
+    from socketio.exceptions import TimeoutError
+    try:
+      ack = sio.call("dungeon_time", payload, timeout=10)
+    except TimeoutError:
+      log_event("dungeon_time_chk", "UPLOAD", "FAILED", reason="ACK_TIMEOUT")
+      return False, {"message": "던전 시간 서버 응답 없음"}
+    if not isinstance(ack, dict) or ack.get("ok") is not True:
+      message = ack.get("error", "던전 시간 서버 저장 실패") if isinstance(ack, dict) else "던전 시간 서버 저장 실패"
+      log_event("dungeon_time_chk", "UPLOAD", "FAILED", reason=message)
+      return False, {"message": message}
+
+    log_event("dungeon_time_chk", "UPLOAD", "SUCCESS", normal=len(normal), world=len(world), bytes=size)
+    return True, {"action": "sleep", "message": "던전 시간 저장 완료"}
   finally:
     escKey()
     time.sleep(0.5)
