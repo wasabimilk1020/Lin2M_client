@@ -1825,9 +1825,9 @@ def guild_ink(sio, data,btn_name, character_name, handle):
   randClick(740,825,10,10,1)  #+10
   randClick(1450,825,50,10,1) #구매결정
   img_search_utils.searchImg(
-        'confirm.png', beforeDelay=0, afterDelay=1,
-        chkCnt=2, _region=(920, 580, 300, 200)
-      )
+    'confirm.png', beforeDelay=0, afterDelay=1,
+    chkCnt=2, _region=(920, 580, 300, 200)
+  )
   escKey()
   time.sleep(0.5)
   for i in range(2):

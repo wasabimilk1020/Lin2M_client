@@ -53,13 +53,19 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
   reasons = {
     "full_inven.png": "INVENTORY_FULL",
     "world_schedule_chk.png": "WORLD_DUNGEON",
-    # "none_weapon.png"
+    # "none_weapon.png" #무기 없을 때
   }
-  # 무기 없을 시 사망 체크 마크
+  # 무기 없을 시 사망 체크 마크 클릭 후 무기 복구 루틴
   # death_cross.png afterDelay=1 _region=(1046, 97, 233, 230) 
   # randclick(470,340,20,20,0.5) #아이템클릭
   # randclick(527,678,10,10,1)  #복구 클릭
-  # confirm 이미지서치
+  # img_search_utils.searchImg(
+  #     'confirm.png', beforeDelay=0, afterDelay=1,
+  #     chkCnt=2, _region=(920, 580, 300, 200)
+  #   )
+  # escKey()
+  # time.sleep(0.5)
+    
   found, match_data = img_search_utils.img_matchTemplate(
     match_list, 1240, 655, 400, 200,
     chk_cnt=2, gray=True, find_all=False
