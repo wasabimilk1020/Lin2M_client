@@ -1838,9 +1838,9 @@ def guild_ink(sio, data,btn_name, character_name, handle):
   result=normalHunting(sio, data, btn_name, character_name, handle)
   return result
 
-def split_dungeon_time_cards(image, category, folder):
+def split_dungeon_time_cards(image, category):
   import base64
-  from pathlib import Path
+  from io import BytesIO
 
   # 카드 높이 144px + 구분선 간격을 포함한 실제 행 간격.
   pitch = 151.5
@@ -1850,10 +1850,10 @@ def split_dungeon_time_cards(image, category, folder):
 
   boundaries = [0] + [round(i*pitch - 3) for i in range(1, count)] + [image.height]
   cards = []
-  for index, (top, bottom) in enumerate(zip(boundaries, boundaries[1:]), 1):
-    path = Path(folder) / f"{category}_{index:02d}.jpg"
-    image.crop((0, top, image.width, bottom)).save(path, quality=93, subsampling=0)
-    cards.append(base64.b64encode(path.read_bytes()).decode("ascii"))
+  for top, bottom in zip(boundaries, boundaries[1:]):
+    with BytesIO() as buffer:
+      image.crop((0, top, image.width, bottom)).save(buffer, format="JPEG", quality=93, subsampling=0)
+      cards.append(base64.b64encode(buffer.getvalue()).decode("ascii"))
   log_event("dungeon_time_chk", "SPLIT", "SUCCESS", category=category,
             count=count, height=image.height, boundaries=boundaries)
   return cards
@@ -1873,17 +1873,12 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   if not success:
     return False, {"message": "던전메뉴 진입 실패"}
 
-  import os
   import cv2
   import numpy as np
   from PIL import ImageGrab
-  import utils
 
   x, y, width, height = (350, 320, 565, 485)
   captured_at = datetime.now()
-  timestamp = captured_at.strftime("%Y%m%d_%H%M%S_%f")
-  folder = utils.file_path(timestamp, "logs", "dungeon_time")
-  os.makedirs(folder, exist_ok=True)
 
   def capture_and_merge(category, count):
     frames = []
@@ -1895,7 +1890,6 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
         time.sleep(0.5)
 
       image = ImageGrab.grab((x, y, x+width, y+height))
-      image.save(os.path.join(folder, f"{category}_capture_{index+1}.png"))
       frames.append(np.asarray(image.convert("RGB")))
 
     merged = frames[0]
@@ -1919,12 +1913,10 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
         merged = np.concatenate((merged, current[overlap:]), axis=0)
 
     from PIL import Image
-    path = os.path.join(folder, f"{category}_merged.png")
     image = Image.fromarray(merged)
-    image.save(path)
-    log_event("dungeon_time_chk", "MERGE", "SAVED", category=category, path=path)
+    log_event("dungeon_time_chk", "MERGE", "SUCCESS", category=category, height=image.height)
     try:
-      cards = split_dungeon_time_cards(image, category, folder)
+      cards = split_dungeon_time_cards(image, category)
     except ValueError as exc:
       log_event("dungeon_time_chk", "SPLIT", "FAILED", category=category, error=str(exc))
       return False, {"message": str(exc)}
