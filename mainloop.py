@@ -49,23 +49,13 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
     "schedule_failure_msg.png", beforeDelay=0, afterDelay=1,
     _region=(1178, 723, 224, 224)
   )
-  match_list = ["full_inven.png", "world_schedule_chk.png"]
+  match_list = ["full_inven.png", "world_schedule_chk.png", "none_weapon.png"]
   reasons = {
     "full_inven.png": "INVENTORY_FULL",
     "world_schedule_chk.png": "WORLD_DUNGEON",
-    # "none_weapon.png" #무기 없을 때
+    "none_weapon.png": "NO_WEAPON",
   }
-  # 무기 없을 시 사망 체크 마크 클릭 후 무기 복구 루틴
-  # death_cross.png afterDelay=1 _region=(1046, 97, 233, 230) 
-  # randclick(470,340,20,20,0.5) #아이템클릭
-  # randclick(527,678,10,10,1)  #복구 클릭
-  # img_search_utils.searchImg(
-  #     'confirm.png', beforeDelay=0, afterDelay=1,
-  #     chkCnt=2, _region=(920, 580, 300, 200)
-  #   )
-  # escKey()
-  # time.sleep(0.5)
-    
+
   found, match_data = img_search_utils.img_matchTemplate(
     match_list, 1240, 655, 400, 200,
     chk_cnt=2, gray=True, find_all=False
@@ -100,6 +90,33 @@ def recover_schedule_failure(sio, failure, character_name, handle, run_id):
               dungeon_name=dungeon_name, goal=room)
     success, data = button_func.dungeon(
       sio, recovery_data, dungeon_name, character_name, handle
+    )
+  elif reason == "NO_WEAPON":
+    success, _ = img_search_utils.searchImg(
+      "death_cross.png", beforeDelay=0, afterDelay=1,
+      _region=(1046, 97, 233, 230)
+    )
+    if not success:
+      log_event("schedule_recovery", "WEAPON_RECOVERY", "FAILED",
+                reason=reason, step_name="death_cross")
+      return False, {"message": "사망 복구 메뉴 클릭 실패"}
+
+    serial_comm.randClick(470, 340, 20, 20, 0.5)
+    serial_comm.randClick(527, 678, 10, 10, 1)
+    success, _ = img_search_utils.searchImg(
+      "confirm.png", beforeDelay=0, afterDelay=1,
+      chkCnt=2, _region=(920, 580, 300, 200)
+    )
+    log_event("schedule_recovery", "WEAPON_RECOVERY", "SUCCESS" if success else "FAILED",
+              reason=reason)
+    if not success:
+      return False, {"message": "무기 복구 확인 실패"}
+
+    serial_comm.escKey()
+    time.sleep(0.5)
+
+    success, data = button_func.normalHunting(
+      sio, recovery_data, "사냥", character_name, handle
     )
   else:
     success, data = button_func.decomposeItem(
