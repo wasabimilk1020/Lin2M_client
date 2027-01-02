@@ -1905,3 +1905,9 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   finally:
     escKey()
     time.sleep(0.5)
+
+# 월드 던전 클릭
+# success, _ = img_search_utils.searchImg('world_dun_btn.png',beforeDelay=1, afterDelay=1, _region=(466, 171, 238, 225))
+#     if not success:
+#       return False, {"message": "월드 클릭 실패"}
+# 이 후 휠 스크롤을 2번씩 2차까지만 캡쳐하면되고 똑같이 병합하면됨
