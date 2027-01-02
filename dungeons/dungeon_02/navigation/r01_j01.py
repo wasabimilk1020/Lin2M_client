@@ -17,7 +17,8 @@ S_TO_JUNCTION = 10.0
 JUNCTION_SCAN_AFTER = 5.5
 D_AFTER_JUNCTION = 5.0  # Legacy J01-only test.
 D_TO_DIAMOND = 35.0
-DIAMOND_SCAN_AFTER = 15.0
+DIAMOND_SCAN_AFTER = 6.0
+DIAMOND_BYPASS_CLEARANCE = 35.0
 D_AFTER_DIAMOND = 4.0
 CURVE_SECONDS = 5.0
 CURVE_S_OFF = .6
@@ -591,6 +592,51 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
       raise RuntimeError(stage+' 문양 정렬 실패')
     return False
 
+  def bypass_first_diamond(deadline):
+    active = 'd'
+    seen = False
+    misses = 0
+    next_scan = time.monotonic()
+    px,py = PLAYER_FOOT
+    log('diamond_bypass_start')
+    with ThreadPoolExecutor(max_workers=1) as worker:
+      while time.monotonic() < deadline:
+        keys.check()
+        now = time.monotonic()
+        set_key(active)
+        if now < next_scan:
+          time.sleep(min(.02,next_scan-now,deadline-now))
+          continue
+        next_scan = now+SCAN_INTERVAL
+        frame,boxes,timing = scan(worker,active,deadline)
+        if time.monotonic() >= deadline:
+          break
+        candidates = [b for b in boxes if int(b[5]) == EXT_NAMES.index('diamond_ornament')
+                      and b[4] >= CONFIDENCE and b[2]-b[0] >= 24 and b[3]-b[1] >= 24]
+        if len(candidates) == 1:
+          seen = True
+          misses = 0
+          box = candidates[0]
+          clear = box[1] >= py+DIAMOND_BYPASS_CLEARANCE
+          active = 'd' if clear else 'wd'
+          set_key(active)
+          mark('diamond_bypass',frame,boxes,((center(box)[0],box[1]),'' if clear else 'wd',
+               (0.,0.)),active,timing)
+          if clear:
+            log('diamond_bypass_ready',top=box[1],clearance=box[1]-py)
+            return True
+        else:
+          if seen:
+            active = ''
+            misses += 1
+          set_key(active)
+          mark('diamond_bypass',frame,boxes,None,active,timing)
+          if misses >= MAX_LOST_SCANS:
+            break
+    set_key('')
+    log('diamond_bypass_failed',seen=seen)
+    return False
+
   def avoid_pillars(seconds):
     log('pillar_drive_start',seconds=seconds,key='s')
     # Inspect the first frame before moving; afterward steer continuously.
@@ -738,8 +784,12 @@ def run(device=0, weights=None, auto_start=False, show_overlay=True, target='R04
         log('complete',target='J01',east_seconds=D_AFTER_JUNCTION)
         return True
       use_extension('j01_r02')
-      if drive_to_landmark('diamond_ornament','d',D_TO_DIAMOND,DIAMOND_SCAN_AFTER,
-                           '' if target == 'R02' else 'd',raise_on_failure=False):
+      diamond_deadline = time.monotonic()+D_TO_DIAMOND
+      bypassed = bypass_first_diamond(diamond_deadline)
+      remaining = diamond_deadline-time.monotonic()
+      if bypassed and remaining >= DIAMOND_SCAN_AFTER and drive_to_landmark(
+          'diamond_ornament','d',remaining,DIAMOND_SCAN_AFTER,
+          '' if target == 'R02' else 'd',raise_on_failure=False):
         method = 'yolo'
       else:
         method = map_fallback('R02',lambda: drive_to_landmark(
