@@ -1867,10 +1867,9 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
     frames = []
     for index in range(count):
       if index:
-        for i in range(2):
-          randMove(770,640,50,50,0.5)
-          amount=random_position(8,3)
-          mouseWheel(-amount)
+        randMove(770,640,50,50,0.5)
+        amount=random_position(8,3)
+        mouseWheel(-amount)
         time.sleep(0.5)
 
       image = ImageGrab.grab((x, y, x+width, y+height))
@@ -1904,7 +1903,7 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
     return True, {}
 
   try:
-    success, result = capture_and_merge("normal", 3)
+    success, result = capture_and_merge("normal", 5)
     if not success:
       return False, result
 
