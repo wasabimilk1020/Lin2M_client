@@ -1858,7 +1858,7 @@ def dungeon_time_chk(sio, data,btn_name, character_name, handle):
   from PIL import ImageGrab
   import utils
 
-  x, y, width, height = (350, 320, 565, 490)
+  x, y, width, height = (350, 320, 565, 485)
   timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
   folder = utils.file_path(timestamp, "logs", "dungeon_time")
   os.makedirs(folder, exist_ok=True)
